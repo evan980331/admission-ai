@@ -114,3 +114,56 @@ export function summarizeBuckets(records: VerifyRecord[]): Record<string, number
   for (const r of records) s[r.bucket] = (s[r.bucket] ?? 0) + 1;
   return s;
 }
+
+export interface RekeyProposal {
+  utwCode: string;
+  proposal: string | null;
+  reason: string;
+}
+
+const normKey = (v: string | null | undefined): string | null => {
+  if (v === null || v === undefined) return null;
+  const t = v.replace(/[\s　]+/g, "").replace(/~+$/g, "");
+  return t === "" ? null : t;
+};
+
+/**
+ * Re-key proposals: match UTW rows to image rows by exact (normalized name,
+ * quota). Blank rows can never match. Ambiguous matches stay null.
+ * REVIEW-only output; nothing is relabeled here.
+ */
+export function proposeRekeys(
+  utwRows: { code: string; name: string | null; quota: string | null }[],
+  imageRows: { code: string; name: string; quota: string }[],
+): RekeyProposal[] {
+  const byPair = new Map<string, string[]>();
+  for (const v of imageRows) {
+    const k = `${normKey(v.name)}|${v.quota}`;
+    const arr = byPair.get(k) ?? [];
+    arr.push(v.code);
+    byPair.set(k, arr);
+  }
+  return utwRows.map((r) => {
+    const n = normKey(r.name);
+    const q = (r.quota ?? "").trim() || null;
+    if (n === null || q === null) {
+      return { utwCode: r.code, proposal: null, reason: "blank name or quota: nothing to match on (insufficient)" };
+    }
+    const hits = byPair.get(`${n}|${q}`) ?? [];
+    if (hits.length === 1) {
+      const hit = hits[0]!;
+      const keep = hit === r.code;
+      return {
+        utwCode: r.code,
+        proposal: keep ? "keep-code" : hit,
+        reason: keep
+          ? "same code, name+quota agree (no re-key needed)"
+          : "CROSS-YEAR CODE REASSIGNMENT suspected: UTW carries newer-era code with older values; human must confirm before use",
+      };
+    }
+    if (hits.length === 0) {
+      return { utwCode: r.code, proposal: null, reason: "no image row matches (name,quota); stays unmapped" };
+    }
+    return { utwCode: r.code, proposal: null, reason: `ambiguous: ${hits.length} image rows match; human must disambiguate` };
+  });
+}

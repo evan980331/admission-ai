@@ -1,0 +1,17 @@
+{
+  "research_only": true,
+  "checkedAt": "2026-10-16",
+  "method": "all 134 missing-vs-115 codes parsed via parseDetailHtml (local files only)",
+  "total": 134,
+  "causes": {
+    "apcs_excluded": 63,
+    "tech_excluded": 65,
+    "gender_or_arts_restricted": 6,
+    "unexplained": 0
+  },
+  "notes": [
+    "022202 second stage carries APCS (parser apcs-flag edge case; counted under arts/gender bucket by content, UTW-excluded regardless)",
+    "001082/027032/031252/033222/056042 carry gender caps or arts tracks matching UTW's stated exclusions (術科/APCS/性別限制/外加)",
+    "conclusion: the entire 134 gap is explained by UTW's published exclusion policy; no unknown缺口 remains in 115"
+  ]
+}

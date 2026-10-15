@@ -1,6 +1,6 @@
 /** UTW->CAC buckets: absence never implies error; damage never guessed. */
 import { describe, expect, it } from "vitest";
-import { verifyRow, summarizeBuckets, type CacEvidence, type UtwRow } from "../src/data/sieve/utw-verify";
+import { verifyRow, summarizeBuckets, proposeRekeys, type CacEvidence, type UtwRow } from "../src/data/sieve/utw-verify";
 
 const utw = (p: Partial<UtwRow>): UtwRow => ({
   code: "008012", enroll: "68", filter1: "A=8", filter2: null, filter3: null, excess: "--", ...p,
@@ -51,5 +51,38 @@ describe("verifyRow buckets", () => {
   it("summarizeBuckets counts", () => {
     const rs = [verifyRow(utw({}), cac({ gtQuota: "68", gtEq: "--" })), verifyRow(utw({}), cac())];
     expect(summarizeBuckets(rs)).toMatchObject({ total: 2, cac_verified: 1, utw_only_unverified: 1 });
+  });
+});
+
+describe("proposeRekeys", () => {
+  const img = [
+    { code: "002382", name: "企業管理學系", quota: "17" },
+    { code: "002392", name: "設計學系產品設計組", quota: "10" },
+  ];
+  it("keep-code on same-code agreement; re-key on reassignment; null on blank/ambiguous", () => {
+    const rs = proposeRekeys(
+      [
+        { code: "002382", name: "企業管理學系", quota: "17" },
+        { code: "002452", name: "企業管理學系", quota: "17" },
+        { code: "002522", name: null, quota: null },
+        { code: "002999", name: "不存在學系", quota: "99" },
+      ],
+      img,
+    );
+    expect(rs.map((r) => r.proposal)).toEqual(["keep-code", "002382", null, null]);
+    expect(rs[1]!.reason).toMatch(/REASSIGNMENT/);
+    expect(rs[2]!.reason).toMatch(/insufficient/);
+    expect(rs[3]!.reason).toMatch(/unmapped/);
+  });
+  it("ambiguous matches stay null", () => {
+    const rs = proposeRekeys(
+      [{ code: "X", name: "同名系", quota: "5" }],
+      [
+        { code: "A", name: "同名系", quota: "5" },
+        { code: "B", name: "同名系", quota: "5" },
+      ],
+    );
+    expect(rs[0]!.proposal).toBeNull();
+    expect(rs[0]!.reason).toMatch(/ambiguous/);
   });
 });
