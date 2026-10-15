@@ -23,11 +23,11 @@
       "name": "university-tw-114-results.tsv (mirror)",
       "url": "https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv",
       "assertedSha256": "cc54d3925b1f4f44 (from data.json, NOT locally verified)",
-      "status": "fetched-once-schema-verified",
+      "status": "fetched-and-hash-verified (bytes 416361 + sha256 match data.json assertion exactly; file intact UTF-8, zero literal-? damage at codepoint level)",
       "rows": 2674, "columns": 24,
       "columnNote": "school_key/school_name/dep_key/dep_name/enrollment_114/subjects/check_* (6检定)/rate_* (6倍率+combined)/filter_1..3/filter_excess",
       "coverage": "64 standard schools (2072 unique dep_keys) + 59 j-codes (602 rows, semantics unknown, excluded)",
-      "gaps": "181 empty enrollment_114; 208 empty all filters; CJK ?-damage in some fields; filter_excess-vs-eq-* mapping unresolved",
+      "gaps": "181 empty enrollment_114; 208 empty all filters; filter_excess(有/--) vs CAC eq(*/--) positional agreement 42/42 on 008 but semantic identity pending CAC legend",
       "tier": "third_party"
     },
     {

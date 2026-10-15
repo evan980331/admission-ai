@@ -75,7 +75,7 @@ async function main(): Promise<void> {
         quotaAtableMatch: r.quota114 === vis.quota,
         eqGt: vis.eq, eqAtable: r.eq114,
         nameGt: "unresolved",
-        nameBasis: "A-output CJK carries legacy Big5 decode damage; quarantined key 008012:2 excluded",
+        nameBasis: "A-output CJK verified intact (codepoint audit 2026-10-16); names unresolved pending normalization; quarantined key 008012:2 excluded",
         compareCategory: r.category,
       });
     } else if (r.quota114 === null && r.code !== "008432") {

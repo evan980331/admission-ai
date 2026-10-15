@@ -1,0 +1,34 @@
+{
+  "research_only": true,
+  "checkedAt": "2026-10-16",
+  "method": "2 min-scope page probes (008 school + 008012 dept) + asserted mirrors (not downloaded) + UTW-114 TSV (hash-verified)",
+  "years": {
+    "115": {
+      "utwPages": "school pages (/caac/<school>/) for indexed schools incl. 64 CAC codes; dept pages carry 115 rules",
+      "fields": ["quota", "check_*", "rate_*", "subjectsTaken", "dept URLs", "official CAC links"],
+      "excludedBySite": ["tech-screening depts", "APCS groups", "gender-restricted depts", "extra quotas (離島/原住民/願景)"],
+      "indexCounts": "008中原42 (matches CAC 43 minus tech/APCS exclusions, approx)",
+      "batchFeasible": false,
+      "batchBlocker": "repo min-scope policy + task ban on mass download (robots permits school/dept GET, but bulk prohibited)"
+    },
+    "114": {
+      "utwPages": "dept pages '114年篩選結果' section (filter table: 篩選一/超額篩選) + dual-year 115/114 check/rate tables",
+      "fields": ["enrollment_114", "req114", "ratio114", "filter_1..3", "filter_excess"],
+      "coverage": "UTW-114 TSV: 64 std schools, 2072 unique dep_keys; 181 empty enrollment; 208 empty all-filters",
+      "cacVerification": "008 closure: 14 cac_verified / 27 utw_only_unverified / 1 insufficient (008422 blank)",
+      "batchFeasible": false,
+      "batchBlocker": "same as 115 (~2200 dept pages); needs authorization + rate plan, not this phase"
+    },
+    "111": {
+      "utwPages": "none hosted; dept pages link OUT to CAC report/008.htm pattern (verified link targets for 008: 103-114 all present as outbound links)",
+      "fields": [],
+      "coverage": "FingerTips cac-111 TSV asserted only (215238 bytes); history[] 684/2206",
+      "batchFeasible": false,
+      "batchBlocker": "CAC-side only + robots fail-closed"
+    },
+    "112": { "utwPages": "same outbound-link pattern as 111 (per-site template; 008 verified)", "fields": [], "coverage": "FingerTips cac-112 TSV asserted only; history[] 846/2206", "batchFeasible": false, "batchBlocker": "CAC-side only + robots fail-closed" },
+    "113": { "utwPages": "same outbound-link pattern as 111 (per-site template; 008 verified)", "fields": [], "coverage": "FingerTips cac-113 TSV asserted only; history[] 903/2206", "batchFeasible": false, "batchBlocker": "CAC-side only + robots fail-closed" }
+  },
+  "linkRule": "UTW dept pages link CAC report/{NNN}.htm for years 103-114 (outbound, verified on 008012 page); UTW hosts no 111-113 tables",
+  "yearRouting": "UTW has no year selector; current year = 115 pages; only historical section anywhere is '114年篩選結果'"
+}

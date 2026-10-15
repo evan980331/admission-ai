@@ -7,9 +7,10 @@
  * as OCR errors, unless the OCR cell itself is malformed.
  *
  * Known input limits (see run manifest for hashes):
- * - A-output CJK cells carry legacy Big5 decode damage (literal "?" inside
- *   CJK runs). Any "?" forces suspected_ocr_error / field_semantics_uncertain;
- *   names are NEVER auto-passed.
+ * - "?" inside a cell forces suspected_ocr_error / field_semantics_uncertain
+ *   (defense-in-depth; codepoint audit 2026-10-16 found zero literal-? in
+ *   A-output/GT/UTW-TSV — earlier sightings were console-rendering artifacts).
+ *   Names stay out of auto-pass pending dedicated normalization, not damage.
  * - "--", "*", "", null, "無" keep distinct semantics (AGENTS null rule).
  * - Image bytes are canvas-readback re-encodes (origin_verified=false), so
  *   every record carries sourceUnverified=true; nothing here is importable.
@@ -183,7 +184,7 @@ export function compareRows(inp: CompareInputs): CompareRecord[] {
       confidence = 0.4;
       basis.push(`row carries decode damage or unexpected flag; quota114=${q114} vs quota115=${ref.quota}; requires strip-level human check`);
     }
-    basis.push("CJK name cells excluded from auto decisions (legacy decode damage); source canvas-readback unverified");
+    basis.push("CJK name cells excluded from auto decisions (pending dedicated normalization, not damage); source canvas-readback unverified");
 
     out.push({
       code: r.code, occ: r.occ, table114: r.table, category, confidence,
