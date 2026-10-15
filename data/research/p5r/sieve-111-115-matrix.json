@@ -1,0 +1,67 @@
+{
+  "research_only": true,
+  "generatedAt": "2026-10-16",
+  "method": "local files + read-only Neon SELECTs + single-fetch verification of third-party mirrors (no CAC fetching, no DB writes)",
+  "motherPopulation": "unknown (no verified 111-114 collegeList in repo; never estimated)",
+  "years": {
+    "111": {
+      "localRaw": "none (zero files)",
+      "localParsed": "none",
+      "neonRows": 0,
+      "thirdParty": {
+        "fingertips cac-111-sieve-results.tsv": "mirror asserted in data.json v115-v12 (sha 12cd9856…, 215238 bytes, from CAC 111 collegeList.htm); NOT downloaded, NOT verified byte-level",
+        "fingertips history[] coverage": "684/2206 current codes carry a 111 entry (31%; per data.json history_coverage)"
+      },
+      "status": "unsurveyed-locally"
+    },
+    "112": {
+      "localRaw": "none (zero files)",
+      "localParsed": "none",
+      "neonRows": 0,
+      "thirdParty": {
+        "fingertips cac-112-sieve-results.tsv": "mirror asserted (sha c578f6df…, 223559 bytes); NOT downloaded, NOT verified",
+        "fingertips history[] coverage": "846/2206 (38%)"
+      },
+      "status": "unsurveyed-locally"
+    },
+    "113": {
+      "localRaw": "none (zero files)",
+      "localParsed": "none",
+      "neonRows": 0,
+      "thirdParty": {
+        "fingertips cac-113-sieve-results.tsv": "mirror asserted (sha 21650731…, 220678 bytes); NOT downloaded, NOT verified",
+        "fingertips history[] coverage": "903/2206 (41%)"
+      },
+      "status": "unsurveyed-locally"
+    },
+    "114": {
+      "localRaw": "3 PNG + 3 meta + 3 manifest + 3 ocr.json + 2 candidates(.json+.csv) + 1 groundtruth + 001 ocred/imgonly PDFs; schools 001/002/008 only",
+      "localParsed": "P5-G A-output rows 001:40, 002:11, 008:42; p5q runs 85d8205a4104 (73 rows), 97f41b500d2c (63 rows), 174d0532543f (43 rows)",
+      "neonRows": 0,
+      "neonNote": "historical_results has 1 row = TEST seed (TEST-TPU:TEST-CS/114); zero real 114 rows",
+      "verified": "008 frozen GT gt-008-frozen.json (14 visual Tier V; HC precision 11/11); 008012 triple-agreement (image 68/數A=8 = UTW enrollment/filter = FingerTips history[]) ; 001 weak GT 12 rows (6 covered, 1 HC hit)",
+      "thirdParty": {
+        "university-tw-114-results.tsv": "FETCHED once for schema verification (2674 rows = 64 std schools/2072 unique dep_keys + 59 j-codes/602 rows; 24 cols; 181 empty enrollment; 208 empty all-filters; 008 exactly 42 rows; 008012 enrollment 68; 008432 absent). Third-party candidate ONLY; CJK ?-damage present; filter_excess semantics vs eq-* unresolved",
+        "fingertips history[] coverage": "1767/2206 (80%)"
+      },
+      "status": "partially-verified (008 only)"
+    },
+    "115": {
+      "localRaw": "2206 htm + 2206 meta (1:1) + 65 PDF + universe 3 files + 4 detail JSON",
+      "localParsed": "offline parse 2206/2206; detail JSON 4 pilots",
+      "neonRows": 2206,
+      "neonNote": "department_admissions@115 = 2206, queue LOADED 2206/0, validate 8/8 PASS; departments 2211 = 2206 + 5 TEST seed; schools 67 = 64 + 3 TEST seed; 101022 empty-notices demoted warning (documented exception); department names carry Big5 mojibake (read-only finding, untouched)",
+      "thirdParty": {
+        "fingertips cac-115-sieve-results.tsv": "mirror asserted (sha dab0dbae…, 546130 bytes, from apply115/result.php); NOT downloaded",
+        "university-tw-115-full.tsv": "mirror asserted (sha df8fb8c7…, 227428 bytes); NOT downloaded",
+        "fingertips history[] coverage": "1993/2206 (90%)"
+      },
+      "status": "loaded-and-queryable (115 rules, not historical sieve)"
+    }
+  },
+  "forbidden": [
+    "reporting coverage ratios against unknown mothers as completion rates",
+    "labeling third-party values official-verified",
+    "zero-filling unknowns or treating missing as no-screening"
+  ]
+}

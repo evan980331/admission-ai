@@ -226,3 +226,39 @@
   適配推薦：名稱關鍵字 heuristic（已實作，與機率嚴格分離）；地區表 TBD。
 - 自動比對減少多少人工？試點 43 列中 11 列免人工（25.6%），32 列精準分流；
   證據為 `data/research/p5q/174d0532543f/review-queue.json` 與單人工樣本一致。
+
+## P4.5 111-115 歷年超篩資料庫建置研究（已完成，2026-10-16；唯讀＋單次第三方驗證）
+
+- 完整度矩陣：`p5r/sieve-111-115-matrix.json`。本地 111-113 零檔；114 僅 001/002/008；
+  115 為當年規則（2206 入庫可查）；Neon `historical_results` 僅 TEST 1 列。
+  2211 vs 2206 差異＝TEST 種子 3 校 5 系（`db/seed.ts:32-53`；計數吻合）。
+- 結構化來源：FingerTips 新網域 `gsat.fingertipsuniverse.com`（舊 `it.com` 已斷線）；
+  `data.json` v115-v12（Big5 編碼，非 UTF-8；**無授權條款欄位**）載 history 111-115
+ （覆盖 684/846/903/1767/1993）；斷言 TSV 鏡像 111/112/113/115＋UTW 114/115（附 SHA）。
+- `university-tw-114-results.tsv` 單次取得驗證：2674 列＝64 校 2072 唯一系碼＋
+  59 個 j 碼 602 列（語意未明，排除）；24 欄（檢定／倍率／filter_1-3／filter_excess）；
+  008 恰 42 列；008012 名額 68 與 GT 一致；008432 缺席（與 115-only 一致）；
+  部分 CJK `?` 損傷；`filter_excess`↔`eq=*` 語意未解。**第三方候選，不可標官方**。
+- 三源一致範例：008012（影像 68／數A=8 ＝ UTW ＝ FingerTips history[]）。
+- CAC 圖片：URL 型確定（report/{NNN}.htm＋pict/{NNN}.png）；Network 細節不可測
+  （測即抓取，政策禁止）；批量／Playwright 全自動維持 fail-closed；
+  半自動鏈已建成；母體未知（114 collegeList 未驗；FingerTips 111-113 collegeList
+  為第三方斷言）。
+- 工作量：已得 3 張；情境上限 64×5＝320（假設，標示）；校系量級 2072-2206／年；
+  結構化可替代 OCR 勞務（111:31%…115:90%），不可替代驗證。
+- Schema：`p5r/historical-schema-proposal.md`（沿用既有表；新 `historical_screening_rules`
+  提案，六態＋tier＋kind＋SHA＋版本；未執行）＋ `history-tiers.ts`（升級禁令，
+  3 項測試鎖定）。
+- 驗證策略：inventory→覆蓋率（分母註明）→重複→跨年對應→語意→追溯鏈→樣本交叉→
+  禁報率（8 步）。阻塞：111-113 零檔、母體未知、無授權、`j` 碼未明、語意映射未解、
+  Big5 編碼。最小下一步：UTW-114×002 十一列三方比對（不寫 DB 不下載）。
+
+## 最終回答（P4.5）
+
+1. 完整度矩陣見 `sieve-111-115-matrix.json`（111-113 本地零；114 部分驗證僅 008；115 已入庫）。
+2. CAC：僅曾手動 3 圖（URL 型已知）；UTW：114 TSV 全表結構已驗（24 欄，候選級）。
+3. 結構化替代 OCR 可行（量級 31-90%），驗證不可替代；三源一致範例 008012。
+4. 全自動＝0 可行（政策）；半自動鏈現成；工作量上限 320 圖（假設）／校系 ~2.2k／年。
+5. Schema 提案已立（`historical_screening_rules`＋tier 測試鎖定），未執行。
+6. 阻塞：零檔年度、母體、授權、`j` 碼、語意映射、編碼。
+7. 下一步：002 三方比對差異報告（closure 導向，不寫 DB）。
