@@ -21,10 +21,8 @@ import {
 } from "../src/data/sieve/p5q-compare";
 
 const ROOT = process.cwd();
-const A008 = path.join(ROOT, "data", "research", "p5g", "a-008");
 const RPT = path.join(ROOT, "data", "raw", "official", "114", "apply-sieve", "report");
 const DEP115 = path.join(ROOT, "data", "raw", "official", "115", "application", "departments");
-const P5E_008 = path.join(ROOT, "data", "research", "p5e", "review-008.candidates.json");
 
 const shaFile = (p: string) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 const isCode = (v: unknown): v is string => typeof v === "string" && /^\d{6}$/.test(v);
@@ -36,15 +34,26 @@ function arg(name: string): string | undefined {
 
 async function main(): Promise<void> {
   const outRoot = path.join(ROOT, arg("--out") ?? path.join("data", "research", "p5q"));
+  const school = arg("--school") ?? "008";
+  if (!/^(001|002|008)$/.test(school)) {
+    console.error("--school must be one of 001, 002, 008 (reports with P5-G A-output)");
+    process.exit(2);
+  }
+  const quotaIdx = Number(arg("--quota-idx") ?? 3);
+  if (!Number.isInteger(quotaIdx) || quotaIdx < 0) {
+    console.error("--quota-idx must be a non-negative integer (008/001/002 A-output: 3)");
+    process.exit(2);
+  }
 
   // ---- 1. Load 114 OCR rows from P5-G A-output tables ----
-  const tableFiles = ["a-table0.json", "a-table1.json", "a-table2.json", "a-table3.json"];
+  const aDir = path.join(ROOT, "data", "research", "p5g", `a-${school}`);
+  const tableFiles = fs.readdirSync(aDir).filter((f) => /^a-table\d+\.json$/.test(f)).sort();
   const inputHashes: Record<string, string> = {};
   const rows114: Ocr114Row[] = [];
   const seen: Record<string, number> = {};
   for (const [t, f] of tableFiles.entries()) {
-    const p = path.join(A008, f);
-    inputHashes[`p5g/a-008/${f}`] = shaFile(p);
+    const p = path.join(aDir, f);
+    inputHashes[`p5g/a-${school}/${f}`] = shaFile(p);
     const j = JSON.parse(fs.readFileSync(p, "utf8")) as { data: (string | null)[][] };
     for (const r of j.data) {
       if (!isCode(r[0])) continue;
@@ -54,25 +63,26 @@ async function main(): Promise<void> {
     }
   }
 
-  // ---- 2. Provenance files (read-only, hashed) ----
-  const metaPath = path.join(RPT, "114_008.png.meta.json");
-  const manifestPath = path.join(RPT, "114_008.manifest.json");
-  const candPath = path.join(RPT, "114_008.candidates.json");
-  inputHashes["report/114_008.png.meta.json"] = shaFile(metaPath);
-  inputHashes["report/114_008.manifest.json"] = shaFile(manifestPath);
-  inputHashes["report/114_008.candidates.json"] = shaFile(candPath);
+  // ---- 2. Provenance files (read-only, hashed; candidates may be absent, e.g. 001) ----
+  const metaPath = path.join(RPT, `114_${school}.png.meta.json`);
+  const manifestPath = path.join(RPT, `114_${school}.manifest.json`);
+  const candPath = path.join(RPT, `114_${school}.candidates.json`);
+  inputHashes[`report/114_${school}.png.meta.json`] = shaFile(metaPath);
+  inputHashes[`report/114_${school}.manifest.json`] = shaFile(manifestPath);
+  if (fs.existsSync(candPath)) inputHashes[`report/114_${school}.candidates.json`] = shaFile(candPath);
   const meta = JSON.parse(fs.readFileSync(metaPath, "utf8")) as {
     sha256: string; sourceUrl: string; sourcePageUrl: string; acquisitionMethod: string; acquisitionNote: string;
   };
-  const imageRef = "data/raw/official/114/apply-sieve/report/114_008.png";
+  const imageRef = `data/raw/official/114/apply-sieve/report/114_${school}.png`;
 
-  // Region hints (approximate strips; only codes present in the P5-E pack).
+  // Region hints (approximate strips; only codes present in the P5-E pack; 001 has none).
   let regions: Record<string, { x0: number; y0: number; x1: number; y1: number }> = {};
+  const p5ePath = path.join(ROOT, "data", "research", "p5e", `review-${school}.candidates.json`);
   try {
-    const pack = JSON.parse(fs.readFileSync(P5E_008, "utf8")) as {
+    const pack = JSON.parse(fs.readFileSync(p5ePath, "utf8")) as {
       candidates: { department_code_candidate: string; region_hint: { x0: number; x1: number; y0: number; y1: number } }[];
     };
-    inputHashes["p5e/review-008.candidates.json"] = shaFile(P5E_008);
+    inputHashes[`p5e/review-${school}.candidates.json`] = shaFile(p5ePath);
     for (const c of pack.candidates) {
       regions[c.department_code_candidate] = {
         x0: c.region_hint.x0, y0: c.region_hint.y0, x1: c.region_hint.x1, y1: c.region_hint.y1,
@@ -81,12 +91,12 @@ async function main(): Promise<void> {
   } catch { /* optional */ }
   const coordsOf = (code: string): CompareRecord["coords"] => {
     const rg = regions[code];
-    return rg ? { ...rg, source: "P5-E review-008 region_hint (row strip, approximate)" } : null;
+    return rg ? { ...rg, source: `P5-E review-${school} region_hint (row strip, approximate)` } : null;
   };
 
-  // ---- 3. Load + parse 115_008*.htm offline (same utf8 read as pipeline) ----
+  // ---- 3. Load + parse 115_<school>*.htm offline (same utf8 read as pipeline) ----
   const refs115 = new Map<string, Ref115>();
-  const htmFiles = fs.readdirSync(DEP115).filter((f) => /^115_008\d{3}\.htm$/.test(f)).sort();
+  const htmFiles = fs.readdirSync(DEP115).filter((f) => new RegExp(`^115_${school}\\d{3}\\.htm$`).test(f)).sort();
   const parseErrors: string[] = [];
   for (const f of htmFiles) {
     const code = f.slice(4, 10);
@@ -107,8 +117,8 @@ async function main(): Promise<void> {
     }
   }
 
-  // ---- 4. Compare (quota col index 3 for 008 A-output) ----
-  const records = compareRows({ rows114, refs115, quotaIdx: 3, imageRef, coordsOf });
+  // ---- 4. Compare (quota col index via --quota-idx; 008/001/002 A-output: 3) ----
+  const records = compareRows({ rows114, refs115, quotaIdx, imageRef, coordsOf });
   const summary = summarize(records);
   const queue = records.filter((r) => r.needsHumanReview);
 
@@ -121,7 +131,7 @@ async function main(): Promise<void> {
 
   const manifest = {
     research_only: true,
-    runId, codeVersion: P5Q_CODE_VERSION,
+    runId, codeVersion: P5Q_CODE_VERSION, school, quotaIdx,
     ts: new Date().toISOString(),
     inputs: {
       count114Rows: rows114.length, count115Refs: refs115.size,
@@ -138,7 +148,7 @@ async function main(): Promise<void> {
   fs.writeFileSync(path.join(dir, "compare.json"), JSON.stringify({ research_only: true, runId, records }, null, 1) + "\n");
   fs.writeFileSync(path.join(dir, "review-queue.json"), JSON.stringify({ research_only: true, runId, count: queue.length, items: queue }, null, 1) + "\n");
   const lines = [
-    `# P5-Q 008 compare report (run ${runId})`,
+    `# P5-Q ${school} compare report (run ${runId})`,
     ``,
     `- research_only; code ${P5Q_CODE_VERSION}; 114 rows=${rows114.length}; 115 refs=${refs115.size}`,
     `- image sha256=${meta.sha256} (canvas-readback re-encode, origin_verified=false)`,

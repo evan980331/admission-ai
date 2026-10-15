@@ -1,0 +1,84 @@
+# P5-Q 001 compare report (run 85d8205a4104)
+
+- research_only; code p5q-008-v1; 114 rows=40; 115 refs=73
+- image sha256=35dcc4d818f0cfb32e677806aaf6a30175ea92903348612f46e0edc20e99b5f4 (canvas-readback re-encode, origin_verified=false)
+- summary: {"total":73,"high_confidence_match":28,"human_review":45,"no_reference":33,"suspected_annual_change":11,"suspected_ocr_error":1}
+- parse errors: none
+
+## Per-code results
+- 001012 [t-] no_reference conf=null q114=null q115=23 eq=null :: code-absent-in-114
+- 001022 [t-] no_reference conf=null q114=null q115=43 eq=null :: code-absent-in-114
+- 001032 [t-] no_reference conf=null q114=null q115=23 eq=null :: code-absent-in-114
+- 001042 [t-] no_reference conf=null q114=null q115=20 eq=null :: code-absent-in-114
+- 001052 [t-] no_reference conf=null q114=null q115=11 eq=null :: code-absent-in-114
+- 001062 [t-] no_reference conf=null q114=null q115=23 eq=null :: code-absent-in-114
+- 001072 [t-] no_reference conf=null q114=null q115=25 eq=null :: code-absent-in-114
+- 001082 [t-] no_reference conf=null q114=null q115=17 eq=null :: code-absent-in-114
+- 001092 [t-] no_reference conf=null q114=null q115=14 eq=null :: code-absent-in-114
+- 001102 [t-] no_reference conf=null q114=null q115=27 eq=null :: code-absent-in-114
+- 001112 [t-] no_reference conf=null q114=null q115=24 eq=null :: code-absent-in-114
+- 001122 [t-] no_reference conf=null q114=null q115=25 eq=null :: code-absent-in-114
+- 001132 [t-] no_reference conf=null q114=null q115=22 eq=null :: code-absent-in-114
+- 001142 [t-] no_reference conf=null q114=null q115=15 eq=null :: code-absent-in-114
+- 001152 [t-] no_reference conf=null q114=null q115=20 eq=null :: code-absent-in-114
+- 001162 [t-] no_reference conf=null q114=null q115=17 eq=null :: code-absent-in-114
+- 001172 [t-] no_reference conf=null q114=null q115=18 eq=null :: code-absent-in-114
+- 001182 [t-] no_reference conf=null q114=null q115=18 eq=null :: code-absent-in-114
+- 001192 [t-] no_reference conf=null q114=null q115=20 eq=null :: code-absent-in-114
+- 001202 [t0] high_confidence_match conf=0.9 q114="12" q115=12 eq="*" :: agree
+- 001212 [t0] high_confidence_match conf=0.9 q114="27" q115=27 eq="*" :: agree
+- 001222 [t0] high_confidence_match conf=0.9 q114="22" q115=22 eq="*" :: agree
+- 001232 [t0] high_confidence_match conf=0.9 q114="16" q115=16 eq="*" :: agree
+- 001242 [t0] high_confidence_match conf=0.9 q114="51" q115=51 eq="*" :: agree
+- 001252 [t0] suspected_annual_change conf=0.6 q114="12" q115=1 eq="*" :: quota-diff(114=12,115=1)
+- 001262 [t0] high_confidence_match conf=0.9 q114="11" q115=11 eq="*" :: agree
+- 001272 [t0] high_confidence_match conf=0.9 q114="23" q115=23 eq="*" :: agree
+- 001282 [t0] high_confidence_match conf=0.9 q114="20" q115=20 eq="*" :: agree
+- 001292 [t0] high_confidence_match conf=0.9 q114="25" q115=25 eq="*" :: agree
+- 001302 [t0] high_confidence_match conf=0.9 q114="16" q115=16 eq="*" :: agree
+- 001312 [t0] high_confidence_match conf=0.9 q114="21" q115=21 eq="*" :: agree
+- 001322 [t0] suspected_annual_change conf=0.6 q114="55" q115=57 eq="*" :: quota-diff(114=55,115=57)
+- 001332 [t0] high_confidence_match conf=0.9 q114="82" q115=82 eq="*" :: agree
+- 001342 [t0] high_confidence_match conf=0.9 q114="63" q115=63 eq="*" :: agree
+- 001352 [t0] high_confidence_match conf=0.9 q114="28" q115=28 eq="*" :: agree
+- 001362 [t0] high_confidence_match conf=0.9 q114="33" q115=33 eq="*" :: agree
+- 001372 [t0] suspected_annual_change conf=0.6 q114="13" q115=12 eq="*" :: quota-diff(114=13,115=12)
+- 001382 [t0] suspected_annual_change conf=0.6 q114="14" q115=15 eq="*" :: quota-diff(114=14,115=15)
+- 001392 [t0] suspected_annual_change conf=0.6 q114="29" q115=28 eq="*" :: quota-diff(114=29,115=28)
+- 001402 [t1] suspected_annual_change conf=0.6 q114="25" q115=28 eq="*" :: quota-diff(114=25,115=28)
+- 001412 [t1] suspected_annual_change conf=0.6 q114="39" q115=42 eq="*" :: quota-diff(114=39,115=42)
+- 001422 [t1] high_confidence_match conf=0.9 q114="17" q115=17 eq="*" :: agree
+- 001432 [t1] high_confidence_match conf=0.9 q114="19" q115=19 eq="*" :: agree
+- 001442 [t1] high_confidence_match conf=0.9 q114="24" q115=24 eq="*" :: agree
+- 001452 [t1] high_confidence_match conf=0.9 q114="29" q115=29 eq="*" :: agree
+- 001462 [t1] suspected_ocr_error conf=0.4 q114="20" q115=20 eq="(國文+英文+數\n學A+社會)44" :: eq-unexpected((國文+英文+數
+學A+社會)44)
+- 001472 [t1] high_confidence_match conf=0.9 q114="20" q115=20 eq="*" :: agree
+- 001482 [t1] high_confidence_match conf=0.9 q114="17" q115=17 eq="*" :: agree
+- 001492 [t1] high_confidence_match conf=0.9 q114="17" q115=17 eq="*" :: agree
+- 001502 [t1] high_confidence_match conf=0.9 q114="28" q115=28 eq="*" :: agree
+- 001512 [t1] high_confidence_match conf=0.9 q114="24" q115=24 eq="*" :: agree
+- 001522 [t1] high_confidence_match conf=0.9 q114="42" q115=42 eq="*" :: agree
+- 001532 [t1] high_confidence_match conf=0.9 q114="50" q115=50 eq="*" :: agree
+- 001542 [t1] high_confidence_match conf=0.9 q114="48" q115=48 eq="*" :: agree
+- 001552 [t1] high_confidence_match conf=0.9 q114="35" q115=35 eq="*" :: agree
+- 001562 [t1] suspected_annual_change conf=0.6 q114="2" q115=26 eq="*" :: quota-diff(114=2,115=26)
+- 001572 [t1] suspected_annual_change conf=0.6 q114="25" q115=94 eq="*" :: quota-diff(114=25,115=94)
+- 001582 [t1] suspected_annual_change conf=0.6 q114="92" q115=57 eq="*" :: quota-diff(114=92,115=57)
+- 001592 [t1] suspected_annual_change conf=0.6 q114="57" q115=4 eq="*" :: quota-diff(114=57,115=4)
+- 001602 [t-] no_reference conf=null q114=null q115=18 eq=null :: code-absent-in-114
+- 001612 [t-] no_reference conf=null q114=null q115=18 eq=null :: code-absent-in-114
+- 001622 [t-] no_reference conf=null q114=null q115=18 eq=null :: code-absent-in-114
+- 001632 [t-] no_reference conf=null q114=null q115=32 eq=null :: code-absent-in-114
+- 001642 [t-] no_reference conf=null q114=null q115=29 eq=null :: code-absent-in-114
+- 001652 [t-] no_reference conf=null q114=null q115=5 eq=null :: code-absent-in-114
+- 001662 [t-] no_reference conf=null q114=null q115=14 eq=null :: code-absent-in-114
+- 001672 [t-] no_reference conf=null q114=null q115=2 eq=null :: code-absent-in-114
+- 001682 [t-] no_reference conf=null q114=null q115=6 eq=null :: code-absent-in-114
+- 001692 [t-] no_reference conf=null q114=null q115=8 eq=null :: code-absent-in-114
+- 001702 [t-] no_reference conf=null q114=null q115=14 eq=null :: code-absent-in-114
+- 001712 [t-] no_reference conf=null q114=null q115=5 eq=null :: code-absent-in-114
+- 001722 [t-] no_reference conf=null q114=null q115=9 eq=null :: code-absent-in-114
+- 001732 [t-] no_reference conf=null q114=null q115=2 eq=null :: code-absent-in-114
+
+115 is a consistency reference only, never the answer for 114. All rows source-unverified; no import eligibility.

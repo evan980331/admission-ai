@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "records": {
+    "008012:2": {
+      "year": "114",
+      "school": "008",
+      "code": "008012",
+      "field": "col2",
+      "fieldLabel": "校系名稱/校系名稱",
+      "ocrRaw": "應用數學系",
+      "ocrEngine": "img2table2.0.0+PaddleOCR3.7.0-ch-defaults",
+      "sourceFile": "data/research/p5g/a-008/a-table0.json",
+      "sourceSha": "a181de043229e86b5bfbc83fb443f9dabf6c9ec642141d290d6f05cad3e9a4d1",
+      "coords": {
+        "x0": 0,
+        "y0": 238,
+        "x1": 2828,
+        "y1": 283,
+        "source": "P5-E review-008 region_hint (row strip, approximate)"
+      },
+      "status": "corrected",
+      "history": [
+        {
+          "ts": "2026-10-12T14:23:14.863Z",
+          "action": "confirm",
+          "from": "應用數學系",
+          "to": "應用數學系",
+          "reason": ""
+        },
+        {
+          "ts": "2026-10-12T14:23:25.581Z",
+          "action": "correct",
+          "from": "應用數學系",
+          "to": "?????",
+          "reason": "curl-verify"
+        }
+      ]
+    },
+    "114-002:002502#1:0": {
+      "year": "114",
+      "school": "002",
+      "report": "114-002",
+      "code": "002502",
+      "field": "col0",
+      "fieldLabel": "校系代碼/校系代碼/校系代碼",
+      "ocrRaw": "002502",
+      "ocrEngine": "img2table2.0.0+PaddleOCR3.7.0-ch-defaults",
+      "sourceFile": "data/research/p5g/a-002/a-table1.json",
+      "sourceSha": "f4180e684e7413e1d42a192a909e51621f72fc63c5330168e79251d3981c952b",
+      "coords": null,
+      "status": "confirmed",
+      "history": [
+        {
+          "ts": "2026-10-12T14:55:07.392Z",
+          "action": "confirm",
+          "from": "002502",
+          "to": "002502",
+          "reason": ""
+        }
+      ]
+    }
+  }
+}

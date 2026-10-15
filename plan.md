@@ -1,4 +1,4 @@
-# 歷史超篩資料自動比對與管線稽核 — 執行計畫（P5-Q）
+# 歷史超篩資料自動比對與管線稽核 — 執行計畫（P5-Q／P5-R）
 
 > research_only。全程離線：無網路抓取、無 DB 寫入、無正式匯入。
 > 115 資料僅為一致性參照，絕非 114 的正確答案。
@@ -85,7 +85,69 @@
 - [x] DB 變更：零（無 migration、無 INSERT／UPDATE／DELETE／DDL）。
 - [x] 正式匯入風險：無（無匯入路徑；全列 `sourceUnverified=true`）。
 
-## 最終回答
+## P4.1 資料品質與來源稽核（已完成，2026-10-15）
+
+- 污染紀錄：正式 store `008012:2→?????`（reason `curl-verify`）為人工 curl 測試
+  寫入預設 store（repo 無程式產生該字串；測試一律隔離 tmpdir）。
+  證據備份 `data/research/p5r-audit/evidence/review-v1-records.20261015.json`
+ （sha256 `ff5d993a…7538a5`）；隔離宣告見
+  `data/research/p5r-audit/quarantine-008012-2.md`（原檔未刪未改；
+  GT／比對／匯入必須排除該 key，以 `ocrRaw` 為準）。
+- 六態語意：`data/research/p5r-audit/semantics.md`（NULL／null／`--`／空字串／
+  OCR 未辨識／來源缺漏永不合併）。walkthrough null→`--` 路徑為人工 `correct`
+  動作（`store.ts:292-314`：`correct` 僅空字串需 reason，null→`--` 無需 reason
+  屬缺口，僅提案未修）；P5-Q 自動流程不寫 store（`git diff` 可驗）。
+- 115 盤點：htm 2206＝meta 2206（1:1，64 校；001=73…011=57 吻合 P4.1 範圍）、
+  PDF 65、detail JSON 4；全量離線解析 2206/2206 成功（`parseDetailHtml`，
+  0 例外）。解析成功≠驗證通過≠已入庫（線上 Neon 未連線驗證）。
+- Gate FAIL 判定條件（程式層證據，未放寬）：`normalize-admission-115.ts:283`
+  `IMPORT BLOCKED: ${errors.length} errors`；`corroborateTechRow`
+  （`admission115.ts:195-216`）對 008432／009432 回 `failed`
+ （DB tech 證據與 raw 重解析不一致）。Live 重跑需 DB，本次未執行。
+
+## P4.2 008 凍結 GT 與品質評估（已完成）
+
+- 試點輸出確認：`data/research/p5q/174d0532543f/`（compare／review-queue／
+  diff-report／run-manifest，schema 14 欄）。
+- 凍結：`scripts/p5r-freeze-008.ts` → `data/research/p5r/gt-008-frozen.json`
+ （43 列全凍結；輸入雜湊＋程式版本＋run ID；證據條帶 `p5r/strips/<code>.png` 14 張）。
+- 驗證方法：14 列影像直讀（code／quota／eq）＋walkthrough 008012 全列＋
+  candidates pilot-OCR 數字交叉（Tier C，pilot 有 quota 欄覆蓋缺口，僅 29/42 命中）。
+  CJK／名稱欄全列 `unresolved`；`008432` 列 `unresolved-absent-in-114`。
+- 五案例逐筆確認：`008062` 高信心正確；`008392`（影像 eq 為 `--`，
+  `-–` 為短橫變體偽影）、`008382`（影像 eq 為 `*`，a-table 為錯位超篩文）
+  皆正確攔截；`008012` 年度變動成立（影像＋人工皆 68 vs 115 的 70）；
+  `008432` 無對照正確。途中曾誤讀 `008332`（33 實為鄰列），由管線對帳發現並修正。
+- 指標：高信心 precision **11/11**，自動誤放 **0**，覆核比 32/43（74.4%），
+  影像覆蓋 14/43（32.6%），quota Tier V∪C 34/43（79.1%）；
+  **recall 不宣稱**（無全表 GT；32 覆核列中僅 3 列個別解決）。
+- 比對器修正決議：**不改程式**（OE 兩例攔截動作正確；單一樣本不足以放寬規則；
+  保持嚴格）。
+
+## P4.3 擴展評估（已完成，研究模式，零 DB 寫入）
+
+- 同流程 `--school 001／002`：001 得 73 列（HC 28／覆核 45；115-only 33）；
+  002 得 63 列（HC 0／覆核 63；115-only 52），與已知覆蓋缺口一致
+ （001 頂部 5 碼缺、002 主表體缺）。run ID `85d8205a4104`／`97f41b500d2c`。
+- 001 獨立 GT（弱，12 列）僅 6 列可覆蓋，其中 HC 1 列命中（1/1）——樣本過少，
+  不構成 precision 主張，僅證明 GT 稀疏是瓶頸。
+- 來源清單：`data/research/p5r/source-inventory.json`（年度／學校／種類／URL／
+  取得與驗證狀態／SHA；已取得 3／已解析 3／已驗證 0 全表；**母體未知，
+  不報完成率**）。官方自動取得仍不允許（robots／fail-closed 維持）；
+  後續只走授權或人工提供原檔＋自動後續。
+- Docker：**仍不需要**（新增依賴零；PIL 條帶裁切為既有 p5d 依賴，非新增）。
+- 正式匯入前條件：全未滿足（來源未驗證 43/43、GT 非全表、語意缺口未修、
+  授權無）；**本次無匯入、無 DB 變更**（migration／INSERT／UPDATE／DELETE／DDL 皆零）。
+
+## 最終回答（P4.1–P4.3）
+
+- P4.1：污染已隔離（未刪）、語意已定義、115 全量解析 2206/2206、gate 條件有程式證據。
+- P4.2：GT 凍結 43 列；HC precision 11/11、誤放 0；recall 不宣稱。
+- P4.3：001／002 研究模式已跑；母體未知；Docker 不需要；匯入條件全未滿足，不匯入。
+- 未解決：32 覆核列多數未個別驗證；001／002 無可用 GT；null→`--` 缺口未修；
+  線上 Neon 入庫狀態未連線驗證；`008012:2` 修復待授權另案。
+
+## 最終回答（P0–P3，保留）
 
 - 歷史照片能否自動取得？**不能**。阻礙在站方授權（robots 全站禁自動抓取），
   非技術：`acquire-sieve-report --live` 設計即拒絕執行；唯一合法路徑是人工
