@@ -25,6 +25,8 @@ export interface TsvCandidate {
   filters: (string | null)[];
   /** Raw OCR cells ocr_filter_1..6 (sieve schema) or [] (utw115 schema). */
   ocrRaw: (string | null)[];
+  /** Raw excess cell (UTW-114 filter_excess 有/--); null when schema lacks it. */
+  excess: string | null;
   status: string | null;
   raw: Record<string, string>;
 }
@@ -83,6 +85,7 @@ export function toCandidate(year: number, r: Record<string, string>): TsvCandida
     if (`filter_${i}` in r) filters.push(nullish(r[`filter_${i}`]));
     if (`ocr_filter_${i}` in r) ocrRaw.push(nullish(r[`ocr_filter_${i}`]));
   }
+  const excess = "filter_excess" in r ? nullish(r["filter_excess"]) : null;
   return {
     year,
     schoolKey: (r["school_key"] ?? "").trim(),
@@ -94,6 +97,7 @@ export function toCandidate(year: number, r: Record<string, string>): TsvCandida
     rates,
     filters,
     ocrRaw,
+    excess,
     status: nullish(r["filter_status"]),
     raw: { ...r },
   };

@@ -86,3 +86,47 @@ export function assertReadOnly(sql: string): void {
     throw new Error("refusing non-SELECT statement in dry-run audit");
   }
 }
+
+export type ImportClass = "importable" | "needs_review" | "rejected";
+
+export interface ClassifiedRow {
+  identityKey: string;
+  class: ImportClass;
+  reasons: string[];
+}
+
+/**
+ * Three-class triage for authorization preview. importable still requires
+ * the separate authorization plan; this function only classifies.
+ */
+export function classifyForImport(rows: {
+  identityKey: string;
+  bucket: string;
+  tier: string;
+  kind: string;
+  sourceVerified: boolean;
+}[]): ClassifiedRow[] {
+  return rows.map((r) => {
+    const reasons: string[] = [];
+    if (r.bucket === "inconsistent" || r.bucket === "unmappable") {
+      reasons.push(`bucket ${r.bucket}: never importable`);
+      return { identityKey: r.identityKey, class: "rejected", reasons };
+    }
+    if (r.kind === "estimated" || r.kind === "missing_unknown") {
+      reasons.push(`kind ${r.kind}: never importable`);
+      return { identityKey: r.identityKey, class: "rejected", reasons };
+    }
+    if (r.tier !== "official" && r.tier !== "university") {
+      reasons.push(`tier ${r.tier}: third-party capped at review`);
+      return r.bucket === "cac_verified" && r.sourceVerified
+        ? { identityKey: r.identityKey, class: "needs_review", reasons: [...reasons, "verified but non-authoritative source"] }
+        : { identityKey: r.identityKey, class: "rejected", reasons };
+    }
+    if (r.bucket === "cac_verified" && (r.kind === "human_confirmed" || r.kind === "official_value") && r.sourceVerified) {
+      reasons.push("authorized-tier verified record; import pending separate approval");
+      return { identityKey: r.identityKey, class: "importable", reasons };
+    }
+    reasons.push(`bucket ${r.bucket}: human review required`);
+    return { identityKey: r.identityKey, class: "needs_review", reasons };
+  });
+}

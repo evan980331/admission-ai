@@ -1,9 +1,10 @@
 {
  "research_only": true,
- "ts": "2026-10-15T15:55:46.077Z",
+ "ts": "2026-10-15T16:40:54.828Z",
+ "school": "008",
  "inputs": {
   "utwTsvSha256": "cc54d3925b1f4f44e2cbd1d71120d9d20a49c5234c72e0480d4445111d904e0b",
-  "utwTsvRows008": 42,
+  "utwTsvRowsSchool": 42,
   "gtFile": "data/research/p5r/gt-008-frozen.json",
   "p5qRunId": "174d0532543f",
   "tierNote": "all UTW values stay third_party; CAC absence never implies UTW error"
@@ -12,7 +13,7 @@
   "total": 42,
   "cac_verified": 14,
   "utw_only_unverified": 27,
-  "insufficient_evidence": 1
+  "unmappable": 1
  },
  "records": [
   {
@@ -304,9 +305,9 @@
   },
   {
    "code": "008422",
-   "bucket": "insufficient_evidence",
+   "bucket": "unmappable",
    "basis": [
-    "enrollment and all filter cells blank; nothing to verify"
+    "group mismatch: UTW \"半導體產業學士學位學程\" vs CAC \"商業設計學系產品設計組甲類\"; same code, different groups; code-only matching refused"
    ]
   }
  ]
