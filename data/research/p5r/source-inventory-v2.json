@@ -1,0 +1,69 @@
+{
+  "research_only": true,
+  "generatedAt": "2026-10-16",
+  "basis": "offline evidence only (no fetching performed); supersedes counts but not evidence of source-inventory.json",
+  "statusTaxonomy": ["unsurveyed", "source-found", "manual-only", "auto-allowed", "acquired", "verified"],
+  "policy": {
+    "cacRobots": "full-site Disallow:/ (docs/data-sources/official-115-application.md:12); automated download/crawling prohibited; single-user CDP readback of already-open pages is the only implemented path (scripts/acquire-sieve-report.ts fail-closed exit 3)",
+    "robotsVsLaw": "robots.txt is a site policy signal, not itself a statute; project treats Disallow:/ as no-automation without separate site authorization and performs no bypass (docs/data-sources/official-115-local-import.md:10)",
+    "utw": "third_party only: robots bans /search//go-to/ only, but no license terms on site (僅供參考); min-scope comparison, no bulk, no raw HTML in repo, never into formal DB (docs/data-sources/source-tiers.md:15-25)",
+    "termsStatus": "no CAC terms-of-use page verified in repo; no formal API, no public batch download, no authorization on file (all unverified/absent)"
+  },
+  "knownReports": [
+    {
+      "schoolCode": "001", "schoolName": "國立臺灣大學", "year": 114,
+      "reportKind": "sieve_standard",
+      "pageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/001.htm",
+      "imageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/001.png",
+      "format": "PNG (browser re-encode)",
+      "publicAccess": true, "autoAllowed": false,
+      "status": "acquired",
+      "sha256": "35dcc4d818f0cfb32e677806aaf6a30175ea92903348612f46e0edc20e99b5f4",
+      "originVerified": false, "lastChecked": "2026-10-16",
+      "deptCount": 45, "aTableRows": 40, "gtRows": 12, "note": "top-5 rows uncovered; GT weak (many ? exclusions)"
+    },
+    {
+      "schoolCode": "002", "schoolName": "國立臺灣師範大學", "year": 114,
+      "reportKind": "sieve_standard",
+      "pageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/002.htm",
+      "imageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/002.png",
+      "format": "PNG (browser re-encode)",
+      "publicAccess": true, "autoAllowed": false,
+      "status": "acquired",
+      "sha256": "f4180e684e7413e1d42a192a909e51621f72fc63c5330168e79251d3981c952b",
+      "originVerified": false, "lastChecked": "2026-10-16",
+      "deptCount": 51, "aTableRows": 11, "gtRows": 0, "note": "main body missing; research run 97f41b500d2c (63 rows, 0 high-confidence)"
+    },
+    {
+      "schoolCode": "008", "schoolName": "中原大學", "year": 114,
+      "reportKind": "sieve_standard",
+      "pageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/008.htm",
+      "imageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/008.png",
+      "format": "PNG (browser re-encode)",
+      "publicAccess": true, "autoAllowed": false,
+      "status": "acquired",
+      "sha256": "a181de043229e86b5bfbc83fb443f9dabf6c9ec642141d290d6f05cad3e9a4d1",
+      "originVerified": false, "lastChecked": "2026-10-16",
+      "deptCount": 42, "aTableRows": 42, "gtRows": 43, "note": "frozen GT gt-008-frozen.json (14 visual + Tier C); pilot run 174d0532543f"
+    }
+  ],
+  "otherSchoolsYears": {
+    "status": "unsurveyed",
+    "note": "no 114 collegeList or year index verified in repo; URL patterns for other schools are conjecture and must not be invented (acquire-sieve-report.ts:22 refuses unknown reports). Mother population unknown; no completion rate claimed.",
+    "counts": { "acquired": 3, "parsed": 3, "verifiedFull": 0, "mother": "unknown" }
+  },
+  "related115": {
+    "status": "source-found",
+    "pageUrl": "https://www.cac.edu.tw/CacLink/apply115/115Apply_sievE_Result_querY_615JG8Wgh9d/html_sieve_result_115_Zx57f1dW/Standard/collegeList.htm",
+    "note": "115 sieve-standard index (current year). Automated fetch blocked by same robots policy; manual acquisition only. Not a historical source."
+  },
+  "executablePlan": {
+    "autoCapable": [],
+    "manualThenAuto": [
+      "any CAC sieve report page the operator opens: manual CDP readback -> meta/manifest -> existing OCR chain (WinRT/Paddle) -> P5-G tables -> p5q compare (done for 001/002/008)",
+      "per-report authorization recorded in runs.jsonl before any live step"
+    ],
+    "blocked": ["bulk CAC crawl", "URL invention for unsurveyed schools", "UTW bulk (third_party terms unconfirmed)"],
+    "onFailure": "record blocked-policy in runs.jsonl, exit non-zero, keep queue pending; never retry aggressively, never bypass"
+  }
+}

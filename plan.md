@@ -1,4 +1,4 @@
-# 歷史超篩資料自動比對與管線稽核 — 執行計畫（P5-Q／P5-R）
+# 歷史超篩資料自動比對與管線稽核 — 執行計畫（P5-Q／P5-R／P4.4）
 
 > research_only。全程離線：無網路抓取、無 DB 寫入、無正式匯入。
 > 115 資料僅為一致性參照，絕非 114 的正確答案。
@@ -139,13 +139,81 @@
 - 正式匯入前條件：全未滿足（來源未驗證 43/43、GT 非全表、語意缺口未修、
   授權無）；**本次無匯入、無 DB 變更**（migration／INSERT／UPDATE／DELETE／DDL 皆零）。
 
-## 最終回答（P4.1–P4.3）
+## P4.4-A 115 年資料與 Neon 唯讀稽核（已完成，2026-10-16；SELECT only，憑證零輸出）
+
+- 五態區分（證據 `data/research/p5r/neon-audit-20261016.txt`）：
+  存在 htm 2206＝meta 2206（1:1）／PDF 65／detail JSON 4；
+  離線解析 2206/2206；結構驗證 `validate.ts` 8/8 PASS（orphan 0、dup 0）；
+  已入庫 `department_admissions@115` **2206**（queue LOADED 2206／0）；
+  正式查詢可用（`admission-queue` 同 join＋`app_probe` 前 3 列回傳）。
+- 表計數：schools 67／departments 2211（含 TEST 種子，超 2206＋64 之差待查）／
+  programs@115 1／subject_rules 5965／second_stage 4178／tech_groups 65／
+  tech_items 170／`historical_results` **1**（TEST 列，無真實歷史）。
+- 校系關聯：`department_admissions.department_id → departments.id → schools.id`
+  orphan 0；歷史鍵 `(year, department_id, program_id)` 唯一（沿用，不另立）。
+- Gate 追查：今日 dry-run **0 errors**（2150 warnings：apcs-absent 2143／
+  tech-only 6／notices-empty 1）；tech corroboration **verified 6/6**
+  含 `008432`（shared 40%）與 `009432`（attributed）——P4.1 FAIL 條件已不復現
+  （DB 側 tech 列齊備；判定式 `normalize-admission-115.ts:283` 未動，未放寬）。
+  附帶發現：`summary.errors=1`（101022 空備註列未 normalize）被證據門檻降級為
+  warning（`normalize-admission-115.ts:161-166,237-245`），屬文件化例外非放寬；
+  該列 raw 解析本身正常。
+- 附帶品質註記：Neon `departments.name` 含 Big5 誤讀 mojibake（與 htm→utf8 管線一致；
+  例 `中�??�學�?`），唯讀發現，未修改。
+- 工具：新增唯讀稽核腳本 `scripts/p5r-neon-audit.ts`（SELECT only＋`client.end()`）。
+
+## P4.4-B 歷史來源與自動取得可行性（已完成，未抓取）
+
+- 擴充清單 `data/research/p5r/source-inventory-v2.json`（校名以 migration 005 核對）：
+  114 已取得 3（001:45 碼／A-output 40／弱 GT 12；002:51／11／GT 0；
+  008:42／42／凍結 GT 43），已解析 3，全表已驗證 0；**母體未知，不報完成率**。
+- 政策釐清：CAC 全站 `Disallow:/` 為站方政策訊號（非法律條文），專案不繞過
+  （`acquire-sieve-report --live` exit 3 維持）；UTW 僅禁 `/search`、`/go-to/`，
+  但無授權條款＋僅供參考 → third_party 最小比對、禁批量、禁入庫；
+  CAC 授權頁／正式 API／批次下載：repo 內**皆無**（未驗證／不存在）。
+- 可執行計畫：自動可做＝**零**；人工開頁＋CDP readback 後全自動
+  （OCR→P5-G→p5q，001／002／008 已驗）；失敗記 runs.jsonl、非零退出、不積極重試。
+- 115 sieve collegeList URL 僅列為 `source-found`（當年索引，非歷史源；同 robots 限制）。
+
+## P4.4-C 語意缺口修正（已完成＋測試）
+
+- 修復：`store.ts` 新增 `nullToDashNeedsReason`＋`validateSubmit` 拒絕無理由的
+  null→`--`（向後相容：舊紀錄零觸及；既有測試提交皆附 reason）。
+- 測試：`tests/review-semantics.test.ts` 6 項（守衛真值表／拒絕與放行／
+  自動流程六態直通／null quota 直通）；相關 63 項全過。
+- 方案文件 `p5r-audit/semantics-fix-plan.md`（影響分析：僅一種提交被拒；
+  備份策略；`008012:2` 修復待授權；變體短橫不擴大規則；OCR 原文零修改）。
+
+## P4.4-D 歷史模型資料契約（提案 only，零 schema 變更）
+
+- 定位：超篩報表＝一階規則層，`historical_results`＝結局計數層；
+  P5-Q quota／eq 候選**不可直寫** `historical_results`（見 `p5r/model-data-contract.md`）。
+- 訓練可用三條件（來源可追溯＋GT 凍結＋結局層具備）：現況**零筆達標**；
+  提案新表 `historical_screening_rules`（`source_id` NOT NULL）＋凍結
+  `minimum_score／average_score` 語意（新寫入須附註，另案 migration PR）。
+- 特徵矩陣：7 特徵全不可用（歷史門檻／分布／跨年計數缺）；
+  回測維持拒跑（標註 0 ＜ 30）。**不宣稱可訓練。**
+
+## 最終回答（P4.1–P4.3，保留）
 
 - P4.1：污染已隔離（未刪）、語意已定義、115 全量解析 2206/2206、gate 條件有程式證據。
 - P4.2：GT 凍結 43 列；HC precision 11/11、誤放 0；recall 不宣稱。
 - P4.3：001／002 研究模式已跑；母體未知；Docker 不需要；匯入條件全未滿足，不匯入。
 - 未解決：32 覆核列多數未個別驗證；001／002 無可用 GT；null→`--` 缺口未修；
   線上 Neon 入庫狀態未連線驗證；`008012:2` 修復待授權另案。
+
+## 最終回答（P4.4）
+
+1. 115 入庫且可查？**是，2206/2206**（`department_admissions@115`；queue LOADED；
+   正式同型 join 可查；validate 8/8；唯附帶 Big5 名稱 mojibake 與 101022 未
+   normalize 各一，皆已記錄未動）。
+2. 可合法自動取得的歷史來源？**零**（CAC 需授權／人工；UTW 禁批量；其餘未調查）。
+3. null vs `--`？**已修＋測試**（新提交守衛＋6 項測試＋63 項相關全過；舊證據保留）。
+4. 距模型訓練缺什麼？**規則層無表、結局層無列、來源驗證無、GT 非全表**
+   （7 特徵全不可用；回測 0＜30）。
+5. 下一步先做哪邊？**先完成正式招生資料接通**（115 已 2206 入庫可查、
+   gate 誤報已除、缺口收斂到單列與編碼問題），歷史擴大取決於授權＋人力，
+   屬外部依賴，不應先行。
 
 ## 最終回答（P0–P3，保留）
 
