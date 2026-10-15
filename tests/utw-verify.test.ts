@@ -33,6 +33,21 @@ describe("verifyRow buckets", () => {
   it("inconsistent on a-table disagreement without GT", () => {
     expect(verifyRow(utw({ enroll: "70" }), cac({ atableQuota: "68" })).bucket).toBe("inconsistent");
   });
+  it("unmappable on group mismatch despite code+quota agreement", () => {
+    const r = verifyRow(
+      utw({ code: "002472", enroll: "10", name: "晨光招生(學習科學學士學位學程)" }),
+      cac({ atableQuota: "10", name: "設計學系視覺設計組" }),
+    );
+    expect(r.bucket).toBe("unmappable");
+    expect(r.basis.join(" ")).toMatch(/group mismatch/);
+  });
+  it("name match (whitespace-insensitive) does not block", () => {
+    const r = verifyRow(
+      utw({ name: "應用數學系" }),
+      cac({ gtQuota: "68", gtEq: "*", name: "應用數學系　" }),
+    );
+    expect(r.bucket).toBe("cac_verified");
+  });
   it("summarizeBuckets counts", () => {
     const rs = [verifyRow(utw({}), cac({ gtQuota: "68", gtEq: "--" })), verifyRow(utw({}), cac())];
     expect(summarizeBuckets(rs)).toMatchObject({ total: 2, cac_verified: 1, utw_only_unverified: 1 });

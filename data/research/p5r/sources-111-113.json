@@ -1,0 +1,34 @@
+{
+  "research_only": true,
+  "checkedAt": "2026-10-16",
+  "method": "no CAC fetching (fail-closed); UTW min-scope probes (008 school + 008012 dept, html+text); FingerTips data.json/verify/TSV single-fetch inspections",
+  "principle": "local-zero-files never implies source-inexistence; third-party never labeled official-verified",
+  "years": {
+    "111": {
+      "historyPage": "asserted (FingerTips sources: cacportal/apply_his_report/111/111_sieve_standard/collegeList.htm; UTW 008012 page links report/008.htm pattern for 103-114, 111 included as outbound link text)",
+      "rawImages": "unverified (pict/{NNN}.png by 114-analogy only; no direct evidence; must not be asserted)",
+      "structured": "FingerTips cac-111-sieve-results.tsv asserted (215238 bytes, sha 12cd9856…); NOT downloaded, NOT byte-verified",
+      "finalScores": "none anywhere in scope (sieve thresholds only, all sources)",
+      "utwHosted": false,
+      "thirdPartyHistoryCoverage": "684/2206 current codes carry a 111 entry (31%; data.json history_coverage; denominator = 115 code universe, labeled)"
+    },
+    "112": {
+      "historyPage": "asserted (same two independent assertions as 111, year-substituted)",
+      "rawImages": "unverified (same analogy caveat)",
+      "structured": "FingerTips cac-112-sieve-results.tsv asserted (223559 bytes, sha c578f6df…); NOT downloaded",
+      "finalScores": "none",
+      "utwHosted": false,
+      "thirdPartyHistoryCoverage": "846/2206 (38%)"
+    },
+    "113": {
+      "historyPage": "asserted (same two independent assertions)",
+      "rawImages": "unverified (same analogy caveat)",
+      "structured": "FingerTips cac-113-sieve-results.tsv asserted (220678 bytes, sha 21650731…); NOT downloaded",
+      "finalScores": "none",
+      "utwHosted": false,
+      "thirdPartyHistoryCoverage": "903/2206 (41%)"
+    }
+  },
+  "utwLinkFinding": "UTW 'more history' links point OUT to CAC official report pages (verified hrefs on 008012 page for 103-114); UTW hosts no 111-113 tables. UTW-first therefore covers 114 (dept sections) + 115 (school pages) only.",
+  "nextAction": "single-fetch verify one cac-11x TSV mirror each (SHA check, schema check) before any use; CAC images remain manual-open only"
+}

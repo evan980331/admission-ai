@@ -1,6 +1,8 @@
 /**
  * UTW -> CAC verification buckets (P4.5 task phase, pure functions, no I/O).
  * CAC absence never implies UTW error; unverified stays unverified.
+ * Same code with different department/group names refuses correspondence
+ * (codes are reused across groups, e.g. 00247x-00252x 晨光 vs regular).
  * Third-party values keep third_party tier here; promotion rules live in
  * history-tiers.ts. "?" damage forces semantics_unknown (never guessed).
  */
@@ -20,6 +22,8 @@ export interface UtwRow {
   filter2: string | null;
   filter3: string | null;
   excess: string | null;
+  /** Department/group name on the UTW side (optional; enables group check). */
+  name?: string | null;
 }
 
 export interface CacEvidence {
@@ -30,6 +34,8 @@ export interface CacEvidence {
   gtEq: string | null;
   /** Raw a-table quota cell (ASCII-stable digits expected). */
   atableQuota: string | null;
+  /** Department/group name on the CAC side (optional; enables group check). */
+  name?: string | null;
 }
 
 export interface VerifyRecord {
@@ -50,10 +56,22 @@ const norm = (v: string | null): string | null => {
   return t === "" ? null : t;
 };
 
+const normName = (v: string | null | undefined): string | null => {
+  if (v === null || v === undefined) return null;
+  const t = v.replace(/[\s　]+/g, "");
+  return t === "" ? null : t;
+};
+
 export function verifyRow(utw: UtwRow, cac: CacEvidence): VerifyRecord {
   const basis: string[] = [];
   if (!/^\d{6}$/.test(utw.code) || !cac.present) {
     basis.push("code absent from CAC-derived sources; no correspondence asserted");
+    return { code: utw.code, bucket: "unmappable", basis };
+  }
+  const un = normName(utw.name);
+  const cn = normName(cac.name);
+  if (un !== null && cn !== null && un !== cn) {
+    basis.push(`group mismatch: UTW ${JSON.stringify(utw.name)} vs CAC ${JSON.stringify(cac.name)}; same code, different groups; code-only matching refused`);
     return { code: utw.code, bucket: "unmappable", basis };
   }
   const enroll = norm(utw.enroll);

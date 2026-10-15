@@ -1,0 +1,57 @@
+{
+  "research_only": true,
+  "checkedAt": "2026-10-16",
+  "denominatorRule": "rates only against stated denominators; unknown mothers marked unknown, never estimated",
+  "years": {
+    "111": {
+      "cacThresholds": "0 rows local (asserted pages unverified)",
+      "utwResults": "not hosted by UTW (outbound links only)",
+      "finalScores": "none in scope",
+      "sourceObtainable": "CAC manual-open only (policy); FingerTips mirror asserted, not downloaded",
+      "structuredExists": "asserted (cac-111 TSV mirror)",
+      "cacCrossVerified": "0",
+      "missing": "mother unknown; FingerTips history[] covers 684/2206 codes",
+      "nextAction": "single-fetch verify cac-111 TSV mirror (SHA+schema)"
+    },
+    "112": {
+      "cacThresholds": "0 rows local",
+      "utwResults": "not hosted by UTW",
+      "finalScores": "none in scope",
+      "sourceObtainable": "CAC manual-open only; FingerTips mirror asserted, not downloaded",
+      "structuredExists": "asserted (cac-112 TSV mirror)",
+      "cacCrossVerified": "0",
+      "missing": "mother unknown; history[] 846/2206",
+      "nextAction": "single-fetch verify cac-112 TSV mirror"
+    },
+    "113": {
+      "cacThresholds": "0 rows local",
+      "utwResults": "not hosted by UTW",
+      "finalScores": "none in scope",
+      "sourceObtainable": "CAC manual-open only; FingerTips mirror asserted, not downloaded",
+      "structuredExists": "asserted (cac-113 TSV mirror)",
+      "cacCrossVerified": "0",
+      "missing": "mother unknown; history[] 903/2206",
+      "nextAction": "single-fetch verify cac-113 TSV mirror"
+    },
+    "114": {
+      "cacThresholds": "3 reports imaged (001/002/008); A-output rows 40+11+42; denominators: manifest deptCounts 45/51/42",
+      "utwResults": "TSV hash-verified: 64 schools, 2072 unique dep_keys (+59 j-codes excluded); 181 empty enrollment; 208 empty filters",
+      "finalScores": "none in scope",
+      "sourceObtainable": "UTW pages fetchable min-scope (no bulk); CAC manual-open only",
+      "structuredExists": "yes (UTW-114 TSV, SHA-verified; FingerTips history[] 1767/2206)",
+      "cacCrossVerified": "008: 14 verified-visual GT rows; 002: 11 A-output rows vs 6 UTW rows -> 6 unmappable (group mismatch), 0 verified; 001: weak GT 12 rows (6 covered, 1 HC hit)",
+      "missing": "114 mother = manifest 45+51+42 for 3 schools; other schools: mother unknown. UTW gaps: 181+208 blank cells (overlap unknown); 008422-type blanks need CAC fill",
+      "nextAction": "002 visual corroboration freeze (11 strips already read); 001 top-5 + 002 main-body imaging backlog (manual queue)"
+    },
+    "115": {
+      "cacThresholds": "2206 admissions loaded, validate 8/8, queryable (current-year rules, not historical sieve)",
+      "utwResults": "school pages carry 115 rules (64 CAC codes; tech/APCS/gender-restricted/extra-quota excluded by site)",
+      "finalScores": "none (sieve results pending second stage at check time; FingerTips cac-115 TSV asserted, not downloaded)",
+      "sourceObtainable": "yes (loaded); UTW min-scope",
+      "structuredExists": "yes (Neon official; UTW-115-full TSV asserted)",
+      "cacCrossVerified": "115 = CAC official itself (P4.4-A audit)",
+      "missing": "101022 single-row normalize exception (documented); Big5 name mojibake (recorded, untouched)",
+      "nextAction": "none for rules; sieve-results ingestion when CAC publishes (manual track)"
+    }
+  }
+}
