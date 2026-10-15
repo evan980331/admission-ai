@@ -328,7 +328,7 @@
   111（2356 列／2115 系／26 多變體／complete 1070）、112（2455／2203／25／1156）、
   113（2428／2186／22／1127）、UTW-114（2674 列／2072 標準系＋59 j 碼）、
   UTW-115（2072 列）。管線 `sieve/tsv-acquire.ts`＋`scripts/p5r-acquire-tsv.ts`
- （雙 schema、原文保留、變體不合併、冪等）；產物 `p5r/acquired/<name>/`
+ （雙 schema、原文保留、變體不合併、冪等）；產物 `p5r/acquired/<name>/`（manifest＋coverage 入庫；records.json 為 MB 級可重現產物而不入庫，見 .gitignore）
   （records＋manifest＋coverage；TSV 本體不進 repo）。
   111–113 缺名額／系名／檢定倍率欄（全空）；變體列需人工仲裁（008432 型先例）。
 - 任務B：半自動改善＝多頁批次擷取佇列（`sieve/capture-queue.ts`＋
