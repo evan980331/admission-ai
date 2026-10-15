@@ -321,3 +321,42 @@
 3. 缺口矩陣如上；分母：114 用 manifest／TSV 自帶分母；他年母體未知。
 4. 路線：1 建議、2 暫緩、3 併入 1；圖片半自動維持。
 5. MV：002 provisional 凍結。
+
+## P4.8 歷史取得與管線建置（已完成，2026-10-16；合法單取＋本地實作）
+
+- 任務A：5 鏡像逐一單取並 SHA 全等驗證（位元組亦合）：
+  111（2356 列／2115 系／26 多變體／complete 1070）、112（2455／2203／25／1156）、
+  113（2428／2186／22／1127）、UTW-114（2674 列／2072 標準系＋59 j 碼）、
+  UTW-115（2072 列）。管線 `sieve/tsv-acquire.ts`＋`scripts/p5r-acquire-tsv.ts`
+ （雙 schema、原文保留、變體不合併、冪等）；產物 `p5r/acquired/<name>/`
+  （records＋manifest＋coverage；TSV 本體不進 repo）。
+  111–113 缺名額／系名／檢定倍率欄（全空）；變體列需人工仲裁（008432 型先例）。
+- 任務B：半自動改善＝多頁批次擷取佇列（`sieve/capture-queue.ts`＋
+  `scripts/p5r-capture-sieve-batch.ts`＋`p5r/capture-queue.json`）：
+  預設 dry-run 規劃；live 僅讀已開頁（loopback CDP canvas readback，零新請求，
+  永不導航）；冪等跳過＋重試＋續跑＋錯誤報告＋SHA 去重；Network 細節仍不可測
+  （測即違規），改善點在本地編排而非存取本身。
+- 任務C：識別鍵（`sieve/identity.ts`＋6 項測試）：年｜校｜系碼｜管道｜全名正規形；
+  缺名顯式 unresolved 永不合併。增量驗證：001 closure 重跑檢出 3 列轉錄偏移
+ （UTW 缺資安組列致 562→572→582 錯位；見 `p5r/utw-001-shift-note.md`），
+  判 unmappable 正確，無需改判。
+- 任務D：111–114 解析接入完成（覆蓋如上）；closure：008（14／27／0／1）維持、
+  001（68／0／3 unmappable 偏移列）、002（0／36／6 晨光錯位／9 不足）。
+  `*`↔有 42/42 位置一致（圖例待查）；`j` 碼禁入；未知不補零。
+- 任務E：`historical_screening_rules` 草案置 `p5r/migration-008-draft.sql`
+ （PENDING AUTHORIZATION，絕不在 `db/migrations/`，防自動套用）；
+  dry-run 預覽器（`sieve/import-plan.ts`＋`scripts/p5r-import-dryrun.ts`，
+  全查詢經 `assertReadOnly`，檔內無寫入路徑）：008 產 14 條 preview、
+  28 跳過、issues 0。門檻／最終成績分離維持。
+- 驗證：typecheck、eslint、全套件 796/796（63 檔；新增 18）。
+
+## 最終回答（P4.8）
+
+1. 逐年取得如上（5/5 SHA 驗證）；缺口：111–113 無名無額、變體待仲裁、114 待驗 2030 列。
+2. 可合法取得皆已取（單取＋證據）；CAC 批量仍禁。
+3. 半自動已改善（批次佇列＋測試）；阻塞證據：robots／min-scope／無授權 API。
+4. 組別規則已實作（name-check＋identity＋偏移檢出）；剩餘例外：變體仲裁。
+5. 契約＋草案＋dry-run 就緒；正式寫入待授權事項：migration 放置、preview 執行、
+   source_id／SHA 回填、`minimum_score` 語意凍結。
+6. 下一階段（依缺口排序）：①111–113 變體仲裁抽樣＋名額回填來源確認；
+   ②002 provisional 凍結；③授權後執行 008 preview 匯入；④114 他校 closure 擴展。

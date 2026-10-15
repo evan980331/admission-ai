@@ -47,3 +47,6 @@ data/processed/source-cross-validation/
 data/raw/third-party/
 # P3.9 acquisition raws (real fetched HTML must never enter git)
 data/raw/official/115/application/detail/
+
+# P4.8 third-party TSV parsed records (MB-scale, reproducible from SHA-pinned mirrors via scripts/p5r-acquire-tsv.ts)
+data/research/p5r/acquired/*/records.json
