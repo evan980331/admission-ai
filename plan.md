@@ -430,3 +430,37 @@
 8. 阻擋：源驗證、人工確認（33＋3）、變體（8）、migration 授權、回填；
    需使用者：瀏覽器開頁（111–113 報表，授權前提下）、授權 migration＋執行。
 9. Neon／migration／push／部署：零執行。
+
+
+## P5.1 歷史招生人工審查工作台（已完成；可運行於 localhost:3101）
+
+- 介面：`src/app/review/p50/page.tsx` 三欄（佇列／原圖＋縮放＋來源連結／證據＋四操作＋歷史），
+  既有 `/review` 原樣保留。API：`p50-queue`／`p50-task`／`p50-submit`＋`image?strip=`（白名單防遍歷，
+  404 可驗）。判定存 `p5r/review-decisions.json`（審查 store 外獨立，append-only，不覆寫），
+  零 DB、零付費 OCR／Gemini。
+- 佇列（77 筆，零虛構，去重）：rekey 33／offset 9／variant 8／unverified 36／
+  insufficient 20／unmapped 7／verify 14。008422 等全部有對應。
+- 圖片：43 條帶＋legend／search 圖直連顯示；缺圖顯示原因＋CAC 報表／UTAsp系連結
+ （002542 等無 CAC 列者走連結）。strip 113KB 實測 200；report 原圖 679540 位元組與 manifest 一致；
+  `..` 遍歷回 404。
+- 啟動：`npx next dev -p 3101`（避開 3000；未改 package.json，`dev:review` 腳本未加），
+  頁面 `http://localhost:3101/review/p50`，已實測 queue／task／image 200。
+- 阻塞：002293 等 9 空資料列無圖可判（待 CAC 頁手開）；UTW 值預設讀 rekey 備援，
+  完整 TSV 需 `P50_UTW_TSV` 環境指向；寫入正式庫待授權＋migration。
+
+
+## P5.1 歷史招生人工審查工作台（已完成；可運行於 localhost:3101）
+
+- 介面：`src/app/review/p50/page.tsx` 三欄（佇列／原圖＋縮放＋來源連結／證據＋四操作＋歷史），
+  既有 `/review` 原樣保留。API：`p50-queue`／`p50-task`／`p50-submit`＋`image?strip=`（白名單防遍歷，
+  404 可驗）。判定存 `p5r/review-decisions.json`（審查 store 外獨立，append-only，不覆寫），
+  零 DB、零付費 OCR／Gemini。
+- 佇列（77 筆，零虛構，去重）：rekey 33／offset 9／variant 8／unverified 36／
+  insufficient 20／unmapped 7／verify 14。008422 等全部有對應。
+- 圖片：43 條帶＋legend／search 圖直連顯示；缺圖顯示原因＋CAC 報表／UTAsp系連結
+ （002542 等無 CAC 列者走連結）。strip 113KB 實測 200；report 原圖 679540 位元組與 manifest 一致；
+  `..` 遍歷回 404。
+- 啟動：`npx next dev -p 3101`（避開 3000；未改 package.json，`dev:review` 腳本未加），
+  頁面 `http://localhost:3101/review/p50`，已實測 queue／task／image 200。
+- 阻塞：002293 等 9 空資料列無圖可判（待 CAC 頁手開）；UTW 值預設讀 rekey 備援，
+  完整 TSV 需 `P50_UTW_TSV` 環境指向；寫入正式庫待授權＋migration。
