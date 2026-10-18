@@ -1,0 +1,542 @@
+{
+ "artifact": "staging-allowlist-v1",
+ "policy": "explicit file list; no `git add -A`, no `git add .`",
+ "approved_count": 53,
+ "approved": [
+  {
+   "path": "data/research/p4/batch4-acceptance-report.md",
+   "status": "??"
+  },
+  {
+   "path": "data/research/p4/individual-data-legal-paths.md",
+   "status": "??"
+  },
+  {
+   "path": "data/research/p4/model-data-availability-evaluation.md",
+   "status": "??"
+  },
+  {
+   "path": "data/research/p4/source-registry.json",
+   "status": "??"
+  },
+  {
+   "path": "data/research/p5/batch5-acceptance-report.md",
+   "status": "??"
+  },
+  {
+   "path": "data/research/p5/nchu-cut-score-112-115-gap.md",
+   "status": "??"
+  },
+  {
+   "path": "data/research/p6/batch6-acceptance-report.md",
+   "status": "??"
+  },
+  {
+   "path": "data/research/p6/department-difficulty-spec.md",
+   "status": "??"
+  },
+  {
+   "path": "data/research/p7/batch7-acceptance-report.md",
+   "status": "??"
+  },
+  {
+   "path": "data/research/p8/batch8-acceptance-report.md",
+   "status": "??"
+  },
+  {
+   "path": "data/research/p9/rebuild-baseline.json",
+   "status": "??"
+  },
+  {
+   "path": "data/research/p9/research-pipeline.md",
+   "status": "??"
+  },
+  {
+   "path": "data/research/p9/staging-allowlist.json",
+   "status": "??"
+  },
+  {
+   "path": "plan.md",
+   "status": "M"
+  },
+  {
+   "path": "scripts/p1-parse-ceec-standards.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p1-verify-standards.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p3-parse-nchu-stats.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p3-write-nchu-meta.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p4-build-rekey-review.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p4-build-rekey.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p5-audit-data-quality.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p5-parse-nccu-layout.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p5-parse-nccu-stats.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p5-school-year-baseline.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p5-write-nccu-meta.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p5d-ocr-winrt.cs",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p5d-ocr-winrt.ps1",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p6-build-unified-view.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p6-dedup-ledger.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p6-parse-ntu-multiadmit.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p6-register-ntu-source.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p6-school-year-baseline-v2.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p7-cross-school-dictionary.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p7-nccu-stars-identity-probe.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p7-ntu-baseline-compatibility.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p7-provenance-manifest.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p8-parse-nchu-s1pass.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p8-register-s1pass.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p8-reproducibility-assessment.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p8-verify-nchu-s1pass.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p9-rebuild-research-data.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p9-stage-allowlist.py",
+   "status": "??"
+  },
+  {
+   "path": "scripts/p9-verify-isolated-rebuild.py",
+   "status": "??"
+  },
+  {
+   "path": "tests/p2-screening-rules.test.ts",
+   "status": "??"
+  },
+  {
+   "path": "tests/p4-nchu-cut-score.test.ts",
+   "status": "??"
+  },
+  {
+   "path": "tests/p5-batch5-regression.test.ts",
+   "status": "??"
+  },
+  {
+   "path": "tests/p5-nchu-rekey.test.ts",
+   "status": "??"
+  },
+  {
+   "path": "tests/p5-p6-unified-results.test.ts",
+   "status": "??"
+  },
+  {
+   "path": "tests/p6-baseline-v2.test.ts",
+   "status": "??"
+  },
+  {
+   "path": "tests/p6-ntu-multiadmit.test.ts",
+   "status": "??"
+  },
+  {
+   "path": "tests/p7-cross-school-and-lineage.test.ts",
+   "status": "??"
+  },
+  {
+   "path": "tests/p8-nchu-s1pass.test.ts",
+   "status": "??"
+  },
+  {
+   "path": "tests/p9-rebuild.test.ts",
+   "status": "??"
+  }
+ ],
+ "rejected_count": 180,
+ "rejected_by_policy": [
+  {
+   "path": ".env.example",
+   "status": "M",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "package-lock.json",
+   "status": "M",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "package.json",
+   "status": "M",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/api/review/p50-submit/route.ts",
+   "status": "M",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/review/p50/page.tsx",
+   "status": "M",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/server/review/p50.ts",
+   "status": "M",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "docs/data-sources/application-history-official-statistics.md",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "docs/research/gemini-ocr.md",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "scripts/__pycache__/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "scripts/gemini-models.mjs",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "scripts/gemini-ocr.mjs",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "scripts/gemini-ocr.test.mjs",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/api/fit-check/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/api/review/blocks/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/api/review/history/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/api/review/image/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/api/review/p50-image-values/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/api/review/quality/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/api/review/queue/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/api/review/reports/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/api/review/submit/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/api/review/task/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/app/review/page.tsx",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/data/ceec/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/data/importers/official/application115/detail/sequence-parse.ts",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/data/sieve/columns.ts",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/data/sieve/fields.ts",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/data/sieve/rows.ts",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/data/sieve/tokens.ts",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/data/sieve/values.ts",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/domain/eligibility/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/domain/suitability/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/server/fitcheck/",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/server/prediction/backtest.ts",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/server/review/audit.ts",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  },
+  {
+   "path": "src/server/review/quality.ts",
+   "status": "??",
+   "reason": "out of research scope by policy"
+  }
+ ],
+ "rejected_unlisted": [
+  "tests/official-detail.test.ts",
+  "tests/review-p50.test.ts",
+  "tests/utw-verify.test.ts",
+  "data/research/acquisition/",
+  "data/research/gemini-ocr/",
+  "data/research/official-standards/",
+  "data/research/p0k/",
+  "data/research/p0l/",
+  "data/research/p1/",
+  "data/research/p5-n1.1/",
+  "data/research/p5-n1.11/",
+  "data/research/p5-n1.2/",
+  "data/research/p5-n1.3/",
+  "data/research/p5-n1.4/",
+  "data/research/p5-n1.5/",
+  "data/research/p5-n1.7/",
+  "data/research/p5-n1.9/",
+  "data/research/p5d/",
+  "data/research/p5e/",
+  "data/research/p5f/",
+  "data/research/p5g/",
+  "data/research/p5h/",
+  "data/research/p5i/",
+  "data/research/p5j/",
+  "data/research/p5k/",
+  "data/research/p5l/",
+  "data/research/p5m/",
+  "data/research/p5o/",
+  "data/research/p5r/admission-results-inventory.md",
+  "data/research/p5r/cac-manual-capture-runbook.md",
+  "data/research/p5r/cac-retrieval-status.json",
+  "data/research/p5r/dept-admissions-expected-count.draft.sql",
+  "data/research/p5r/five-standards-formal-model.md",
+  "data/research/p5r/five-standards-verification.md",
+  "data/research/p5r/gap-inventory-111-115.json",
+  "data/research/p5r/group-support-001082.md",
+  "data/research/p5r/historical-results-group.draft.sql",
+  "data/research/p5r/import-authorization-plan.md",
+  "data/research/p5r/operator-action-list-111-113-008.md",
+  "data/research/p5r/operator-download-instructions.md",
+  "data/research/p5r/operator-pdf-check-115-114-111.md",
+  "data/research/p5r/p0b-115-integrity-audit.md",
+  "data/research/p5r/p0i-preflight-20261018.json",
+  "data/research/p5r/p0i-results-inventory-20261018.json",
+  "data/research/p5r/quality-111-115.json",
+  "data/research/p5r/review-decisions.json",
+  "data/research/p5r/risk-register.json",
+  "data/research/p5r/score-statistics-provenance.draft.sql",
+  "data/research/p5r/tooling-playwright-winapp.md",
+  "data/research/p5r/verified-score-standards.draft.sql",
+  "data/research/p5r/visual-002-second-review.json",
+  "data/research/review/",
+  "scripts/acquire-sieve-report.ts",
+  "scripts/build-sieve-manifest.ts",
+  "scripts/p0b-audit-115.ts",
+  "scripts/p0c-verify-115.ts",
+  "scripts/p0i-preflight-standards.ts",
+  "scripts/p0i-results-inventory.ts",
+  "scripts/p2-export-rules.ts",
+  "scripts/p5c-attribute.ts",
+  "scripts/p5d-preprocess.py",
+  "scripts/p5d-rescore.ts",
+  "scripts/p5d-run.ts",
+  "scripts/p5e-candidates.ts",
+  "scripts/p5e-compare.ts",
+  "scripts/p5f-build.py",
+  "scripts/p5f-verify.py",
+  "scripts/p5g-a-smoke.py",
+  "scripts/p5g-analyze.py",
+  "scripts/p5g-append-b.py",
+  "scripts/p5g-review.py",
+  "scripts/p5g-run-a.py",
+  "scripts/p5g-run-b.py",
+  "scripts/p5h-compare.py",
+  "scripts/p5h-strips.py",
+  "scripts/p5h-zooms.py",
+  "scripts/p5i-verify.py",
+  "scripts/p5j-diff.py",
+  "scripts/p5j-test.py",
+  "scripts/p5k-gates.py",
+  "scripts/p5k-spot.py",
+  "scripts/p5l-115.py",
+  "scripts/p5l-build.py",
+  "scripts/p5l-gates.py",
+  "scripts/p5l-zoom-eq.py",
+  "scripts/p5l-zooms.py",
+  "scripts/p5l-zooms2.py",
+  "scripts/p5m-build.py",
+  "scripts/p5m-crops.py",
+  "scripts/p5m-crops2.py",
+  "scripts/p5m-survey.py",
+  "scripts/p5m-verify.py",
+  "scripts/p5n1-compare.py",
+  "scripts/p5n1-test.py",
+  "scripts/p5n12-audit.py",
+  "scripts/p5n12-test.py",
+  "scripts/p5n13-check001.py",
+  "scripts/p5n13-freeze.py",
+  "scripts/p5n13-test.py",
+  "scripts/p5n14-eligibility.py",
+  "scripts/p5n14-test.py",
+  "scripts/p5n15-build.py",
+  "scripts/p5n15-test.py",
+  "scripts/p5n16-verify.py",
+  "scripts/p5n19-coverage.py",
+  "scripts/p5n19-verify.py",
+  "scripts/p5o-audit.py",
+  "scripts/p5o-test.py",
+  "scripts/p5r-freeze-candidates.ts",
+  "scripts/p5r-gap-inventory.ts",
+  "tests/backtest-harness.test.ts",
+  "tests/eligibility-engine.test.ts",
+  "tests/fitcheck-cases.test.ts",
+  "tests/fitcheck-service.test.ts",
+  "tests/five-standards-verified.test.ts",
+  "tests/fixtures/fitcheck/",
+  "tests/fixtures/sieve/",
+  "tests/gap-inventory.test.ts",
+  "tests/history-pipeline.test.ts",
+  "tests/import-acceptance.test.ts",
+  "tests/p0i-import-review.test.ts",
+  "tests/p1-score-standards.test.ts",
+  "tests/p3-stage1-results.test.ts",
+  "tests/p5-nccu-admission-stats.test.ts",
+  "tests/review-complete-scroll.test.ts",
+  "tests/review-p50-ui.test.ts",
+  "tests/review-quality-audit.test.ts",
+  "tests/review-simple-ui.test.ts",
+  "tests/review-store.test.ts",
+  "tests/second-review.test.ts",
+  "tests/sieve-acceptance.test.ts",
+  "tests/sieve-acquisition.test.ts",
+  "tests/sieve-p5c-quality.test.ts",
+  "tests/sieve-p5d-contrast.test.ts",
+  "tests/sieve-p5e-evidence.test.ts",
+  "tests/sieve-table.test.ts",
+  "tests/suitability-heuristic.test.ts",
+  "tests/verified-standards.test.ts"
+ ]
+}

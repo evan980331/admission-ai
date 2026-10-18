@@ -430,6 +430,17 @@
 8. 阻擋：源驗證、人工確認（33＋3）、變體（8）、migration 授權、回填；
    需使用者：瀏覽器開頁（111–113 報表，授權前提下）、授權 migration＋執行。
 9. Neon／migration／push／部署：零執行。
+10. P5.1 UI 中斷修復（2026-10-16，未提交）：`npm test` 實為 `vitest run`，66 檔 813 測試全過、
+   typecheck／lint 皆 exit 0；前次「測試出錯」疑為 Vite CJS-deprecated stderr 警告被
+   PowerShell 包成 `NativeCommandError` 的誤判。`invalid parameters` 在 repo 無對應請求紀錄，
+   queue／task API 唯讀重現皆 200，研判為工具呼叫層問題；本次 `edit` 實測可用。
+   真正程式問題（僅 `src/app/review/p50/page.tsx`）：修改欄預填現值卻標示「空白＝不修改」
+   → 改回全空；`correct` 空值檢查誤看舊 state → 改查送出值；操作列三鈕 → 移除「下一筆」
+   僅留 OK＋採用修改（跳過＝點他筆，`openTask` 不寫紀錄）；佇列／狀態／問題改用
+   `KIND_LABEL`／`STATUS_LABEL` 中文；`fontFamily` 誤植修正。失敗不清空輸入、成功才
+   `advance`；原始 JSON 僅收於 `<details>`。單測 p50 6/6、完整 813 全過，未刪測試。
+   localhost:3101 存活，queue 200（28663B）、頁面 200，操作列原始碼僅兩鈕；
+   瀏覽器手動拖曳待人眼確認；正式 store 零寫入、無 push／migration。
 
 
 ## P5.1 歷史招生人工審查工作台（已完成；可運行於 localhost:3101）
@@ -458,9 +469,1705 @@
 - 佇列（77 筆，零虛構，去重）：rekey 33／offset 9／variant 8／unverified 36／
   insufficient 20／unmapped 7／verify 14。008422 等全部有對應。
 - 圖片：43 條帶＋legend／search 圖直連顯示；缺圖顯示原因＋CAC 報表／UTAsp系連結
- （002542 等無 CAC 列者走連結）。strip 113KB 實測 200；report 原圖 679540 位元組與 manifest 一致；
+  （002542 等無 CAC 列者走連結）。strip 113KB 實測 200；report 原圖 679540 位元組與 manifest 一致；
   `..` 遍歷回 404。
 - 啟動：`npx next dev -p 3101`（避開 3000；未改 package.json，`dev:review` 腳本未加），
   頁面 `http://localhost:3101/review/p50`，已實測 queue／task／image 200。
 - 阻塞：002293 等 9 空資料列無圖可判（待 CAC 頁手開）；UTW 值預設讀 rekey 備援，
   完整 TSV 需 `P50_UTW_TSV` 環境指向；寫入正式庫待授權＋migration。
+
+## P0 002452 錯配根因與修正（2026-10-16，未提交）
+
+- 根因：`getP50Task`（`src/server/review/p50.ts`）以 task key 的代碼字串同時查兩側：
+  UTW 側（`rekey-002.json`，utwCode 002452＝企業管理學系／17）與報表圖側
+  （`visual-002.json`，image code 002452＝音樂學系／1），完全忽略同檔的
+  rekey 提案（002452→002382，CROSS-YEAR CODE REASSIGNMENT）。
+  跨年度代碼重編使兩代碼空間以同字串指不同系，raw-code JOIN 即錯配。
+  實測舊行為：task `114|002|002452` 回 `imageValues` 音樂／1 對 `utw` 企管／17。
+- 修正（共用邏輯，非硬編碼）：`rekeyProposalFor()` 查提案；提案指向不同六碼時，
+  image 值＋strip 改以提案代碼解析，並附 `codeMapping{utwCode,imageCode,
+  proposed-unconfirmed,reason}`；UI 顯示「代碼重編待確認」橫幅。
+  修正後實測同 task 回企管／17＋strip `strips-002x/002382.png`＋mapping 標記。
+  另將 `stripFor` 改吃 `p5rDir()`（預設路徑不變，使隔離測試可用）。
+- 測試：`tests/review-p50.test.ts` 新增 4 項（音樂證據不配企管列、名額 1 不出現、
+  null 提案維持 pending＋insufficient 且空修正被拒、key 形狀與 value 規則）。
+- 限制：提案本身為單人判讀 provisional；mapping 僅供對照，確認前不消除 rekey issue。
+
+## P1 001082 性別分組（2026-10-16，未提交）
+
+- 事實：`115_001082.htm` 為單一招生名額 17＋性別要求男8女9；111–113 報表側皆單列
+  （多列為 OCR variant，非男女分列）。無任何來源產出同系同年兩筆性別列。
+- 模型：性別是屬性非分列——parser→`genderRequirement`→`fromDetail` special
+  `gender_restriction`→`special_requirements` 子表，驗證鏈要求不遺失；
+  單列模型下無合併／覆蓋路徑。`historical_results` UNIQUE 無分組維度，
+  但在無雙列來源下不構成阻塞。
+- 最小修正：`buildP50Queue` 的 variant 解析保留第 5 段分組（原 regex 直接丟棄），
+  存入 `P50Item.groups[]`；同 key 碰撞 >1 分組時追加 `group collision` issue
+  並保持 pending；UI 顯示分組。key 格式與 API 不變。
+- 測試：新增 1 項（男／女同 key → groups 保留＋collision＋pending）。
+- schema：本次不變更；草案與影響分析見
+  `data/research/p5r/group-support-001082.md`＋`historical-results-group.draft.sql`
+  （研究目錄，禁止執行、禁止移入 `db/migrations/`）。原則：無性別資訊不得推斷。
+
+## P2 CAC 更多歷史資料擷取評估（2026-10-16，唯讀評估）
+
+- 樣式：`apply_his_report/{YYY}/{YYY}_sieve_standard/report/{SSS}.htm` 內嵌
+  `pict/{SSS}.png`（028.htm 同式）。本地無 .htm 存檔（僅 PNG 重編碼＋meta／manifest），
+  詳細 DOM 結構未驗證，不宣稱。
+- 允許流程：操作者自有 Chrome 單分頁 CDP canvas-readback（除正常開頁外零新增請求），
+  附 sourceUrl／sourcePageUrl／capturedAt／sha256／origin_verified=false；
+  腳本 `--live` fail-closed（robots `Disallow:/`，exit 3）。未新建任何直接 HTTP 爬蟲。
+- 111–115：114 僅 001／002／008 已取得（其餘 unsurveyed，禁發明 URL）；
+  111–113 歷史頁僅雙源斷言（FingerTips collegeList＋UTW 對外連結 103–114），
+  raw pict 未驗證，結構化 TSV 僅斷言未下載（third_party）；115 為現行年 CacLink
+  新路徑索引，僅手動、非歷史源。詳 `source-inventory-v2.json`／`sources-111-113.json`。
+- 102–110：僅 UTW 連結文字涵蓋 103–114；102 無證據；全部列擴充候選，
+  與 111–115 正式範圍分開。頁面可取得≠已解析≠已驗證。
+- 本次 P2 無程式變更；未 fetch、未寫庫、未新增擷取碼。
+
+## 本輪驗證（2026-10-16）
+
+- `tests/review-p50.test.ts` 11/11（含新增 5）；完整 `npm test` 66 檔 818 測試全過；
+  `typecheck` exit 0；`lint` 零警告。未刪測試、未放寬斷言。
+- localhost:3101 免重啟（Next dev 熱載）：002452 task 已回 mapping＋企管／17＋2382 strip。
+- `review-decisions.json` 正式 store 零寫入（append-only 保留）；無 Neon、無 migration、
+  無 push、無 deploy。既有未提交修改全數保留（僅加法修改，未還原）。
+- 未驗證：rekey 33 提案的人工確認；002 主表體缺列；111–113 pict 實圖；102–110 存在性；
+  瀏覽器手動拖曳手感。
+
+## P5.2 映射安全、分組邊界、擷取驗證（2026-10-16，未提交）
+
+### P0：002452→002382 映射安全性
+
+- 原始證據：UTW-114（申請管道，師大）列 dep 002452 企業管理學系／17
+  （`acquired/university-tw-114-results/records.json`，variantIndex 1）；
+  114 報表圖 `pict/002.png` 上 002382 列有企／業字元（anchor y=1174，
+  `114_002.candidates.json`）且 quota  corroboration 通過，
+  002452 列為音／樂／學／系（y≈1990）；
+  `p5r-rekey-002.ts`＋`proposeRekeys` 以 exact（正規化系名，quota）唯一命中
+  002382（歧義→null，空列→null），`visual-002.json` 判讀 002382 企管／17／*。
+- 共用邏輯加固（`src/server/review/p50.ts`，非硬編碼）：
+  `rekeyProposalFor` 限 school=002＋year=114（提案檔範圍，阻斷跨校／跨年度靜默套用）；
+  同 utwCode 多 distinct 目標視為歧義回 null；keep-code／null／非六碼不建映射。
+- 三態區分：`proposed-unconfirmed`（提案存在，僅供對照）／
+  `human-confirmed`（該 task 有 `confirm` 決策；`correct` 屬欄位修正不算）／
+  正式採用（無路徑：import 僅收 `cac_verified`，freeze 判 rekey 列 REVIEW；
+  回歸測試快照證明 `submitDecision` 只動 `review-decisions.json`）。
+  UI 橫幅顯示狀態＋「未確認僅供對照／確認仍非正式採用」。
+- 測試：`tests/review-p50.test.ts` ＋5（跨年度不繼承、跨校不繼承、
+  keep-code 無 task、malformed／衝突無映射、confirm 翻轉／correct 不翻轉、
+  決策寫入隔離）。舊行為：跨年度 task 本會靜默套用 114 映射（已堵）。
+- UI 三源區分：原始報表（報表代碼）／系統整理（UTW）／候選映射（橫幅＋reason），
+  皆有中文標示。
+
+### P1：分組模型邊界
+
+- 語意（已寫入 `group-support-001082.md`）：`genderRequirement`＝官方明細屬性字串；
+  `special_requirements(gender_restriction)`＝其正式落點（單列之子表）；
+  代審 `groups[]`＝queue 去重防呆投影，不進正式鍵。三者禁混用。
+- 001082 不拆分：回歸測試以真實 `115_001082.htm` 端到端
+  parse→fromDetail→toDbRecords，鎖定恰一列 `gender_restriction=男8女9`、
+  `recordKey=115|001|001082`（`tests/official-detail.test.ts` ＋1）。
+- 真多組校系：sieve identity 第 5 段保留識別；正式層不支援時啟用既有 draft
+  （雙門檻：雙列來源凍結證據＋回歸測試；回填影響分析同文件；未執行）。
+
+### P2：小規模端到端驗證（唯讀）
+
+- 114 001／002／008：SHA-256 重算三圖皆 MATCH meta＋manifest
+  （位元完整；`origin_verified=false` 維持）。五態台帳
+  `data/research/p5r/cac-retrieval-status.json`：114×3 達 image_content_verified；
+  111–113×008 僅 link_exists 斷言＋third_party TSV 狀態；皆未達 page_readable。
+- 操作流程：`data/research/p5r/cac-manual-capture-runbook.md`
+  （單分頁手開＋CDP readback＋meta／manifest＋SHA 比對＋五態更新；禁批次／禁 live）。
+- 102–110：僅盤點（103–110 候選，102 無證據），未混入正式範圍。
+- 全量自動化：不評估（待手動 e2e＋授權）。
+
+### 本輪驗證（P5.2，2026-10-16）
+
+- `tests/review-p50.test.ts` 16/16；`tests/official-detail.test.ts` 33/33；
+  完整 `npm test` 66 檔 824 測試全過；`typecheck` 0；`lint` 零警告。
+- localhost:3101 免重啟：002452 回 `proposed-unconfirmed`＋企管／17＋2382 strip。
+- 零寫入正式 store／Neon；無 migration（草案僅研究目錄）；無 push／deploy；
+  無付費 OCR／外部 AI；既有未提交修改全保留。
+- 未解決：33 rekey 提案人工確認；002 主表體缺列；111–113 實圖與 page_readable
+  （需操作者手開）；visual-002 單人判讀；瀏覽器拖曳手感。
+
+## P5.3 缺口盤點與擷取流程（2026-10-16，未提交）
+
+### P0：缺口清單（`gap-inventory-111-115.json`，320 列，產生器 `scripts/p5r-gap-inventory.ts`）
+
+- 範圍 111–115 × 64 校，每列七態獨立
+ （link_exists／page_read／image_acquired／sha_consistent／origin_verified／
+  content_reviewed／parsed_validated），值域 yes／no／partial／asserted-unverified／
+  unknown／na；回歸測試鎖定 320 列、七欄齊全、origin_verified 恆非 yes、
+  sha=yes 僅出現在已取圖列（`tests/gap-inventory.test.ts` ＋2）。
+- 計數：114 已取圖 3 校（001／002／008，sha 一致）其餘 61 校全 unknown；
+  111–113 每年僅 008 為 asserted-unverified（雙源斷言），其餘 63 校 unknown，
+  三年皆零取圖；115 六十四校 link 未驗證（his_report 路徑未確認）。
+  origin_verified 全 320 列皆 no。
+- 注意：115 在地 2206 明細 htm 屬另一管線（非篩選報表），台帳已註明，不混算。
+
+### P1：人工擷取工作流（runbook 已擴充）
+
+- 單一校系單頁步驟＋失敗處理表（404／破圖／SHA 不符／錯頁／CDP 連不上／連敗兩次
+  即停升級）；新增不可變守則：不改 origin_verified、不判 READY、不擴成批次。
+  沿用 Chrome／CDP 限制，未建爬蟲，未安裝新工具。
+
+### P2：高風險清單（`risk-register.json`，47 項：high 12／medium 34／low 1）
+
+- high：11 筆無 candidates corroboration 的 rekey
+ （002112／002152／002162／002172／002192／002202／002212／002282／002372／002472／002482）
+  ＋111–113 零取圖。
+- 002452 列 medium（有 corroboration 但單人判讀，配對邏輯已驗，待人工確認）。
+- 未取圖年度下一步：008 優先（有凍結 GT），其餘按 runbook 單頁手開；114 其餘 61 校同。
+- 防合併：sieve 第 5 段、utw-verify 拒絕、P50 groups＋collision、rekey 範圍／衝突守衛、
+  recordKey 單列測試（皆有測試覆蓋）。
+
+### 本輪驗證（P5.3，2026-10-16）
+
+- 新增 `tests/gap-inventory.test.ts` 2/2；完整 `npm test` 67 檔 826 測試全過；
+  `typecheck` exit 0；`lint` 零警告。未刪測試、未放寬斷言。
+- 零寫入正式 store／Neon；無 migration／push／deploy；無付費 OCR／外部 AI；
+  既有未提交修改全保留（僅加法）。
+- 未解決：同 P5.2 尾段，另加 114 其餘 61 校 unsurveyed、111–113 實圖全無。
+
+## P5.4 高風險 rekey 核實（2026-10-16，未提交）
+
+### 逐筆證據（114／002／申請管道；UTW-114 列名額皆與目標圖列一致）
+
+- 11 筆 UTW（名／額）→目標圖列皆同名同額：002112 特殊教育學系／15→002102；
+  002152 教育學院學士班／8→002132；002162 同系青年儲蓄帳戶組／1→002142；
+  002172 國文／36→002152；002192 英語／40→002162；002202 歷史／25→002172；
+  002212 地理／35→002182；002282 化學／37→002242；002372 科技應用人力／39→002312；
+  002472 晨光學習科學／3→002402；002482 晨光生命科學／3→002412。
+- 同碼圖列 11 筆全為他系（無矛盾證據）；115 官方同碼同名 11／11
+  （名額 10／11 延續，002152 為 8→9 年度變動）；提案器保證（名，額）唯一命中。
+- 弱點：002372 目標僅搜尋條帶、無 candidates 列；002472／002482 位於
+  offset shift 區間；002152／002172 為鏈式映射（各自獨立命中，一致）。
+
+### 判定：11 筆全 REVIEW，0 VERIFIED
+
+- VERIFIED 不可達：圖側為單人 provisional 判讀、002 無凍結 GT、
+  candidates OCR 與圖同源（非獨立佐證）；僅名額／名稱一致不得判 VERIFIED。
+- 非 REJECTED／INSUFFICIENT：提案證據充分、無矛盾。
+- 每筆 operator 需求已寫入 `risk-register.json`（第二人條帶判讀經代審 OK；
+  002372 另需確認搜尋條帶覆蓋；shift 兩筆先釐清位移脈絡）。
+
+### 共用邏輯 vs 單筆問題
+
+- 共用（已有測試）：鏈式各自獨立解析（P5.4 新增）、shift 區任務並存雙 issue、
+  歧義／空名／額撞／跨年度／跨校／衝突提案皆回 null（P5.2＋P5.4）。
+- 單筆：002372 佐證最弱；002152 115 名額漂移（年度變動，已註記）。
+
+### 本輪驗證（P5.4，2026-10-16）
+
+- `tests/review-p50.test.ts` 18/18；`tests/utw-verify.test.ts` 全過；
+  完整 `npm test` 67 檔 830 測試全過；`typecheck` 0；`lint` 零警告。
+- `risk-register.json` 11 筆已記證據＋判定＋需求；review decisions 未動；
+  零 Neon／migration／push／deploy；無付費 OCR／AI；僅加法修改。
+
+### P5.5 可否進入
+
+- 條件式可以：僅 114 001／002／008 三校已取圖範圍內的 REVIEW 複核
+  （代審第二人判讀）；111–113 實圖全無、33 提案零確認——全量圖片補齊
+  （新校新年度）不可搭便車，仍需逐校授權＋runbook 單頁流程。
+
+## 工具評估：Playwright MCP 與 WinApp CLI（2026-10-16，未提交）
+
+- 可用版本：Python Playwright **1.62.0**（自帶 chromium-1234 等，預裝）；
+  系統 Chrome 已安裝但實測時無執行中行程；Playwright MCP 本環境無工具面、
+  未安裝（`package.json` 無相關依賴）；WinAppDriver／inspect 皆不存在。
+  詳 `data/research/p5r/tooling-playwright-winapp.md`。
+- 本地實證（零網路）：自帶 chromium headless 渲染本地樣式頁成功；
+  img 檢查 `complete`＋2828×1800（與 114_008 manifest 一致）；截圖落地＋SHA 可算；
+  `connect_over_cdp(127.0.0.1:9222)` 被拒（無工作階段，未擅自建立）。
+  download 事件未實測（無授權目標，不假裝）。
+- 四案例：114／001・002・008 圖片在地、SHA MATCH meta（origin_verified=false 維持）；
+  113／008 本地無檔、未抓取，僅 link 斷言。未開新分頁、未啟不受控 Chrome、
+  未改瀏覽器設定、未新建 HTTP 爬蟲。
+- 適用範圍：Playwright 僅作本地渲染／檢查／截圖備援；MCP 在本環境不可用；
+  WinApp CLI 不存在且無 DOM 能力，不當下載引擎。
+- 建議：**不進入全量擷取**（缺授權、111–113 實圖全無、全自動化未驗證）；
+  沿用核准手動流程＋runbook。
+
+### 本輪驗證（工具評估，2026-10-16）
+
+- 完整 `npm test` 66 檔 824 測試；`typecheck` 0；`lint` 零警告（本輪無程式變更，
+  僅研究文件＋plan.md，故沿用 P5.2 驗證數字；下述為本次重跑確認）。
+- 零寫入正式 store／Neon；無 migration／push／deploy；無付費 OCR／外部 AI；
+  既有未提交修改全保留；探針腳本留系統暫存，未進 repo。
+
+## P5.5 既有圖片複核與受控補齊（2026-10-16，未提交）
+
+### P0：第二人判讀（13 張條帶，`visual-002-second-review.json` 新檔）
+
+- 範圍：11 映射目標列＋同碼位移對照列（002472／002482），第一人
+  `visual-002.json` 原封未動（測試鎖定全 002 列維持 provisional）。
+- 結果：**13／13 同意**，0 分歧、0 不確定：
+  002102 特殊教育／15、002132 教育學院／8、002142 青年儲蓄帳戶組／1、
+  002152 國文／36、002162 英語／40、002172 歷史／25、002182 地理／35、
+  002242 化學／37、002312 科技應用人力／39、002402 晨光學習科學／3、
+  002412 晨光生命科學／3；晨光兩列以括號學程區分（皆名額 3）。
+- 專項：002372 搜尋條帶覆蓋**完整列**（代碼＋系名＋名額＋篩選＋超篩），可審；
+  位移區同碼列為無關系所（設計視覺／10、美術繪畫／13），目標列在位移區間之外——
+  跨區重編，非鄰位平移；002152 的 8→9 為同碼同名 差1 的年度變動，非錯配。
+- 效力：加強不斷案——risk 11 筆維持 REVIEW（pending workbench confirm），
+  未自動關閉、未送正式。測試 `tests/second-review.test.ts` ＋2
+  （11 目標全覆蓋＋條帶存在＋首讀維持 provisional）。
+
+### P1：111–113×008 補齊（離線準備；等操作者）
+
+- 本輪**零新增圖片**（台帳已註記）；待辦清單
+  `operator-action-list-111-113-008.md`：三頁精確 URL、一次一頁、
+  每頁五欄回報＋代審 11 筆確認（不同意第二人判讀時回報代碼、不猜 OK）。
+
+### 本輪驗證（P5.5，2026-10-16）
+
+- `tests/second-review.test.ts` 2/2；完整 `npm test` 68 檔 832 測試全過；
+  `typecheck` 0；`lint` 零警告。
+- 原圖＋meta＋manifest 未動；review decisions 未動；零 Neon／migration／push／deploy；
+  無付費 OCR／AI；僅加法修改。
+- 未解決：11 筆 workbench 確認；111–113×008 實圖；其餘同前。
+
+## P5.6 映射編輯功能（2026-10-16，未提交）
+
+### 功能（`src/app/review/p50/page.tsx`）
+
+- 代碼映射區：系統任務代碼（唯讀，不因改報表代碼而變）／目前報表代碼／
+  映射狀態（待確認／已人工確認／已修改待確認／同碼直連）／報表側系名名額／證據來源。
+- 可編輯新報表代碼＋修改原因；四操作：確認目前映射／預覽摘要→確認送出／
+  還原（純本地，不發請求）／保留待審（不寫紀錄直接下一筆）。
+- 確認摘要含舊→新代碼、新代碼對應系名名額（唯讀預覽 endpoint）、
+  系統整理值、狀態與原因；明示人工確認≠CAC 驗證。
+- 002112 案例：線上 task 回 mapping proposed-unconfirmed＋特殊教育／15；
+  使用者在映射區填 002102＋原因→預覽→送出即記 `correct`＋mapping
+  （systemCode 002112 不變，imageCode 002102，amended-unconfirmed）。
+
+### 決策與守衛（`src/server/review/p50.ts`＋兩 API route）
+
+- `P50Decision.mapping{systemCode,oldReportCode,newReportCode,reason}`（可選；
+  舊檔無此欄仍可讀）。最新 mapping 決策覆寫提案呈現；confirm 攜 mapping
+  即 human-confirmed，correct 攜 mapping 即 amended-unconfirmed。
+- 守衛：六碼格式（既有 key regex 不動）／校碼前綴防跨校／改碼必填原因／
+  名額系名雙不合拒收／同目標被他鍵佔用拒收（雙方 pending）／systemCode 必須等於
+  task code。新增唯讀 `p50-image-values` 預覽；`p50-submit` 透傳 mapping。
+- 人工確認永非 CAC 驗證：狀態詞彙無 verified；import／freeze 門檻未動。
+
+### P4 svg 調查
+
+- `svg1 errorsvg` 在 repo（src／tests／scripts）、p50 SSR HTML、queue API、
+  p5r 資料中皆無來源；介面無 svg／icon 標記（測試鎖定）。
+  推測為瀏覽器擴充或誤讀，待使用者提供截圖確認；頁面 200 正常。
+
+### 本輪驗證（P5.6，2026-10-16）
+
+- `tests/review-p50.test.ts` P5.6 段 5 項＋`tests/review-p50-ui.test.ts` 4 項；
+  完整 `npm test` 69 檔 841 測試全過；`typecheck` 0；`lint` 零警告。
+- 正式 store 零寫入（測試全隔離 tmp）；review decisions 格式相容；
+  零 Neon／migration／push／deploy；無付費 OCR／AI；僅加法修改。
+- 未解決：11 筆 workbench 映射確認；svg 需使用者截圖確認來源。
+
+## P0-A 正式查詢隔離與五標可信度守衛（2026-10-16，未提交；不含 migration）
+
+### 工作一：正式查詢隔離（僅 fit-check，其餘註記不動）
+
+- `src/app/api/fit-check/route.ts` admissions 主查詢加
+  `JOIN data_sources ... source_type IN ('official','university')`。
+  唯讀驗證：114 回 0 列（TEST-TPU 排除）、115 回 2206 列（官方全留）。
+- 不動：`reconcile.ts`（鍵值維運查找）、`application115/index.ts`
+ （按鍵 upsert，TEST 碼不碰撞）、`hcSeed.ts`（測試專用 990 命名空間）。
+  一律加條件會改變維運語意，故逐路徑決定。
+
+### 工作二：五標可信度守衛
+
+- `thresholds.ts` 新增 `StandardsTrustInfo(official-verified|unverified|missing)`＋
+  `TRUST_TEST_DEFAULT`（機制測試預設，註明非資料背書）。
+- `engine.ts`：非 official-verified 時，有門檻科目一律 undecidable
+  （reason 明示五標未驗證；**非**不符合資格）；null 門檻仍 pass；英聽／術科不變；
+  verdict.provenance 加 optional standardsTrust；狀態自然落 insufficient-data。
+- `service.ts`：`FitCheckData.standardsTrust?` 可選；缺提供者即 fail-closed
+  unverified＋警告。route 實作：五標表無 provenance 欄→恆 unverified
+  （0 列時 missing），待 schema 草案落地才翻轉。
+- 測試：service mock 明示合成信任；新增缺 provider／顯式 unverified 降級測試；
+  fixtures 標題＋註解正名為合成值（數值未動）；engine provenance 斷言同步。
+
+### 工作三：schema 草案（研究檔，未執行）
+
+- `data/research/p5r/score-statistics-provenance.draft.sql`：
+  加 `source_id`＋`verified`（預設 NULL／FALSE）；30 舊列恆不可信，
+  不得原地重標；升級路徑為 verified upsert 同鍵。回滾安全。
+- 與程式修復分立，待審核；不假設官方來源已取得。
+
+### 本輪驗證（P0-A，2026-10-16）
+
+- 相關 39 測試全過；完整 `npm test` 69 檔 844 測試全過；
+  `typecheck` 0；`lint` 零警告。
+- 正式庫唯讀驗證已做（read-only＋ROLLBACK）；TEST 資料未刪未動；
+  零 migration／push／deploy；無機率演算法新增。
+- 未解決：真實五標來源取得；schema 草案審核＋排程；115 入庫全量驗證。
+
+## P0-A.1＋P0-B 稽核（2026-10-16，未提交；唯讀＋可重現腳本）
+
+### P0-A.1 信任守衛完整性
+
+- 生產鏈唯一：route→service→evaluateBatch（trust 實算）；直接 engine 呼叫僅測試。
+  `evaluateBatch` 預設信任保留給機制測試（文件化）；未來呼叫者省略即默認可信——
+  列為接受的殘餘風險（大重構延後）。
+- Trust 為呼叫方聲明，權威構造點僅 route；`source_type` 只做隔離，
+  不作驗證證據。三回應路徑皆不把 undecidable 渲染成通過／失敗／機率。
+- 新增 engine 顯式 trust 測試 2 項（unverified／missing 皆降級、永不 fail／pass）。
+
+### P0-B 115 完整性（報告 `data/research/p5r/p0b-115-integrity-audit.md`）
+
+- 2206 列＝2206 系＝64 校；重複鍵 0；孤兒 0；htm／meta 2206 1:1。
+- quota 全非空；requirement 4158／multiplier 3377；空字串全欄 0。
+- sequences `subjects` 欄全空（僅 description 文字，序列不可機讀）；
+  stage2 weight 全有、requirement 僅 337；specials 以 NULL 表「無」。
+- 來源：2187 列缺 parser 版本、官方 retrieved_at 全空；抽查 001082 全欄一致。
+- 缺口：`expectedInterviewCount` 有解析無 DB 欄（映射遺失）；htm 全量逐列比對未做。
+- 五標：30 列 TEST、無來源欄；分布 0 列；核驗方式列於報告（未執行）。
+
+### 交付與驗證（P0-A.1＋P0-B，2026-10-16）
+
+- 可重現腳本 `scripts/p0b-audit-115.ts`（唯讀 SELECT＋讀檔，stdout JSON）。
+- 完整 `npm test` 69 檔 846 測試全過；`typecheck` 0；`lint` 零警告。
+- 零 DB 寫入；TEST 未動；零 migration／push／deploy；無機率宣稱。
+- 未解決：真實五標；schema 草案審核；115 全量逐列比對；6 系無 subject 規則確認。
+
+## P0-A.2 Trust 預設安全化＋P0-C 缺口處理（2026-10-16，未提交）
+
+### P0-A.2（`engine.ts`＋3 測試檔）
+
+- `evaluateEligibility`／`evaluateBatch` 預設改 `TRUST_DEFAULT_UNVERIFIED`
+  （`thresholds.ts` 新增）；可信路徑測試一律显式傳 `TRUST_TEST_DEFAULT`
+  （eligibility 7 處、fitcheck-cases 2 處）。介面不變（可選參數），後續可收緊為必填。
+- 新增：省略 trust 即 unverified 不可判定；僅显式 verified 才執行門檻判斷；
+  service 缺 provider／显式 unverified 照常降級（已有）。
+- fit-check 正式 API：undecidable 維持 insufficient-data＋reason，不轉通過／失敗／機率。
+
+### P0-C/A（`expectedInterviewCount`）
+
+- 全流：htm 預計甄試人數 → `toInt`（001012→69）→ `toP2Row.expected_screening_count`
+  → **無 DB 欄**（001／003 全表確認）。語意：該年系組預計進二階人數（人），
+  非報考／通過／名額；缺值 NULL。
+- 草案 `data/research/p5r/dept-admissions-expected-count.draft.sql`
+  （加欄＋loader 攜帶＋2206 本地回填路徑，未執行）；測試鎖定橋接值 69。
+
+### P0-C/B（6 系無科目規則：來源本無，非缺漏）
+
+- 008432 商業設計甲類、009432 音樂演奏唱組、020672 音樂器樂組、
+  023292 美術學系、031222 音樂A組、050752 音樂臺北校區——皆術科型態，
+  來源零五標提及，parser 判讀 tech=Y、subjects=0、issues 空。
+- 不補 0／不限；引擎已有 pure-tech insufficient-data 路徑（測試覆蓋）。
+
+### P0-C/C（序列結構）
+
+- 實測格式：超額 `一、學測{科}之級分總和`／`二、學測{科}級分`；
+  同分 `一、面試`／`二、審查資料`／`三、學測{科}級分`。
+- 新增純函數 `detail/sequence-parse.ts`（sum／single／stage-ref，
+  不符回 null 留原文；不產出任何倍率，科目倍率≠超篩倍率）＋單元測試；
+  未接 DB（無 migration）。
+
+### P0-C/D（2206 逐列比對，`scripts/p0c-verify-115.ts`）
+
+- 名額／科目（名對名）／序列文字／性別／二階：**2206／2206 全一致**，0 差異 0 失敗。
+- 限制：比對對象為現行 parser 輸出（系統性盲點會兩側一致）；序列比文字；
+  expectedInterviewCount 不在 DB（另見上）；真值核驗僅 001082＋4 fixtures。
+
+### P0-C/E（真實五標來源，未下載）
+
+- 官方來源：大考中心 `ceec.edu.tw` 學測統計資料說明會 PDF
+  （115 年檔案已定位 file_pool 路徑；定義：頂88／前75／均50／後25／底12百分位，不含缺考）。
+- 交叉值（第三方報導，待官方 PDF 核驗）：115 國英社自頂 13、數A頂 12、數B頂 11
+  （數B五標全降 1）；數學A 111–114 頂 10／11／12／11（翰林整理，第三方）。
+  種子均一值與之不符，佐證合成。
+- 阻塞：無抓取授權（ceec robots／條款未驗）；PDF 解析＋凍結＋審核未做；
+  schema 草案未執行；111–114 歷史檔存在性以 ceec 檔案庫為準，未確認。
+  未合成替代，未入庫。
+
+### 本輪驗證（P0-A.2＋P0-C，2026-10-16）
+
+- 完整 `npm test` 69 檔 851 測試全過；`typecheck` 0；`lint` 零警告。
+- 零 DB 寫入（比對器 read-only＋ROLLBACK）；TEST 未動；正式庫僅 SELECT；
+  零 migration／push／deploy；無機率宣稱；工作區僅加法。
+- 未解決：schema 草案兩件審核；官方 PDF 授權抓取；111–114 五標檔確認；
+  序列結構入庫設計；6 系術科二階模型（另案）。
+
+## P0-D 官方五標核驗與模型準備（2026-10-16，未提交；未下載PDF）
+
+### A. 核驗（`five-standards-verification.md`；直接 PDF 解析未達成）
+
+- 115／114 一覽表 PDF 已定位（ceec file_pool，發布 2026-02-24／2025-02-23）；
+  111 工作報告＋說明會檔可定位；112／113 同模式待定位。
+  WebFetch 僅回二進制——直接凍結待操作者手動三份 PDF。
+- 全科表：115／114／113 三重交叉、112／111 雙源一致（見報告逐科表）；
+  定義頂88／前75／均50／後25／底12（不含缺考）；115 不得回填他年。
+- 尺度：15 級分制與輸入 0–15 一致，無需轉換；60 級分制永不混用。
+
+### B/C. 模型與映射（研究檔，未執行）
+
+- `five-standards-formal-model.md`：沿用鍵＋值欄，`source_id`＋`verified`，
+  文件識別／SHA／時間／parser／核驗依據欄位語意，legacy 恆不可信，
+  單位級分、60 制另表。
+- `expectedInterviewCount` 草案既有；`sequence-parse` 全庫實測 92.6%，
+  接入條件（量測＋抽查＋migration 另案），現僅研究用。
+- 語義隔離：科目倍率／序列／超額註記／預計人數／二階配分／實際成績六分；
+  缺值恆 NULL。
+
+### D. 交付與驗證（P0-D，2026-10-16）
+
+- 測試 `tests/five-standards-verified.test.ts` 3 項（115／114 逐科＋種子污染鎖定）。
+- 完整 `npm test` 70 檔 854 測試全過；`typecheck` 0；`lint` 零警告。
+- 零 DB 寫入；TEST 未動；零 migration／push／deploy；無機率宣稱；僅加法修改。
+- 後續依賴：操作者 PDF 三件→凍結→比對→草案審核→帶 source 寫入（另案）；
+  第一段／二段／最終結果取數各自獨立（見模型文件 E）。
+
+## 操作者 PDF 核對單（2026-10-16，未提交；三件皆未下載）
+
+- 清單檔 `data/research/p5r/operator-pdf-check-115-114-111.md`：
+  每件含完整檔名、年度、官方 URL、發布日期、取得狀態（皆未下載），
+  六科×五標候選值欄＋空白 PDF 核對欄，共 90 格待填。
+- 文件一 115 一覽表（2026-02-24）、文件二 114 一覽表（2025-02-23）、
+  文件三 111 工作報告 p85（2022-07-15）；112／113 不在本批，不拼接 URL。
+- 候選值皆標示為抽取＋交叉（未經 PDF 原文確認）；SHA／凍結／入庫全待辦。
+- 零 DB／migration／push／deploy；既有未提交修改全保留。
+
+## P0-E 五標正式化（2026-10-16，未提交；未寫 DB）
+
+### 接入狀態
+
+- 操作者已人工核對三份 PDF 全 90 格（候選值全正確）；PDF 檔不在工作目錄，
+  無 SHA（未虛構），文件證據待辦。
+- 數值進入 `src/domain/eligibility/verified-standards.ts`
+ （111／114／115，metadata 含 URL／發布日／定義／sha256:null／fileEvidence:pending；
+  112／113 回 null；值域守衛 0–15）。
+- `fit-check` route：核驗年度走代碼表＋official-verified trust（含 PDF 證據待辦註記）；
+  其餘年度走 DB＋unverified；DB TEST 列對核驗年度實質停用。
+- 線上驗證（免重啟）：115／001032 全分→meets-thresholds；缺數學B→undecidable
+  （非 fail）；probability 維持 unavailable。
+
+### 隔離結果
+
+- TEST／合成資料永不攜 official-verified（顯式 unverified／缺 provider 皆降級，
+  測試鎖定）；112／113 無表即 undecidable；112／113 不得用 115 回填。
+- 正式查詢誤讀 TEST：admissions 主查詢已隔離（P0-A）；五標核驗年度不讀 DB 表。
+
+### 本輪驗證（P0-E，2026-10-16）
+
+- 新增 `tests/verified-standards.test.ts` 6 項（三表正確性／可信路徑／隔離）。
+- 完整 `npm test` 71 檔 860 測試全過；`typecheck` 0；`lint` 零警告。
+- 零 DB 寫入；TEST 未動；零 migration／push／deploy；無機率模型驗證宣稱。
+- 未完成：PDF 三件 SHA 凍結；schema 草案執行審核；帶 source DB 寫入（另案）；
+  第一段／二段／最終結果取數（各自獨立）。
+
+## P0-F Schema 審核與遷移草案（2026-10-16，未提交；未執行）
+
+### 任務一：現況盤點（即時 DB 已查）
+
+- `score_statistics`：year／exam／subject＋五值，無 provenance 欄（與遷移檔一致）；
+  30 列 TEST，庫內不可分。`score_distributions`：空，有唯一鍵。
+  `historical_results`：1 TEST 列，有 `source_id`（可辨識）。
+- `verified-standards.ts` vs DB：代碼常量＋metadata，無庫連結；現 schema 存不下
+  文件／SHA／核驗／尺度。
+
+### 任務二＋三：新表＋草案（`verified-score-standards.draft.sql`）
+
+- 新表 `verified_score_standards`（不動舊表，防 TEST 混入）：
+  年／考種／科目＋五值（0–15 CHECK）＋scale 恆 gsat-15＋文件／URL／SHA／
+  時間／parser／版本＋verified_by／at／method＋evidence_level 三值＋唯一鍵。
+- 90 格由代碼模組匯入（CONFLICT DO NOTHING，禁覆寫）；回滾 DROP TABLE；
+  匯入前後驗證（90 筆／逐格比對／metadata 齊全／舊表仍 30 TEST）＋檢查清單同檔。
+
+### 任務四：三態信任（相容擴充）
+
+- `StandardsTrustInfo.evidence?{values,file,imported}`：引擎門檻只看 status
+  （最小改動，文件化）；三態以 flags 區分，不混為一旗。
+  代碼路徑回 `{true,false,false}`；測試鎖定攜帶＋門檻行為。
+- 後續收緊門檻（未達 file 即降級）需另案審核，未自行擴大。
+
+### 本輪驗證（P0-F，2026-10-16）
+
+- 新增 verified-standards 測試 2 項；完整 `npm test` 71 檔 862 測試全過；
+  `typecheck` 0；`lint` 零警告。
+- 零 DB 寫入（僅 information_schema＋SELECT）；TEST 未動；
+  零 migration／push／deploy。
+- 待人工決策：草案審核＋排程；PDF 凍結先後順序；DB 讀路徑切換時機（另案）。
+
+## P0-G 信任邊界審查（2026-10-16，未提交；未執行）
+
+### 任務一：信任入口盤點
+
+| 入口 | 五標來源 | 信任判定 | 失敗行為 |
+|---|---|---|---|
+| POST fit-check | 代碼核驗表（111／114／115）或 DB | route 實算 trust | 非可信→undecidable＋警告 |
+| handleFitCheck | `standardsTrust?`，缺省 fail-closed | service 透傳 | 同上 |
+| evaluateBatch／Eligibility | 呼叫方傳入（預設 unverified） | 集中門 `isJudgmentTrusted` | 同上 |
+| tests／fixtures | 合成值＋显式測試信任 | 機制測試 | 不適用 |
+| review／backtest／其他 | 不讀五標 | 無 | 無 |
+
+- 可授 official-verified 者：`verifiedStandards()`（evidence 實附）、測試顯式信任、
+  手工物件（殘餘風險：同函數參數的代碼信任邊界，見下）。
+- 繞過方式：省略 trust 已封（P0-A.2）；手工 `{status}` 無 evidence 現**拒絕**
+ （見任務二）；`evidence` 與實際的對應由構造點負責，route 側已查與現實一致。
+- TEST 誤讀：fit-check 已隔離；其餘正式路徑不讀五標表。
+
+### 任務二：集中判定（最小相容修正）
+
+- 新增 `isJudgmentTrusted(t)`（domain 唯一判定點）：
+  `status==official-verified AND evidence?.values==true`。
+  engine＋service 警告改走此門；舊裸 status 物件不再放行。
+- `source_type` 僅隔離分類，永不作驗證證據（五標信任獨立判定）。
+- 新增門檻測試 3 項（裸 status／values:false 拒絕／values:true 放行）。
+
+### 任務三：草案審查（修正版同檔，未執行）
+
+- 唯一鍵粒度正確；CHECK 合理（gsat 範圍保守保留）；90 格來源以
+  `allVerifiedCells()` 為準（草案不內嵌資料）；DO NOTHING 單用會掩蓋——
+  已改為先 `findCellConflicts()` 比對、差異即中止；回滾 DROP 無級聯故安全；
+  provenance 可表 pending（SHA／時間可空、evidence 預設 values）。
+
+### 任務四：匯入驗收（離線）
+
+- `tests/import-acceptance.test.ts` 5 項：18 鍵×5 值＝90 格、衝突檢出、
+  未知鍵即新增、草案結構（鍵／CHECK／無破壞語句／回滾／待辦）。
+- 完整 `npm test` 72 檔 870 測試全過；`typecheck` 0；`lint` 零警告。
+- 零 DB 寫入；TEST 未動；零 migration／push／deploy。
+- 待人工決策：草案審核；PDF 凍結→匯入→讀路徑切換順序；門檻進一步收緊另案。
+
+## P0-H 官方 PDF 證據封存（2026-10-16，未提交；**未取得、未封存**）
+
+### 阻礙（已依指示停止）
+
+- 本環境無瀏覽器自動化工具（agent-browser 未裝；Chrome 未啟動可接 CDP 分頁）。
+- 專案政策對 ceec 為「人工下載」（`docs/data-sources/official-115-application.md:13-17`：
+  robots 404→無明確允許，保守人工下載）；指示禁止未授權直接 HTTP 抓取。
+- 故三份 PDF 皆**未下載**：無實際檔案、無 SHA-256、無封存；未製作替代 PDF。
+
+### 證據狀態（三種分離）
+
+- 使用者人工確認數值：✅（90 格）。
+- 官方文件證據已取得並封存：❌（0/3）。
+- 正式資料庫匯入已驗證：❌（未執行）。
+- 影響：`verified-standards.ts` 維持 `sha256:null`／`fileEvidence:pending`，
+  信任判定與數值邏輯未動；SQL 草案維持未執行。
+
+### 交付
+
+- 指引檔 `data/research/p5r/operator-download-instructions.md`
+  （目標路徑、三份 URL／存檔名、逐份回報欄位、差異即停、禁止事項）。
+- 零 DB／migration／push／deploy；既有未提交修改全保留；本輪無程式變更。
+- 下一步：操作者完成三份下載回報後，才計算 SHA、更新 provenance、比對 90 格。
+
+## P0-H.1 PDF 封存與 90 格核驗（2026-10-17，未提交；未寫 DB）
+
+- 三份 PDF 位於 `data/research/official-standards/`：
+  115（47,581 B，SHA `cb2740cb…d886`）、114（184,244 B，SHA `83d8453f…71bc`）、
+  111（16,443,385 B，SHA `784898a1…dbf1`）；取得時間未知（不冒充 mtime）。
+- 文件識別：115／114 標題＝各科成績標準一覽表、CreationDate 對應；111 為完整工作報告。
+- 90 格：115／114 由 PDF 原文（ToUnicode CMap＋內嵌字碼）逐格解出，**60 格與候選完全一致**；
+  111 報告（ObjStm 壓縮、176 CMap）文字層無法可靠解碼，30 格標 `frozen-not-cell-verified`。
+- provenance：`verified-standards.ts` 更新 SHA／bytes／`fileEvidence`（115／114 frozen、
+  111 frozen-not-cell-verified）；`evidence={values:true,file:true,imported:false}`；數值未動。
+- 三態分離維持：數值✅／文件✅（111 附註）／DB 匯入❌。
+- 測試：SHA／bytes／evidence 鎖定；完整 `npm test` 72 檔 870 測試全過；
+  `typecheck` 0；`lint` 零警告。
+- 零 DB／migration／push／deploy；既有未提交修改全保留。
+- 剩餘：111 逐格獨立重解（需 PDF 工具）；DB 帶 source 匯入（另案）。
+
+## P0-H.2＋P0-I 審核（2026-10-17，未提交；未執行）
+
+### 任務一：111 年 30 格獨立核驗（受阻，維持未核驗）
+
+- 環境 PDF 工具：無（fitz／pdfplumber／pypdf／pdfminer 皆未裝；PIL 有）；
+  Chrome headless 對 `#page=85` 截圖得全黑（PDF viewer 未渲染）。
+- 111 報告為 ObjStm（819）／176 CMap／113 subset 字型；ToUnicode 與內容串流
+  無法可靠配對（解出皆為亂碼），未猜測字碼。
+- 故 111 維持 `frozen-not-cell-verified`：檔案已封存（SHA 已算），
+  但 30 格**未**由 PDF 逐格獨立確認；不改為已核驗。
+
+### 任務二：證據狀態（三態分離維持）
+
+- 數值已人工確認：✅（90 格）。
+- 官方 PDF 已封存＋逐格核驗：115／114 ✅（60 格原文重解一致）；111 ❌（封存✅／逐格❌）。
+- 正式 DB 匯入並驗證：❌（未執行）。
+
+### 任務三：SQL 草案審核（`verified-score-standards.draft.sql`，未執行）
+
+- 90 格來源＝`allVerifiedCells()`（18 鍵×5 值；測試比對）；無 112／113 回填。
+- 衝突：草案已含 `findCellConflicts()` 預檢＋差異即 ABORT（禁靜默略過）。
+- 匯入後逐格比對（非只比總數）＋90 筆計數＋metadata 齊全。
+- provenance 記來源／URL／SHA／核驗／版本；誠實標 0/3 阻塞。
+- 舊 `score_statistics` 未 ALTER；回滾 DROP 無級聯；讀路徑切換另案且可回滾。
+- 測試：`tests/p0i-import-review.test.ts` 6 項鎖定以上要求。
+
+### 本輪驗證（P0-H.2＋P0-I，2026-10-17）
+
+- 完整 `npm test` 73 檔 876 測試全過；`typecheck` 0；`lint` 零警告。
+- 零 DB／migration／讀路徑切換／push／deploy；數值未動；既有未提交修改全保留。
+- 下一步決策：111 逐格核驗方式（人工視覺截圖或裝 PDF 工具）；DB 匯入排程（另案授權）。
+
+## P0-I.1 匯入最終預備＋招生結果盤點（2026-10-17 起草；2026-10-18 實測覆核；未提交；未執行寫入）
+
+### A. 五標匯入兩階段（唯讀預檢已跑，正式寫入不存在）
+
+- 階段一（唯讀，`BEGIN READ ONLY`＋ROLLBACK）：`scripts/p0i-preflight-standards.ts`
+  輸出存 `data/research/p5r/p0i-preflight-20261018.json`——預期新增 18 鍵／**90 格**、
+  既有鍵 0、相同鍵 0、額外鍵 0、衝突 0、`verified_score_standards` 不存在、
+  `score_statistics` 仍 30 TEST、回滾僅影響新表 90 列；證據逐年列出
+  （115／114 frozen、111 `frozen-not-cell-verified`）。
+- 階段二（正式寫入）：**repo 內不存在**（grep `INSERT INTO verified_score_standards`
+  零命中）——需另案授權＋migration 排程；兩階段可獨立執行。
+- 阻塞條件（寫入預檢輸出 `blockingConditions`，fail-closed）：
+  1. 111 的 30 格未逐格核驗 → 若正式表信任政策要求 90 格**全部**完成文件逐格核驗，
+     **不得放行正式寫入**（未自行放寬）。
+  2. 階段二需另行授權的 migration 排程；本腳本永不寫入。
+  3. 同鍵內容差異（本次 0）非 0 即 ABORT，禁靜默略過。
+
+### B. 招生結果盤點（`admission-results-inventory.md`；可重現唯讀稽核）
+
+- 新工具 `scripts/p0i-results-inventory.ts`（SELECT only＋ROLLBACK）輸出
+  `data/research/p5r/p0i-results-inventory-20261018.json`。
+- 第一階段結果：真實 **0**（`historical_results` 1 筆＝114 TEST，
+  source `research_only: p1-test-seed`；本地 canonical-records.json 同 1 筆）。
+- 第二階段結果：0（僅規則 second_stage_items 4178／subject_rules 5965；
+  出席／成績／加權總分全無來源）。
+- 最終錄取：0（`final_quota` 全空；正備取／遞補無來源）。
+- 名額／倍率／規則：115 官方 2206 列（source_type=official、quota 全非空）；
+  114 僅 1 TEST 列；簡章／預估門檻≠實際結果；TEST 不得當標籤。
+- 三類皆無官方結果標籤 → **無法建立可回測樣本**（backtest 門檻 ≥30，現有 0）。
+
+### C. 下一階段計畫（真實招生結果資料集）
+
+1. 定來源與合法取得（CEEC 統計／甄選會放榜／分發會榜單；CAC 需人工開頁）。
+2. 穩定校系鍵＋年度對應（year\|school\|code\|program；代編守衛沿用）。
+3. 分階段標籤：一階通過／二階／最終錄取（各自獨立，禁互相代替）。
+4. 來源追溯＋品質檢查（來源／年度／SHA／parser／retrieved_at；TEST 隔離）。
+5. 按年度切分回測（test 全晚於 train，無未來洩漏）。
+6. 指標：Brier／log loss／校準；**標籤不足即不宣稱準確率**。
+
+### 本輪驗證（P0-I.1，2026-10-18）
+
+- 唯讀預檢＋結果盤點兩腳本實測輸出如上；新增 5 項守衛測試
+  （`tests/p0i-import-review.test.ts` 11/11：兩腳本唯讀掃描、
+  預檢必備輸出欄、階段二腳本不存在、111 恆 `frozen-not-cell-verified`）。
+- 完整 `npm test` 73 檔 **881** 測試全過；`typecheck` 0；`lint` 零警告。
+- 零 DB 寫入（read-only＋ROLLBACK）；零 migration／讀路徑切換／push／deploy；
+  數值未動；既有未提交修改全保留。
+- 阻塞：111 逐格核驗；結果資料來源定位；DB 匯入排程授權。
+
+## P0-J 官方招生結果來源研究與蒐集方案（2026-10-18 起草；未提交；未寫 DB）
+
+### A. 任務一：官方來源研究（唯讀開頁，未下載任何檔案）
+
+- 取得方式：操作者可見瀏覽器**逐頁唯讀**開啟（非批次列舉、未下載、未登入、
+  未送出表單）；CAC 僅開公開頁、不進入任何考生查詢流程。
+  逐筆紀錄 `data/research/p5j/source-probe-evidence.json`（23 筆探測）。
+- CEEC（`ceec.edu.tw`）：學測統計資料頁逐年 106–115，各 17 項 `.xls`
+  （報名／缺考／級分分布／**各科成績標準一覽表**／答對率鑑別度等）。
+  **母體層級、無校系維度、無招生結果**；不公開任何考生個人成績。
+- CAC（`cac.edu.tw`）：實測唯一官方結果數字為**年度彙總**
+  （`stat_2.php`、`cacportal/apply_his_report/{YY}/{YY}_member_statistics.php`）：
+  115 報名 78,280 人／439,247 校系數、**通過篩選 65,914 人／190,120 校系數**、
+  正取 50,140、備取 69,642、獲分發 42,628、放棄 2,471（統計至 115/6/14），
+  **無校系拆分**。第一階段篩選通過名單為考生層級、需登入、現「已停止查詢」。
+  `list.php` 本輪未取得校系榜單連結（未驗證）。`download_4.php` 115／116 皆無資料。
+- UAC（`uac.edu.tw`）：下載專區 **106–115 每年 15 項**；關鍵為
+  **「各系組最低錄取分數及錄取人數一覽表」**（`{YY}data/{YY}_04.pdf`；115 為
+  `115_result_school_data.pdf`）與「校系條件與招生名額錄取人數一覽表」。
+  招生訊息 `www2.uac.edu.tw/uac{YY}_note/` **108–115 檔名完全一致**
+  （`uac4129.html`／`accu.txt|xls`／`count.xlsx`／`4121.pdf`／`uacres.pdf`）。
+  `campus5.ncku.edu.tw/uac/rsco/`（複查結果）**403 Forbidden**，不可依賴。
+- robots 前提沿用 `docs/data-sources/official-115-application.md`（2026-10-04 記載，
+  **本輪未重驗**）：CAC 全站 Disallow → 禁自動抓取；CEEC 404 → 保守人工下載。
+- 詳 `data/research/p5j/official-sources-matrix.md`。
+
+### B. 任務二：來源與標籤矩陣
+
+- 三類標籤**分開列、不互相代替**；最低登記標準 ≠ 最低錄取標準 ≠ 第一階段篩選門檻，
+  命名必須完全不相似。
+- 第一階段篩選：僅年度彙總 → 校系級不足。第二階段：無中央來源（各校自行公告，
+  含 PII）→ 不可。最終錄取：**分發入學系組級可行（UAC）**；申請入學僅年度彙總。
+- 排除項明列：招生簡章、預計甄試人數、最低登記標準、各校自製歷年門檻頁、
+  TEST 種子（`score_statistics` 30／`historical_results` 1／114 規則 1）。
+- **個人錄取機率建模：官方公開資料不可行**（無考生×特徵配對）。
+- 詳 `data/research/p5j/label-matrix.md`。
+
+### C. 任務三：分階段蒐集方案（最小可行）
+
+1. 第一個年度選 **114**（檔名規則一致、已定稿、既有 114 rekey 紀錄可借力）；
+   目標 7 份 UAC 文件，清單見 `collection-plan-and-backtest-gates.md` 階段 0。
+2. 人工下載 → raw 唯讀封存 → `*.meta.json`（source_url/sha256/retrieved_at/bytes）。
+3. 獨立檢查器（不與 parser 共用路徑）：來源、筆數（±2%）、重複、缺漏（`-----`→null
+   且禁 0）、健全性、跨年 rekey、TEST 隔離七項，fail-closed。
+4. 三層鍵分離：`dept_group_code`(UAC 4 碼)／`application_code`(CAC 6 碼)／
+   `canonical_dept_key`（人工確認，禁止模糊自動比對）；年度不寫死於邏輯。
+5. 標籤定義先於資料：`T1_final_admitted_count`、`T2_min_admitted_score`；
+   `T3_admission_rate`（分母未公開，**不建立**）、`T4`/`T5`（無來源，**不建立**）。
+6. 可行性：校系級約 2 萬～2.5 萬系組年度列（10 年）**可行**；考生級**不可行**；
+   申請入學校系級**不建議**（64 校異質、無中央稽核）。
+
+### D. 任務四：回測前置條件（明確門檻，不採「30 筆」通則）
+
+- G0 來源（provenance 完整、raw 可重現、禁 `research_only` 混入）。
+- G1 標籤品質：每年 ≥500 列、≥30 所校、單校占比 <15%、≥4 年度（其中 3 年達標）、
+  `T1` 缺漏 ≤5%、`T2` 缺漏 ≤20%（術科分組另計）、0 重複鍵。
+- G2 切分：嚴格按年度，test 全晚於 train；特徵白名單（放榜前已公開）；
+  當年度最低錄取／登記標準列入黑名單；必測三種基線。
+- G3 指標：計數型只報 MAE／Poisson deviance（**禁** Brier/log loss）；
+  二元型 Brier＋log loss，每 test 年正負樣本各 ≥50；校準需 ≥5 分位箱且每箱 ≥20。
+- G4 宣告「尚不可回測」條件（任一成立即停）：來源未核驗、rekey 未建立或人工確認
+  <90%、可用年度 <3、規則面混入標籤、系統性缺漏未查明、為達門檻而放寬規則。
+- 禁止用語：系組層級結果不得稱為「錄取機率／準確率」，報告須標 `grain=dept-group-year`。
+
+### E. 本輪驗證（P0-J，2026-10-18）
+
+- 零 DB 寫入、零 migration、零下載、零 sha 計算、零 push／deploy；
+  未修改已核驗五標數值；既有未提交修改全保留；本輪**未改動任何程式碼**。
+- 產出（皆為 research 文件）：`data/research/p5j/official-sources-matrix.md`、
+  `label-matrix.md`、`collection-plan-and-backtest-gates.md`、
+  `source-probe-evidence.json`。
+- 結論：**校系（系組）年度層級結果分析可回測；個人錄取機率不可回測。**
+- 阻塞（待核准）：① 授權人工下載 UAC 114 年度 7 份文件；
+  ② 是否接受「先分發、後申請」路線；③ 接受個人機率「官方公開資料不可行」之結論；
+  ④ 取得檔案後方可進行唯讀解析＋檢查器（須另開任務附測試）。
+
+## P0-J.1 COM.tw 交叉查榜來源評估與架構整合（2026-10-18 起草；未提交；未寫 DB）
+
+> 目的：把 `https://www.com.tw/cross/` 納入來源矩陣與模型目標評估。
+> 狀態：**`candidate_unverified`**（不得標為官方來源）；政策層級仍為 RESEARCH ONLY。
+
+### A. COM 實證調查（逐頁唯讀；未下載／未送表單／未破驗證碼／零個資複製）
+
+- **申請入學（交叉查榜）**：URL 規則 `university_list{YY}.html` /
+  `university_{校碼}_{YY}.html` / `check_{6碼系碼}_NO_1_{YY}_0_3.html`；年度 102–115。
+  放榜狀態：一般大學 115 **100%（2,224/2,224）**、114 **99%（2,162/2,186，24 系未放榜）**；
+  科大四技 115 **74%（443/602）**，逐校顯示「全部放榜」或放榜日期。
+- **分發入學**：`/exam/university_{YY}.html` 系欄位＝4 碼系碼、系名、
+  **錄取分數(平均)**、採計科目；系頁含共計錄取人數、採計及加權、一般生錄取分數、
+  同分參酌、各類生錄取分數（`---`）、考區縣市分佈統計；「招收名額／預定甄試人數／
+  實際甄試人數」**呈現空白 → 必須視為 null**。
+- **申請系頁結果表示**：表頭＝統計分析／學測應試號碼／姓　名／校系名稱／二階甄試；
+  每位考生一區塊，含報考系組清單與**錄取標記**；**全頁無「正取／備取／未錄取」文字**
+  （115、114 皆 0 次）；錄取標記為 **inline base64 PNG**（115 頁 467 張、114 頁 642 張，
+  22×18～90×20）→ **語意 unknown**（桌面截圖不可用，未能視覺確認）。
+- **規則面非 COM 資產**：「校系分則查詢」「第一階篩選標準」直接連 CAC 官方頁
+  （`cac.edu.tw/apply115/…/115_001022.htm`）；另有第三方主機
+  `jctv.ntut.edu.tw/downloads/115/caac/115_repot_##.pdf` 連結。
+- **形成機制、母體定義、代表性：unknown**（站方僅免責「網站榜單若有誤，以錄取學校公告榜單為準」，
+  多頁頁尾皆見）。
+- **五個「校系數」必須分開**：官方 CAC 115＝2,206；COM 宇宙＝2,224（差 18，**未解釋**）；
+  COM 自述已放榜＝2,224；實際有結果校系數＝unknown；可解析筆數＝unknown。
+- **個資**：系頁可見學測應試號碼＋考生高中（考區）；姓名欄存在但未見明文姓名。
+  本輪**僅觀察欄位結構與彙總**，未複製任何考生列、未建個人名單。
+- **存取限制**：`robots.txt` 僅 `Mediapartners-Google Disallow:/`，**無 `*` 群組、無明示允許**
+  → 依保守原則僅人工逐頁；准考證／姓名查榜**皆需驗證碼 → blocked**（未嘗試）。
+  首頁、`/p.html`、查榜頁**均未見服務條款／隱私政策／著作權／授權 → unknown**。
+
+### B. 來源矩陣（UAC／CAC／CEEC／COM 並列）
+
+- 四來源總表與互補關係、欄位語意陷阱（平均≠最低、登記標準≠錄取標準、報考≠錄取）
+  已寫入 `data/research/p5j/source-matrix.md`；`official-sources-matrix.md` 改為
+  CEEC／CAC／UAC 實測細節來源並加註交叉引用（避免重複）。
+- COM 落點：規則面 ✗（CAC 已有）；申請結果 △（值錢但未驗證）；分發系組 △（可與 UAC 交叉驗證，
+  但同受條款 unknown 限制）；正式資料流 ✗。
+
+### C. 模型目標分離（五個目標，管道不混）
+
+1. 申請一階篩選結果（母體未確認、官方無系組級檔 → 不可建模）
+2. 申請二階正取／備取／未錄取（備取序位另立欄位；**未出現在榜單 ≠ 未錄取**）
+3. 最終分發／實際就讀（**三件事分開**：校方正取、統一分發、報到就讀）
+4. 分發系組年度錄取人數與最低錄取分數（★唯一可回測）
+5. 適性推薦與學習歷程分析（無錄取結果標籤，獨立驗證）
+
+### D. 架構建議（**不執行 migration**）
+
+- 重用既有：`data_sources`（COM 登為 `third_party`，**不得** `official`）、
+  `schools`、`departments`、`admission_programs`（`program_type` 已可表達管道分離）、
+  `department_admissions`、`historical_results`、`data_import_runs`。
+- 缺口與建議新增三表（草案）：`source_documents`（檔案層級 sha256／取得方式／授權狀態／
+  人工核驗）、`program_identifier_mappings`（cac／uac／com 原始碼＋年度＋對應依據＋
+  審核狀態＋信心；`manual` 必須有審核者與日期，`unresolved` 不得進 join）、
+  `admission_outcome_observations`（觀測層 provenance＋`observation_status`：
+  `released / not_released / no_result / missing_unknown / not_applicable`＋`missing_reason`）。
+- 個資隔離**僅設計**：獨立 DB/schema、`candidate_ref_digest = HMAC-SHA256(secret, 應試號碼)`、
+  secret 不進 repo、API/UI 不得輸出、准入四條件（授權＋PIPIA＋隔離環境＋留存政策）；
+  COM 條款 unknown → 現階段第①項即不成立，**COM 個資全面 blocked**。
+- 缺漏五態強制分離：真實 0 / 未錄取（`-----`）/ 尚未放榜 / 放榜但查無 / 缺漏未知。
+
+### E. 驗收閘門（COM 專屬 C-Gate 現況）
+
+- 通過：C6（四態分離已落實於模型設計）、C7（申請與分發分開）、C9（禁止個人機率宣稱）。
+- **未過**：C1 政策未確認、C2 筆數不可重現、C3 形成方式無證據、C4 重複／跨年未檢查、
+  C5 標籤語意（圖像）未確認、C8 資料量不足。
+→ **COM 不得進入回測流程，不得新增正式招生結果資料。**
+
+### F. 本輪驗證（P0-J.1，2026-10-18）
+
+- 零 Neon 寫入、零 migration、零下載、零 SHA、零表單送出、零驗證碼繞過、
+  零個資複製；未修改任何程式碼、schema 或他人未提交修改；既有未提交修改全保留。
+- 產出：`data/research/p5j/com-source-assessment.md`、`source-matrix.md`、
+  `model-targets-and-data-architecture.md`、`com-probe-evidence.json`；
+  更新 `official-sources-matrix.md`（交叉引用）與本節。
+- 測試狀態：**無程式碼變更 → 未新增測試**；`npm run typecheck` 0 error、
+  `npm run lint` 零警告（本階段無需重跑完整 `npm test`，待下一階段有程式碼變更時執行）。
+- 阻塞／待核准：① 是否向 COM 發函確認條款與授權（決定一切）；② 是否核准 UAC 114 人工下載
+  （P0-J 遺留）；③ 是否核准個資法 PIPIA 評估專案；④ 核准後方可進行 COM 條款前的人工
+  逐頁核驗（母體定義、圖像語意、2,224 vs 2,206 差額）。
+
+## P0-K UAC 114 官方招生結果前置檢查（2026-10-18 起草；未提交；未下載；未寫 DB）
+
+### A. 存取政策（本輪重驗 robots.txt）
+
+- `https://www.uac.edu.tw/robots.txt`（1,248 bytes）**僅為 content-signals 前言**，
+  定義 `search`／`ai-input`／`ai-train` 並載明「未提供 signal 者既未授予亦未限制」；
+  **全檔無任何 User-agent／Disallow／Allow 指令，亦無任何 signal 值**。
+- 結論：既未禁止亦未授予 → 維持 `docs/data-sources/official-115-application.md` 之
+  **人工下載**政策；`ai-train` 權利**不得推定**（維持「僅內部統計分析」限制）。
+- 本輪僅逐頁唯讀開啟（downloads.htm／首頁／uac114_note／uac4129.html／robots.txt），
+  **未下載、未存檔、未解析檔案內容**。
+
+### B. 七檔需求修正為「最小必要集」（P0-J 遺留清理）
+
+- 官方 `downloads.htm` 114 區塊共 **15 項**（逐項核實標題／href／大小），
+  首頁另有 14 個 114 專屬連結，`uac114_note/` 6 檔。
+- **P0-J 七檔之修正**：`uac4129.html`（最低登記標準＝規則）、`accu.txt`（母體統計）、
+  `114_result_presentation.pdf`（放榜統計，且與 `114_15.pdf` 同型）
+  → **降級為非必要／次要**。
+- **最小必要下載集（5 檔，待核准）**：
+  `114_04.pdf`（T1 錄取人數／T2 最低錄取分數）、`114_05.pdf`（名額＋錄取人數交叉）、
+  `114_12.pdf`（**分母候選，粒度未驗證**）、`count.xlsx`（各系組招生名額／系組宇宙）、
+  `114_dept_upd.pdf`（跨年代碼變動佐證）。
+- **疑似重複來源（未取檔，內容是否同一＝unknown）**：
+  `114_04.pdf` vs `114_result_school_data.pdf`；`114_15.pdf` vs `114_result_presentation.pdf`；
+  `114recruit.pdf` vs `114recruit_s.pdf`。
+- **不列入下載**：`uac4129.html` 之 **322 個下鑽 PDF**（161 × `uac4135_N.pdf` 系組資訊、
+  161 × `uac4131_N.pdf` 組合成績人數累計），僅記錄存在。
+
+### C. 分類邊界（規則 ≠ 結果）
+
+- 官方結果（系組層級）：#4 `114_04.pdf`、#5 `114_05.pdf`、#12 `114_12.pdf`。
+- 招生名額（非結果）：`count.xlsx`、`114_05.pdf` 名額欄、`uac4129.html` 名額欄。
+- 母體統計（非結果）：#6/#8/#9/#10/#13/#15、`accu.txt|xls`、`uacres.pdf`、`uac4131_N.pdf`。
+- **規則與門檻（絕不可寫入 `admitted`／`minimum_score`）**：簡章、最低登記標準、
+  校系檢定及採計科目、單機版、`114_basic/skill/EL/uacnote`。
+- `-----`／空白／未知／真實 0 四態分離規則寫入唯讀檢查器規格（V8）。
+
+### D. 人工下載與唯讀驗收規格（尚未執行）
+
+- 目標目錄 `data/raw/official/114/distribution/`；逐檔附 `<file>.meta.json`
+  （source_url／link_source_page／retrieved_at UTC／sha256／byte_size／
+  human_verified）；**禁止**填入未實際計算之 SHA 或虛構時間。
+- 唯讀檢查器 `scripts/p0k-verify-uac114.ts` 規格：V1 存在與大小、V2 magic bytes、
+  V3 SHA-256 重算、V4 metadata 完整性＋網域白名單、V5 頁數／工作表、V6 每檔抽 10 列
+  人工欄位核對、V7 筆數與缺漏（差異 >2% FAIL）、V8 四態分離、V9 重複與跨年鍵、
+  **V10 TEST 種子隔離**、**V11 不得含 DB client／SQL 關鍵字**。
+- 輸出僅寫 `data/research/p0k/*.json`，不經 `data_import_runs`。
+
+### E. 明確停止條件
+
+下載被拒／403／需驗證碼；檔案標題非 114；SHA 不一致；欄位與預期不符（不自行修正）；
+`-----` 被要求轉為 0；`114_12.pdf` 經查為年度層級（則「分母不可得」，不得以代理指標
+冒充錄取率）；需改程式或 migration 才能完成；出現自動化／批次下載要求（與 robots 衝突）。
+
+### F. 本輪驗證（P0-K，2026-10-18）
+
+- 零下載、零 SHA 計算、零 Neon 寫入、零 migration、未動正式程式與模型、未 push/deploy；
+  既有未提交修改全保留（git 狀態 168 筆未提交項目，本輪僅新增 `data/research/p0k/`）。
+- 產出：`data/research/p0k/uac-114-file-inventory.md`、
+  `uac-114-download-and-verification-runbook.md`、`uac-114-source-evidence.json`。
+- 測試狀態：**無程式碼變更 → 未新增測試**；`typecheck` 0 error、`lint` 零警告。
+- **blocked／unknown**：各檔實際 bytes／SHA／頁數／工作表／欄位（刻意未取得）；
+  三組疑似重複檔之同一性；`114_12.pdf` 粒度（決定能否取得分母）；
+  UAC 明示服務條款／授權頁。
+- **待核准**：① 下載最小必要 5 檔；② 疑似重複檔是否兩份都取；③ `114_12.pdf` 若為年度層級
+  之處置；④ 是否納入 `114_dept_upd.pdf`；⑤ 維持「僅內部統計分析、不供外部模型訓練」限制。
+- **停止等待人工下載與下一階段核准。**
+
+## P0-K.1 UAC 114 人工取得後唯讀驗收（2026-10-18；**BLOCKED：檔案不存在，未執行驗收**）
+
+### A. 存在性檢查（本輪唯一實際執行者）
+
+- `data/raw/official/114/distribution/`：**目錄不存在**（P0-K runbook 指定路徑）。
+- 工作區遞迴搜尋 `114_04.pdf`／`114_05.pdf`／`114_12.pdf`／`count.xlsx`／`114_dept_upd.pdf`：
+  **命中 0 筆**。
+- `%USERPROFILE%/Downloads`（僅列檔，未複製未移動）：無任何 114／uac／分發／錄取 相關檔。
+- `data/raw` 現況：114 僅有 `apply-sieve` 產物（PNG／OCR／groundtruth），
+  115 有校方 PDF；**任何年度皆無 `distribution/` 目錄**。
+- 缺件：五份核准檔案**全缺**，各檔 `.meta.json`（retrieved_at／sha256／byte_size）**全缺**。
+
+### B. 驗收狀態
+
+- 通過：**僅 V11**（本階段無 DB client、無 SQL、無網路請求，輸出只寫 `data/research/p0k/`）。
+- 失敗：**V1**（檔案不存在）。
+- 未執行：V2 magic bytes、V3 SHA 重算、V4 metadata、V5 頁數／工作表、V6 抽 10 列核欄、
+  V7 筆數與缺漏、V9 重複與跨年鍵、V10 TEST 隔離。
+- **未填任何 bytes／SHA／頁數／工作表／欄位值／筆數**——無檔可量測，未偽造。
+
+### C. 停止條件與不變結論
+
+- 依執行前提「檔案不存在即停止並回報缺件」停止；**未自動下載、未猜測路徑**。
+- `114_12.pdf` 粒度仍 **unknown** → **不得建立錄取率標籤**。
+- 校系鍵跨年對照仍待審 → 不得自動合併。
+- 維持「最低登記標準／倍率／預計甄試人數 ≠ 錄取結果」與 `ai-train` 未授權之限制。
+- 可支援／不可支援之分析目標**結論不變**：目標 4（分發系組年度）待資料；
+  目標 1／2／3 與個人錄取機率**仍不可行**。
+
+### D. 下一步所需核准
+
+1. 使用者依 runbook 人工下載五檔至 `data/raw/official/114/distribution/` 並附真實
+   `.meta.json`（UTC `retrieved_at`、真實 SHA-256、`byte_size`、`source_url`）。
+2. 下載後再授權執行唯讀檢查器 V1–V11。
+3. 若欲由本代理**代為執行檢查**（讀檔、算 SHA、解析 PDF／XLSX、抽樣比對），
+   需一併明示授權（現況僅授權「驗收」不含「取得」）。
+4. 補取（`114_result_school_data.pdf`／`114_result_presentation.pdf`／`114_15.pdf`）
+   **延後**，僅在主檔取得且差異會影響結論時才提。
+
+### E. 本輪驗證（P0-K.1，2026-10-18）
+
+- 零下載、零網路請求、零 Neon、零 SQL、零 migration、未改正式程式與模型、
+  未 push／deploy；既有未提交修改全保留。
+- 產出：`data/research/p0k/uac-114-acceptance-report.md`、`uac-114-acceptance-evidence.json`。
+- 測試：無程式碼變更 → 未新增測試（檢查器尚未獲准實作）。
+- **停止等待檔案與授權。**
+
+## P0-L 歷屆個人申請結果資料專項盤點（2026-10-18；research_only；未寫 DB）
+
+> 專案核心重新定義為「**歷屆個人申請資料庫**」。當年度規則與分科／分發資料
+> **不得**取代個人申請資料。本節為盤點、來源研究與計畫更新。
+
+### A. 任務一：現有歷屆資料盤點（結論：結果筆數全為 0）
+
+- **關鍵發現**：現有號稱「歷屆」的 5 份研究資料集
+  （`cac-111/112/113-sieve-results`、`university-tw-114-results`、`university-tw-115-full`）
+  來源為**第三方** `gsat.fingertipsuniverse.com`，manifest 自標
+  `"tier": "third_party (never official; promotion forbidden)"`。
+- 程式化欄位檢查結果：欄位僅 `check_*`（檢定）、`rate_*`（倍率）、`filter_1..6`（門檻如「社=11」）、
+  `enrollment`（名額，僅 115 全填）→ **五年皆無任何 `admit`／`waitlist`／`pass`／`score`／`rank` 類欄位**。
+  這些是**篩選規則**，不是結果。
+- 列數／唯一系數：111＝2,356／2,115；112＝2,455／2,203；113＝2,428／2,186；
+  114＝2,674／2,673；115＝2,072／2,072。
+- DB 唯讀稽核（沿用 2026-10-18 P0-I.1）：`historical_results` 全庫 **1** 列且為
+  `research_only: p1-test-seed` 的 **TEST 種子**；115 官方規則 2,206 列；
+  `second_stage_items` 4,178、`screening_subject_rules` 5,965 為**規則**；
+  `final_quota` 0 列非空；`score_statistics` 30 列 TEST。
+- **逐年結果筆數：111／112／113／114／115 全部 = 0**；考生條件×結果配對 = 0。
+- 官方申請入學校系數（CAC 年度統計，本輪實測）：
+  112＝2,229、113＝2,208、114＝2,168、115＝2,206；111／116＝unknown（不推估）。
+- 詳 `data/research/p0l/application-history-inventory.md`。
+
+### B. 任務二：個人申請結果來源實測（逐頁唯讀；未下載／未登入／未破驗證碼）
+
+| 來源 | 層級 | 粒度 | 年度 | 正/備/未錄取可區分 | 狀態 |
+|---|---|---|---|---|---|
+| CAC 篩選通過名單／放榜查詢 | official | 考生級 | 僅作業期 | 是 | **blocked**（需考生登入、已停止） |
+| CAC `apply{YY}/list.php` 榜單連結 | official | — | — | — | **blocked**（無校系連結） |
+| CAC 年度統計 | official | **全體年度** | 102–115 | 否 | verified（僅總量錨點） |
+| **中興大學 `S4-B{106–115}.xlsx`** | **university** | 校系級（**待驗證**） | **10 年** | 否 | **最可行候選**（未下載） |
+| 清大 114／115 錄取名單 PDF | university | 考生級＋序位 | 114、115 在線 | **是**（正取依應試號碼、備取依名次） | 可取得但 **PII 高**、授權 unknown |
+| 中正大學 篩選人數一覽表／考生名單／錄取名單 | university | 校系級＋考生級 | 曾有，現已下架 | — | **blocked**（`system_closed.html`） |
+| COM.tw 申請榜單 | third_party | 考生級 | 102–115 | 結果為圖像、語意 unknown | **blocked**（驗證碼＋條款 unknown） |
+| 高中「甄選實錄」 | 第三方彙整 | 考生級 | 逐年 | 未知 | 不採用（PII 最高、不可稽核） |
+
+- **關鍵反例**：中正大學曾公開「通過篩選人數一覽表／考生名單」（第一階段實際結果），
+  現全部指向 `system_closed.html` → **歷史第一階段結果在公開網路不可回溯取得**。
+- 詳 `data/research/p0l/application-result-sources.md`。
+
+### C. 任務三：可行性矩陣（誠實版）
+
+- 有第一階段／二階／正備取實際結果的校系數：**111–115 全部 0（缺漏率 100%）**。
+- 可用於**校系年度研究**的資料筆數：**0**；可用於**個人錄取機率**的資料筆數：**0**。
+- **判定：不得宣稱可建立個人級監督式錄取機率模型。**
+  原因是**公開可得性**而非資料量：官方不公開考生個人五標，無 join 鍵，
+  即使取得榜單也只有「無特徵的標籤」。
+- **可替代的誠實目標**：
+  A 校系年度「名額 vs 錄取人數」校準（需校方統計檔）；B 篩選門檻 × 實際錄取線關聯；
+  **C 個人條件 × 校系門檻之規則式符合度引擎（現況即可做，非 ML、不得輸出機率）**；
+  D 跨年校系重組分析；E 個人級監督式模型＝**不可行**。
+- 詳 `data/research/p0l/application-data-feasibility-matrix.md`。
+
+### D. 任務四：下一階段計畫（優先歷屆個人申請結果）
+
+- **P1（最值得先做）**：中興大學教務處 `S4-B{106..115}學年度大學甄選入學資料統計`
+  XLSX × 10 檔（約 44 KB／檔，無登入無驗證碼，官方校方）。
+  成本極低、風險可控；**關鍵驗證＝檔內是否含系組級報名／錄取人數**。
+- **P2（暫緩）**：清大 114／115 榜單 PDF — PII 高、授權 unknown，且無特徵可 join。
+- **P3（主要長期路線）**：向各校招生組**來函申請**歷年系組級報名／篩選通過／正備取統計，
+  同時解決欄位不明與授權不明。
+- **P4（blocked）**：COM、中正舊頁、CAC 篩選名單、高中彙整。
+- MVP＝1 校 × 10 年校系級結果（約 600–1,300 列，**條件式推估**）；
+  驗收 A1–A8（檔案/SHA/metadata、欄位判定、**結果欄位斷言 V12**、跨年 rekey、
+  四態分離、TEST 隔離、無 DB 寫入、四要素可回溯）。
+- 詳 `data/research/p0l/application-history-plan.md`。
+
+### E. 本輪驗證（P0-L，2026-10-18）
+
+- 零下載、零 Neon 寫入、零 SQL、零 migration、未改正式程式與模型、未 push/deploy；
+  未複製任何考生個資；既有未提交修改全保留。
+- 產出：`data/research/p0l/` 四份研究文件＋
+  `application-source-probe-evidence.json`（證據）。
+- 測試：無程式碼變更 → 未新增測試；`typecheck` 0 error、`lint` 零警告。
+- **待核准**：① 讀 `oaa.nchu.edu.tw/robots.txt` 並人工下載**單檔**（115）做欄位判定；
+  ② 通過後是否下載其餘 9 檔；③ 是否啟動 P3 多校來函；④ 是否核准考生級資料之
+  授權＋PIPIA（未核准前不碰榜單）。
+- **停止等待審核。**
+
+## P1–P4 歷屆個人申請資料建置 第一批（2026-10-18；已實際取得並解析資料；未寫 DB）
+
+> 本輪**不是只有研究報告**：新增原始檔 12 份、staging 資料集 5 類、解析器 5 支、
+> 測試 38 項。零 Neon 寫入、零 SQL、零 migration、未 push/deploy。
+
+### A. P1 五標（官方 CEEC，補齊 112／113，連帶取得 108–111、90）
+
+- 新增 `data/raw/official/ceec/{112,113}/score_standards_<year>.xls`
+  （46,080 B／44,544 B，各附 `.meta.json` 真實 SHA-256）。
+- `scripts/p1-parse-ceec-standards.py` ＋ `scripts/p1-verify-standards.py`
+  → `data/processed/ceec/standards-by-year/standards-<year>.json`：
+  年度 **90、108、109、110、111、112、113**，每檔 35 格（7 科 × 5 標，含百分比）。
+- **跨官方檔交叉驗證**：109–112 同時存在於兩份官方檔 → 35/35 格一致、**0 衝突**。
+- **`-----`／空白 → null＋missing_reason；真實 0 保留 0**。
+- **重大差異**：官方檔 111 英文五標 = **[13,12,8,5,4]**，
+  舊文件（媒體交叉讀取）記載 [12,8,5,4,3] → **5 格全錯且整體位移一階**；
+  112／113 與舊記載完全一致。已以測試鎖定，**本輪未改動該文件與程式常數**。
+- 114／115 官方 PDF 未重抓，evidence_level 維持原狀。
+
+### B. P2 篩選與超額篩選規則（111–115，12,701 列）
+
+- `scripts/p2-export-rules.ts`（115 官方取自 Neon `BEGIN READ ONLY`＋`ROLLBACK`）
+  → `data/processed/rules/application-rules-<year>.json`。
+- 115 官方 2,206 系組：檢定 99.7%、倍率 80.5%、名額 100%、超額篩選 100%、
+  同分參酌 96.6%、二階項目 100%；111–114 為 third_party（manifest 明令禁止升格）。
+- **規則與結果嚴格分離**：公告規則／推導門檻／實際超篩／實際通過 分屬不同
+  `data_type` 與檔案；測試禁止結果欄位出現在規則檔。
+
+### C. P3 第一階段實際結果 ★（本專案第一批真實個人申請結果）
+
+- 新來源：**國立中興大學教務處「S4-B{年度}學年度大學甄選入學資料統計」**
+  （官方校方公開頁，robots 無指令，無登入／驗證碼），取得 **106–115 共 10 檔**
+  ＋10 份 `.meta.json`。
+- `scripts/p3-parse-nchu-stats.py` → `data/processed/results/nchu-selection-<year>.json`。
+- **一階實際結果 473 列**（每年 39–51 校系）：招生名額、**第一階段報名人數（分母）**、
+  **通過第一階段篩選人數**、原住民／離島外加通過人數、小計、官方通過率；
+  通過人數覆蓋率 **100%**，狀態全為 `verified_result`。
+- 另取得 **`stage1_cut_score` 223 列**：第一階段**實際採用的總級分門檻**（含跨年對照）。
+- 111 另含 `stage1_and_stage2_result` 48 列（**二階實際報名人數**）。
+
+### D. P4 二階與最終錄取結果
+
+- **481 列**申請入學校系年度結果：報名人數、招生名額、**正取人數＋正取最低錄取標準**、
+  **備取人數＋備取最低錄取標準**；正取人數覆蓋率 **100%**。
+- 繁星管道獨立存放（`stars_result`／`channel=stars`，含缺額、放棄、實際報到），
+  **不與申請入學混用**；學校年度合計另存 `year_total`（非校系）。
+- **缺漏（如實）**：校方未公布二階各項成績／加權總分（`not_public`）；
+  無任何考生個資；申請口徑之統一分發／報到未取得（`source_unresolved`）。
+
+### E. P5 對齊與演算法可用性（初評）
+
+- NCHU 6 碼系號 106–115 穩定；無系碼者留 `null` 且不自動合併。
+- 校系年度層級資料量：一階 473＋最終 481 列（10 年）→ 可支援**單校系年度**模型，
+  **不足以支撐全台 2,200 系組**。
+- **個人級監督式模型仍不成立**（無考生特徵×結果配對）→ 維持 blocked。
+
+### F. 測試與驗證
+
+- 新增測試 38 項：`tests/p1-score-standards.test.ts`(20)、
+  `tests/p2-screening-rules.test.ts`(9)、`tests/p3-stage1-results.test.ts`(9)
+  → 涵蓋缺漏／`--`／0／錯誤格式／重複系／跨年變動／非預期欄位／TEST 隔離／個資斷言。
+- 全量 `npm test`：**76 檔／919 測試全過**；`typecheck` 0 error；`lint` 零警告。
+- Git：僅新增，未 commit／push；既有未提交修改全保留。
+- 詳 `data/research/p1/batch1-acceptance-report.md`。
+
+### G. 下一批
+
+1. 同模式擴張至其他大學（逐校確認 robots／授權）。
+2. 補 114／115 官方五標檔（evidence_level → file）。
+3. 建立 106–115 NCHU 系號 rekey 表。
+4. 個人級建模維持 blocked，需 PIPIA 授權專案。
+
+
+---
+
+## Batch 2（2026-10-18）—擴大「有實際招生結果的官方校系年度資料」
+
+> 目標：把覆蓋率集中在**真實結果**，不以規則列數灌水。
+> 零 Neon 寫入、零 migration、未切換正式模型、未 push/deploy、未蒐集考生個資。
+
+### A. 補齊 114／115 官方五標原始檔＋111 英文差異之正式決策
+
+- 新增 `data/raw/official/ceec/114/score_standards_114.xls`（44,032 B）與
+  `data/raw/official/ceec/115/score_standards_115.xls`（38,400 B），各附 `.meta.json`
+  （含真實 SHA-256、來源頁、retrieved_at 基準）。
+- `scripts/p1-parse-ceec-standards.py` 擴充為 112–115 檔；`p1-verify-standards.py`
+  擴充為 4 檔交叉比對，並新增 **`cross_code`**：直接比對正式程式
+  `src/domain/eligibility/verified-standards.ts`。
+- 結果：111／114／115 的 `cross_code = match`（**0 不符**）；109–112 出現在 4 份官方檔，
+  `cross_file_agree = 35`、`cross_file_conflict = 0`。
+- **ADR-001**：111 英文官方值 = **[13,12,8,5,4]**，由 4 份獨立官方檔（sheet `26`、
+  row 8–12）逐格一致證實。舊研究筆記 §B 的 [12,8,5,4,3] 判定為**轉錄錯誤**，
+  **保留原文並加註**，不靜默覆寫；正式程式本來就正確，**未修改**。
+  決策書：`data/research/p1/decision-111-english-five-standards.md`。
+
+### B. 中興大學 106–115 identity / rekey 對照表
+
+- `scripts/p4-build-rekey.py` → `data/processed/mapping/nchu-dept-rekey-106-115.json(.csv)`
+- **關鍵發現（已鎖測試）**：NCHU 同一組 6 碼代號在不同年度對應**不同學系**
+  （`003032` 在 106 是外國語文學系、107 起是中國文學系）
+  → **僅以代碼做跨年 join 會靜默錯配**，故拒絕「相同代碼即同一系」的作法。
+- 規則：`identical_code_and_name` 才可自動接受；代碼重用＝衝突不合併；
+  名稱相同但校方重編代碼 → `review_required`（confidence 0.9）；合併／拆分／改名一律不猜。
+- 數量：149 個（代碼,系名）觀測（148 為代碼重用衝突）、名稱中心對照 **46 系名 × 10 年**、
+  自動接受 9、需人審 37、無碼列 829（保留原名不合併）。
+
+### C. 政治大學（第二個「校系級實際結果」來源）
+
+- 來源：教務處「歷年招生情況統計表」
+  `https://aca.nccu.edu.tw/exam/<年>/stat/06_<年>…pdf`
+- 取得 **10 檔**：105、106、107、108、110、111、112、113、114、115
+  → **109 官方未公開（`not_public`），不補值**。
+- **欄位語意不靠表頭猜測**：以恆等式 `錄取率 = 正取 / 招生名額` 反推欄位索引，
+  一致率 105／108／111／113／114／115 = **1.0**，110–112 = 0.87–0.97。
+- 產出：**307 校系年度列**（295 列欄位驗證通過、12 列因版面差異標 `partial_result`
+  並**清空**型別欄位＋記原因）；113–115 有重複區塊，去重 95 列並保留
+  `duplicate_rows_dropped` 紀錄（不靜默合併）。
+- 測試 `tests/p5-nccu-admission-stats.test.ts`（9 項）：provenance 完整、
+  `admit_rate == primary/quota` 逐列成立、正取 ≤ 名額、年內不重複、
+  **0 筆個資**、typed 比例 > 90%。
+- 測試 `tests/p5-nchu-rekey.test.ts`（8 項）：鎖定代碼重用發現、
+  禁止自動接受重用代碼、禁止自動合併重編代碼、保留原始代碼與原名。
+
+### D. 其他學校調查（記錄放棄原因）
+
+| 學校 | 結果 |
+|---|---|
+| 清大 | 官方僅放榜**考生榜單 PDF**（PII）→ **放棄**（禁止考生個資） |
+| 成大 | 公開統計集中於**研究所**，無學士申請入學校系級表 → 管道不符 |
+| 政大 | 命中並完成 9 年擴充 |
+
+### E. Batch 2 驗收數字
+
+| 項目 | 新增 |
+|---|---|
+| 原始檔 | 2（CEEC 114／115）＋10（NCCU PDF）＝ **12** |
+| provenance sidecar | **12** |
+| 解析／建置腳本 | `p4-build-rekey.py`、`p5-parse-nccu-stats.py`、`p5-write-nccu-meta.py`（+ p1 兩支擴充） |
+| **新增真實結果列** | **NCCU 307 列**（295 已驗證、12 partial）＋ 五標 2 檔（114／115 年度表 70 格） |
+| 測試 | **17 項**（NCCU 9＋rekey 8） |
+| 全量驗證 | `npm test` **78 檔／935 測試全過**、`typecheck` 0 error、`lint` 零警告 |
+
+累計校系年度實際結果：NCHU 473（一階）＋481（最終）＋NCCU 307 = **1,261 列**。
+
+### F. Batch 2 缺漏（如實記錄）
+
+- 政大 **109**：官方未公開該表 → `not_public`。
+- 政大 **12 列**：版面與主表不同（公費生／APCS 組等）→ `partial_result`，欄位清空。
+- 政大 **繁星表**：PDF 文字抽取不成列 → `channel=stars` 目前 0 列（已記錄，未偽造）。
+- CEEC 114／115 **原始 PDF** 仍為 values-only 來源，本批只補 `.xls`。
+- 各校**二階各項成績／加權總分**：校方未公布 → `not_public`。
+- **個人級建模維持 blocked**（無公開的「考生條件 × 結果」配對來源，需 PIPIA／授權）。
+
+### G. 下一步（Batch 3 候選）
+
+1. 擴張同模式至更多校（重點仍為校系級申請結果）。
+2. 政大繁星表版面處理，補 `channel=stars`。
+3. NCHU rekey 37 筆重編人審簽核後才可作為跨年鍵。
+4. 補 114／115 官方五標 PDF 凍結，取代 values-only 證據。
+
+
+---
+
+## Batch 3（2026-10-18）— 獨立驗證既有成果 + 跨校統一模型
+
+> 零 Neon 寫入、零 migration、未切換正式模型、未 push/deploy、未蒐集考生個資。
+
+### A. 政大欄位語意獨立重驗（ADR-002）
+
+- 發現 Batch 2 以**單一恆等式** `錄取率 = B/A` 判定欄位，屬循環論證：
+  實際上 v1 的 `quota` 是**報名人數 (A)**（115 中國文學系 35 → 實為 197），
+  且整欄遺漏「通過第一階段篩選數、第二階段甄試數、備取、遞補、放棄、報到率」。
+- 新解析器 `scripts/p5-parse-nccu-layout.py`（v2.2.0）改用**三個彼此獨立的訊號**：
+  1. pdfplumber 逐字座標（並還原 `/Rotate 90` 頁面為同一座標系）；
+  2. **官方表頭標記** `(A)(B)(B/A)(C)(D)(E)(C+D-E)/B` 給出每個具名欄位的絕對 x；
+  3. **雙恆等式** `錄取率=B/A` 與 `報到率=(C+D-E)/B` 必須同時成立。
+- 產出 v2 資料集，**保留 v1 不刪除**，以 `supersedes` 標示取代關係。
+- 決策書：`data/research/p1/decision-nccu-column-semantics-adr002.md`。
+
+### B. 本批修正的真實錯誤（6 項）
+
+1. 政大 `quota` 語意錯誤（實為報名人數）→ v2 更正。
+2. 中興 `stage2_applicants` 取到最後一欄（二階報名率 0.75）→ 改以表頭名稱取欄。
+3. 中興 `admission_outcome.applicants` 與 `stage1_applicants` 同名不同義
+   （63 vs 204）→ 改名 `stage2_applicants` 並加 `applicants_scope=second_stage_only`；
+   **以另一張工作表交叉比對 40/40 系一致**。
+4. 政大 105–111 繁星列無欄位綁定卻被標為已驗證（247 列假驗證）→ **fail closed**。
+5. 政大跨頁身分未繼承導致同系重複（113–115 各 47 列）→ 身分沿用 + 去重紀錄。
+6. Batch 2 的 12 列 `partial_result` → v2 重解析後僅剩 **4 列**版面變體。
+
+### C. 管道分離的重大發現
+
+- 政大**繁星推薦是不同表格，且使用 5 位代碼**（`00601`），
+  個人申請為 **6 位代碼**（`006012`）→ **禁止以代碼跨管道 join**。
+- 繁星表頭逐年不同（105/106 為 5 欄、110 用 (A)(B) 標記、112–115 為 8 欄）；
+  無法綁定的頁面一律 `parse_failed`，不產生貌似合理的數值。
+
+### D. 跨校統一模型（P6）
+
+- `scripts/p6-build-unified-view.py` → `data/processed/unified/admission-results-unified.json`
+- **1,846 列**（申請 1,011＋繁星 835），欄位嚴格分開保存：
+  招生名額／第一階段報名人數／第一階段通過人數／第一階段最低級分（超篩界線）／
+  第二階段報名人數／正取人數與正取最低標準／備取人數與備取最低標準／
+  實際報到數／放棄數／報到率／錄取率／繁星專屬欄。
+- **null 詞彙分離**：`value`／`not_published_by_school`／`not_in_source_scope`／
+  `parse_failed`／`cell_blank_in_source`／`unknown`；**無任何 null 被補 0**。
+- 空白 `報到後放棄數(E)` **僅在官方報到率恆等式可證明為 0 時**才記 0，
+  並於 `derived_fields` 附公式與說明。
+
+### E. 第三／第四所大學：外部限制，已如實記錄
+
+- **教育部統計處開放資料**：學校 × 管道 × 性別層級（非校系級），且**僅 97 學年度**，
+  與 106–115 無重疊 → 無法用於交叉驗證。已下載 `106_25.csv` 並附 SHA-256。
+- **台師大**：逐年頁面存在，但附件端點對程式化請求回傳 HTML（非 PDF），
+  且內容僅為「第二階段通過資格審查合格考生人數」→ 記錄失敗原因。
+- **台大**：僅考生榜單（含個資）與新聞稿 → 排除。
+- **成大**：公開統計集中於研究所 → 管道不符。
+- **中正大學**：官方頁已關閉（Batch 2 已記錄）。
+- → 本批**未取得第三、第四個校系級實際結果來源**；未以規則檔、名額檔或考生榜單冒充。
+
+### F. Batch 3 數字
+
+| 項目 | 數值 |
+|---|---|
+| 新增官方原始檔 | 1（MOE 開放資料）+ 10 檔政大重解析為 v2 |
+| 政大結果列 | 307 → **865**（申請 438＋繁星 427） |
+| 已驗證列 | 614（申請 **434/438 = 99.1%**、繁星 180/427） |
+| 統一檢視列 | **1,846** |
+| 測試 | 新增 **20 項** |
+| 全量驗證 | `npm test` **79 檔／955 測試全過**、`typecheck` 0 error、`lint` 零警告 |
+
+### G. 下一批
+
+1. 政大 105–111 繁星表頭逐欄綁定（附 regression test），解鎖 247 列。
+2. 中興 `stage1_cut_score` 跨年度對照區塊取值，補「實際超篩界線」。
+3. 第三所大學改以「逐年人工確認可程式化取得」為前提再查。
+4. NCHU 37 組重編對照人審簽核。
+
+
+---
+
+## Batch 4（2026-10-18 起）— 資料品質修復、全台來源矩陣、模型資料評估
+
+> 啟動前狀態：branch `main`、HEAD `4e77dea`、工作區 189 筆未提交變更（既有使用者工作，
+> 全數保留，不 reset / 不還原 / 不刪除）。
+> 界線：不寫 Neon、不 migration、不切換正式模型、不 commit/push/deploy、不蒐集考生個資。
+
+### 執行順序與驗收條件
+
+| 階段 | 工作 | 驗收條件 |
+|---|---|---|
+| P1 | 中興 `stage1_cut_score` 欄位語意釐清與修復 | 單一年度值與跨年度比較值分離；不可辨識者 `parse_failed`；附跨年／跨系／缺值／重複測試 |
+| P2 | 政大 4 列 `partial` + 247 列繁星 `parse_failed` | 先分類失敗原因，再修可證實版型；不可確定者維持失敗狀態 |
+| P3 | 中興 37 組 rekey 分級 | `confirmed`／`probable`／`unresolved`；無證據不合併 |
+| P4 | 全台官方來源矩陣（主要擴充任務） | 以學校為單位的完整矩陣，含下載／解析／驗證狀態；非校系級者明確標示不可納入模型 |
+| P5 | 統一格式完善 + regression tests | 六種 null 語義保留；每筆可追溯至來源檔／年度／管道／原始位置 |
+| P6 | 模型資料可用性評估 | 逐類說明標籤性質、可支援層級、偏差與缺口；個人層級明確標示 blocked |
+| P7 | 交付文件與驗收 | 既有測試／typecheck／lint 全過；報告區分搜尋過／已下載／已解析／已驗證／可納入模型 |
+
+### 主要風險
+
+1. 其他學校多僅公開考生個資榜單或僅有「規則」檔 → 不得冒充結果資料。
+2. PDF 版面跨年變動（政大繁星已證實 5 欄／(A)(B) 標記／8 欄三種）→ 須逐版型驗證。
+3. 校系代號跨年重用（中興已證實）→ 不得以代碼單獨作為跨年鍵。
+4. 個資來源 → 一律排除並記錄。
+
+
+### Batch 4 執行結果（2026-10-18 完成）
+
+| 階段 | 狀態 | 成果 |
+|---|---|---|
+| P1 中興 `stage1_cut_score` | ✅ | 釐清為**跨年度比較表**（3 種版型）；分離當年度值與他年重述；**265 列**型別化（原 0）；跨檔比對 >50 組一致 |
+| P2 政大品質修復 | ✅ | 4 列 `partial` 確認為真實版面變體→隔離；繁星 `parse_failed` 247 列**分類後修復**；已驗證 180→**314**；假驗證列 **247→0** |
+| P3 中興 rekey 分級 | ✅ | 分名稱／代碼兩腿：**名稱 38 confirmed、代碼 9 confirmed、整體 46 unresolved**；發現同年度同代碼可能對應兩系名 |
+| P4 全台來源矩陣 | ✅ | 12+ 校調查，`data/research/p4/source-registry.json` 9 筆來源登錄；新增教育部開放資料（已下載，非校系級）；校系級結果來源仍為 2 校（如實記錄） |
+| P5 統一格式 | ✅ | `admission-results-unified.json` **1,843 列**（申請 1,008／繁星 835）；六種 null 語義保留；新增 `stage1_cut_score` 265 列 |
+| P6 模型資料評估 | ✅ | `data/research/p4/model-data-availability-evaluation.md`：可支援校系年度描述統計與分位預測；**個人層級維持 blocked** |
+| P7 交付與驗收 | ✅ | 測試 **80 檔／968 全過**；typecheck 0 error；lint 零警告 |
+
+**Batch 4 修正的真實錯誤（6 項）**
+
+1. `stage1_cut_score` 跨年比較表被當單年表，全部未型別化。
+2. 政大繁星 247 列**假驗證**（無欄位綁定卻標 verified）。
+3. PDF 以 **CJK 相容字元**（U+F900 區塊）編碼，導致表頭比對靜默失敗（損失 157 列）。
+4. 繁星表頭片段跨行換行未被處理。
+5. `binding_ok` 以欄位名比對座標鍵，語意錯誤。
+6. 缺頁面級恆等式守門，110/111 可能綁錯欄位（新增守門後攔截）。
+
+**關鍵資料結論**
+
+- 系名是中興的穩定識別項；**6 位代碼不是**（每年全體重編，且同年可能重覆）。
+- 政大繁星用 **5 位代碼**、申請用 6 位 → 禁止跨管道以代碼 join。
+- 個人層級配對資料在公開官方渠道**不存在**，本批未改變此結論。
+
+**下一批最高優先級**
+
+1. 個人層級配對資料（PIPIA／授權評估）
+2. 政大 110/111 繁星版型人工確認（解鎖 90 列）
+3. 中興 112–115 超篩界線（校方已停發）
+4. 第三、四校來源（以可程式化取得為前提）
+5. 中興 rekey 38 筆名稱 confirmed 之人審簽核
+
+
+### Batch 5 執行結果（2026-10-18 完成）
+
+| 階段 | 狀態 | 結果 |
+|---|---|---|
+| P0 全台來源擴大 | ⚠️ 部分 | 14 校納入登錄（含 `searched`／`blocked`／`downloaded` 分級）；**未取得新的校系級結果來源** |
+| P1 政大缺口 | ✅ | 110/111 繁星 90 列、105/106 續頁 23 列、申請 4 列：全部完成根因分析並改用**具體原因**記錄，證據不足者維持失敗狀態 |
+| P2 中興 112–115 超篩界線 | ✅ | **確認未公開**，5 個來源查證證據入檔，不以他年／他校／推估替代 |
+| P3 校系年度 baseline | ✅ | 實驗完成：優於兩個樸素基準，但解釋力有限（r² 0.07–0.33），**不得對外宣稱準確率** |
+| P4 個人資料合法性 | ✅ | 合法取得途徑（PIPIA/IRB/校方協議）與三條替代產品線；未抓取任何個資 |
+| P5 品質稽核 | ✅ | 11 項檢查全過；修正 1 個高影響代碼 bug 與 2 個稽核規則錯誤 |
+
+**本批修正的真實錯誤（3 項）**
+
+1. **代碼欄位 bug（高影響）**：中興工作表有兩個校系代碼欄，解析器取短碼 `3032` 補零成
+   `003032`——那是**歷史學系**的官方代碼，造成同年同代碼指向兩系名共 **34 組衝突**。
+   修復後衝突為 **0**。
+2. 統一模型出現第 7 種 null 狀態 `stars_record_present_separately` → 改為六種之一。
+3. 跨管道代碼衝突檢查未分學校處理 → 改為「代碼體系不同時才算風險」。
+
+另修正實驗腳本 OLS 截距轉換錯誤（正規化後未平移回原始座標，RMSE 曾為 33）。
+
+**關鍵數字**
+
+- 同年代碼衝突：34 → **0**
+- 統一模型列數：1,843 → **1,795**（減少的是誤重複列，非資料遺失）
+- 測試：**81 檔／980 全過**；typecheck 0 error；lint 零警告
+
+**baseline 實驗數據（僅供研究，非產品準確率）**
+
+| 群組 | 模型 RMSE | 去年值基準 | 訓練平均基準 | 強度 |
+|---|---|---|---|---|
+| 中興 | 0.0769 | 0.0872 | 0.0942 | weak |
+| 政大 | 0.1035 | 0.1170 | 0.1159 | marginal |
+| 合併 | 0.0810 | 0.0945 | 0.0978 | weak |
+
+**下一批最值得投入**
+
+1. 續查陽明交通大學教務處「統計資訊」資料夾（唯一確認存在但未取得檔案的入口）。
+2. 重試中央大學、高科大教務處（本批載入失敗，不可當作無資料）。
+3. 政大 110/111 繁星：取得表格語意說明後再綁定（解鎖 90 列）。
+4. 中興 112–115 超篩界線：正式公文管道向教務處申請。
+5. 個人層級資料若要推進需先完成 PIPIA＋校方協議；否則資源應投入校系年度與成績條件分析。
+
+---
+
+## Batch 6（2026-10-18）：官方結果來源突破 + baseline 重新驗證
+
+完整報告見 `data/research/p6/batch6-acceptance-report.md`。
+
+### 階段
+
+| 項目 | 狀態 | 結果 |
+|---|---|---|
+| P0 官方結果來源 | ✅ 達成 | 新增**國立臺灣大學**教務處註冊組來源 |
+| P1 baseline 重新驗證 | ✅ 完成 | 找出 v1 的 **2 個真實缺陷**，重寫為 v2 |
+| P2 兩項資料缺口 | ❌ **未完成** | 政大 110/111 繁星、中興 112–115 皆維持原狀 |
+| P3 資料集稽核 | ✅ 完成 | 推翻 B5 的 1,843→1,795 解釋，修正 1 個真實錯誤 |
+| P4 校系難度規格 | ✅ 完成 | 規格已定，未實作 |
+| P5 交付 | ✅ 完成 | 測試 82 檔／995 項全過 |
+
+### P0：新增台大來源（本批唯一新增且完整驗證的來源）
+
+`學士班多元化招生錄取註冊統計表`，下載 9 份 PDF，解析出 **686 筆**校系年度紀錄，
+涵蓋 **107–115 共 9 個學年度**，每筆均通過文件自身印出的 `註冊/錄取 = 註冊率` 驗證
+（**686/686**），結構衝突 0 筆。
+
+這是**校系級實際結果**：錄取人數與實際註冊人數。
+**不是**一階篩選／二階參與／備取——台大該文件沒有這些欄位，一律存 null 並註明原因。
+
+四個關鍵陷阱（皆有測試鎖住）：
+
+1. `115學年度...pdf` **內含 114 與 115 兩份文件**（各 15 頁），管道組合還不同。
+2. **學年度要讀文件標題（「一一四學年度」），不是 `資料日期`。**
+   107 檔的截止日是 108 年 3 月 7 日（學期中臨時統計）。
+   一開始用日期當學年度，導致 64/75 筆與真正的 108 檔衝突。改讀標題後衝突歸零。
+3. 表頭標籤數 ≠ 欄位群組數時**整頁跳過**。同一份 PDF 第 6–15 頁是
+   學士後／轉學考／其他管道，管道不同，整份排除。
+4. 只留 `個人申請` 欄；`總計`、`考試分發`、`學士後醫學`、`轉學考` 全部不入資料集。
+
+陽明交通／中央／高科大本批仍 `blocked`（載入失敗或檔案清單未輸出）。
+
+### P1：baseline v1 的兩個真實缺陷
+
+1. **合併模型跨年鍵只有「系名」。** 中興與政大都有化學工程學系，
+   於是合併模型把兩個不同學校的系當成同一條序列訓練。已改為 `(school, department)`。
+2. **缺失特徵被補成 0**（`prev["quota"] or 0`），把「沒印」變成「是 0」。
+   已改為排除該列並計數。
+
+**結果（研究用途，非準確率）**
+
+只用 Y−1 落後值時：合併 RMSE 0.0889、r² 0.275，比「去年值」基準好 13.1%。
+但逐年看，中興 6 個測試年有 **3 年輸給「直接用去年值」**，其中 111 年 r² = −0.55。
+合併數字掩蓋了這些失敗。
+
+**加入新特徵反而變差**：F2（加篩選人數／率）r² 從 0.275 掉到 0.157；
+F3（加一階篩選標準）r² = −0.259，不如基準，判定 `blocked`。
+固定 155 列的消融顯示，拿掉去年錄取率反而最好（r² 0.184）。
+
+**結論：不應再堆模型。** 缺的是新資料來源，不是新欄位組合。
+
+### P3：1,843 → 1,795 的原解釋是錯的
+
+B5 稱減少的是「同一系因錯誤代碼被算兩次」。以 `scripts/p6-dedup-ledger.py`
+從來源紀錄重算：**同年度同一系帶兩個代碼的情形 = 0**。
+且方向相反——代碼 bug 修正後那些列應該分開而非合併，列數會變多。
+
+**48 列的減少原因無法從現存檔案重建**（`data/processed/*` 被 gitignore，
+前一版統一檔已被覆蓋）。記為未解缺口，不補故事。
+「列數減少 = 品質提升」不成立。
+
+**另修正一個真實錯誤**：`identity_status` 在三處被寫死成 `code_and_name_present`，
+只要有代碼就算通過。實際有 **154 列**（政大 110/111/112 申請為主）
+有代碼但無系名，缺名稱即無法跨年 join，卻被標成「齊全」。已修正。
+
+### 下一批優先順序
+
+1. **台大 90–106 共 17 個學年度**（來源已確認存在，只差下載解析）——成本最低產出最高。
+2. 政大 110/111 繁星欄位語義（解鎖 90 列）。
+3. 各校投報人數定義說明（跨校比較唯一障礙）。
+4. 中興 112–115 超篩界線（正式公文申請）。
+5. Baseline：不要再加特徵，已證實會變差。
+
+---
+
+## Batch 7（2026-10-19）：臺大歷史擴充、跨校標準、溯源修復
+
+完整報告見 `data/research/p7/batch7-acceptance-report.md`。
+
+### 階段
+
+| 項目 | 狀態 | 結果 |
+|---|---|---|
+| P0 臺大歷史擴充 | ✅ 部分達成 | 新增 99–106（576 筆）；90–98 為純掃描檔，無法解析 |
+| P1 跨校指標標準 | ✅ 完成 | 12 個概念 + 可比性矩陣；臺大納入統一模型 |
+| P2 筆數差異與識別 | ✅ 完成 | 差異確認無法重建；154 筆待覆核清單已建立 |
+| P3 既有缺口 | ⚠️ 有新證據未解 | 政大維持 `parse_failed`；中興找到新來源但不含超篩分數 |
+| P4 baseline 重新評估 | ✅ 完成 | 結論是**不做實驗**：臺大缺分母 |
+| P5 交付 | ✅ 完成 | 測試 83 檔／1,026 項全過 |
+
+### P0：臺大 99–106 新增 576 筆
+
+26 個檔案（90–115）全部下載並記錄 SHA-256。
+**新增 99–106 共 8 個學年度、576 筆，累計 1,262 筆、17 個學年度，
+通過 `註冊/錄取=註冊率` 驗證 1,262/1,262。**
+
+**90–98（9 年）明確為缺口**：每頁 1 張內嵌圖、0 個可擷取文字、
+0 條線框；原生掃描僅 72–88 DPI。OCR 探測顯示**執行器本身在本環境不可用**
+（對已知可讀的圖片也回傳 0 行），與臺大檔案無關。已記錄於
+`ntu-coverage.json` 的 `ocr_availability`。**不以鄰近年份推估。**
+
+另修解析器一個 bug：檔名正則寫死 3 位數，`multiadmit_99.pdf` 直接拋例外。
+
+### P1：跨校指標標準
+
+統一模型 **3,057 列**（臺大 1,262／中興 930／政大 865），年度 99–115。
+
+可比性矩陣：**完全可比 0 組**、`comparable_with_caveat` 12 組、
+`not_comparable` 23 組、`unknown` 1 組。
+
+明確禁止「報名人數」自動對應第一階段人數：中興結果表的報名人數是**第二階段**
+人數，政大的是**全管道**總投報，母體不同。名額／篩選標準／錄取／備取／遞補／
+註冊是六個不同概念，分開存放。
+
+### P2：1,843 → 1,795 確認無法重建
+
+證據：`data/processed/` **從未被提交**（git 只有 `.gitkeep`）；
+產生腳本 `p6-build-unified-view.py` **未被追蹤**；數字只存在於三份敘述文件。
+維持 `unresolved_provenance_gap`，「列數減少＝品質提升」不再被使用。
+
+新增 `data-lineage-manifest-v1.json`，每個資料集記錄
+來源／解析／去重／最終列數，防止重演。
+
+154 筆無名稱列全部進入待覆核清單，`identity_status` 修正已套用至四個分支，
+禁止僅憑代碼建立跨年關聯。
+
+### P3：兩項缺口的最新狀態
+
+- **政大 110/111 繁星**：本批做了獨立驗證探測，5 個候選列 **0 列**滿足
+  `印出錄取率 == B/A`。表頭標籤在多個 x 位置重疊，無法判定歸屬。
+  **B3 的 fail-closed 成立，維持 `parse_failed`。**
+- **中興 112–115 超篩界線**：找到 B5 從未檢查的官方來源
+  `recruit.nchu.edu.tw/college-exam/CAAC/{年}/{年}APP_S1PassData.pdf`
+  （111–115 皆可下載，已取得 112–115）。
+  **但結構探測顯示這些 PDF 只有人數、沒有超篯分數**，因此不能解鎖此缺口。
+  維持 `not_public`；此來源列為下一批可補篩選計數的路線。
+
+### P4：baseline 結論是「不做實驗」
+
+臺大**沒有投報人數欄**，baseline 標籤 `primary_admitted / stage1_applicants`
+在全部 1,262 列上都無定義 → **未訓練任何含臺大的模型**。
+
+重跑中興／政大結果與 B6 完全一致（合併 RMSE 0.0889、r² 0.275）。
+臺大列被排除並計數（`stage1_applicants_missing` 44 → 1,306），未補 0。
+
+實質改善只有年度覆蓋：**臺大獨有 99–104 共 6 個學年度**，
+但因缺分母尚未轉化為可比較的評估條件。
+
+### 下一批優先順序
+
+1. 整合中興 `S1PassData`（112–115），逐欄驗證語義後再進資料集。
+2. 臺大逐校系申請入學報名人數（補分母，讓 1,262 筆可評估）。
+3. 臺大 90–98 掃描檔：待 OCR 環境可用，並先評估 72–88 DPI 的品質上限。
+4. 政大 110/111 繁星：需官方表格說明文件。
+5. 中興超篯界線：`S1PassData` 不含分數，維持 `not_public`。
+
+---
+
+## Batch 8（2026-10-19）：中興 S1PassData 整合與可重現性
+
+完整報告見 `data/research/p8/batch8-acceptance-report.md`。
+
+### 階段
+
+| 項目 | 狀態 | 結果 |
+|---|---|---|
+| P0 調查與驗證 | ✅ 完成 | 語義經表頭證實，並與 S4-B 交叉核對 |
+| P1 整合 | ✅ 完成（**零新增**） | 統一資料集維持 3,057 列，僅新增獨立佐證 |
+| P2 可重現性 | ⚠️ **只提出方案** | commit 被禁止，未執行任何 git 變更 |
+| P3 缺口狀態 | ✅ 維持明確 | 四項缺口狀態未變，證據增強一項 |
+| P4 測試與驗收 | ✅ 完成 | 84 檔／1,044 項全過 |
+
+### P0/P1：中興 S1PassData —— 最重要的結論是「它沒有新增資料」
+
+來源：招生暨資訊網《大學申請入學第一階段通過篩選人數統計表》，112–115 全部解析成功，
+共 **201 筆**，學年度取自文件標題。
+
+**四個欄位全是計數，沒有任何分數欄：**
+報名人數、通過第一階段篩選人數、通過原住民外加名額篩選人數、通過閾値外加名額篩選人數。
+
+**與 S4-B 交叉核對（依系名）：篩選通過 201/201 一致、報名人數 151/151 一致，一致率 100%。**
+兩個系統分屬教務處與招生暨資訊組，因此是真正的獨立佐證。
+
+**結論：統一資料集 0 新增列、0 新增值。**
+lineage manifest 明確記錄 `new_rows: 0`，不製造第二個真相來源。
+
+後兩欄（新資訊）**保留在來源專屬層**，不硬塞進統一 schema：
+閾値是分數規則而非僑生國籍，**絕不可**對應 `stage1_passed_offshore`。
+
+### 解析過程中修掉的五個真實坑
+
+1. 標題橫跨與數值欄相同 x 範圍且含相同字詞 → 污染欄位比對
+2. ±45px 視窗讓相鄰欄標籤互相滲漏 → 改為最近欄一對一歸屬
+3. 115 大量校系的數字列與系名列垂直錯開 → 以垂直鄰近合併
+4. **來源用 U+96E2 関／U+5CF6 値，而非 U+95BE 閾／U+503C 值** → 以碼位比對
+5. 標題「第 1 階段」的孤立數字會誤判資料列起點 → 改以校系代碼判定
+
+### 超篩界線：證據增強，狀態不變
+
+S4-B 的 112–115 **沒有** `stage1_cut_score` 工作表；
+本批 S1PassData **也沒有**任何分數欄。
+**兩個獨立官方系統一致確認未公布**，`not_public` 維持不變，不重新分類。
+
+### P2：可重現性 —— 最大的單一風險
+
+| 事實 | 值 |
+|---|---|
+| git 追蹤的 Python 解析器 | **0** |
+| 磁碟上的研究解析器 | **68，全部未追蹤** |
+| 重跑解析器輸出是否位元相同 | ✅ identical（2/2） |
+
+**流程是確定性的，但程式碼沒有被保存——乾淨 clone 無法重建任何衍生資料集。**
+已提出四步方案（追蹤解析器／追蹤小型證據檔／新增重建入口／大型產出維持不入 git）。
+**本批未執行任何 git 變更**，因 commit 被明令禁止。
+
+### P3：四項缺口狀態未變
+
+臺大 90–98 `unparseable`、政大 110/111 繁星 `parse_failed`、
+中興 112–115 超篯界線 `not_public`（證據增強）、
+1,843 → 1,795 `unresolved_provenance_gap`。
+
+### 下一批優先順序
+
+1. **執行可重現性方案**（需允許 commit）：目前最大風險。
+2. 臺大逐校系申請入學報名人數：讓 1,262 筆有分母。
+3. 中興超篯界線：兩系統確認未公布，僅剩公文申請路線。
+4. 政大 110/111 繁星：需官方表格說明文件。
+5. 臺大 90–98：等待可用 OCR 環境。
+
+---
+
+## Batch 9（2026-10-19）：研究流程可重現性
+
+完整報告見 `data/research/p9/research-pipeline.md`。
+
+### 階段
+
+| 項目 | 狀態 | 結果 |
+|---|---|---|
+| P0 盤點與保護 | ✅ 完成 | 68 個解析器完成分類與依賴圖 |
+| P1 最小保存策略 | ✅ 完成 | 明確允許清單，忽略政策維持不變 |
+| P2 單一重建入口 | ✅ 完成 | `scripts/p9-rebuild-research-data.py` |
+| P3 重建驗證 | ✅ 完成 | 完整重建雜湊全對；無來源時**大聲失敗** |
+| P4 Git 提交 | ✅ 完成（未 push） | 僅 stage 核准清單，逐檔點名 |
+
+### P0：68 個解析器分類
+
+| 類別 | 數量 | 說明 |
+|---|---|---|
+| 正式重建管線（Tier A） | 24 | 進入 `p9-rebuild-research-data.py` 的 STEPS |
+| 產出已驗證證據的批次工具（Tier B） | 2 | OCR winrt（ps1/cs），供掃描年度說明引用 |
+| 一次性調查腳本（Tier C） | 29 | `p5d`–`p5o` 影像／篩選比對，產物已在 git 的 `data/research/p5r` |
+| **絕不可提交** | 1 | `scripts/__pycache__/`（產生位元碼） |
+
+**關鍵安全發現：68 個腳本全部離線，沒有任何一個引用資料庫驅動或網路呼叫。**
+因此重建流程在結構上不可能寫入 Neon——這已成為 preflight 的硬性檢查。
+
+**依賴圖**：無任何腳本互相 import，因此沒有共用函式庫，也沒有匯入路徑風險。
+鏈條為：raw → 來源解析器 → mapping → 統一資料集 → 品質稽核 → 證據／字典／manifest。
+
+### P2/P3：重建入口與驗證
+
+| 驗收項 | 結果 |
+|---|---|
+| preflight（Python、4 個套件、DB／網路禁令） | ✅ 通過 |
+| 完整重建 | ✅ 19 步全過 |
+| 輸出雜湊比對 | ✅ **57/57 相符** |
+| 乾淨目錄 + 原始來源 | ✅ **56/57 相符** |
+| 乾淨目錄 + **無**原始來源 | ✅ **exit 5，且未產生統一資料集** |
+
+唯一差異是 `reproducibility-assessment-v1.json`：該產物刻意記錄 git 狀態，
+隔離目錄沒有 git，因此**環境相依是設計使然**，非內容不一致。
+
+#### 一個必須誠實處理的發現
+
+最初位元級比對有 **16 處不相符**。逐一追查後確認：
+
+- **15 處是 `generated_at` 等時間戳造成的假警報。**
+  因此改用 `stable_digest()`（移除易變欄位後再雜湊）。
+- **1 處（`source-registry.json`）是我自己比對邏輯的 bug**：
+  該檔由兩個步驟寫入，我比對的是**第一個寫入者留下的中間狀態**。
+  修正為「同檔取最後寫入者」後歸零。
+
+**沒有任何一處是靠更新基準值掩蓋的**，兩種原因都先查清才動手。
+
+### 安全性掃描
+
+掃描 162 個文字檔，未發現真實憑證。
+唯一的 credential 樣命中在使用者自己的 `scripts/gemini-ocr.test.mjs`
+（`[HIDDEN]`、`AIzaSyABCDEF1234567890_xyz` 等明顯假值），該檔不在核准清單內。
+
+### P4：提交
+
+- **未使用 `git add -A` 或 `git add .`**；逐檔點名 stage，並在 stage 後
+  斷言實際 staged 集合與核准清單完全相同，否則中止。
+- git 會把未追蹤目錄折叠成單一條目，因此腳本**逐檔列舉**研究目錄內容，
+  並拒絕其中的二進位／原始檔，確保沒有 wildcard 行為。
+- 使用者自己的產品工作（`src/`、`docs/`、`package*.json`、`.env.example`、
+  app 測試、`gemini-*`）**全部保持未提交、未被更動**。
+- `data/raw/*`、`data/processed/*` 的忽略政策**維持不變**。
+
+### 下一批優先順序
+
+1. `scripts/__pycache__/` 加入 `.gitignore`（防止日後誤提交）。
+2. 臺大逐校系申請入學報名人數：讓 1,262 筆有分母。
+3. 評估是否將小型證據型產出（`data/processed/eval/*.json`）納入 git——
+   需先逐檔確認不含考生個資。
+4. 來源消失風險：官方檔案非長期保證，需為每個來源準備替代取得路線。

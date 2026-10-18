@@ -1,0 +1,994 @@
+{
+ "registry": "taiwan-university-official-application-stats",
+ "research_only": true,
+ "batch": 4,
+ "generated_at": "2026-10-18",
+ "scope": "個人申請入學（大學申請入學）校系年度結果之官方公開來源，106-115 學年度",
+ "status_vocabulary": {
+  "acquired_verified": "原始檔已下載、已解析、已通過獨立驗證，可納入資料集",
+  "acquired_partial": "原始檔已下載，部分欄位／部分年度可解析，其餘隔離",
+  "identified_not_acquired": "已定位官方頁面與檔案，但因存取限制未取得（原因見 reason）",
+  "not_published": "官方未公開該資料",
+  "not_applicable": "該校公開資料僅涵蓋其他招生管道（研究所等）",
+  "excluded_personal_data": "僅有考生個資榜單，依專案規範排除"
+ },
+ "entries": [
+  {
+   "school": "國立中興大學",
+   "school_code": "003",
+   "unit": "教務處 招生組 / 承辦單位公告頁",
+   "index_url": "http://www.oaa.nchu.edu.tw/zh-tw/recruit-download/download-list.107",
+   "documents": "S4-B{年度}_selection_stats.xlsx（甄選入學資料統計，含篩選最低級分、報名學測篩選人數、錄取標準、招生名額、篩選標準、繁星推薦）",
+   "years_available": "106-115",
+   "granularity": "department_year",
+   "channels": [
+    "application",
+    "stars"
+   ],
+   "fields_present": [
+    "quota",
+    "stage1_applicants",
+    "stage1_passed",
+    "stage1_passed_indigenous",
+    "stage1_passed_offshore",
+    "stage1_cut_score(106-111)",
+    "stage2_applicants",
+    "primary_admitted",
+    "primary_min_score",
+    "waitlist_admitted",
+    "waitlist_min_score",
+    "admit_rate(no)"
+   ],
+   "is_actual_result": true,
+   "parser": "scripts/p3-parse-nchu-stats.py",
+   "parse_status": "acquired_verified",
+   "verification": "111 二階報名人數以兩張獨立工作表交叉比對 40/40 一致；stage1_cut_score 以跨檔年度重述比對驗證（109 重述 108 = 108 自身值 等）",
+   "model_use": "校系年度描述性統計、校系年度分位預測；不可用於個人層級預測",
+   "notes": "stage1_cut_score 於 112 起未公布；校系代碼跨年重編且同年度可能重覆，不可作為跨年鍵"
+  },
+  {
+   "school": "國立政治大學",
+   "school_code": "006",
+   "unit": "教務處 綜合業務組",
+   "index_url": "https://aca.nccu.edu.tw/zh/服務項目/招生資訊/歷年招生情況統計表",
+   "documents": "06_{年度}_application_stars_stats.pdf（申請入學／繁星推薦 招生情況統計表）",
+   "years_available": "105-108, 110-115（109 未公開）",
+   "granularity": "department_year",
+   "channels": [
+    "application",
+    "stars"
+   ],
+   "fields_present": [
+    "planned_quota",
+    "planned_screening",
+    "applicants(A)",
+    "stage1_passed",
+    "stage2_applicants",
+    "primary_admitted(B)",
+    "admit_rate",
+    "enrolled_primary(C)",
+    "waitlist_admitted",
+    "waitlist_promoted(D)",
+    "gave_up_after_enrolment(E)",
+    "enrolment_rate"
+   ],
+   "is_actual_result": true,
+   "parser": "scripts/p5-parse-nccu-layout.py",
+   "parse_status": "acquired_partial",
+   "verification": "官方表頭標記座標 + 雙恆等式（錄取率=B/A、報到率=(C+D−E)/B）；逐列通過 99.1%（申請管道）",
+   "model_use": "校系年度描述性統計、校系年度分位預測；不可用於個人層級預測",
+   "notes": "繁星使用 5 位校系代碼、申請使用 6 位，禁止跨管道以代碼 join；110/111 繁星表頭為 (A)/(B)/(A-B)/A，未綁定者維持 parse_failed"
+  },
+  {
+   "school": "國立臺灣大學",
+   "school_code": "001",
+   "unit": "教務處 招生組",
+   "index_url": "https://www.aca.ntu.edu.tw/w/aca/LocalAdmissionClass_21072013260628724",
+   "documents": "學士班申請入學公告（書面資料準備指引、第二階段須知、放榜正備取名單）",
+   "years_available": "多年度",
+   "granularity": "candidate_list",
+   "channels": [
+    "application"
+   ],
+   "fields_present": [],
+   "is_actual_result": false,
+   "parser": null,
+   "parse_status": "excluded_personal_data",
+   "verification": "未取得校系級統計檔；公開項目為考生榜單與作業須知",
+   "model_use": "不可納入",
+   "notes": "教務處另有「學士班多元化招生錄取註冊統計表」，口徑為註冊統計而非申請管道分階段結果；未納入"
+  },
+  {
+   "school": "國立臺灣師範大學",
+   "school_code": "004",
+   "unit": "教務處 企劃組",
+   "index_url": "https://www.aa.ntnu.edu.tw/zh_tw/Statistics01/Enrollment01/Individual",
+   "documents": "{年度}學年度大學申請入學第二階段通過資格審查合格考生人數表（逐年頁面 100-112）",
+   "years_available": "100-112（頁面存在）",
+   "granularity": "department_year",
+   "channels": [
+    "application"
+   ],
+   "fields_present": [
+    "stage2_passed（推測，尚未取得檔案驗證）"
+   ],
+   "is_actual_result": true,
+   "parser": null,
+   "parse_status": "identified_not_acquired",
+   "verification": "無法驗證：附件端點對程式化請求回傳 HTML 介入頁",
+   "model_use": "不可納入（未取得原始檔）",
+   "reason": "以瀏覽器直接巡覽可顯示 PDF，但 fetch/XHR 取得 200 與 text/html（24,139 bytes 介入頁）。依專案規範不得繞過其存取控制。",
+   "notes": "內容僅為第二階段資格審查合格人數，非最終錄取結果；即使取得也只覆蓋 stage2_passed"
+  },
+  {
+   "school": "國立成功大學",
+   "school_code": "007",
+   "unit": "教務處 / 各學系",
+   "index_url": "https://admission-acad.ncku.edu.tw/",
+   "documents": "碩士班報名資格通過人數統計表、各系所錄取率",
+   "years_available": "多年度",
+   "granularity": "department_year（但限研究所管道）",
+   "channels": [
+    "graduate"
+   ],
+   "fields_present": [
+    "graduate_applicants",
+    "graduate_admitted"
+   ],
+   "is_actual_result": true,
+   "parser": null,
+   "parse_status": "not_applicable",
+   "verification": "未見學士個人申請入學的校系級分階段結果",
+   "model_use": "不可納入本專案（管道不符）",
+   "notes": "若未來需要研究所管道數據可另案處理"
+  },
+  {
+   "school": "國立中正大學",
+   "school_code": "008",
+   "unit": "教務處",
+   "index_url": "https://exams.ccu.edu.tw/",
+   "documents": "（Batch 2 已記錄）篩選／錄取名單頁面已關閉 system_closed.html",
+   "years_available": "無",
+   "granularity": "none",
+   "channels": [
+    "application"
+   ],
+   "fields_present": [],
+   "is_actual_result": false,
+   "parser": null,
+   "parse_status": "not_published",
+   "verification": "官方頁面已停止提供",
+   "model_use": "不可納入",
+   "notes": "Batch 2 已記錄，本批複核結論不變"
+  },
+  {
+   "school": "教育部統計處（政府資料開放平臺）",
+   "school_code": null,
+   "unit": "教育部統計處",
+   "index_url": "https://data.gov.tw/dataset/177318",
+   "documents": "大學校院招生報考與錄取人數（106_25.csv）",
+   "years_available": "僅 97 學年度",
+   "granularity": "school",
+   "channels": [
+    "application",
+    "school_recommendation",
+    "stars",
+    "exam",
+    "distribution"
+   ],
+   "fields_present": [
+    "male_count",
+    "female_count"
+   ],
+   "is_actual_result": true,
+   "parser": null,
+   "parse_status": "acquired_partial",
+   "verification": "已下載（2,723 bytes，SHA-256 已記錄），但僅 97 學年度且為學校×管道×性別層級",
+   "model_use": "僅可作學校層級背景統計；不可用於校系級或個人層級",
+   "notes": "與 106-115 無年度重疊，無法用於交叉驗證本次資料"
+  },
+  {
+   "school": "大考中心 CEEC",
+   "school_code": null,
+   "unit": "大學入學考試中心",
+   "index_url": "https://www.ceec.edu.tw/xmdoc?xsmsid=0J018604485538810196",
+   "documents": "各科成績標準一覽表（26_各科成績標準一覽表{年度}.xls）",
+   "years_available": "112-115 年度版檔（內含 90、108-115 年度表）",
+   "granularity": "national_subject",
+   "channels": [
+    "gsat"
+   ],
+   "fields_present": [
+    "five_standards_by_subject",
+    "percentile"
+   ],
+   "is_actual_result": false,
+   "parser": "scripts/p1-parse-ceec-standards.py",
+   "parse_status": "acquired_verified",
+   "verification": "4 份獨立官方檔逐格比對一致；與正式程式值 0 不符",
+   "model_use": "特徵工程（五標、級分基準）；非錄取結果",
+   "notes": "屬門檻／基準，不是錄取結果"
+  },
+  {
+   "school": "大學甄選入學委員會 CAC",
+   "school_code": null,
+   "unit": "大學甄選入學委員會",
+   "index_url": "https://www.cac.edu.tw/",
+   "documents": "大學甄選入學招生名額與分則（Neon 唯讀匯出）",
+   "years_available": "111-115",
+   "granularity": "national_department_year",
+   "channels": [
+    "application"
+   ],
+   "fields_present": [
+    "quota",
+    "screening_subjects",
+    "tie_break_rule",
+    "stage2_ratio"
+   ],
+   "is_actual_result": false,
+   "parser": "scripts/p2-export-rules.ts",
+   "parse_status": "acquired_verified",
+   "verification": "115 官方 2,206 系組，檢核欄位 99.7%",
+   "model_use": "特徵工程（規則、倍率、檢定標準）；非錄取結果",
+   "notes": "規則資料，必須與結果資料分離儲存"
+  },
+  {
+   "school": "國立臺灣大學",
+   "school_code": "001",
+   "unit": "教務處 註冊組",
+   "index_url": "https://www.aca.ntu.edu.tw/w/aca/UAADStatistics_21071516094481112",
+   "documents": "《學士班多元化招生錄取註冊統計表》PDF，同目錄頁另列 90-115 各學年度；106 未取得",
+   "years_available": "99-115 已取得並解析（17 個學年度）；90-98 已下載但為純掃描檔，無文字圖層，OCR 引擎於本環境不可用，未解析",
+   "granularity": "department_year",
+   "channels": [
+    "application"
+   ],
+   "fields_present": [
+    "admitted",
+    "enrolled",
+    "enrolment_rate_pct"
+   ],
+   "fields_absent": [
+    "stage1_applicants",
+    "stage1_passed",
+    "stage2_applicants",
+    "waitlist_admitted"
+   ],
+   "is_actual_result": true,
+   "parser": "scripts/p6-parse-ntu-multiadmit.py",
+   "parse_status": "acquired_verified",
+   "verification": "每列以文件自身印出的 註冊率 驗證 註冊/錄取 相符；686/686 通過，0 筆結構衝突（enrolled>admitted = 0）",
+   "files": {
+    "multiadmit_100.pdf": {
+     "sha256": "683ec861b11bc0b68aecfa4ff7e3157cb7c20642c2819d679cd08df45199392e",
+     "pages": 15,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      100
+     ],
+     "snapshot_date_years": [
+      100
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 72
+    },
+    "multiadmit_101.pdf": {
+     "sha256": "1b0e2120b93abcc4452ba330e7abf8d11953cc57ee92bd004c5b043d00f82774",
+     "pages": 8,
+     "pages_with_application_table": 4,
+     "academic_years": [
+      101
+     ],
+     "snapshot_date_years": [
+      101
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 72
+    },
+    "multiadmit_102.pdf": {
+     "sha256": "336833a98b2e953f1a1c452b7490758bc7fa0a47db4d2d790c16140ca2ca61ba",
+     "pages": 10,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      102
+     ],
+     "snapshot_date_years": [
+      102
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 72
+    },
+    "multiadmit_103.pdf": {
+     "sha256": "180d0bd26f1b177f876aa11ccf1b84803d72a2b0c8b6c0a7dd24024238fb4c0a",
+     "pages": 10,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      103
+     ],
+     "snapshot_date_years": [
+      103
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 72
+    },
+    "multiadmit_104.pdf": {
+     "sha256": "041c597f7ef1ed9b6c6a753643b366aba346b6b9ae457936c855fb806e2d6415",
+     "pages": 15,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      104
+     ],
+     "snapshot_date_years": [
+      104
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 72
+    },
+    "multiadmit_105.pdf": {
+     "sha256": "9878aaff710cfe185511962c1e51865b0915fb9002c6efb4615f71c50d7b64fb",
+     "pages": 15,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      105
+     ],
+     "snapshot_date_years": [
+      105
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 72
+    },
+    "multiadmit_106.pdf": {
+     "sha256": "f86a0646d61b960045b4b181257a5e00f5fe758f0b8b8b32824f0bf684729e52",
+     "pages": 15,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      106
+     ],
+     "snapshot_date_years": [
+      106
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 72
+    },
+    "multiadmit_107.pdf": {
+     "sha256": "e71553a9b1ea6fa81a2893d0b807a37285f90ac9648eed5496a200ef006073c8",
+     "pages": 15,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      107
+     ],
+     "snapshot_date_years": [
+      108
+     ],
+     "enrolment_snapshot": [
+      "provisional_mid_term"
+     ],
+     "records": 74
+    },
+    "multiadmit_108.pdf": {
+     "sha256": "76c720204f378aa2638c3b7e7177e55c26218cc563afb49525cfc6fab1ac44de",
+     "pages": 15,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      108
+     ],
+     "snapshot_date_years": [
+      108
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 74
+    },
+    "multiadmit_109.pdf": {
+     "sha256": "5a13ef92601a40fddfe36455f363618cf84c7a73337acda08da35b4ec911301f",
+     "pages": 15,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      109
+     ],
+     "snapshot_date_years": [
+      109
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 74
+    },
+    "multiadmit_110.pdf": {
+     "sha256": "7ac3940af5f03969e5903b7ed35d0edc2a1d243f01f3e9a9fe6faf4305b9251a",
+     "pages": 15,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      110
+     ],
+     "snapshot_date_years": [
+      110
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 74
+    },
+    "multiadmit_111.pdf": {
+     "sha256": "9c33e583e83f19b40ccb88696b48cfb0e1246f4e9786f2888cf32db7f9df1a71",
+     "pages": 15,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      111
+     ],
+     "snapshot_date_years": [
+      111
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 75
+    },
+    "multiadmit_112.pdf": {
+     "sha256": "b20a30aa94ee3e9d96f5f2a6de994cbcc2154a71179090ade2c2803248d37ce2",
+     "pages": 15,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      112
+     ],
+     "snapshot_date_years": [
+      112
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 78
+    },
+    "multiadmit_113.pdf": {
+     "sha256": "a327e11c341c1dd9ef31851120ab703e9f70bee1c10dc980120737136c691541",
+     "pages": 15,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      113
+     ],
+     "snapshot_date_years": [
+      113
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 79
+    },
+    "multiadmit_114.pdf": {
+     "sha256": "dabd6c4ce92a0476b11c69a1668f696521438a3bee97d5decd6f6dce74f234d6",
+     "pages": 15,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      114
+     ],
+     "snapshot_date_years": [
+      114
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 79
+    },
+    "multiadmit_115.pdf": {
+     "sha256": "7e122eb6f5a6b64ce0dbf4cb7950489ed6cfc6477f6e89846beadd19ca382aa3",
+     "pages": 30,
+     "pages_with_application_table": 10,
+     "academic_years": [
+      114,
+      115
+     ],
+     "snapshot_date_years": [
+      114,
+      115
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 158
+    },
+    "multiadmit_90.pdf": {
+     "sha256": "d2d5830b241f73c8187a8fc624534f1140aa01b5a76f57a55f8afc5e0d03745c",
+     "pages": 8,
+     "pages_with_application_table": 0,
+     "academic_years": [],
+     "snapshot_date_years": [],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 0
+    },
+    "multiadmit_91.pdf": {
+     "sha256": "6c0858eea841277a675d87079e2e8e05629bc2d8ab04dcff7d6394f9dd913f48",
+     "pages": 8,
+     "pages_with_application_table": 0,
+     "academic_years": [],
+     "snapshot_date_years": [],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 0
+    },
+    "multiadmit_92.pdf": {
+     "sha256": "2d3bf4358a45285b2dc85fc3168b6ac71308524123641bc59869a31af50d4417",
+     "pages": 8,
+     "pages_with_application_table": 0,
+     "academic_years": [],
+     "snapshot_date_years": [],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 0
+    },
+    "multiadmit_93.pdf": {
+     "sha256": "d62ec32cecc52f95bab6e52345fb6740fbb8b4e9e88f112a10eafbaaf4f9ec7a",
+     "pages": 8,
+     "pages_with_application_table": 0,
+     "academic_years": [],
+     "snapshot_date_years": [],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 0
+    },
+    "multiadmit_94.pdf": {
+     "sha256": "1459c28f72835e75b510f9798bd0415ace9b0e83d1f63c7e6f4657a62b3d9501",
+     "pages": 8,
+     "pages_with_application_table": 0,
+     "academic_years": [],
+     "snapshot_date_years": [],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 0
+    },
+    "multiadmit_95.pdf": {
+     "sha256": "d193c03099ed1219aedb56e4aa017a6287c5d464c0f94da196c8afe9d51212fc",
+     "pages": 8,
+     "pages_with_application_table": 0,
+     "academic_years": [],
+     "snapshot_date_years": [],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 0
+    },
+    "multiadmit_96.pdf": {
+     "sha256": "c7f22468397219e2b36c2f0e9d8cfb8646df1e0e94b500e05c5927e5c759523a",
+     "pages": 8,
+     "pages_with_application_table": 0,
+     "academic_years": [],
+     "snapshot_date_years": [],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 0
+    },
+    "multiadmit_97.pdf": {
+     "sha256": "5e8daa5bafb08b1966f91736958c4c7fa76fb4c71058888497eb214a8e8a96d7",
+     "pages": 8,
+     "pages_with_application_table": 0,
+     "academic_years": [],
+     "snapshot_date_years": [],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 0
+    },
+    "multiadmit_98.pdf": {
+     "sha256": "88edc3195ede984ac45007cdcac15b0efcb4c8d41b94400b7fc5e2b4b98dcfc6",
+     "pages": 10,
+     "pages_with_application_table": 0,
+     "academic_years": [],
+     "snapshot_date_years": [],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 0
+    },
+    "multiadmit_99.pdf": {
+     "sha256": "af022b7ada15cea70fcd1c4c7dbdb89dac00e996d19df93a3891d512243c9f60",
+     "pages": 10,
+     "pages_with_application_table": 5,
+     "academic_years": [
+      99
+     ],
+     "snapshot_date_years": [
+      99
+     ],
+     "enrolment_snapshot": [
+      "final_registration_cut"
+     ],
+     "records": 72
+    }
+   },
+   "records_unique": 1262,
+   "records_verified": 1262,
+   "by_year": {
+    "100": {
+     "records": 72,
+     "verified": 72,
+     "departments": 72
+    },
+    "101": {
+     "records": 72,
+     "verified": 72,
+     "departments": 72
+    },
+    "102": {
+     "records": 72,
+     "verified": 72,
+     "departments": 72
+    },
+    "103": {
+     "records": 72,
+     "verified": 72,
+     "departments": 72
+    },
+    "104": {
+     "records": 72,
+     "verified": 72,
+     "departments": 72
+    },
+    "105": {
+     "records": 72,
+     "verified": 72,
+     "departments": 72
+    },
+    "106": {
+     "records": 72,
+     "verified": 72,
+     "departments": 72
+    },
+    "107": {
+     "records": 74,
+     "verified": 74,
+     "departments": 74
+    },
+    "108": {
+     "records": 74,
+     "verified": 74,
+     "departments": 74
+    },
+    "109": {
+     "records": 74,
+     "verified": 74,
+     "departments": 74
+    },
+    "110": {
+     "records": 74,
+     "verified": 74,
+     "departments": 74
+    },
+    "111": {
+     "records": 75,
+     "verified": 75,
+     "departments": 75
+    },
+    "112": {
+     "records": 78,
+     "verified": 78,
+     "departments": 78
+    },
+    "113": {
+     "records": 79,
+     "verified": 79,
+     "departments": 79
+    },
+    "114": {
+     "records": 79,
+     "verified": 79,
+     "departments": 79
+    },
+    "115": {
+     "records": 79,
+     "verified": 79,
+     "departments": 79
+    },
+    "99": {
+     "records": 72,
+     "verified": 72,
+     "departments": 72
+    }
+   },
+   "scan_only_years_not_parsed": [
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98
+   ],
+   "ocr_availability": {
+    "engine": "Windows.Media.Ocr (inbox), scripts/p5d-ocr-winrt.ps1",
+    "status": "unavailable_in_this_environment",
+    "probe": "ran the OCR runner against data/research/p5e/001-full-2x.png, an image that a previous batch DID read successfully (177 KB of recognised lines). It returned lines=0 in 8 ms, so the recogniser itself is not resolving now, independently of the NTU scans",
+    "consequence": "scan-only years cannot be OCR'd in this batch; they are recorded as an explicit gap and are NOT estimated from neighbouring years"
+   },
+   "model_use": "研究用；單純是校系年度結果彙總，不是個人錄取機率。本來源沒有投報人數欄，因此無法進入 baseline 的admit_ratio 實驗（見 ntu-baseline-compatibility-v1.json）",
+   "notes": [
+    "文件標題才是學年度的權威依據（例：一一四學年度）；資料日期只是統計截止日，不可當學年度",
+    "107 學年度那份 PDF 的統計截止日是 108 年 3 月 7 日，屬學期中臨時統計，enrolment 會偏低，已標記 provisional_mid_term",
+    "115 學年度的檔案內含 114 與 115 兩份文件（各 15 頁），114 由 114 與 115 兩檔重覆取得，數值一致，已去重",
+    "同一份 PDF 的第 6-15 頁是學士後、轉學考與其他管道的表，招生管道不同，已整份排除，不併入申請管道",
+    "文件未提供一階篩選或二階參與人數，相關欄位一律留空並註明原因"
+   ]
+  },
+  {
+   "school": "國立中興大學",
+   "school_code": "003",
+   "unit": "招生暨資訊組（教務處下屬單位，與 S4-B 統計工作簿為不同系統）",
+   "index_url": "https://recruit.nchu.edu.tw/college-exam/CAAC/115/115APP_AnnS1.aspx",
+   "documents": "《大學申請入學第一階段通過篩選人數統計表》PDF",
+   "source_urls": {
+    "112": "https://recruit.nchu.edu.tw/college-exam/CAAC/112/112APP_S1PassData.pdf",
+    "113": "https://recruit.nchu.edu.tw/college-exam/CAAC/113/113APP_S1PassData.pdf",
+    "114": "https://recruit.nchu.edu.tw/college-exam/CAAC/114/114APP_S1PassData.pdf",
+    "115": "https://recruit.nchu.edu.tw/college-exam/CAAC/115/115APP_S1PassData.pdf"
+   },
+   "years_available": "112-115（本批取得並解析）",
+   "granularity": "department_year",
+   "channels": [
+    "application"
+   ],
+   "fields_present": [
+    "applicants",
+    "passed",
+    "passed_indigenous_extra",
+    "passed_threshold_extra"
+   ],
+   "fields_absent": [
+    "stage1_cut_score",
+    "quota",
+    "stage1_multiplier",
+    "primary_admitted",
+    "waitlist_admitted"
+   ],
+   "is_actual_result": true,
+   "parser": "scripts/p8-parse-nchu-s1pass.py",
+   "parse_status": "acquired_verified",
+   "records_parsed": 201,
+   "cross_check": {
+    "against": "教務處 S4-B 統計工作簿",
+    "match_key": "department_name（同年）",
+    "passed_agree": "201/201",
+    "applicants_agree": "151/151",
+    "only_in_this_source": 0
+   },
+   "unified_dataset_impact": "none — no new rows and no new values. This source CORROBORATES the existing S4-B stage-1 numbers from an independent system instead of extending them. The two 外加 columns are new but are kept in the source-specific layer rather than forced into the unified schema, because S4-B stage1_passed_indigenous / stage1_passed_offshore mean different things.",
+   "cut_score_status": "not_public",
+   "model_use": "研究用；篩選通過人數不是錄取人數，更不是個人錄取機率",
+   "notes": [
+    "學年度取自文件標題（四份皆與檔名一致），不是檔名或資料日期",
+    "113 年該文件沒有「報名人數」欄，該欄一律留 null 並標為來源未提供，不得補 0",
+    "標題中的門檻欄位在來源文件裡寫的是 U+96E2 関／U+5CF6 値，而非慣用的 U+95BE 閾／U+503C 值；兩種寫法都接受並記錄此差異",
+    "部分校系的數字與系名分列在兩個文字行，解析時以垂直鄰近合併",
+    "此來源不含任何分數欄，故不能補齊超篩界線"
+   ],
+   "files": {
+    "112": {
+     "sha256": "f959b01fb84aafac46056605c01f003b92abe2b4ba86cd9d200f441948a6f130",
+     "pages": 1,
+     "title_year": 112,
+     "title_year_matches_file": true,
+     "records": 49,
+     "departments": 49,
+     "with_applicants": 49,
+     "column_binding": {
+      "applicants": 308.776404,
+      "passed": 364.40831615625,
+      "passed_indigenous_extra": 430.01179987499995,
+      "passed_threshold_extra": 487.78219195312494
+     }
+    },
+    "113": {
+     "sha256": "e3538b2d3b6747b124da77f73e685fbe11e0306ab9f70131fd2e387b972614a6",
+     "pages": 2,
+     "title_year": 113,
+     "title_year_matches_file": true,
+     "records": 50,
+     "departments": 50,
+     "with_applicants": 0,
+     "column_binding": {
+      "applicants": "absent_in_source",
+      "passed": 340.8,
+      "passed_indigenous_extra": 424.68,
+      "passed_threshold_extra": 505.05281249999996
+     }
+    },
+    "114": {
+     "sha256": "c76366267adb3ea67fd42f4773acae5cf4b0d9b8400b8cff3365899301dff26d",
+     "pages": 2,
+     "title_year": 114,
+     "title_year_matches_file": true,
+     "records": 51,
+     "departments": 51,
+     "with_applicants": 51,
+     "column_binding": {
+      "applicants": 342.75,
+      "passed": 398.04,
+      "passed_indigenous_extra": 454.05562499999996,
+      "passed_threshold_extra": 508.18781249999995
+     }
+    },
+    "115": {
+     "sha256": "0da18c01ef2aa17f36a7f121d7d6b7daa4838c5148c56ac133c32f22386995ea",
+     "pages": 2,
+     "title_year": 115,
+     "title_year_matches_file": true,
+     "records": 51,
+     "departments": 51,
+     "with_applicants": 51,
+     "column_binding": {
+      "applicants": 324.78,
+      "passed": 386.16,
+      "passed_indigenous_extra": 456.24,
+      "passed_threshold_extra": 522.545625
+     }
+    }
+   }
+  }
+ ],
+ "schools_surveyed_without_department_level_results": [
+  "國立臺灣大學",
+  "國立臺灣師範大學",
+  "國立成功大學",
+  "國立中正大學",
+  "國立臺灣科技大學",
+  "國立交通大學",
+  "國立陽明交通大學",
+  "國立中央大學",
+  "國立臺灣海洋大學",
+  "國立東華大學",
+  "國立政治大學（已完成）",
+  "國立中興大學（已完成）"
+ ],
+ "coverage_summary": {
+  "schools_with_department_year_results": 2,
+  "schools_searched_without_results": 10,
+  "schools_blocked": 2,
+  "department_year_rows_parsed": 1795,
+  "application_channel_rows": 960,
+  "stars_channel_rows": 835,
+  "independently_verified_rows": {
+   "nccu_application": 434,
+   "nccu_stars": 314
+  },
+  "academic_years_covered": "105-115（政大 109 未公開）"
+ },
+ "batch_updated": {
+  "batch": "B8-P1",
+  "new_sources": [
+   {
+    "school": "國立中興大學",
+    "state": "usable_verification_only",
+    "records": 201,
+    "new_rows_in_unified": 0,
+    "note": "independently corroborates existing S4-B stage-1 numbers; adds no new department-year rows"
+   }
+  ]
+ },
+ "state_vocabulary": {
+  "searched": "官方入口／招生統計頁／年度報告已查閱，未發現校系級申請結果",
+  "located": "已定位到具體頁面與檔案連結",
+  "downloaded": "原始檔已取得並保存（含 SHA-256）",
+  "parsed": "已寫入解析器並產出結構化資料",
+  "independently_verified": "已用非解析器自身之證據交叉驗證（跨檔／跨表／恆等式）",
+  "usable": "可納入後續分析（僅限 verified_result 列）",
+  "blocked": "因存取控制、個資限制或未公開而無法取得，已記錄原因"
+ },
+ "school_sweep": [
+  {
+   "school": "國立中興大學",
+   "state": "usable",
+   "years": "106-115",
+   "evidence": "S4-B xlsx 10 檔；stage1_cut_score 僅 106-111",
+   "note": "超篩界線 112-115 未公開（見 p5/nchu-cut-score-112-115-gap.md）"
+  },
+  {
+   "school": "國立政治大學",
+   "state": "usable",
+   "years": "105-108, 110-115（109 未公開）",
+   "evidence": "招生情況統計表 PDF 10 檔；申請 434/438、繁星 314/427 已驗證"
+  },
+  {
+   "school": "國立臺灣大學",
+   "state": "searched",
+   "years": "多年度",
+   "evidence": "aca.ntu.edu.tw 學士申請入學頁：公開項目為書面資料準備指引、第二階段須知、正備取考生名單（個資）；報名人數統計僅見於博士/碩士管道",
+   "note": "學士申請入學無校系級分階段結果；未下載任何個資檔"
+  },
+  {
+   "school": "國立臺灣師範大學",
+   "state": "blocked",
+   "years": "100-112 頁面存在",
+   "evidence": "aa.ntnu.edu.tw 逐年頁面可定位；附件端點對 fetch/XHR 回傳 200 text/html 24,139 bytes 介入頁，直接巡覽才顯示 PDF",
+   "note": "依專案規範不繞過其存取控制；且內容僅為第二階段資格審查合格人數，非最終結果"
+  },
+  {
+   "school": "國立成功大學",
+   "state": "searched",
+   "years": "多年度",
+   "evidence": "公開統計集中於碩士班報名資格通過人數、各系所錄取率（研究所管道）",
+   "note": "管道不符，未納入"
+  },
+  {
+   "school": "國立中正大學",
+   "state": "blocked",
+   "years": "無",
+   "evidence": "官方篩選／錄取名單頁面已關閉（system_closed.html），Batch 2 已記錄",
+   "note": "複核結論不變"
+  },
+  {
+   "school": "國立中央大學",
+   "state": "searched",
+   "years": "—",
+   "evidence": "教務處入口於本次查證時無法載入（navigation_failed），未能確認統計頁結構",
+   "note": "待重試；不得以查證失敗推論為無資料"
+  },
+  {
+   "school": "國立臺灣科技大學",
+   "state": "searched",
+   "years": "—",
+   "evidence": "首頁無「招生統計／歷年／招生成果」入口連結",
+   "note": "僅確認首頁層級，未逐層爬取"
+  },
+  {
+   "school": "國立東華大學",
+   "state": "searched",
+   "years": "—",
+   "evidence": "首頁僅見「歷年畢業生流向追蹤」，與招生結果無關"
+  },
+  {
+   "school": "國立臺灣海洋大學",
+   "state": "searched",
+   "years": "—",
+   "evidence": "首頁無招生統計入口"
+  },
+  {
+   "school": "國立高雄科技大學",
+   "state": "searched",
+   "years": "—",
+   "evidence": "教務處頁面本次查證無法載入（navigation_failed）"
+  },
+  {
+   "school": "國立臺北大學",
+   "state": "searched",
+   "years": "—",
+   "evidence": "導向 new.ntpu.edu.tw，首頁無招生統計入口"
+  },
+  {
+   "school": "國立陽明交通大學",
+   "state": "searched",
+   "years": "—",
+   "evidence": "aa.nycu.edu.tw 設有「統計資訊」資料夾（folder/4357），本次未取得其中校系級申請入學結果檔案連結",
+   "note": "值得下一批續查"
+  },
+  {
+   "school": "教育部統計處（開放資料）",
+   "state": "downloaded",
+   "years": "僅 97 學年度",
+   "evidence": "stats.moe.gov.tw/files/opendata/106_25.csv，2,723 bytes，SHA-256 已記錄",
+   "note": "學校×管道×性別層級，非校系級；與 106-115 無年度重疊，無法交叉驗證"
+  }
+ ],
+ "counting_note": "downloaded / parsed / independently_verified / usable are separate states; rows from different channels or schools are never added together and called a single department count."
+}
