@@ -20,6 +20,7 @@
  *  7. The 1,843 -> 1,795 loss stays an open gap with no invented cause.
  */
 import { readFileSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -285,16 +286,37 @@ describe.skipIf(!has(REPRO))("P8 reproducibility assessment", () => {
     expect(r.explicitly_not_done.join(" ")).toMatch(/no git add, commit/i);
   });
 
-  it("states the blocking fact: the research parsers are untracked", () => {
-    expect(r.current_state.tracked_python_parsers).toBe(0);
-    expect(r.current_state.research_parsers_on_disk).toBeGreaterThan(0);
-    expect(r.current_state.research_parsers_untracked.length).toBe(
-      r.current_state.research_parsers_on_disk,
+  // Batch 9 committed the pipeline. The invariant that must hold now is not
+  // "all parsers are tracked" -- the one-off investigation scripts were
+  // deliberately left out -- but the precise one: every script the rebuild
+  // entrypoint depends on IS tracked, so a clean clone can run the pipeline.
+  it("tracks every script the rebuild entrypoint depends on", async () => {
+    const entry = path.join(process.cwd(), "scripts/p9-rebuild-research-data.py");
+    const srcText = readFileSync(entry, "utf8");
+    const names = [...srcText.matchAll(/"script":\s*"([^"]+\.py)"/g)].map(
+      (m) => m[1],
     );
-    const f = r.findings.find((x) => x.id === "parsers-not-tracked");
-    expect(f).toBeDefined();
-    expect(f?.severity).toBe("blocking_for_reproducibility");
-    expect(f?.not_fixed_because).toMatch(/forbidden/i);
+    expect(names.length).toBeGreaterThan(10);
+    const tracked = (
+      await execFileSync("git", ["ls-files", "scripts"], { cwd: process.cwd() })
+    )
+      .toString()
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const missing = names.filter((n) => !tracked.includes("scripts/" + n));
+    expect(missing, "rebuild steps whose script is not in git").toEqual([]);
+  });
+
+  it("keeps the one-off parsers out of the commit but still lists them", () => {
+    // ~24 pipeline parsers are tracked; the rest are one-off investigation
+    // scripts that stay out of git on purpose. They must remain visible in the
+    // report rather than being silently dropped.
+    expect(r.current_state.tracked_python_parsers).toBeGreaterThanOrEqual(20);
+    expect(r.current_state.research_parsers_untracked.length).toBeGreaterThan(0);
+    expect(
+      r.current_state.research_parsers_untracked.length,
+    ).toBeLessThanOrEqual(r.current_state.research_parsers_on_disk);
   });
 
   it("proves the parsers are deterministic from the frozen raw sources", () => {

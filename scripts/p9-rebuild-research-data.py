@@ -154,6 +154,16 @@ FORBIDDEN_MARKERS = re.compile(
     r"DATABASE_URL|neon\.tech|psycopg|asyncpg|sqlalchemy|"
     r"requests\.(get|post)|urllib\.request|httpx\.|fetch\(", re.I)
 
+# Outputs whose CONTENT legitimately depends on the machine or the working
+# tree rather than on the research inputs. Comparing them against a baseline
+# would report a difference every single run and teach us to ignore the
+# comparison, which is worse than not comparing them at all.
+ENV_DEPENDENT = {
+    "data/processed/eval/reproducibility-assessment-v1.json":
+        "records git tracking state and the uncommitted-file count, both of "
+        "which change for reasons unrelated to the research data",
+}
+
 
 # Fields that legitimately differ between two runs of the same inputs.
 # They are stripped before hashing so that a real content change is not hidden
@@ -403,6 +413,11 @@ def main():
             for rel, info in (st.get("outputs") or {}).items():
                 final[rel] = info
         for rel, info in sorted(final.items()):
+            if rel in ENV_DEPENDENT:
+                summary.setdefault("environment_dependent", []).append({
+                    "file": rel,
+                    "reason": ENV_DEPENDENT[rel]})
+                continue
             want = baseline.get("outputs", {}).get(rel)
             if want is None:
                 diffs.append({"file": rel, "reason": "not_in_baseline"})
