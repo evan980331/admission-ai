@@ -73,6 +73,8 @@ export interface RowSourceLink {
   linkedAt: string;
   /** Verification level at link time. */
   verificationLevel: VerificationLevel;
+  /** Optional notes. */
+  notes: string | null;
 }
 
 /**

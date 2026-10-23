@@ -26,10 +26,12 @@ export interface ClassificationEvidence {
   ruleVersion: string;
   status: EvidenceStatus;
   verifiedAt: string | null;
-  verifier: string | null;       // "system:rule-vX" or human id
+  verifier: string | null;
   verificationMethod: string | null;
-  sourceHash: string | null;     // hash of source text at verification
+  sourceHash: string | null;
   notes: string | null;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface EvidenceVerificationInput {
@@ -69,6 +71,8 @@ export function createUnverifiedEvidence(
     verificationMethod: null,
     sourceHash: null,
     notes: null,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
   };
 }
 
@@ -108,6 +112,7 @@ export function verifyEvidence(
     verificationMethod: input.verificationMethod,
     sourceHash: input.sourceHash,
     notes: null,
+    updatedAt: new Date().toISOString(),
   };
 }
 
