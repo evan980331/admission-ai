@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-10-23T14:53:11.873Z",
+  "source": "department_admissions + second_stage_items (year 115, read-only)",
+  "ruleVersion": "item-type-classifier-v0.1.0",
+  "evidenceVersion": "classification-evidence-v0.1.0",
+  "dryRun": true,
+  "totalItems": 4200,
+  "evidenceSummary": {
+    "rule_matched": 4108,
+    "source_present": 92
+  },
+  "ruleCounts": {
+    "IT-01": 1753,
+    "IT-03": 2208,
+    "IT-02": 133,
+    "IT-04": 13,
+    "IT-05": 1
+  },
+  "evidenceVerifiedCount": 0,
+  "backfillEligibleCount": 0,
+  "needsReviewCount": 0,
+  "note": "All items start as unverified. evidence_verified requires an explicit independent verification step not yet performed."
+}

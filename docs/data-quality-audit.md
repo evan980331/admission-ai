@@ -1,0 +1,137 @@
+# Admission AI — 資料品質稽核報告（2026-10-23）
+
+> 唯讀稽核，未修改正式招生資料。依據：Git HEAD、實際 DB（Neon production）、程式碼、測試結果。
+
+## 1. 專案目前狀態與 Git commit
+
+- Branch: main（worktree 有大量未提交變更，未 commit/push）
+- HEAD: `63f6a1e fix(research): assert the pipeline is tracked, not that it is untracked`
+- 測試：`npm test` → 1067 passed / 86 files；`typecheck` exit 0；`lint` 0 warnings
+- DB migrations 已套用 7 筆（001–007）
+
+## 2. 各年度資料覆蓋及入庫統計
+
+| 年度 | department_admissions | 備註 |
+|---|---|---|
+| 114 | 1 | TEST 種子（research_only） |
+| 115 | 2206 | 全台 64 校 |
+
+- schools: 67（含 TEST 種子）
+- departments: 2211（2206 + 5 TEST）
+- 備註：README 仍以「10 校 496 筆」描述 P3 範圍，但 DB/管線實際已擴至 64 校 2206 筆，README 需更新。
+
+## 3. 資料庫表格、關聯與缺值品質
+
+- 孤兒紀錄：department_admissions→departments 0；departments→schools 0
+- NULL 統計（115, n=2206/2207）：
+  - chinese_requirement 1198、english 1109、math_a 1453、math_b 1880、social 1850、science 1621
+  - screening_ratio_1/2/3：2206/2207/2207（幾乎全 NULL）
+  - screening_score_1/2/3：2207 全 NULL
+  - first_stage_weight：7 NULL；second_stage_weight：2207 全 NULL
+  - source_url：1 NULL
+- second_stage_items：4178 筆，115 年；分布 1 項 320、2 項 1809、3 項 71、4 項 3、5 項 3；1 筆 admission 無 SSI
+- screening_subject_rules：5965；7 admissions 無 SSR
+- tech_screening_groups：65；items 170；2142 admissions 無 tech；weight_status shared 47 / attributed_to_stage2 18；65 items multiplier NULL
+- apcs_requirements：387；special_requirements：6 kinds × 2206；review_requirements：2206
+- data_sources：5 筆，僅 1 筆有 retrieved_at/parser_version；4 筆 official 來源缺追溯欄位
+- data_import_runs：4 筆；115 兩次 run records_inserted=0（skip-if-identical reconcile）
+
+## 4. 一階篩選資料品質
+
+- 檢定欄位以 text 儲存（NULL = 缺漏，未補 0）— 符合原則。
+- screening_ratio/screening_score 全 NULL：一階超篩倍率與分數未結構化入庫，僅 screening_subject_rules 有 multiplier。
+- special_requirements 全 2206 筆皆 6 種 kind，可能為 placeholder 全填，需驗證是否每校系皆適用。
+
+## 5. 二階甄試資料品質
+
+- second_stage_items.item_type 全 NULL（4178）→ 無法區分項目類型。
+- weight 全為 text 百分比（如 "25%"），requirement 部分 NULL。
+- second_stage_weight（department_admissions）全 NULL。
+- 1 筆 admission 無任何 SSI；7 筆無 SSR。
+
+## 6. 跨年度校系映射品質
+
+- DB 僅 114 TEST 1 筆，無正式跨年度映射表。
+- 研究層 rekey（002452→002382）為 provisional，未入 DB，需人工確認。
+
+## 7. 原始來源追溯與自動化流程
+
+- source_url 1 NULL（可追溯性缺口）。
+- data_sources 4 筆 official 缺 retrieved_at/parser_version。
+- data_import_runs 記錄 parser_version/data_version，但 reconcile 0 inserted。
+
+## 8. 測試執行結果與驗證範圍
+
+- `npm test`: 1067 passed / 86 files
+- `npm run typecheck`: exit 0
+- `npm run lint`: 0 warnings
+
+## 9. 問題清單（P0/P1/P2）
+
+### P0
+| ID | 問題 | 範圍 | 數量 | 建議 |
+|---|---|---|---|---|
+| P0-1 | second_stage_weight 全 NULL | 115 | 2207 | 補解析/入庫 |
+| P0-2 | screening_ratio/screening_score 全 NULL | 115 | 2206/2207 | 結構化超篩 |
+| P0-3 | second_stage_items.item_type 全 NULL | 115 | 4178 | 補類型欄位 |
+| P0-4 | source_url NULL | 115 | 1 | 修補追溯 |
+| P0-5 | data_sources official 缺 retrieved_at/parser_version | — | 4 | 補追溯 |
+
+### P1
+| ID | 問題 | 範圍 | 數量 |
+|---|---|---|---|
+| P1-1 | 1 admission 無 SSI | 115 | 1 |
+| P1-2 | 7 admissions 無 SSR | 115 | 7 |
+| P1-3 | 2142 admissions 無 tech screening | 115 | 2142（多數無術科，需區分） |
+| P1-4 | 65 tech items multiplier NULL | 115 | 65 |
+| P1-5 | Big5 mojibake in departments.name | 115 | 全域 |
+| P1-6 | README 範圍描述過時（10校 vs 64校） | docs | — |
+
+### P2
+| ID | 問題 |
+|---|---|
+| P2-1 | special_requirements 6 kinds × 2206 可能為 placeholder 全填 |
+| P2-2 | 114 僅 TEST 1 筆，無正式歷史資料 |
+| P2-3 | 跨年度映射僅研究層，未入 DB |
+
+## 10. 尚無法確認的項目
+
+- tech_screening 是否適用僅 64 校中的術科系（需比對 source）。
+- special_requirements 全填是否正確。
+- item_type 語意（需 parser/version）。
+
+## 11. 下一階段修復順序與驗收條件
+
+1. 補 item_type / second_stage_weight / screening_ratio 解析與入庫（P0），附 regression test。
+2. 修 source_url NULL 與 data_sources 追溯欄位。
+3. 區分 tech 適用範圍，補測試。
+4. 更新 README 範圍描述。
+5. 跨年度映射人工確認後再入 DB。
+EOF
+## 12. P5.7 根因調查摘要
+
+- second_stage_weight：fromDetail.ts 固定 null（來源無整體二階佔比，個別 weight 已存子表）→ 語意正確。
+- screening_ratio/score：detail normalizer 故意 null（明細頁為每科倍率）→ 語意正確。
+- item_type：fromDetail.ts 固定 null；來源未提供分類 → 待 P5.8 規則分類。
+- multiplier NULL（65）：parser toRatio 回 null → 來源缺值/不適用，需逐筆確認。
+- source_url NULL（1）：TEST-CS 種子（research_only）。
+- data_sources official 4 筆缺追溯 → 人工補，不可虛構。
+- tech 2142 無 tech → 多數不適用，需建立適用性分類。
+
+正式資料未變更。
+
+## P5.14 回填整合驗證與 UTW-114 dry-run（2026-10-23）
+
+- item_type 回填 dry-run：4178 筆，0 符合自動回填（4096 缺 evidenceVerified、82 無 ruleId/other）。evidenceVerified 不會從 sourceText 自動推導，需獨立驗證步驟。
+- 回填執行層：src/data/backfill/itemTypeBackfillExecutor.ts，交易 + WHERE item_type IS NULL 條件更新 + 回滾 + auth 閘門。
+- UTW-114 dry-run：2674 筆皆 new（DB 114 僅 1 TEST 筆），source tier third_party，未匯入。
+- 正式資料未變更。
+
+## P5.15 證據鏈與歷史來源整合（2026-10-23）
+
+- 來源分級：official/official_mirror/third_party/unverified；狀態五層（source_exists→source_acquired→content_parsed→rows_mapped→evidence_verified）。
+- 115 年證據：4200 筆項目，4108 rule_matched、92 source_present、0 evidence_verified、0 可自動回填。evidenceVerified 不會從 sourceText 自動推導。
+- 82 筆 other：全為 pending，0 人工分類，0 未通過，待人工裁決（docs/other-review-list.md）。
+- 111-114 年：0 年度符合正式匯入條件。UTW-114 為 third_party；CAC 官方頁面受 robots 阻擋未取得。
+- 回填安全：真實 PostgreSQL 交易整合測試 7/7 通過（dryRun 不寫入、未授權拒絕、IS NULL 條件更新、異常回滾、冪等、既有值不覆蓋）。
+- 正式資料未變更。

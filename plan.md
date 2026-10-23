@@ -2171,3 +2171,90 @@ S4-B 的 112–115 **沒有** `stage1_cut_score` 工作表；
 3. 評估是否將小型證據型產出（`data/processed/eval/*.json`）納入 git——
    需先逐檔確認不含考生個資。
 4. 來源消失風險：官方檔案非長期保證，需為每個來源準備替代取得路線。
+
+## P5.6 品質稽核（2026-10-23，唯讀）
+
+- DB：67 schools / 2211 departments / 2207 department_admissions（114:1 TEST, 115:2206）；孤兒 0。
+- 一階：檢定 text 儲存、NULL 未補 0；screening_ratio/screening_score 全 NULL；first_stage_weight 7 NULL；source_url 1 NULL。
+- 二階：second_stage_items 4178；item_type 全 NULL；second_stage_weight 2207 全 NULL；1 admission 無 SSI；7 admissions 無 SSR。
+- tech：65 groups/170 items；2142 admissions 無 tech；65 items multiplier NULL。
+- data_sources：5 筆，4 筆 official 缺 retrieved_at/parser_version。
+- 測試：1067 passed / 86 files；typecheck 0；lint 0。
+- 詳見 docs/data-quality-audit.md 與 PROJECT_STATUS.md。
+
+## P5.7 核心招生資料解析／入庫修復調查（2026-10-23，唯讀根因）
+
+- second_stage_weight 全 NULL：fromDetail.ts 設 secondStage.overallWeight = null 固定；來源無整體二階佔比，個別項目 weight 已存 second_stage_items.weight。語意 NULL 正確，非缺陷。
+- screening_ratio_1..3 / screening_score_* 全 NULL：detail normalizer 故意留 null（明細頁為每科倍率，非 aggregate ratio）。語意 NULL 正確。
+- item_type 全 NULL：fromDetail.ts 設 itemType: null 固定；DB 欄位存在且 loader 寫入，但來源未提供分類。分類需人工/規則，尚未實作（待 P5.8）。
+- multiplier NULL（65 tech items）：parser toRatio 回 null，代表來源缺值/不適用；需逐筆確認。
+- source_url NULL（1 筆）：TEST-CS 測試種子，research_only，非正式缺漏。
+- data_sources official 4 筆缺 retrieved_at/parser_version/source_url：需人工補追溯，不可虛構。
+- tech 2142 admissions 無 tech：多數為非術科系，屬不適用；需建立適用性分類。
+
+結論：P5.6 多數 NULL 為語意正確的缺漏，非解析缺陷。未修改正式資料。詳見 docs/data-quality-audit.md。
+
+## P5.8 甄試項目分類與術科適用性（2026-10-23，程式+測試）
+
+- 新增 src/data/importers/official/application115/detail/item-type-classifier.ts：ITEM_TYPE_RULES（IT-01..05）+ classifyItemType + classifyTechApplicability。
+- 新增 tests/item-type-classifier.test.ts（10 passed）。
+- 全量測試 1077 passed / 87 files；typecheck 0；lint 0。
+- 正式資料未變更；item_type 回填仍待 dry-run/驗證（P5.9）。
+
+## P5.9 Dry-run 分類（2026-10-23，唯讀）
+
+- 新增 scripts/p59-classify-dryrun.ts：唯讀 DB 分類，輸出 data/research/p5r/p59-dryrun.json。
+- item_type：總 4178；interview 1741、review 2208、written 133、practical 13、portfolio 1、other 82、unknown 0；可回填 4096。
+- tech：applicable 65、unknown 2142、not_applicable 0、needs_review 0；異常 0。
+- 正式資料未變更。
+
+## P5.10 分類抽查與回填安全準備（2026-10-23，唯讀）
+
+- 產生 docs/other-review-list.md（82 筆 other 複核清單）。
+- source_text 全部 4178 筆非 null；name 全部非 null。
+- 候選 4096 筆具 source_text 證據；82 筆 other 待人工複核。
+- 正式資料未變更。
+
+## P5.11 跨年度驗證（2026-10-23，唯讀）
+
+- second_stage_items 僅 115 年 4178 筆；P5.9 dry-run 全部來自 115 年。
+- 114 僅 TEST 種子；111-113 未入庫；無跨年度映射表。
+- 分類規則僅在 115 年驗證；正式回填不具准入條件。
+- 詳見 docs/cross-year-audit.md。
+
+## P5.12 歷年來源盤點與回填安全準備（2026-10-23，唯讀）
+
+- 111-113：僅第三方斷言/TSV 鏡像，本地無官方原始檔，未入庫。
+- 114：僅 TEST 1 筆；UTW-114 TSV 結構已驗證但未入庫。
+- 82 筆 other：均有 source_text，待人工複核（docs/other-review-list.md）。
+- 回填機制：尚未實作交易/冪等；正式回填不具准入條件。
+- 正式資料未變更。
+
+## P5.13 回填安全機制（2026-10-23，程式+測試）
+
+- 新增 src/data/backfill/itemTypeBackfill.ts（buildBackfillPlan 安全准入）。
+- 新增 tests/item-type-backfill.test.ts（5 passed）。
+- 正式資料未變更；UTW-114 dry-run 與 111-113 來源登錄仍待後續。
+- 全量測試 1082 passed / 88 files；typecheck 0。
+
+## P5.14 item_type 回填整合驗證與 UTW-114 dry-run（2026-10-23，程式+測試）
+
+- 新增 src/data/backfill/itemTypeBackfillExecutor.ts：交易式回填執行層，預設 dryRead-only，正式執行需 auth 驗證，WHERE item_type IS NULL 條件更新，回滾保護。
+- 新增 scripts/p514-backfill-dryrun.ts：唯讀回填 dry-run（DB 查詢 + 分類器），4178 筆 item，0 符合自動回填（4096 缺 evidenceVerified、82 無 ruleId/other）。
+- 新增 scripts/p514-utw114-dryrun.ts：UTW-114 TSV dry-run，2674 筆皆為 new（DB 114 年僅 1 TEST 筆），source tier third_party。
+- 新增 tests/item-type-backfill-executor.test.ts（13 passed）：dryRun 不寫入、重複執行無額外變更、失敗回滾、既有值不覆蓋、未驗證列拒絕、筆數不一致中止。
+- 新增 data/research/p5r/migration-009-backfill-audit-draft.sql（草案，非正式 migration）。
+- 正式資料未變更；全量測試 1095 passed / 89 files；typecheck 0；lint 0。
+- 尚未完成：111-113 來源登錄、82 筆 other 人工複核、正式回填執行（缺准入條件）。
+
+## P5.15 證據鏈、歷史來源整合與安全回填工作流（2026-10-23，程式+測試）
+
+- 新增 src/data/evidence/source-registry.ts：來源分級（official/official_mirror/third_party/unverified）與狀態（source_exists→source_acquired→content_parsed→rows_mapped→evidence_verified），isImportEligible 守門。
+- 新增 src/data/evidence/classification-evidence.ts：分類與證據分離，evidence_verified 僅能透過 verifyEvidence() 明確設定，不可自動推導。
+- 新增 src/data/evidence/other-review.ts：82 筆 other 複核工作流（pending/in_review/classified/unclassifiable/rejected）。
+- 新增 src/data/evidence/historical-source-registry.ts：111-114 年來源登錄與匯入資格檢查，全年度皆不符合正式匯入條件。
+- 新增 scripts/p515-evidence-report.ts：115 年證據報告（4200 筆，4108 rule_matched，92 source_present，0 evidence_verified，0 可回填）。
+- 新增 scripts/p515-source-registry.ts：歷年來源登錄報告，0 年度符合匯入資格。
+- 新增 scripts/p515-other-review-stats.ts：82 筆 other 全為 pending，0 人工分類。
+- 新增 tests/evidence/（source-registry, classification-evidence, other-review, historical-source-registry, item-type-backfill-integration）：5 個測試檔，整合測試使用真實 PostgreSQL 交易並回滾。
+- 正式資料未變更；全量測試 1124 passed / 94 files；typecheck 0；lint 0。

@@ -1,0 +1,287 @@
+{
+  "generatedAt": "2026-10-23T14:53:06.982Z",
+  "registryVersion": "historical-source-registry-v0.1.0",
+  "summary": {
+    "totalSources": 5,
+    "officialSources": 1,
+    "thirdPartySources": 4,
+    "unverifiedSources": 0,
+    "importEligible": 0,
+    "yearsWithData": [
+      111,
+      112,
+      113,
+      114
+    ],
+    "yearsMissing": []
+  },
+  "byYear": {
+    "111": [
+      {
+        "sourceId": "cac-111-sieve-results",
+        "sourceName": "cac-111-sieve-results.tsv (FingerTips mirror, asserted)",
+        "tier": "third_party",
+        "status": "source_exists",
+        "verificationLevel": "none",
+        "importApproved": false,
+        "importBlockedReason": "not_downloaded; hash_unverified; third_party",
+        "coverageNote": "Asserted row counts not verified locally.",
+        "gaps": [
+          "file not acquired",
+          "hash not verified",
+          "content not parsed"
+        ]
+      }
+    ],
+    "112": [
+      {
+        "sourceId": "cac-112-sieve-results",
+        "sourceName": "cac-112-sieve-results.tsv (FingerTips mirror, asserted)",
+        "tier": "third_party",
+        "status": "source_exists",
+        "verificationLevel": "none",
+        "importApproved": false,
+        "importBlockedReason": "not_downloaded; hash_unverified; third_party",
+        "coverageNote": "Asserted row counts not verified locally.",
+        "gaps": [
+          "file not acquired",
+          "hash not verified",
+          "content not parsed"
+        ]
+      }
+    ],
+    "113": [
+      {
+        "sourceId": "cac-113-sieve-results",
+        "sourceName": "cac-113-sieve-results.tsv (FingerTips mirror, asserted)",
+        "tier": "third_party",
+        "status": "source_exists",
+        "verificationLevel": "none",
+        "importApproved": false,
+        "importBlockedReason": "not_downloaded; hash_unverified; third_party",
+        "coverageNote": "Asserted row counts not verified locally.",
+        "gaps": [
+          "file not acquired",
+          "hash not verified",
+          "content not parsed"
+        ]
+      }
+    ],
+    "114": [
+      {
+        "sourceId": "university-tw-114-results",
+        "sourceName": "university-tw-114-results.tsv (FingerTips mirror)",
+        "tier": "third_party",
+        "status": "content_parsed",
+        "verificationLevel": "structural",
+        "importApproved": false,
+        "importBlockedReason": "third_party_source_not_official; no official cross-check",
+        "coverageNote": "64 standard schools + 59 j-codes (excluded). filter_excess positional agreement 42/42 on 008.",
+        "gaps": [
+          "no official cross-verification",
+          "j-code semantics unknown",
+          "181 empty enrollment_114"
+        ]
+      },
+      {
+        "sourceId": "cac-114-official-pages",
+        "sourceName": "CAC apply_his_report/114 official pages",
+        "tier": "official",
+        "status": "source_exists",
+        "verificationLevel": "none",
+        "importApproved": false,
+        "importBlockedReason": "robots Disallow:/; fail-closed; not acquired",
+        "coverageNote": "CAC historical report pages for 114 year.",
+        "gaps": [
+          "not acquired due to robots policy",
+          "manual open required"
+        ]
+      }
+    ]
+  },
+  "yearImportEligibility": {
+    "111": {
+      "eligible": false,
+      "sources": [
+        {
+          "sourceId": "cac-111-sieve-results",
+          "sourceName": "cac-111-sieve-results.tsv (FingerTips mirror, asserted)",
+          "tier": "third_party",
+          "sourceUrl": null,
+          "academicYear": 111,
+          "contentHash": null,
+          "bytes": null,
+          "acquiredAt": null,
+          "parserVersion": null,
+          "status": "source_exists",
+          "verificationLevel": "none",
+          "importApproved": false,
+          "importBlockedReason": "not_downloaded; hash_unverified; third_party",
+          "researchOnly": true,
+          "notes": "Asserted existence only. Not downloaded. Not byte-verified.",
+          "coverageNote": "Asserted row counts not verified locally.",
+          "hasTwoStageItems": null,
+          "hasItemNames": null,
+          "hasWeights": null,
+          "crossYearMappingConfidence": "none",
+          "gaps": [
+            "file not acquired",
+            "hash not verified",
+            "content not parsed"
+          ]
+        }
+      ],
+      "blockers": [
+        "cac-111-sieve-results: tier=third_party (not official)",
+        "cac-111-sieve-results: not_downloaded; hash_unverified; third_party",
+        "cac-111-sieve-results: status=source_exists (not mapped/verified)"
+      ]
+    },
+    "112": {
+      "eligible": false,
+      "sources": [
+        {
+          "sourceId": "cac-112-sieve-results",
+          "sourceName": "cac-112-sieve-results.tsv (FingerTips mirror, asserted)",
+          "tier": "third_party",
+          "sourceUrl": null,
+          "academicYear": 112,
+          "contentHash": null,
+          "bytes": null,
+          "acquiredAt": null,
+          "parserVersion": null,
+          "status": "source_exists",
+          "verificationLevel": "none",
+          "importApproved": false,
+          "importBlockedReason": "not_downloaded; hash_unverified; third_party",
+          "researchOnly": true,
+          "notes": "Asserted existence only. Not downloaded. Not byte-verified.",
+          "coverageNote": "Asserted row counts not verified locally.",
+          "hasTwoStageItems": null,
+          "hasItemNames": null,
+          "hasWeights": null,
+          "crossYearMappingConfidence": "none",
+          "gaps": [
+            "file not acquired",
+            "hash not verified",
+            "content not parsed"
+          ]
+        }
+      ],
+      "blockers": [
+        "cac-112-sieve-results: tier=third_party (not official)",
+        "cac-112-sieve-results: not_downloaded; hash_unverified; third_party",
+        "cac-112-sieve-results: status=source_exists (not mapped/verified)"
+      ]
+    },
+    "113": {
+      "eligible": false,
+      "sources": [
+        {
+          "sourceId": "cac-113-sieve-results",
+          "sourceName": "cac-113-sieve-results.tsv (FingerTips mirror, asserted)",
+          "tier": "third_party",
+          "sourceUrl": null,
+          "academicYear": 113,
+          "contentHash": null,
+          "bytes": null,
+          "acquiredAt": null,
+          "parserVersion": null,
+          "status": "source_exists",
+          "verificationLevel": "none",
+          "importApproved": false,
+          "importBlockedReason": "not_downloaded; hash_unverified; third_party",
+          "researchOnly": true,
+          "notes": "Asserted existence only. Not downloaded. Not byte-verified.",
+          "coverageNote": "Asserted row counts not verified locally.",
+          "hasTwoStageItems": null,
+          "hasItemNames": null,
+          "hasWeights": null,
+          "crossYearMappingConfidence": "none",
+          "gaps": [
+            "file not acquired",
+            "hash not verified",
+            "content not parsed"
+          ]
+        }
+      ],
+      "blockers": [
+        "cac-113-sieve-results: tier=third_party (not official)",
+        "cac-113-sieve-results: not_downloaded; hash_unverified; third_party",
+        "cac-113-sieve-results: status=source_exists (not mapped/verified)"
+      ]
+    },
+    "114": {
+      "eligible": false,
+      "sources": [
+        {
+          "sourceId": "university-tw-114-results",
+          "sourceName": "university-tw-114-results.tsv (FingerTips mirror)",
+          "tier": "third_party",
+          "sourceUrl": "https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv",
+          "academicYear": 114,
+          "contentHash": "cc54d3925b1f4f44e2cbd1d71120d9d20a49c5234c72e0480d4445111d904e0b",
+          "bytes": 416361,
+          "acquiredAt": "2026-10-15T16:22:24.341Z",
+          "parserVersion": "tsv-acquire-v0.1.0",
+          "status": "content_parsed",
+          "verificationLevel": "structural",
+          "importApproved": false,
+          "importBlockedReason": "third_party_source_not_official; no official cross-check",
+          "researchOnly": true,
+          "notes": "2674 rows, 2673 unique deps. Structure validated. Content not officially verified.",
+          "coverageNote": "64 standard schools + 59 j-codes (excluded). filter_excess positional agreement 42/42 on 008.",
+          "hasTwoStageItems": false,
+          "hasItemNames": false,
+          "hasWeights": true,
+          "crossYearMappingConfidence": "medium",
+          "gaps": [
+            "no official cross-verification",
+            "j-code semantics unknown",
+            "181 empty enrollment_114"
+          ]
+        },
+        {
+          "sourceId": "cac-114-official-pages",
+          "sourceName": "CAC apply_his_report/114 official pages",
+          "tier": "official",
+          "sourceUrl": null,
+          "academicYear": 114,
+          "contentHash": null,
+          "bytes": null,
+          "acquiredAt": null,
+          "parserVersion": null,
+          "status": "source_exists",
+          "verificationLevel": "none",
+          "importApproved": false,
+          "importBlockedReason": "robots Disallow:/; fail-closed; not acquired",
+          "researchOnly": true,
+          "notes": "Official source exists but cannot be automatically acquired per project policy.",
+          "coverageNote": "CAC historical report pages for 114 year.",
+          "hasTwoStageItems": null,
+          "hasItemNames": null,
+          "hasWeights": null,
+          "crossYearMappingConfidence": "none",
+          "gaps": [
+            "not acquired due to robots policy",
+            "manual open required"
+          ]
+        }
+      ],
+      "blockers": [
+        "university-tw-114-results: tier=third_party (not official)",
+        "university-tw-114-results: third_party_source_not_official; no official cross-check",
+        "university-tw-114-results: status=content_parsed (not mapped/verified)",
+        "cac-114-official-pages: robots Disallow:/; fail-closed; not acquired",
+        "cac-114-official-pages: status=source_exists (not mapped/verified)"
+      ]
+    }
+  },
+  "recommendations": [
+    "Year 111: acquire CAC official pages manually (fail-closed), then parse and cross-check before any import consideration.",
+    "Year 112: acquire CAC official pages manually (fail-closed), then parse and cross-check before any import consideration.",
+    "Year 113: acquire CAC official pages manually (fail-closed), then parse and cross-check before any import consideration.",
+    "Year 114 UTW-114: structural validation complete; content remains third-party. Do not import to formal tables without official cross-verification."
+  ],
+  "note": "Third-party sources never auto-promote to official. No formal import eligible for any historical year."
+}
