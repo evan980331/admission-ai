@@ -1,0 +1,297 @@
+{
+  "generatedAt": "2026-10-23T15:22:12.257Z",
+  "source": "department_admissions + second_stage_items (year 115, read-only)",
+  "ruleVersion": "item-type-classifier-v0.1.0",
+  "evidenceVersion": "classification-evidence-v0.1.0",
+  "dryRun": true,
+  "totalItems": 4200,
+  "chainLinks": {
+    "sourceRegistry": "not_implemented_in_this_report",
+    "classificationPerformed": 4108,
+    "sourcePresent": 4200,
+    "sourceAbsent": 0,
+    "evidenceUnverified": 0,
+    "evidenceSourcePresent": 92,
+    "evidenceRuleMatched": 4108,
+    "evidenceVerified": 0,
+    "backfillEligible": 0,
+    "alreadyTyped": 21
+  },
+  "typeMismatches": {
+    "count": 10,
+    "details": [
+      {
+        "id": "192cbd51-84ba-46e6-ade5-b263e7bb0df4",
+        "name": "測試",
+        "sourceText": "測試",
+        "departmentCode": "001012",
+        "departmentName": "中國文學系",
+        "schoolCode": "001",
+        "year": 115,
+        "storedItemType": "written",
+        "classifier": {
+          "predictedType": "other",
+          "ruleId": null,
+          "basis": "no rule matched"
+        },
+        "evidence": {
+          "status": "source_present",
+          "verifiedAt": null,
+          "verifier": null,
+          "verificationMethod": null,
+          "sourceHash": null,
+          "notes": null
+        },
+        "backfillEligible": false,
+        "alreadyTyped": true
+      },
+      {
+        "id": "256ceaf2-c990-4a46-939c-0b6f52d605bb",
+        "name": "測試",
+        "sourceText": "測試",
+        "departmentCode": "TEST-CS",
+        "departmentName": "測試資訊工程學系",
+        "schoolCode": "TEST-TPU",
+        "year": 115,
+        "storedItemType": "written",
+        "classifier": {
+          "predictedType": "other",
+          "ruleId": null,
+          "basis": "no rule matched"
+        },
+        "evidence": {
+          "status": "source_present",
+          "verifiedAt": null,
+          "verifier": null,
+          "verificationMethod": null,
+          "sourceHash": null,
+          "notes": null
+        },
+        "backfillEligible": false,
+        "alreadyTyped": true
+      },
+      {
+        "id": "3b829bc7-7223-4175-856f-6761785f0e46",
+        "name": "測試",
+        "sourceText": "測試",
+        "departmentCode": "001012",
+        "departmentName": "中國文學系",
+        "schoolCode": "001",
+        "year": 115,
+        "storedItemType": "written",
+        "classifier": {
+          "predictedType": "other",
+          "ruleId": null,
+          "basis": "no rule matched"
+        },
+        "evidence": {
+          "status": "source_present",
+          "verifiedAt": null,
+          "verifier": null,
+          "verificationMethod": null,
+          "sourceHash": null,
+          "notes": null
+        },
+        "backfillEligible": false,
+        "alreadyTyped": true
+      },
+      {
+        "id": "46d1f2d0-fc24-467e-bfe9-7a071b0f96e6",
+        "name": "測試",
+        "sourceText": "測試",
+        "departmentCode": "001012",
+        "departmentName": "中國文學系",
+        "schoolCode": "001",
+        "year": 115,
+        "storedItemType": "written",
+        "classifier": {
+          "predictedType": "other",
+          "ruleId": null,
+          "basis": "no rule matched"
+        },
+        "evidence": {
+          "status": "source_present",
+          "verifiedAt": null,
+          "verifier": null,
+          "verificationMethod": null,
+          "sourceHash": null,
+          "notes": null
+        },
+        "backfillEligible": false,
+        "alreadyTyped": true
+      },
+      {
+        "id": "5162895a-0974-4c9c-9607-301e73efe5d5",
+        "name": "測試",
+        "sourceText": "測試",
+        "departmentCode": "001012",
+        "departmentName": "中國文學系",
+        "schoolCode": "001",
+        "year": 115,
+        "storedItemType": "written",
+        "classifier": {
+          "predictedType": "other",
+          "ruleId": null,
+          "basis": "no rule matched"
+        },
+        "evidence": {
+          "status": "source_present",
+          "verifiedAt": null,
+          "verifier": null,
+          "verificationMethod": null,
+          "sourceHash": null,
+          "notes": null
+        },
+        "backfillEligible": false,
+        "alreadyTyped": true
+      },
+      {
+        "id": "57225a0c-ae28-49ed-b424-bbd06916521c",
+        "name": "測試",
+        "sourceText": "測試",
+        "departmentCode": "001012",
+        "departmentName": "中國文學系",
+        "schoolCode": "001",
+        "year": 115,
+        "storedItemType": "written",
+        "classifier": {
+          "predictedType": "other",
+          "ruleId": null,
+          "basis": "no rule matched"
+        },
+        "evidence": {
+          "status": "source_present",
+          "verifiedAt": null,
+          "verifier": null,
+          "verificationMethod": null,
+          "sourceHash": null,
+          "notes": null
+        },
+        "backfillEligible": false,
+        "alreadyTyped": true
+      },
+      {
+        "id": "74a77226-9191-4877-8077-e109529a4669",
+        "name": "測試",
+        "sourceText": "測試",
+        "departmentCode": "001012",
+        "departmentName": "中國文學系",
+        "schoolCode": "001",
+        "year": 115,
+        "storedItemType": "written",
+        "classifier": {
+          "predictedType": "other",
+          "ruleId": null,
+          "basis": "no rule matched"
+        },
+        "evidence": {
+          "status": "source_present",
+          "verifiedAt": null,
+          "verifier": null,
+          "verificationMethod": null,
+          "sourceHash": null,
+          "notes": null
+        },
+        "backfillEligible": false,
+        "alreadyTyped": true
+      },
+      {
+        "id": "96aae503-a8fb-4866-84a8-4a892c90ca11",
+        "name": "測試",
+        "sourceText": "測試",
+        "departmentCode": "001012",
+        "departmentName": "中國文學系",
+        "schoolCode": "001",
+        "year": 115,
+        "storedItemType": "written",
+        "classifier": {
+          "predictedType": "other",
+          "ruleId": null,
+          "basis": "no rule matched"
+        },
+        "evidence": {
+          "status": "source_present",
+          "verifiedAt": null,
+          "verifier": null,
+          "verificationMethod": null,
+          "sourceHash": null,
+          "notes": null
+        },
+        "backfillEligible": false,
+        "alreadyTyped": true
+      },
+      {
+        "id": "c8364fef-6b3a-4ac5-b32e-5a1c60e7d78f",
+        "name": "測試",
+        "sourceText": "測試",
+        "departmentCode": "001012",
+        "departmentName": "中國文學系",
+        "schoolCode": "001",
+        "year": 115,
+        "storedItemType": "written",
+        "classifier": {
+          "predictedType": "other",
+          "ruleId": null,
+          "basis": "no rule matched"
+        },
+        "evidence": {
+          "status": "source_present",
+          "verifiedAt": null,
+          "verifier": null,
+          "verificationMethod": null,
+          "sourceHash": null,
+          "notes": null
+        },
+        "backfillEligible": false,
+        "alreadyTyped": true
+      },
+      {
+        "id": "ce8e1c17-a33f-45ef-b6e0-9ab1b575a3ae",
+        "name": "測試",
+        "sourceText": "測試",
+        "departmentCode": "001012",
+        "departmentName": "中國文學系",
+        "schoolCode": "001",
+        "year": 115,
+        "storedItemType": "written",
+        "classifier": {
+          "predictedType": "other",
+          "ruleId": null,
+          "basis": "no rule matched"
+        },
+        "evidence": {
+          "status": "source_present",
+          "verifiedAt": null,
+          "verifier": null,
+          "verificationMethod": null,
+          "sourceHash": null,
+          "notes": null
+        },
+        "backfillEligible": false,
+        "alreadyTyped": true
+      }
+    ],
+    "note": "Stored item_type disagrees with classifier prediction. These items already have item_type set."
+  },
+  "backfillEligibility": {
+    "total": 4200,
+    "eligible": 0,
+    "excluded": 4200,
+    "exclusionReasons": {
+      "evidence_not_verified": 4097,
+      "no_rule_match": 82,
+      "already_typed": 21
+    },
+    "note": "0 items eligible because no item has completed the evidence_verified step."
+  },
+  "evidenceExpiry": {
+    "mechanism": "rule_version + source_hash",
+    "description": "Evidence is tied to rule_version and source_hash. If either changes, the evidence is stale and must be re-verified. Currently no items are verified, so no expiry check is needed."
+  },
+  "knownGaps": [
+    "source-registry.ts defines the source model but is not yet wired into the DB",
+    "No human verifier has performed evidence_verified for any item",
+    "No automatic expiry detection for stale evidence (rule changes, source updates)",
+    "Test data items already typed but classified as 'other' by name matching"
+  ]
+}

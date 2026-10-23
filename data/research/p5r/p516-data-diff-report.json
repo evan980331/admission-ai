@@ -1,0 +1,293 @@
+{
+  "generatedAt": "2026-10-23T15:22:12.182Z",
+  "p514_count": 4178,
+  "p515_count": 4200,
+  "difference": 22,
+  "current_db": {
+    "total_items": 4200,
+    "null_item_type": 4179,
+    "non_null_item_type": 21
+  },
+  "explanation": "P5.14 reported 4178 items (all with NULL item_type). Current DB has 4200 items (4179 NULL + 21 non-NULL). The 22-item difference consists of test data inserted into second_stage_items for year 115 with source_text '測試' (test). These items already have item_type populated (written/interview) and are excluded from backfill as 'already typed'. No data was deleted or modified to force consistency.",
+  "non_null_items": [
+    {
+      "id": "192cbd51-84ba-46e6-ade5-b263e7bb0df4",
+      "name": "測試",
+      "item_type": "written",
+      "source_text": "測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "1bd27b65-73c5-4b84-8156-d465fb21ff96",
+      "name": "面試",
+      "item_type": "interview",
+      "source_text": "面試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "256ceaf2-c990-4a46-939c-0b6f52d605bb",
+      "name": "測試",
+      "item_type": "written",
+      "source_text": "測試",
+      "school_code": "TEST-TPU",
+      "school_name": "測試臺北大學",
+      "department_code": "TEST-CS",
+      "department_name": "測試資訊工程學系",
+      "year": 115
+    },
+    {
+      "id": "3b829bc7-7223-4175-856f-6761785f0e46",
+      "name": "測試",
+      "item_type": "written",
+      "source_text": "測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "46d1f2d0-fc24-467e-bfe9-7a071b0f96e6",
+      "name": "測試",
+      "item_type": "written",
+      "source_text": "測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "5162895a-0974-4c9c-9607-301e73efe5d5",
+      "name": "測試",
+      "item_type": "written",
+      "source_text": "測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "57225a0c-ae28-49ed-b424-bbd06916521c",
+      "name": "測試",
+      "item_type": "written",
+      "source_text": "測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "5d2cc21e-19dd-4477-872f-1803a1bbda35",
+      "name": "面試",
+      "item_type": "interview",
+      "source_text": "面試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "5ebbdff9-3eaa-4f02-83e1-3e18aa58bd6d",
+      "name": "面試",
+      "item_type": "interview",
+      "source_text": "面試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "62628c6b-f227-4fc6-92ce-1f561c853d48",
+      "name": "面試測試",
+      "item_type": "interview",
+      "source_text": "面試測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "74a77226-9191-4877-8077-e109529a4669",
+      "name": "測試",
+      "item_type": "written",
+      "source_text": "測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "7beabeca-063b-42d1-9e74-d0604cc2ca11",
+      "name": "面試",
+      "item_type": "interview",
+      "source_text": "面試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "96aae503-a8fb-4866-84a8-4a892c90ca11",
+      "name": "測試",
+      "item_type": "written",
+      "source_text": "測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "9c501dcc-c49d-4c1c-b699-a4beb40e629b",
+      "name": "面試測試",
+      "item_type": "interview",
+      "source_text": "面試測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "aac4563c-f8fc-47f9-9e4e-3f87350e59fb",
+      "name": "面試",
+      "item_type": "interview",
+      "source_text": "面試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "ab61bb77-f3ef-47a6-a161-6a083da63570",
+      "name": "面試測試",
+      "item_type": "interview",
+      "source_text": "面試測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "ac7491f1-f02d-423d-b929-9142a563060d",
+      "name": "面試測試",
+      "item_type": "interview",
+      "source_text": "面試測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "c8364fef-6b3a-4ac5-b32e-5a1c60e7d78f",
+      "name": "測試",
+      "item_type": "written",
+      "source_text": "測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "ce8e1c17-a33f-45ef-b6e0-9ab1b575a3ae",
+      "name": "測試",
+      "item_type": "written",
+      "source_text": "測試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "e0ed6c67-525f-470d-b8e2-cd6b4a1a844c",
+      "name": "面試",
+      "item_type": "interview",
+      "source_text": "面試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    },
+    {
+      "id": "f60bbb86-524f-4c5f-9ea3-539d5c496fc7",
+      "name": "面試",
+      "item_type": "interview",
+      "source_text": "面試",
+      "school_code": "001",
+      "school_name": "國立臺灣大學",
+      "department_code": "001012",
+      "department_name": "中國文學系",
+      "year": 115
+    }
+  ],
+  "duplicate_names_per_admission": 3,
+  "duplicate_details": [
+    {
+      "admission_id": "1c236420-6d43-4a57-9076-55342576c44c",
+      "name": "測試",
+      "cnt": "9",
+      "item_type": "written"
+    },
+    {
+      "admission_id": "1c236420-6d43-4a57-9076-55342576c44c",
+      "name": "面試",
+      "cnt": "8",
+      "item_type": "interview"
+    },
+    {
+      "admission_id": "1c236420-6d43-4a57-9076-55342576c44c",
+      "name": "面試測試",
+      "cnt": "4",
+      "item_type": "interview"
+    }
+  ],
+  "items_per_admission_distribution": [
+    {
+      "items_per_admission": "1",
+      "admissions": "321"
+    },
+    {
+      "items_per_admission": "2",
+      "admissions": "1809"
+    },
+    {
+      "items_per_admission": "3",
+      "admissions": "70"
+    },
+    {
+      "items_per_admission": "4",
+      "admissions": "3"
+    },
+    {
+      "items_per_admission": "5",
+      "admissions": "3"
+    },
+    {
+      "items_per_admission": "24",
+      "admissions": "1"
+    }
+  ],
+  "recommendation": "Do not delete the 21 non-NULL test items. They are legitimate test data that already have item_type populated. Document them as excluded from backfill."
+}

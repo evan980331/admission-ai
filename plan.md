@@ -2258,3 +2258,13 @@ S4-B 的 112–115 **沒有** `stage1_cut_score` 工作表；
 - 新增 scripts/p515-other-review-stats.ts：82 筆 other 全為 pending，0 人工分類。
 - 新增 tests/evidence/（source-registry, classification-evidence, other-review, historical-source-registry, item-type-backfill-integration）：5 個測試檔，整合測試使用真實 PostgreSQL 交易並回滾。
 - 正式資料未變更；全量測試 1124 passed / 94 files；typecheck 0；lint 0。
+
+## P5.16 證據鏈端到端驗收、資料差異調查與分類品質提升（2026-10-23，程式+測試）
+
+- 資料差異：P5.14 4178 筆 vs P5.15 4200 筆，差異 22 筆（21 筆非 NULL item_type 測試資料 + 1 筆 NULL 新增）。未刪除任何資料，詳見 data/research/p5r/p516-data-diff-report.json。
+- 分類品質評估：4200 筆，129 個不同名稱；review 2208、interview 1753、written 133、practical 13、portfolio 1、other 92；sourcePresent 4200/0；alreadyTyped 21；consistent 11/inconsistent 10（測試資料已類型但分類器判 other）；backfillEligible 0。詳見 data/research/p5r/p516-classification-quality.json。
+- 證據鏈端到端：evidenceVerified 0，backfillEligible 0，typeMismatches 10，exclusionReasons: evidence_not_verified 4097/no_rule_match 82/already_typed 21。詳見 data/research/p5r/p516-evidence-chain.json。
+- UTW-114 語義驗證：2674 筆皆 new（DB 114 年僅 1 TEST 筆），欄位 schoolKey/depKey/depName 全滿，enrollment 204 筆缺漏，third_party 標記，未升格為官方。詳見 data/research/p5r/p516-utw114-semantics.json。
+- 82 筆 other 匯出：92 筆（含 10 筆測試資料），全 pending，docs/other-review-export.md + data/research/p5r/p516-other-review-export.json。
+- 正式資料未變更；全量測試 1124 passed / 94 files；typecheck 0；lint 0。
+- 新增 scripts/p516-data-diff-report.ts、scripts/p516-classification-quality.ts、scripts/p516-evidence-chain.ts、scripts/p516-utw114-semantics.ts、scripts/p516-other-review-export.ts。

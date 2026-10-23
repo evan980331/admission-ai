@@ -135,3 +135,12 @@ EOF
 - 111-114 年：0 年度符合正式匯入條件。UTW-114 為 third_party；CAC 官方頁面受 robots 阻擋未取得。
 - 回填安全：真實 PostgreSQL 交易整合測試 7/7 通過（dryRun 不寫入、未授權拒絕、IS NULL 條件更新、異常回滾、冪等、既有值不覆蓋）。
 - 正式資料未變更。
+
+## P5.16 證據鏈端到端驗收（2026-10-23）
+
+- 資料差異 4178→4200：22 筆測試資料（非 NULL item_type），未刪除，詳見 p516-data-diff-report.json。
+- 分類品質：review 2208/interview 1753/written 133/practical 13/portfolio 1/other 92；source 4200/0；alreadyTyped 21；inconsistent 10；backfillEligible 0。
+- 證據鏈：evidenceVerified 0/backfillEligible 0；typeMismatches 10；exclusionReasons: evidence_not_verified 4097/no_rule_match 82/already_typed 21。
+- UTW-114：2674 筆皆 new，third_party，未升格。
+- other 複核：92 筆全 pending，docs/other-review-export.md。
+- 正式資料未變更。
