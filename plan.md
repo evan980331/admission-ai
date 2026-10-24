@@ -2534,3 +2534,89 @@ pm test：1,209 passed / 102 files；	ypecheck exit 0；lint 零警告
 - 111 年：unknown 母體，無本地檔案
 - migration 008 尚未套用至 production，此模組僅使用記憶體中登錄
 
+
+## P6.4 111～114 年歷史招生資料實際取得、來源補齊與可用資料集建立（2026-10-24，程式+測試+報告）
+
+### P6.4-A 模組與 CLI
+
+- 新增 src/data/historical/source-acquisition.ts：從處理後 JSON 結果載入並封裝為 ParsedSourceRecord，含 SHA-256 驗證、解析狀態分類（parsed/unparseable/damaged）、錯誤與警告記錄
+- 新增 src/data/historical/department-mapping.ts：跨年度系所映射，以代碼＋名稱＋名額三重對照，分類為 confirmed/probable/code_reuse_suspected/unresolved，偵測代碼重編案例
+- 新增 src/data/historical/utw114-crosscheck.ts：UTW-114 第三方 vs 官方來源交叉比對，分類為 consistent/inconsistent/unmatched/insufficient_evidence
+- 新增 src/data/historical/dryrun-import.ts：dry-run 匯入報告，分類為 eligible/excluded_test_data/excluded_not_official/excluded_not_verified/excluded_mapping_uncertain/excluded_duplicate/excluded_conflict
+- 新增 scripts/p64-process-historical.ts：端到端 CLI，執行來源發現→解析→映射→比對→dry-run 匯入報告，無 DB 寫入
+
+### P6.4-B 實際取得結果（111–114 年）
+
+| 指標 | 數量 |
+|------|------|
+| 來源總數 | 23 |
+| 已取得本地檔案 | 14 |
+| 僅 source_exists（未取得） | 9 |
+| 來源解析成功 | 4 |
+| 來源解析失敗（unparseable） | 2 |
+| 來源受損（damaged） | 8 |
+| 總記錄數 | 1,025 |
+| 記錄之年份分布 | 111:287, 112:242, 113:246, 114:250 |
+| 記錄之資料類型 | screening_rule:355, stage1_screening_result:202, admission_outcome:198, stars_result:168, stage1_cut_score:49, stage1_and_stage2_result:49, year_total:4 |
+| 來源 SHA-256 不符 | 8（processed JSON 與 raw 檔案為不同檔，預期） |
+
+### P6.4-C 跨年度系所映射結果
+
+| 分類 | 數量 |
+|------|------|
+| 映射提案總數 | 503 |
+| 已確認 (confirmed) | 92 |
+| 代碼重編嫌疑 (code_reuse_suspected) | 384 |
+| 未解決 (unresolved) | 27 |
+| 需人工複核 | 411 |
+| 代碼重編案例 | 85 |
+
+### P6.4-D UTW-114 第三方來源比對
+
+- UTW-114 TSV 原始檔 **不在本地**（source_exists only，未下載）
+- 無法進行交叉比對，產出明確阻礙報告
+- 已提供可直接使用的匯入介面、欄位規格、驗證測試與阻礙報告
+
+### P6.4-E Dry-run 匯入報告
+
+| 分類 | 數量 |
+|------|------|
+| 候選總數 | 827 |
+| 可匯入 (eligible) | 0 |
+| 排除 - 非官方層級 (excluded_not_official) | 827 |
+| 排除 - 測試資料 | 0 |
+| 排除 - 未驗證 | 0 |
+| 排除 - 映射不確定 | 0 |
+| 排除 - 重複 | 0 |
+| 排除 - 衝突 | 0 |
+
+所有候選皆因來源層級為 university（非 official/official_mirror）而排除，符合預期：歷史資料皆為研究_only，不得匯入正式表。
+
+### P6.4-F 測試
+
+- 	ests/historical/p64-source-acquisition.test.ts：來源取得與解析測試
+- 	ests/historical/p64-department-mapping.test.ts：跨年度映射測試
+- 	ests/historical/p64-utw114-crosscheck.test.ts：UTW-114 比對測試
+- 	ests/historical/p64-dryrun-import.test.ts：dry-run 匯入測試
+- 全量 
+pm test：1,242 passed / 106 files；	ypecheck exit 0；lint 零警告
+
+### P6.4-G 交付物
+
+- scripts/p64-process-historical.ts（CLI）
+- src/data/historical/source-acquisition.ts
+- src/data/historical/department-mapping.ts
+- src/data/historical/utw114-crosscheck.ts
+- src/data/historical/dryrun-import.ts
+- data/research/p64/（JSON + Markdown 報告，8 檔）
+- 正式資料：零變更（read-only，dry-run）
+
+### 未解決的資料取得或證據缺口
+
+1. UTW-114 TSV 原始檔：未在本地找到，需人工提供或重新下載（受 FingerTips/UTW 授權限制）
+2. CAC 官方頁面（111–114）：受 robots.txt Disallow:/ 阻擋，fail-closed，無法自動取得
+3. 所有歷史年度：0 evidence_verified，0 可匯入正式表
+4. 111 年母體未知，無本地檔案
+5. 8 筆來源 SHA-256 不符（processed JSON 與 raw 檔案不同，預期）
+6. migration 008 尚未套用 production，此模組僅使用記憶體中登錄
+

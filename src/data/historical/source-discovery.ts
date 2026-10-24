@@ -34,8 +34,10 @@ export const HISTORICAL_YEARS: HistoricalYear[] = [111, 112, 113, 114];
 export interface DiscoveredSource extends SourceRecord {
   /** Whether a local file was found for this source. */
   localFileFound: boolean;
-  /** Local file path if found. */
+  /** Local file path if found (processed JSON, parseable). */
   localFilePath: string | null;
+  /** Original raw file path (xlsx/PDF, kept for provenance). */
+  rawFilePath?: string | null;
   /** Whether the source is acquirable under project policy. */
   acquirable: boolean;
   /** Reason if not acquirable. */
@@ -120,6 +122,7 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       notes: "2674 rows, 2673 unique deps. Structure validated. Content not officially verified.",
       localFileFound: fileInfo.found,
       localFilePath: fileInfo.found ? filePath : null,
+      rawFilePath: null,
       acquirable: true,
       acquirableBlockedReason: null,
     });
@@ -144,6 +147,7 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
     notes: "Official source exists but cannot be automatically acquired per project policy.",
     localFileFound: false,
     localFilePath: null,
+    rawFilePath: null,
     acquirable: false,
     acquirableBlockedReason:
       "CAC robots.txt Disallow:/; project policy is fail-closed; requires manual open + CDP readback under authorization",
@@ -169,6 +173,7 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       notes: "Asserted official source existence only. Not downloaded. Not byte-verified.",
       localFileFound: false,
       localFilePath: null,
+      rawFilePath: null,
       acquirable: false,
       acquirableBlockedReason:
         "CAC robots.txt Disallow:/; project policy is fail-closed; requires manual open + CDP readback under authorization",
@@ -195,6 +200,7 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       notes: "Asserted existence only. Not downloaded. Not byte-verified.",
       localFileFound: false,
       localFilePath: null,
+      rawFilePath: null,
       acquirable: true,
       acquirableBlockedReason: null,
     });
@@ -229,6 +235,7 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
         : "Asserted source existence only.",
       localFileFound: fileInfo.found,
       localFilePath: fileInfo.found ? filePath : null,
+      rawFilePath: null,
       acquirable: true,
       acquirableBlockedReason: null,
     });
@@ -253,17 +260,21 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
     notes: "Official source located but not downloaded per conservative robots policy.",
     localFileFound: false,
     localFilePath: null,
+    rawFilePath: null,
     acquirable: false,
     acquirableBlockedReason:
       "CEEC conservative download policy; requires manual download + SHA freeze + review",
   });
 
   // ── University sources (already acquired) ──
+  // localFilePath points to the processed JSON result (parseable by this pipeline),
+  // rawFilePath points to the original raw xlsx/PDF file (kept for provenance).
   const universitySources: Array<{
     sourceId: string;
     sourceName: string;
     year: HistoricalYear;
-    fileRelativePath: string;
+    fileRelativePath: string;      // processed JSON result (parseable)
+    rawFileRelativePath: string;   // original raw xlsx/PDF file
     tier: SourceTier;
     notes: string;
   }> = [
@@ -273,6 +284,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceName: "NCHU 114 S4-B selection statistics",
       year: 114,
       fileRelativePath: path.join(
+        "data", "processed", "results", "nchu-selection-114.json",
+      ),
+      rawFileRelativePath: path.join(
         "data", "raw", "university", "nchu", "S4-B114_selection_stats.xlsx",
       ),
       tier: "university",
@@ -283,6 +297,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceName: "NCHU 113 S4-B selection statistics",
       year: 113,
       fileRelativePath: path.join(
+        "data", "processed", "results", "nchu-selection-113.json",
+      ),
+      rawFileRelativePath: path.join(
         "data", "raw", "university", "nchu", "S4-B113_selection_stats.xlsx",
       ),
       tier: "university",
@@ -293,6 +310,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceName: "NCHU 112 S4-B selection statistics",
       year: 112,
       fileRelativePath: path.join(
+        "data", "processed", "results", "nchu-selection-112.json",
+      ),
+      rawFileRelativePath: path.join(
         "data", "raw", "university", "nchu", "S4-B112_selection_stats.xlsx",
       ),
       tier: "university",
@@ -303,6 +323,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceName: "NCHU 111 S4-B selection statistics",
       year: 111,
       fileRelativePath: path.join(
+        "data", "processed", "results", "nchu-selection-111.json",
+      ),
+      rawFileRelativePath: path.join(
         "data", "raw", "university", "nchu", "S4-B111_selection_stats.xlsx",
       ),
       tier: "university",
@@ -314,6 +337,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceName: "NCCU 114 admission statistics PDF",
       year: 114,
       fileRelativePath: path.join(
+        "data", "processed", "results", "nccu-admission-114.json",
+      ),
+      rawFileRelativePath: path.join(
         "data", "raw", "university", "nccu", "06_114_application_stars_stats.pdf",
       ),
       tier: "university",
@@ -324,6 +350,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceName: "NCCU 113 admission statistics PDF",
       year: 113,
       fileRelativePath: path.join(
+        "data", "processed", "results", "nccu-admission-113.json",
+      ),
+      rawFileRelativePath: path.join(
         "data", "raw", "university", "nccu", "06_113_application_stars_stats.pdf",
       ),
       tier: "university",
@@ -334,6 +363,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceName: "NCCU 112 admission statistics PDF",
       year: 112,
       fileRelativePath: path.join(
+        "data", "processed", "results", "nccu-admission-112.json",
+      ),
+      rawFileRelativePath: path.join(
         "data", "raw", "university", "nccu", "06_112_application_stars_stats.pdf",
       ),
       tier: "university",
@@ -344,6 +376,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceName: "NCCU 111 admission statistics PDF",
       year: 111,
       fileRelativePath: path.join(
+        "data", "processed", "results", "nccu-admission-111.json",
+      ),
+      rawFileRelativePath: path.join(
         "data", "raw", "university", "nccu", "06_111_application_stars_stats.pdf",
       ),
       tier: "university",
@@ -355,6 +390,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceName: "NTU 114 multi-admit registration statistics",
       year: 114,
       fileRelativePath: path.join(
+        "data", "processed", "results", "ntu-multiadmit-114.json",
+      ),
+      rawFileRelativePath: path.join(
         "data", "raw", "university", "ntu", "multiadmit_114.pdf",
       ),
       tier: "university",
@@ -365,6 +403,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceName: "NTU 113 multi-admit registration statistics",
       year: 113,
       fileRelativePath: path.join(
+        "data", "processed", "results", "ntu-multiadmit-113.json",
+      ),
+      rawFileRelativePath: path.join(
         "data", "raw", "university", "ntu", "multiadmit_113.pdf",
       ),
       tier: "university",
@@ -375,6 +416,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceName: "NTU 112 multi-admit registration statistics",
       year: 112,
       fileRelativePath: path.join(
+        "data", "processed", "results", "ntu-multiadmit-112.json",
+      ),
+      rawFileRelativePath: path.join(
         "data", "raw", "university", "ntu", "multiadmit_112.pdf",
       ),
       tier: "university",
@@ -385,6 +429,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceName: "NTU 111 multi-admit registration statistics",
       year: 111,
       fileRelativePath: path.join(
+        "data", "processed", "results", "ntu-multiadmit-111.json",
+      ),
+      rawFileRelativePath: path.join(
         "data", "raw", "university", "ntu", "multiadmit_111.pdf",
       ),
       tier: "university",
@@ -394,7 +441,9 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
 
   for (const src of universitySources) {
     const absPath = path.join(ROOT, src.fileRelativePath);
+    const rawAbsPath = path.join(ROOT, src.rawFileRelativePath);
     const fileInfo = checkLocalFile(absPath);
+    const rawFileInfo = checkLocalFile(rawAbsPath);
     entries.push({
       sourceId: src.sourceId,
       sourceName: src.sourceName,
@@ -402,7 +451,7 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       sourceUrl: null,
       academicYear: src.year,
       contentHash: fileInfo.found ? fileInfo.sha256 : null,
-      bytes: fileInfo.bytes,
+      bytes: fileInfo.found ? fileInfo.bytes : null,
       acquiredAt: fileInfo.found ? now : null,
       parserVersion: "university-pdf-parser-v0.1.0",
       status: fileInfo.found ? "source_acquired" : "source_exists",
@@ -413,6 +462,7 @@ export function buildDiscoveredSourceRegistry(): SourceDiscoveryReport {
       notes: src.notes,
       localFileFound: fileInfo.found,
       localFilePath: fileInfo.found ? absPath : null,
+      rawFilePath: rawFileInfo.found ? rawAbsPath : null,
       acquirable: true,
       acquirableBlockedReason: null,
     });
