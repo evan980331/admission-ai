@@ -2471,3 +2471,66 @@ pm test：1,171 passed / 98 files；	ypecheck exit 0；lint 零警告
 - 98 筆 classifier 'other' 需人工複核（docs/other-review-list.md）
 - 46 筆已填 item_type（含 27 筆測試資料），排除自動回填
 
+
+## P6.3 111～114 年歷史招生資料自動取得與一、二階整合（2026-10-24，程式+測試+報告）
+
+### P6.3-A 來源發現模組
+
+- 新增 src/data/historical/source-discovery.ts：發現 111–114 年歷史來源，檢查本地檔案可用性，產出來源發現報告
+- 新增 scripts/p63-discover-sources.ts CLI：唯讀，不進行網路請求，不修改 production schema
+- 來源層級：official（7）、third_party（4）、university（12），共 23 筆來源
+- 已取得本地檔案：14 筆；僅 source_exists：9 筆；可匯入正式表：0
+- CAC 官方頁面受 robots 政策阻擋，fail-closed，不自動抓取
+
+### P6.3-B UTW-114 第三方來源比對模組
+
+- 新增 src/data/historical/utw114-comparator.ts：純函數比對器，將 UTW-114 與官方/大學來源比對
+- 比對桶：consistent、inconsistent、unmatched、insufficient_evidence
+- 新增 scripts/p63-compare-utw114.ts CLI：讀取 UTW-114 TSV 與處理後的大學來源 JSON，產出比對報告
+- 第三方來源維持 third_party 層級，不升格為官方
+
+### P6.3-C 覆蓋矩陣模組
+
+- 新增 src/data/historical/coverage-matrix.ts：年度 × 學校 × 系組 × 管道 × 資料類型覆蓋矩陣
+- 統計各取得階段（source_exists→source_acquired→content_parsed→rows_mapped→evidence_verified）
+- 新增 scripts/p63-coverage-matrix.ts CLI：產出 JSON/Markdown 覆蓋矩陣報告
+- 母體未知時不虛構完成率
+
+### P6.3-D 跨年度映射模組
+
+- 新增 src/data/historical/cross-year-mapping.ts：處理代碼重編（同一 6 碼不同年度對應不同系所）
+- 以名稱＋名額匹配提出映射提案，模糊情況標記需人工複核
+- 新增 scripts/p63-cross-year-mapping.ts CLI：從已處理的大學來源 JSON 建立映射
+- 偵測到 8 組代碼重編案例（學校 003 等）
+
+### P6.3-E 測試
+
+- 	ests/historical/p63-source-discovery.test.ts：來源發現單元測試
+- 	ests/historical/p63-utw114-comparator.test.ts：UTW-114 比對單元測試
+- 	ests/historical/p63-coverage-matrix.test.ts：覆蓋矩陣單元測試
+- 	ests/historical/p63-cross-year-mapping.test.ts：跨年度映射單元測試
+- 全量 
+pm test：1,209 passed / 102 files；	ypecheck exit 0；lint 零警告
+
+### P6.3-F 交付物
+
+- scripts/p63-discover-sources.ts（CLI）
+- scripts/p63-compare-utw114.ts（CLI）
+- scripts/p63-coverage-matrix.ts（CLI）
+- scripts/p63-cross-year-mapping.ts（CLI）
+- src/data/historical/source-discovery.ts
+- src/data/historical/utw114-comparator.ts
+- src/data/historical/coverage-matrix.ts
+- src/data/historical/cross-year-mapping.ts
+- data/research/p63/（JSON + Markdown 報告）
+- 正式資料：零變更（read-only）
+
+### 未解決的資料取得或證據缺口
+
+- 111–113 年 CAC 官方頁面：未取得（robots Disallow:/，fail-closed）
+- 114 年 CAC 官方頁面：未取得（robots Disallow:/，fail-closed）
+- UTW-114 TSV：本地未找到（0 列），需人工提供或重新下載
+- 所有歷史年度：0 evidence_verified，0 可匯入正式表
+- 111 年：unknown 母體，無本地檔案
+- migration 008 尚未套用至 production，此模組僅使用記憶體中登錄
+
