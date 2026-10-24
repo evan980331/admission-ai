@@ -144,3 +144,55 @@ EOF
 - UTW-114：2674 筆皆 new，third_party，未升格。
 - other 複核：92 筆全 pending，docs/other-review-export.md。
 - 正式資料未變更。
+
+## P6.2 分類證據獨立驗證與安全回填準備（2026-10-24，程式+測試+報告）
+
+### 獨立證據驗證流程
+
+- 新增 src/data/evidence/evidence-service.ts P6.2 批次評估：inventoryEvidenceCandidates、generateEvidenceVerificationReport、writeEvidenceVerificationReport
+- 新增 scripts/p62-evidence-verification.ts CLI：盤點候選、批次證據檢查、產出 JSON/Markdown 報告、預設 dry-run
+- 五層來源鏈：source_exists → source_acquired → content_parsed → rows_mapped → evidence_verified
+- 驗證政策：分類規則命中本身不是獨立證據；第三方不得自動升級；P6.1 照片 origin_verified=false 不作正式證據；受損文字或來源不明保留未驗證；不可虛構 verifier/source hash/URL/方法
+
+### 盤點結果（115 年，dry-run，唯讀）
+
+| 指標 | 數量 |
+|------|------|
+| 候選項目總數 | 4,231 |
+| 已有獨立證據 (evidence_verified) | 0 |
+| 可安全回填候選 | 0 |
+| 已填 item_type（測試資料等） | 46 |
+| 測試資料 | 27 |
+| 原始文字受損 | 0 |
+| 校系／管道映射不確定 | 0 |
+| 分類器 rule_matched | 4,133 |
+| 分類器 other（無規則命中） | 98 |
+
+排除原因：evidence not independently verified 4,231 / no rule match 98 / already typed 46 / test data 27
+
+### 回填候選評估
+
+- 可安全回填候選：0 筆（所有項目均未通過獨立證據驗證）
+- 排除候選：4,231 筆
+- 預設不執行正式回填；正式資料未變更
+
+### 測試
+
+- 	ests/evidence/p62-evidence-verification.test.ts（36 項單元測試）
+- 	ests/evidence/p62-evidence-verification-integration.test.ts（整合測試，需 DB，交易回滾）
+- 全量 
+pm test：1,171 passed / 98 files；	ypecheck exit 0；lint 零警告
+
+### 交付物
+
+- scripts/p62-evidence-verification.ts（CLI）
+- data/research/p62/evidence-verification-*.json（JSON 報告）
+- data/research/p62/evidence-verification-*.md（Markdown 報告）
+- 正式資料：零變更（dry-run，ROLLBACK）
+
+### 未解決的資料取得或證據缺口
+
+- classification_evidence 表未入庫（migration 008 尚未應用），所有證據狀態為 unverified
+- 0 evidence_verified → 0 可回填，需人工獨立驗證後才能回填
+- 98 筆 classifier 'other' 需人工複核（docs/other-review-list.md）
+- 46 筆已填 item_type（含 27 筆測試資料），排除自動回填

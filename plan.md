@@ -2418,3 +2418,56 @@ S4-B 的 112–115 **沒有** `stage1_cut_score` 工作表；
  -   ? cU?   t e s t s / p h o t o - p a r s e . t e s t . t s �V��k���@�? �ad��? ��? �ah�? �? -   ? TnG�  p l a n . m d ? ��o c s / d a t a - q u a l i t y - a u d i t . m d ? ��o c s / d a t a - q u a l i t y - f i e l d - c o v e r a g e . m d ? ��o c s / d a t a - q u a l i t y - o p e n - i s s u e s . m d  
  -   1 1 4   �d? 3   �d? C A C   P N G   ( 0 0 1 / 0 0 2 / 0 0 8 )   �d0�>W? ��? 4 1 7 8   ? ��V�V? 2 0 0   ? \�? ? ��? ? ? -   i t e m _ t y p e   ? ? N U L L   ( 4 1 7 8 / 4 2 0 0 ) �V��? ? P�? ? ? +   �$�? �d�? ze��? ? �? �a? -   u? ? ����? ? ��? ? [n? ? 8R? �vHy�\  1 1 3 4   p a s s e d �V��y p e c h e c k   0 �V��i n t   0  
  
+## P6.2 分類證據獨立驗證與安全回填準備（2026-10-24，程式+測試+報告）
+
+### P6.2-A 獨立證據驗證流程
+
+- 新增 src/data/evidence/evidence-service.ts P6.2 批次評估：inventoryEvidenceCandidates、generateEvidenceVerificationReport、writeEvidenceVerificationReport
+- 新增 scripts/p62-evidence-verification.ts CLI：盤點候選、批次證據檢查、產出 JSON/Markdown 報告、預設 dry-run
+- 五層來源鏈：source_exists → source_acquired → content_parsed → rows_mapped → evidence_verified
+- 驗證政策：分類規則命中本身不是獨立證據；第三方不得自動升級；P6.1 照片 origin_verified=false 不作正式證據；受損文字或來源不明保留未驗證；不可虛構 verifier/source hash/URL/方法
+
+### P6.2-B 盤點結果（115 年，dry-run，唯讀）
+
+| 指標 | 數量 |
+|------|------|
+| 候選項目總數 | 4,231 |
+| 已有獨立證據 (evidence_verified) | 0 |
+| 可安全回填候選 | 0 |
+| 已填 item_type（測試資料等） | 46 |
+| 測試資料 | 27 |
+| 原始文字受損 | 0 |
+| 校系／管道映射不確定 | 0 |
+| 分類器 rule_matched | 4,133 |
+| 分類器 other（無規則命中） | 98 |
+
+排除原因：evidence not independently verified 4,231 / no rule match 98 / already typed 46 / test data 27
+
+### P6.2-C 回填候選評估
+
+- 可安全回填候選：0 筆（所有項目均未通過獨立證據驗證）
+- 排除候選：4,231 筆
+- 預設不執行正式回填；正式資料未變更
+
+### P6.2-D 測試
+
+- 新增 	ests/evidence/p62-evidence-verification.test.ts（36 項單元測試）：拒絕無獨立證據、第三方不升級、source hash/verifier/method 缺失拒絕、映射不確定不回填、item_type 非 NULL 不覆寫、測試資料不進候選、重複執行不重複、排除原因可追溯
+- 新增 	ests/evidence/p62-evidence-verification-integration.test.ts（整合測試，需 DB，交易回滾）
+- 全量 
+pm test：1,171 passed / 98 files；	ypecheck exit 0；lint 零警告
+
+### P6.2-E 交付物
+
+- scripts/p62-evidence-verification.ts（CLI）
+- data/research/p62/evidence-verification-*.json（JSON 報告）
+- data/research/p62/evidence-verification-*.md（Markdown 報告）
+- plan.md（本節）
+- 正式資料：零變更（dry-run，ROLLBACK）
+
+### 未解決的資料取得或證據缺口
+
+- classification_evidence 表未入庫（migration 008 尚未應用），所有證據狀態為 unverified
+- 0 evidence_verified → 0 可回填，需人工獨立驗證後才能回填
+- 98 筆 classifier 'other' 需人工複核（docs/other-review-list.md）
+- 46 筆已填 item_type（含 27 筆測試資料），排除自動回填
+
