@@ -2268,3 +2268,144 @@ S4-B 的 112–115 **沒有** `stage1_cut_score` 工作表；
 - 82 筆 other 匯出：92 筆（含 10 筆測試資料），全 pending，docs/other-review-export.md + data/research/p5r/p516-other-review-export.json。
 - 正式資料未變更；全量測試 1124 passed / 94 files；typecheck 0；lint 0。
 - 新增 scripts/p516-data-diff-report.ts、scripts/p516-classification-quality.ts、scripts/p516-evidence-chain.ts、scripts/p516-utw114-semantics.ts、scripts/p516-other-review-export.ts。
+
+## P6.0 招生資料自動化總體計畫與現況盤點（2026-10-23）
+
+### P6.0-A 現況盤點
+
+#### 資料庫正式資料（Neon production，唯讀查詢確認）
+
+| 年度 | department_admissions | second_stage_items | screening_subject_rules | tech_screening_groups | historical_results |
+|------|----------------------|-------------------|------------------------|----------------------|-------------------|
+| 114 | 1 (TEST) | 0 | 0 | 0 | 1 (TEST) |
+| 115 | 2206 | 4200 | 5965 | 65 | 0 |
+
+- schools: 67（含 TEST 種子）
+- departments: 2211（2206 + 5 TEST）
+- data_sources: 5（僅 1 筆有 retrieved_at/parser_version；4 筆 official 來源缺追溯欄位）
+- data_import_runs: 4（115 兩次 run records_inserted=0，skip-if-identical reconcile）
+
+#### 一階資料現況（115 年）
+
+- 檢定欄位：text 儲存，NULL = 缺漏，未補 0（符合原則）
+  - chinese_requirement NULL: 1198；english: 1109；math_a: 1453；math_b: 1880；social: 1850；science: 1621
+- screening_ratio_1/2/3：全部 NULL（2206/2207/2207）→ 明細頁為每科倍率，非 aggregate ratio，語意正確
+- screening_score_1/2/3：全部 NULL（2207）→ 語意正確
+- first_stage_weight：7 NULL；second_stage_weight：2207 全 NULL（來源無整體二階佔比，個別 weight 在子表）
+
+#### 二階資料現況（115 年，4200 筆 second_stage_items）
+
+- item_type：4178 NULL（99.5%），21 已填（測試資料，source_text="測試"）
+- weight：全為 text 百分比（如 "25%"），requirement 部分 NULL
+- 1 筆 admission 無任何 SSI；7 筆無 SSR
+- 分類器規則 IT-01..05 已實作：interview 1753、review 2208、written 133、practical 13、portfolio 1、other 92
+- 82 筆 `other` 待人工複核（docs/other-review-export.md）
+
+#### 原始檔案盤點
+
+| 年度 | 檔案類型 | 數量 | 格式 | 來源 | 狀態 |
+|------|---------|------|------|------|------|
+| 115 | 官方簡章 htm | 2206 | HTML | CAC 官方 | 已解析，未入庫 detail JSON 僅 4 筆試點 |
+| 115 | 官方簡章 meta | 2206 | JSON | CAC 官方 | 與 htm 1:1 |
+| 115 | 官方簡章 PDF | 65 | PDF | CAC 官方 | 未解析 |
+| 114 | 篩選報表 PNG | 3 | PNG | CAC 官方 | 已下載，SHA 驗證，origin_verified=false |
+| 114 | OCR 產物 | 3 | JSON | CAC 官方 | 已產出 |
+| 114 | 候選 | 2 | JSON | CAC 官方 | 002/008 有，001 無 |
+| 111–113 | 圖片 | 0 | — | — | 本地零檔，僅第三方斷言 |
+| 111–113 | TSV 鏡像 | 3 | TSV | FingerTips third_party | 斷言存在，未下載，SHA 未驗證 |
+| 114 | UTW-114 TSV | 1 | TSV | university-tw third_party | SHA 已驗證（416361 B），2674 列 |
+| 114 | UTW-115 TSV | 1 | TSV | university-tw third_party | 斷言存在，未下載 |
+| 112–113 | CEEC 五標 XLSX | 2 | XLSX | CEEC 官方 | 已下載，SHA 驗證 |
+| 114–115 | CEEC 五標 PDF | 0 | PDF | CEEC 官方 | 未下載，robots 保守政策 |
+| 106–115 | NCHU S4-B PDF | 10 | PDF | 國立中興大學官方 | 已下載，SHA 驗證 |
+| 105–115 | NCCU 統計 PDF | 10 | PDF | 國立政治大學官方 | 已下載（109 未公開） |
+| 107–115 | NTU 註冊統計 PDF | 9 | PDF | 國立臺灣大學官方 | 已下載，SHA 驗證 |
+| 97 | MOE 開放資料 CSV | 1 | CSV | 教育部統計處 | 已下載，僅 97 學年度，無重疊 |
+
+#### 來源可信度分級
+
+| 層級 | 數量 | 說明 |
+|------|------|------|
+| official | 1 data_sources 記錄 | 115 年官方明細頁（parser_version 有） |
+| official | 4 data_sources 記錄 | 缺 retrieved_at/parser_version |
+| third_party | UTW-114 TSV、FingerTips 鏡像 | 明確標記，禁止升格為 official |
+| unverified | 111–113 圖片、CAC 官方頁面 | 斷言存在，未取得 |
+
+#### 已知技術債與待辦
+
+| ID | 問題 | 嚴重度 | 範圍 | 數量 |
+|----|------|--------|------|------|
+| P0-1 | item_type 全 NULL | P0 | 115 | 4178 |
+| P0-2 | second_stage_weight 全 NULL | P0 | 115 | 2207 |
+| P0-3 | screening_ratio/score 全 NULL（語意正確） | P0 | 115 | 2206/2207 |
+| P0-4 | source_url 1 筆 NULL | P0 | 114 TEST | 1 |
+| P0-5 | data_sources 4 筆缺追溯欄位 | P0 | — | 4 |
+| P1-1 | 1 admission 無 SSI | P1 | 115 | 1 |
+| P1-2 | 7 admissions 無 SSR | P1 | 115 | 7 |
+| P1-3 | 2142 admissions 無 tech | P1 | 115 | 2142（多數不適用） |
+| P1-4 | 65 tech items multiplier NULL | P1 | 115 | 65 |
+| P1-5 | Big5 mojibake in departments.name | P1 | 115 | 全域 |
+| P1-6 | README 範圍描述過時 | P2 | docs | — |
+| P2-1 | special_requirements 可能為 placeholder 全填 | P2 | 115 | 2206 |
+| P2-2 | 114 僅 TEST 1 筆，無正式歷史 | P2 | 114 | — |
+| P2-3 | 跨年度映射僅研究層 | P2 | — | — |
+
+#### 最大技術瓶頸
+
+1. **CAC robots.txt 全站禁自動抓取**：114 及更早年度的官方圖片無法自動化取得，僅能人工開頁＋CDP readback。
+2. **母體未知**：無 collegeList，無法計算覆蓋率，不得報完成率。
+3. **個人級配對資料不存在**：公開官方渠道無考生個資，個人錄取機率模型不可行。
+4. **跨年度代碼重編**：同一 6 位代碼在不同年度可能對應不同系名，禁止以代碼單獨作為跨年鍵。
+5. **Big5 編碼損傷**：Neon departments.name 含 mojibake，與 htm→utf8 管線一致。
+
+#### 可全自動化 vs 受限工作
+
+| 工作 | 可全自動化 | 受限原因 |
+|------|-----------|---------|
+| 115 年官方明細頁解析 | ✅ | 已完成 2206/2206 |
+| second_stage_items 分類器規則匹配 | ✅ | IT-01..05 已實作，4108/4200 命中 |
+| item_type 回填 | ❌ | 需 evidenceVerified 獨立驗證步驟，尚無人工確認 |
+| 111–113 歷史資料入庫 | ❌ | 本地零檔，第三方斷言未驗證，robots 禁止 |
+| UTW-114 TSV 入庫 | ❌ | third_party，無官方交叉驗證 |
+| 五標 CEEC 數值入庫 | ❌ | 114/115 PDF 未下載，草案未執行 |
+| 跨年度校系映射 | ❌ | 無正式映射表，rekey 僅研究層 provisional |
+
+### P6.0-B 自動化總體架構目標
+
+```
+官方來源 → 原始檔案（SHA-256 + meta） → 解析器 → 正規化 → 來源追溯（source_records/row_source_links）
+                                          ↓
+                                    分類器（item-type-classifier）→ 證據驗證（classification_evidence）
+                                          ↓
+                                    人工複核（other_review_decisions，pending/in_review/classified）
+                                          ↓
+                                    回填准入（buildBackfillPlan + isEvidenceEligibleForBackfill）
+                                          ↓
+                                    交易式回填（WHERE item_type IS NULL，回滾保護，auth 閘門）
+```
+
+核心原則：
+- 離線優先：所有解析器離線執行，無直接 HTTP 爬蟲
+- 失敗即停：驗證失敗不繞過、不硬塞、不放寬規則
+- null = 缺漏，永不補 0
+- 測試資料標 research_only，絕不混充官方資料
+- 正式資料在完整驗證與授權前不修改
+
+### P6.0-C 下一階段計畫（P6.1–P6.4）
+
+| 階段 | 目標 | 前置條件 | 預期產物 |
+|------|------|---------|---------|
+| P6.1 | 來源自動化與重試機制 | source_records 表已建立（migration 008） | source-registry 服務、重試隊列、失敗報表 |
+| P6.2 | 分類證據完成與回填授權 | classification_evidence 表已建立 | evidenceVerified 流程、82 筆 other 裁決、回填執行計畫 |
+| P6.3 | 歷史資料整合（111–114） | historical_source_registry 已建立 | 111–113 來源登錄、UTW-114 第三方對比、跨年映射提案 |
+| P6.4 | 跨校統一模型與 backtest | 1,843+ 統一資料集列 | model-data-availability 報告、backtest 門檻評估 |
+
+### P6.0-D 成功標準（本階段）
+
+- [ ] plan.md 更新 P6.0–P6.4 完整計畫
+- [ ] docs/data-sources/source-matrix.md：來源可信度與取得狀態矩陣
+- [ ] docs/data-quality-field-coverage.md：欄位覆蓋率報告
+- [ ] docs/data-quality-open-issues.md：待解決事項清單
+- [ ] 全量測試、typecheck、lint 全過
+- [ ] 正式資料未變更
+
