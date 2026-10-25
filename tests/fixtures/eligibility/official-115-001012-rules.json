@@ -1,0 +1,109 @@
+{
+  "research_only": true,
+  "purpose": "Stored-rule reconstruction comparison only; no applicant score or admission outcome is represented.",
+  "academicYear": 115,
+  "programType": "application",
+  "identityMapping": "verified",
+  "schoolCode": "001",
+  "departmentCode": "001012",
+  "departmentName": "中國文學系",
+  "quota": 23,
+  "source": {
+    "sourceType": "official",
+    "sourceName": "official-cac-detail",
+    "sourceUrl": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_001012.htm?v=1.0",
+    "retrievedAt": null,
+    "parserVersion": null,
+    "dataVersion": "local-import"
+  },
+  "subjects": [
+    {
+      "position": 1,
+      "subject": "國文",
+      "requirement": "前標",
+      "multiplier": 3,
+      "scoreMethod": "*1.50",
+      "status": "active",
+      "sourceText": "前標|3|*1.50"
+    },
+    {
+      "position": 2,
+      "subject": "英文",
+      "requirement": "均標",
+      "multiplier": 6,
+      "scoreMethod": "*1.00",
+      "status": "active",
+      "sourceText": "均標|6|*1.00"
+    },
+    {
+      "position": 3,
+      "subject": "數學A",
+      "requirement": "均標",
+      "multiplier": null,
+      "scoreMethod": null,
+      "status": "active",
+      "sourceText": "均標|--|--"
+    },
+    {
+      "position": 4,
+      "subject": "數學B",
+      "requirement": "均標",
+      "multiplier": null,
+      "scoreMethod": null,
+      "status": "active",
+      "sourceText": "均標|--|--"
+    },
+    {
+      "position": 5,
+      "subject": "社會",
+      "requirement": "均標",
+      "multiplier": 8,
+      "scoreMethod": "*1.00",
+      "status": "active",
+      "sourceText": "均標|8|*1.00"
+    }
+  ],
+  "sequences": [
+    {
+      "kind": "over_quota",
+      "position": 1,
+      "description": "一、學測國文、英文、社會之級分總和",
+      "sourceText": "一、學測國文、英文、社會之級分總和"
+    },
+    {
+      "kind": "over_quota",
+      "position": 2,
+      "description": "二、學測英文級分",
+      "sourceText": "二、學測英文級分"
+    },
+    {
+      "kind": "over_quota",
+      "position": 3,
+      "description": "三、學測社會級分",
+      "sourceText": "三、學測社會級分"
+    },
+    {
+      "kind": "tie_break",
+      "position": 1,
+      "description": "一、學科能力測驗成績",
+      "sourceText": "一、學科能力測驗成績"
+    },
+    {
+      "kind": "tie_break",
+      "position": 2,
+      "description": "二、語文測驗筆試",
+      "sourceText": "二、語文測驗筆試"
+    },
+    {
+      "kind": "tie_break",
+      "position": 3,
+      "description": "三、寫作筆試",
+      "sourceText": "三、寫作筆試"
+    }
+  ],
+  "hasTechScreening": false,
+  "hasApcsRequirement": false,
+  "secondStage": [],
+  "genderRequirement": null,
+  "genderRequirementStatus": "unknown"
+}

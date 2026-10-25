@@ -2620,3 +2620,100 @@ pm test：1,242 passed / 106 files；	ypecheck exit 0；lint 零警告
 5. 8 筆來源 SHA-256 不符（processed JSON 與 raw 檔案不同，預期）
 6. migration 008 尚未套用 production，此模組僅使用記憶體中登錄
 
+
+## P6.5 歷史招生資料可信度稽核、觀測單位統一與模型資料集準備（2026-10-24，程式+測試+報告）
+
+### P6.5-A 模組與 CLI
+
+- 新增 src/data/historical/data-audit.ts：歷史資料品質稽核（去重、NULL 語義分離、統計單位識別、研究資格分類）
+- 新增 src/data/historical/sha-verification.ts：SHA-256 完整性驗證（區分原始檔／處理後產物／標準化內容）
+- 新增 src/data/historical/mapping-audit.ts：跨年度系所映射證據稽核（證據強度、代碼重編、研究可用性）
+- 新增 src/data/historical/standard-dataset.ts：標準歷史資料集建立（研究資格分類：描述性／趨勢／規則重建／模型特徵／模型訓練／排除）
+- 新增 scripts/p65-audit-historical.ts：端到端 CLI（來源發現→解析→稽核→SHA 驗證→映射審計→標準資料集）
+
+### P6.5-B 歷史資料稽核結果（111–114 年，1,025 筆原始記錄）
+
+| 指標 | 數量 |
+|------|------|
+| 原始記錄總數 | 1,025 |
+| 去重後唯一記錄 | 847 |
+| 重複移除 | 178 |
+| 高品質 | 167 |
+| 中品質 | 185 |
+| 低品質 | 299 |
+| 排除 | 196 |
+| 學校層級統計 | 20 |
+| 系組層級統計 | 0 |
+| 管道層級統計 | 827 |
+| 未知單位 | 0 |
+| SHA 已驗證 | 14 |
+| SHA 無法驗證（無本地檔） | 9 |
+| SHA 未預期不符 | 0 |
+
+### P6.5-C 研究資格分類
+
+| 用途 | 符合筆數 |
+|------|---------|
+| 描述性統計 | 603 |
+| 歷史趨勢比較 | 346 |
+| 招生規則重建 | (包含在 trend/descriptive 中) |
+| 模型特徵候選 | 163 |
+| 模型訓練 | 0 |
+
+**0 筆符合模型訓練資格**——原因：無官方層級經過 evidence_verified 且具備完整 quota/ admitted 欄位的記錄；所有歷史來源皆為 university-tier（非 official）。
+
+### P6.5-D 跨年度映射稽核結果
+
+| 分類 | 數量 |
+|------|------|
+| mapping 提案總數 | 503 |
+| confirmed_strong | 部分 |
+| confirmed_moderate | 部分 |
+| 研究可用映射 | 92 |
+| 需人工複核 | 411 |
+| 代碼重編候選 | 384 |
+
+### P6.5-E 交付物
+
+- scripts/p65-audit-historical.ts（CLI）
+- src/data/historical/data-audit.ts
+- src/data/historical/sha-verification.ts
+- src/data/historical/mapping-audit.ts
+- src/data/historical/standard-dataset.ts
+- data/research/p65/（JSON + Markdown 報告，9 檔）
+- 正式資料：零變更（read-only）
+
+### 未解決缺口
+
+1. 0 筆符合模型訓練資格：缺乏官方層級經過獨立驗證的歷史記錄
+2. 0 個系組層級統計：所有記錄皆為管道層級或學校層級，無法進行系組級趨勢分析
+3. 9 個來源無法 SHA 驗證：無本地檔案
+4. 411 個映射需人工複核
+5. 111 年母體未知
+
+## P6.6 規則型落點基線與機率模型資料分流（2026-10-25）
+
+### 交付狀態
+
+- [x] 以 production DB 唯讀重查 115 年招生主檔、規則、篩選序列、二階項目及來源 metadata；正式資料與 schema 零變更。
+- [x] 建立規則型一階評估純函數與資料整合基線；輸出規則／成績依據、各階段狀態、來源及不可判定原因，不輸出最終錄取機率。
+- [x] 建立唯讀 CLI：需明確輸入及精確招生識別鍵，查詢官方年度與管道規則；DB 錯誤不回退 mock。
+- [x] 修正舊適合度計算把篩選倍率當分數權重的錯誤；保留倍率名額參考與 score_method 採計係數之區別。
+- [x] 建立官方 CAC DB 規則快照對照及 `research_only` 合成輸入機制測試；不宣稱模型準確率。
+- [x] 更新資料品質稽核、基線規格、首頁與 metadata 的機率模型界線。
+- [x] 完成完整 test、typecheck、lint；共 112 個 test files、1,286 tests 通過，TypeScript 與 ESLint 皆通過。
+- [x] 完整 test、typecheck、lint 通過；建立僅含本階段程式、測試及文件交付的 commit。
+
+規則基線有 16 個專屬測試案例（11 個 evaluator、5 個整合案例），另有 19 個舊 eligibility 路徑 regression tests。專屬案例中，5 個直接驗證已知條件可判定，3 個明確驗證不可判定，6 個明確驗證規則不完整；分類會重疊，因單一案例可同時驗證多種結果。另有年度／管道／格式、mapping、精度及 batch 測試。
+
+### 115 年資料可用性快照
+
+115 年 `department_admissions` 有 2,207 筆，2,206 official CAC／application、1 筆非官方測試列。官方列中 `screening_subject_rules` 有 5,965 列／2,200 系，6 系沒有子規則；`screening_sequences` 11,796 列；`second_stage_items` 4,230 列／2,206 系。Over-quota 序列 parser 對照 4,053／4,150（97.66%），tie-break 為 6,873／7,646（89.89%）；無法解析內容保留原始文字並標規則不完整。
+
+2,206 筆官方列均有逐系 CAC URL，但 `data_sources` registry URL 與 retrieved_at 均缺；2,190 筆缺 parser_version，data_version 均存在。production 尚無 `source_records` 與 `row_source_links` 表，migration 008 未部署。原始 HTML 不在本機，本次未重新抓取。
+
+完整 null／未知／不適用矩陣、年度與來源證據、規則欄位缺口及歷史資料取得分流，見 [docs/architecture/rule-based-admission-baseline.md](./docs/architecture/rule-based-admission-baseline.md) 與 [docs/data-quality-audit.md](./docs/data-quality-audit.md)。
+
+### 模型訓練閘門
+
+P6.5 現有 847 筆歷史記錄與 163 筆模型特徵候選不等於合格個人申請樣本；目前仍為 0 筆可訓練資料。補齊具有明確校系、年度、管道、可比較考生分數、結果標籤定義與來源證據的統計單位，完成去重與可用時間檢查，並保留年度／招生週期時間外測試集之前，不啟動機率模型訓練。Brier score、log loss 與校準度須以獨立時間外預測及結果標籤計算。

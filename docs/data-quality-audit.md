@@ -271,3 +271,80 @@ pm test：1,171 passed / 98 files；	ypecheck exit 0；lint 零警告
 - 所有歷史來源保持 research_only，不得匯入正式表
 - migration 008 尚未套用至 production
 
+
+## P6.5 歷史招生資料可信度稽核、觀測單位統一與模型資料集準備（2026-10-24）
+
+### 歷史資料稽核結果（111–114 年）
+
+| 指標 | 數量 |
+|------|------|
+| 原始記錄總數 | 1,025 |
+| 去重後唯一記錄 | 847 |
+| 重複移除 | 178 |
+| 高品質 | 167 |
+| 中品質 | 185 |
+| 低品質 | 299 |
+| 排除 | 196 |
+| 學校層級統計 | 20 |
+| 系組層級統計 | 0 |
+| 管道層級統計 | 827 |
+| 未知單位 | 0 |
+| SHA 已驗證 | 14 |
+| SHA 無法驗證 | 9 |
+| SHA 未預期不符 | 0 |
+
+### 研究資格分類
+
+| 用途 | 符合筆數 |
+|------|---------|
+| 描述性統計 | 603 |
+| 歷史趨勢比較 | 346 |
+| 模型特徵候選 | 163 |
+| 模型訓練 | 0 |
+
+0 筆符合模型訓練資格：無官方層級經過獨立驗證的歷史記錄。
+
+### 跨年度映射稽核
+
+- mapping 提案總數：503
+- 研究可用映射：92
+- 需人工複核：411
+- 代碼重編候選：384
+
+### 政策聲明
+
+- 0 筆符合模型訓練資格，缺乏官方層級經過獨立驗證的歷史記錄
+- 0 個系組層級統計，無法進行系組級趨勢分析
+- 第三方和大學來源維持 research_only，不升格為官方
+- 不修改 production schema，不匯入正式資料
+
+## P6.6 規則型一階落點基線與資料缺口（2026-10-25，唯讀）
+
+### 115 年實際資料狀態
+
+以下數量由 production DB `BEGIN READ ONLY` 查得。115 年共有 2,207 筆 `department_admissions`；其中 2,206 筆來源層級為 `official`，另 1 筆為非官方測試列，規則覆蓋統計只納入 2,206 筆 CAC 官方列。
+
+| 表／資料 | 實際數量 | 覆蓋與限制 |
+|---|---:|---|
+| `department_admissions` | 2,206 official；另 1 test | 官方列皆為 `application` 管道；學校／系組／年度／管道需以複合鍵識別 |
+| `screening_subject_rules` | 5,965 列／2,200 系 | 6 系無子規則列；1,807 列 requirement null、2,588 列 multiplier null、896 列 score_method null；所有列 status=`active` |
+| `screening_sequences` | 11,796 列 | over_quota 4,150 列／2,206 系；tie_break 7,646 列／2,132 系 |
+| 序列 parser 對照 | over_quota 4,053／4,150（97.66%）；tie_break 6,873／7,646（89.89%） | 未辨識描述保留原文並回報規則不完整，不做推測 |
+| `second_stage_items` | 4,230 列／2,206 系 | 存在不代表具備二階結果 |
+| `tech_screening_groups`／`apcs_requirements` | 65 groups／387 rows | 未提供對應考生成績時不判通過 |
+| gender special rule | 2,206 rows 有 source_text | 來源文字尚未獨立核驗；評估中維持 unknown |
+| 逐系來源 | CAC source URL 2,206／2,206 | 每筆有 `department_admissions.source_url`；原始 HTML 未在目前工作目錄，未重新抓取 |
+| `data_sources` metadata | registry URL 缺 2,206；retrieved_at 缺 2,206；parser_version 缺 2,190；data_version 缺 0 | URL 可逐系追溯，但批次取得／解析證據不完整 |
+| production source evidence tables | `source_records`、`row_source_links` 均不存在 | migration 008 未部署；本階段不改 schema |
+
+詳見 [規則型一階落點基線規格](./architecture/rule-based-admission-baseline.md)。115 年 001／001012 CAC URL 與 DB 中原始科目／序列文字已固定於 `tests/fixtures/eligibility/official-115-001012-rules.json`；它驗證規則重建與資料一致性，並保留目前 parser 無法重建的 tie-break 原文，不代表已重新取得原始 HTML 或驗證招生預測準確率。
+
+### P6.6 工程交付與界線
+
+- 新增純函數 `rule-screening.ts`、整合基線 `admission-baseline.ts` 及唯讀 CLI `scripts/p66-rule-baseline.ts`；CLI 要求明確 JSON 輸入及精確年度／管道／校系鍵，DB 不可用時直接失敗，不退回模擬資料。
+- 一階標準、每科倍率、採計係數、超額／同分序列、來源文字及資料限制分開輸出；倍率計算名額參考而非分數權重，也不推定個人通過。
+- `null`／`--`／0／unknown／not_applicable 分開處理；只有來源明確的 `not_applicable` 可作不適用判定。缺少年度／管道、mapping、考生成績或 parser 覆蓋時明確回報 invalid、undecidable 或 rule-incomplete。
+- 既有 fit-check 權重參考改讀 score_method，不再把篩選倍率乘上考生成績；API probability 保持 `available: false`。首頁與 metadata 明確表示機率模型未建立。
+- 研究-only 合成輸入僅測程式機制，沒有虛構官方分數或結果；同屆競爭資料及正式截點缺失時 `selectionOutcome` 固定不可判定。
+- 111–114 年資料依規格的「本地可完成／合法公開／操作者瀏覽器／需授權／不適合作個人標籤」分流；個人機率模型資料需求與開訓門檻列於規格文件。
+- DB 僅唯讀查詢，無 migration、DDL、INSERT、UPDATE、DELETE 或正式資料匯入。

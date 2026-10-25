@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Predicter｜台灣大學升學落點預測／決策系統",
-  description: "官方招生資料 → 歷史資料 → 統計模型 → 個人錄取機率 → 志願組合最佳化",
+  title: "Admission AI｜升學輔助與招生資料分析",
+  description: "以可追溯招生規則評估已知一階條件，適合度獨立呈現；錄取機率模型尚未建立。",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
