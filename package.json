@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "db:migrate": "tsx db/migrate.ts",
     "db:seed": "tsx db/seed.ts",
+    "db:validate": "tsx scripts/db-validate.ts",
     "data:import": "tsx scripts/import-official.ts",
     "data:crawl": "tsx scripts/crawl-official.ts",
     "data:normalize": "tsx scripts/normalize-historical.ts",
@@ -35,6 +36,7 @@
     "validate": "tsx scripts/validate.ts"
   },
   "dependencies": {
+    "@google/genai": "^2.28.0",
     "@neon/config": "^1.8.3",
     "@neon/env": "^1.5.0",
     "@neondatabase/serverless": "^0.10.4",
