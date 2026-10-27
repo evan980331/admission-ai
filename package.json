@@ -34,7 +34,14 @@
     "data:verify-official-admission": "tsx scripts/verify-official-admission.ts",
     "p4:normalize": "tsx scripts/normalize-admission-115.ts",
     "scoped:reconcile": "tsx scripts/scoped-reconcile.ts",
-    "validate": "tsx scripts/validate.ts"
+    "validate": "tsx scripts/validate.ts",
+    "p7:ocr-inventory": "tsx scripts/ocr-inventory.ts",
+    "p7:ocr-provenance": "tsx scripts/ocr-provenance-check.ts",
+    "p7:review-queue": "tsx scripts/review-queue-build.ts",
+    "p7:ground-truth": "tsx scripts/ground-truth-mgmt.ts",
+    "p7:ocr-metrics": "tsx scripts/ocr-quality-metrics.ts",
+    "p7:historical-sources": "tsx scripts/historical-sources.ts",
+    "p7:db-performance": "tsx scripts/db-performance.ts"
   },
   "dependencies": {
     "@google/genai": "^2.28.0",
