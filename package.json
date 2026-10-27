@@ -17,6 +17,7 @@
     "db:seed": "tsx db/seed.ts",
     "db:validate": "tsx scripts/db-validate.ts",
     "data:import": "tsx scripts/import-official.ts",
+    "data:import-dry-run": "tsx scripts/import-dry-run.ts",
     "data:crawl": "tsx scripts/crawl-official.ts",
     "data:normalize": "tsx scripts/normalize-historical.ts",
     "data:cross-validate": "tsx scripts/cross-validate-sources.ts",

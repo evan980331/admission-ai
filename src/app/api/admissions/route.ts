@@ -1,0 +1,98 @@
+import { NextResponse } from "next/server";
+import { runQuery, safeLimit, safeOffset, safeOrder } from "@/lib/db";
+
+const KNOWN_PROGRAMS = ["application", "stars", "distribution", "tech_application"];
+
+/**
+ * GET /api/admissions
+ * Read-only admission records for a specified year/program.
+ * Query: ?year=115&programType=application&departmentCode=...&schoolCode=...&limit=...&offset=...
+ */
+export async function GET(req: Request): Promise<Response> {
+  const { searchParams } = new URL(req.url);
+  const yearRaw = searchParams.get("year");
+  const programType = (searchParams.get("programType") ?? "application").trim();
+  const departmentCode = (searchParams.get("departmentCode") ?? "").trim();
+  const schoolCode = (searchParams.get("schoolCode") ?? "").trim();
+  const limit = safeLimit(searchParams.get("limit"));
+  const offset = safeOffset(searchParams.get("offset"));
+  const orderBy = safeOrder(
+    searchParams.get("orderBy"),
+    "school_code,department_code",
+  );
+
+  const year = Number(yearRaw);
+  if (!Number.isInteger(year) || year < 100 || year > 200) {
+    return NextResponse.json(
+      { ok: false, error: "year must be an integer between 100 and 200" },
+      { status: 400 },
+    );
+  }
+  if (!KNOWN_PROGRAMS.includes(programType)) {
+    return NextResponse.json(
+      { ok: false, error: "programType must be one of " + KNOWN_PROGRAMS.join(",") },
+      { status: 400 },
+    );
+  }
+
+  let sql = `
+    SELECT a.id, a.year, ap.program_type, a.quota, a.final_quota,
+           a.first_stage_weight, a.second_stage_weight, a.source_url,
+           s.school_code, s.name AS school_name,
+           d.department_code, d.name AS department_name, d.group_name,
+           ds.source_name, ds.source_type, ds.data_version
+    FROM department_admissions a
+    JOIN departments d ON d.id = a.department_id
+    JOIN schools s ON s.id = d.school_id
+    JOIN admission_programs ap ON ap.id = a.program_id
+    LEFT JOIN data_sources ds ON ds.id = a.source_id
+    WHERE a.year = $1 AND ap.program_type = $2
+  `;
+  const params: unknown[] = [year, programType];
+  if (departmentCode) {
+    params.push(departmentCode);
+    sql += ` AND d.department_code = $${params.length}`;
+  }
+  if (schoolCode) {
+    params.push(schoolCode);
+    sql += ` AND s.school_code = $${params.length}`;
+  }
+  sql += ` ORDER BY ${orderBy} LIMIT $${params.length + 1} OFFSET $${params.length + 2}`;
+  params.push(limit, offset);
+
+  try {
+    const { rows } = await runQuery<{
+      id: string;
+      year: number;
+      program_type: string;
+      quota: number;
+      final_quota: number | null;
+      first_stage_weight: string | null;
+      second_stage_weight: string | null;
+      source_url: string | null;
+      school_code: string;
+      school_name: string;
+      department_code: string;
+      department_name: string;
+      group_name: string | null;
+      source_name: string | null;
+      source_type: string | null;
+      data_version: string | null;
+    }>(sql, params);
+    return NextResponse.json({
+      ok: true,
+      data: rows,
+      meta: {
+        count: rows.length, limit, offset, orderBy, year, programType,
+        departmentCode: departmentCode || null, schoolCode: schoolCode || null,
+      },
+    });
+  } catch (err) {
+    return NextResponse.json(
+      { ok: false, error: "database_unavailable" },
+      { status: 500 },
+    );
+  }
+}
+
+export const dynamic = "force-dynamic";
