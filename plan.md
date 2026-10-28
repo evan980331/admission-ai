@@ -2402,6 +2402,37 @@ S4-B 的 112–115 **沒有** `stage1_cut_score` 工作表；
 
 ### P6.0-D 成功標準（本階段）
 
+## P7.5 115 年參照資料與 111–114 年歷史招生資料交叉稽核（已完成，2026-10-29；唯讀，research_only）
+
+### 目標
+以 115 年各校系篩選標準、倍率、篩選順序及可用篩選結果為最新年度參照，將 111–114 年歷史資料進行跨年度比對，找出 OCR 錯誤、欄位錯位、倍率異常、科目錯誤、缺漏及識別碼配對問題，並區分真正資料品質問題與合理的招生制度變動。不寫入正式招生資料，不覆寫 115 倍率/科目/門檻到歷史年度，不以規則差異訓練錄取機率模型。
+
+### 既有成果重用
+- `src/data/historical/cross-year-mapping.ts`（P6.3）：跨年度校系配對（名稱＋名額），偵測代碼重編。
+- `src/data/historical/department-mapping.ts`（P6.4）：代碼重編偵測與證據追蹤。
+- `src/data/historical/data-audit.ts`（P6.5）：NULL／""／"--"／0／"*"／未知 六態語義分離、品質分級。
+- `src/data/validation/source-cross-validation/compare.ts`（P3.6）：官方 vs 第三方欄位比對。
+- `src/data/historical/coverage-matrix.ts`（P6.3）：年度×學校×系所×管道×data_type 覆蓋率。
+- 資料：`data/processed/rules/application-rules-111..115.json`（P2 匯出，115 official 2206 筆，114 third_party 2674 筆具檢定/倍率，111–113 多為 parse_failed 且結構化欄位幾乎全空）。
+
+### 本次新增
+- `src/data/historical/cross-year-rule-diff.ts`：跨年度規則差異分析器（純函數核心 `runAnalysis` ＋ 檔案載入器 `analyzeCrossYearRuleDiff`），比較 quota、檢定科目、倍率、超額篩選順序、同分參酌順序、二階計分方式；分類為 source_mismatch／ocr_suspected_error／field_mapping_error／missing_or_invalid_value／cross_year_rule_change／identity_mapping_issue／internal_consistency_issue／insufficient_evidence 八類，並標示優先級與驗證狀態。
+- `scripts/p75-cross-year-rule-diff.ts`：CLI 進入點，參數 `--years`／`--reference`／`--out`，唯讀，輸出 JSON（摘要＋高優先級＋樣本）與獨立的全異常清單 `p75-anomalies-<runId>.json` 及 Markdown 報告。
+- `tests/p75-cross-year-rule-diff.test.ts`：17 項測試（六態語義、科目正規化、正常配對、代碼重編、倍率調整非錯誤、OCR 誤辨、欄位錯位、115 內部品質、無配對、決定性重跑、報告一致性、非錄取標籤守衛）。
+- 報告：`data/research/p75/p75-cross-year-rule-diff-<runId>.md` 與 `.json`（異常清單另存 `p75-anomalies-<runId>.json`）。
+
+### 主要發現（實際執行結果）
+- 歷史總筆數 9,913（111:2,356／112:2,455／113:2,428／114:2,674），115 參照 2,206 筆。
+- 確定配對 83 筆，找不到對應 804 筆，識別碼衝突（代碼重編）2,123 筆。
+- 異常總計 81,404 筆：insufficient_evidence 71,819（111–113 third_party 結構化欄位幾乎全空，屬來源結構限制而非錯誤）、ocr_suspected_error 5,569（filter vs ocr_filter 不一致）、cross_year_rule_change 663（合理年度變動，非錯誤）、identity_mapping_issue 2,927（高優先 2,123 為代碼重編，需人工確認）、internal_consistency_issue 51、missing_or_invalid_value 375。
+- 115 年參照自身：internal_consistency_issue 51、missing_or_invalid_value 375（倍率超出合理區間、零被誤為缺漏等）、source_mismatch 0。
+
+### 限制
+- 111–113 幾乎無結構化篩選規則，跨年度規則比較僅能在 114↔115 的檢定/倍率重疊部分進行；其餘標示 insufficient_evidence，不判為錯誤。
+- 114 年具備檢定/倍率，但無名額、超額篩選、同分參酌、二階項目，無法與 115 逐項比較。
+- 代碼重編（同 6 碼代碼不同年度對應不同系名）需人工確認後才可作為跨年鍵，不自動合併。
+- 本次僅產出稽核報告與本地研究資料，未修改正式招生資料，未建立錄取機率模型。
+
 - [ ] plan.md 更新 P6.0–P6.4 完整計畫
 - [ ] docs/data-sources/source-matrix.md：來源可信度與取得狀態矩陣
 - [ ] docs/data-quality-field-coverage.md：欄位覆蓋率報告
@@ -2410,13 +2441,13 @@ S4-B 的 112–115 **沒有** `stage1_cut_score` 工作表；
 - [ ] 正式資料未變更
 
  
- # #   P 6 . 1   ��� ? ��q�? ��>W? ��? ����? �&�? ? ��? }�@hQ  ( 2 0 2 6 - 1 0 - 2 4 )  
+ # #   P 6 . 1   ��� ? ��q�? ��>W? ��? ����? �&�? ? ��? }�@hQ  ( 2 0 2 6 - 1 0 - 2 4 )  
   
- -   ? cU?   s r c / d a t a / s i e v e / p h o t o - p a r s e . t s �V��? ��? ? �Q? ��? ? ? ? ( P a t h   A   ����t�d�U? u�? ? ���nd��u�V��a t h   B   u�? ? ��? ? ��  �d��? )  
- -   ? cU?   s r c / d a t a / s i e v e / p h o t o - v e r i f y . t s �V��? ��? %vB�? ? ��? ]�? ( i n d e p e n d e n t l y _ v e r i f i e d   /   p a r s e r _ a g r e e m e n t _ o n l y   /   p a r s e r _ c o n f l i c t   /   i n s u f f i c i e n t _ s o u r c e   /   m a p p i n g _ u n c e r t a i n )  
- -   ? cU?   s c r i p t s / p 6 1 - p h o t o - v e r i f y . t s �Vp�L I   �d�N��V���d? ? J S O N   +   M a r k d o w n   ? �R?  
- -   ? cU?   t e s t s / p h o t o - p a r s e . t e s t . t s �V��k���@�? �ad��? ��? �ah�? �? -   ? TnG�  p l a n . m d ? ��o c s / d a t a - q u a l i t y - a u d i t . m d ? ��o c s / d a t a - q u a l i t y - f i e l d - c o v e r a g e . m d ? ��o c s / d a t a - q u a l i t y - o p e n - i s s u e s . m d  
- -   1 1 4   �d? 3   �d? C A C   P N G   ( 0 0 1 / 0 0 2 / 0 0 8 )   �d0�>W? ��? 4 1 7 8   ? ��V�V? 2 0 0   ? \�? ? ��? ? ? -   i t e m _ t y p e   ? ? N U L L   ( 4 1 7 8 / 4 2 0 0 ) �V��? ? P�? ? ? +   �$�? �d�? ze��? ? �? �a? -   u? ? ����? ? ��? ? [n? ? 8R? �vHy�\  1 1 3 4   p a s s e d �V��y p e c h e c k   0 �V��i n t   0  
+ -   ? cU?   s r c / d a t a / s i e v e / p h o t o - p a r s e . t s �V��? ��? ? �Q? ��? ? ? ? ( P a t h   A   ����t�d�U? u�? ? ���nd��u�V��a t h   B   u�? ? ��? ? ��  �d��? )  
+ -   ? cU?   s r c / d a t a / s i e v e / p h o t o - v e r i f y . t s �V��? ��? %vB�? ? ��? ]�? ( i n d e p e n d e n t l y _ v e r i f i e d   /   p a r s e r _ a g r e e m e n t _ o n l y   /   p a r s e r _ c o n f l i c t   /   i n s u f f i c i e n t _ s o u r c e   /   m a p p i n g _ u n c e r t a i n )  
+ -   ? cU?   s c r i p t s / p 6 1 - p h o t o - v e r i f y . t s �Vp�L I   �d�N��V���d? ? J S O N   +   M a r k d o w n   ? �R?  
+ -   ? cU?   t e s t s / p h o t o - p a r s e . t e s t . t s �V��k���@�? �ad��? ��? �ah�? �? -   ? TnG�  p l a n . m d ? ��o c s / d a t a - q u a l i t y - a u d i t . m d ? ��o c s / d a t a - q u a l i t y - f i e l d - c o v e r a g e . m d ? ��o c s / d a t a - q u a l i t y - o p e n - i s s u e s . m d  
+ -   1 1 4   �d? 3   �d? C A C   P N G   ( 0 0 1 / 0 0 2 / 0 0 8 )   �d0�>W? ��? 4 1 7 8   ? ��V�V? 2 0 0   ? \�? ? ��? ? ? -   i t e m _ t y p e   ? ? N U L L   ( 4 1 7 8 / 4 2 0 0 ) �V��? ? P�? ? ? +   �$�? �d�? ze��? ? �? �a? -   u? ? ����? ? ��? ? [n? ? 8R? �vHy�\  1 1 3 4   p a s s e d �V��y p e c h e c k   0 �V��i n t   0  
  
 ## P6.2 分類證據獨立驗證與安全回填準備（2026-10-24，程式+測試+報告）
 
