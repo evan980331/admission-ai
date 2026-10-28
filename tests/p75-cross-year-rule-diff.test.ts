@@ -172,7 +172,7 @@ describe("P7.5 runAnalysis — normal pairing", () => {
       115,
     );
 
-    expect(report.matching.matched).toBe(1);
+    expect(report.matching.matchedKeys).toBe(1);
     // Identical rules -> no cross_year_rule_change on quota/rates/subjects
     const changes = report.anomalies.filter((a) => a.category === "cross_year_rule_change");
     expect(changes.length).toBe(0);
@@ -251,15 +251,16 @@ describe("P7.5 runAnalysis — identity mapping issues", () => {
     );
     const noMatch = report.anomalies.filter((a) => a.category === "insufficient_evidence" && a.matchStatus === "no_match");
     expect(noMatch.length).toBeGreaterThan(0);
-    expect(report.matching.noMatch).toBeGreaterThan(0);
+    expect(report.matching.noMatchKeys).toBeGreaterThan(0);
   });
 });
 
 describe("P7.5 runAnalysis — OCR and field issues", () => {
-  it("OCR raw vs normalized filter mismatch => ocr_suspected_error", () => {
+  it("OCR raw vs normalized filter mismatch => ocr_suspected_error (genuine subject difference)", () => {
+    // Different subjects (社 vs 數學A) is NOT a normalization difference; keep as OCR suspect.
     const h114 = makeRecord({
       admission_year: 114,
-      raw_fields: { filter_1: "社=11", ocr_filter_1: "社會11" },
+      raw_fields: { filter_1: "社=11", ocr_filter_1: "數學A=11" },
     });
     const report = runAnalysis(
       new Map([
@@ -271,6 +272,26 @@ describe("P7.5 runAnalysis — OCR and field issues", () => {
     const ocr = report.anomalies.filter((a) => a.category === "ocr_suspected_error");
     expect(ocr.length).toBeGreaterThan(0);
     expect(ocr[0]!.diff).toContain("ocr_filter_1");
+  });
+
+  it("abbreviation vs full-name filter difference => insufficient_evidence (normalization, not OCR error)", () => {
+    // 社=11 vs 社會11 = same subject, different format => normalization difference.
+    const h114 = makeRecord({
+      admission_year: 114,
+      raw_fields: { filter_1: "社=11", ocr_filter_1: "社會11" },
+    });
+    const report = runAnalysis(
+      new Map([
+        [114, makeYearRules(114, [h114])],
+        [115, makeYearRules(115, [makeRecord({ admission_year: 115 })])],
+      ]),
+      115,
+    );
+    const norm = report.anomalies.filter(
+      (a) => a.category === "insufficient_evidence" && a.field.includes("ocr_filter_1"),
+    );
+    expect(norm.length).toBeGreaterThan(0);
+    expect(norm[0]!.ruleTriggered).toContain("normalization");
   });
 
   it("unmappable subject code => field_mapping_error", () => {
@@ -388,5 +409,69 @@ describe("P7.5 analyzeCrossYearRuleDiff — real data smoke test", () => {
     // Coverage reflects the documented 114 third_party limits
     expect(report.coverage.byYear[114].withQuota).toBe(0);
     expect(report.coverage.byYear[115].withQuota).toBe(2206);
+  });
+});
+
+/** ------------------------------------------------------------------ */
+/* P7.6 regression: anomalyId uniqueness + matching unit separation   */
+/** ------------------------------------------------------------------ */
+
+describe("P7.6 anomalyId uniqueness", () => {
+  it("distinct diffs for the same (year, school, dept, channel, field, category) yield distinct anomalyIds", () => {
+    const rec115 = makeRecord({ admission_year: 115, rates: [rate("國文", 6), rate("數學A", 3)] });
+    const h114 = makeRecord({
+      admission_year: 114,
+      rates: [rate("國文", 3), rate("數學A", 8)],
+    });
+    const report = runAnalysis(
+      new Map([
+        [114, makeYearRules(114, [h114])],
+        [115, makeYearRules(115, [rec115])],
+      ]),
+      115,
+    );
+    const rateChanges = report.anomalies.filter(
+      (a) => a.category === "cross_year_rule_change" && a.field.includes("rates"),
+    );
+    expect(rateChanges.length).toBeGreaterThan(1);
+    const ids = rateChanges.map((a) => a.anomalyId);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("no duplicate anomalyIds across the whole report", () => {
+    const rec115 = makeRecord({ admission_year: 115, quota: 70, rates: [rate("國文", 6)] });
+    const h114 = makeRecord({ admission_year: 114, quota: 68, rates: [rate("國文", 3)] });
+    const report = runAnalysis(
+      new Map([
+        [114, makeYearRules(114, [h114])],
+        [115, makeYearRules(115, [rec115])],
+      ]),
+      115,
+    );
+    const ids = report.anomalies.map((a) => a.anomalyId);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(report.uniqueAnomalyIds).toBe(ids.length);
+    expect(report.anomalyRecords).toBe(ids.length);
+  });
+});
+
+describe("P7.6 matching unit separation", () => {
+  it("records and keys are different units; keys sum matches totalHistoryKeys", () => {
+    const rec115 = makeRecord({ admission_year: 115, quota: 70 });
+    const h114a = makeRecord({ admission_year: 114, quota: 68 });
+    const h114b = makeRecord({ admission_year: 114, quota: 99, department_code: "001999" });
+    const report = runAnalysis(
+      new Map([
+        [114, makeYearRules(114, [h114a, h114b])],
+        [115, makeYearRules(115, [rec115])],
+      ]),
+      115,
+    );
+    const m = report.matching;
+    expect(m.totalHistoryRecords).toBe(2);
+    expect(m.totalHistoryKeys).toBe(2);
+    expect(m.matchedKeys + m.noMatchKeys + m.identifierConflictKeys + m.ambiguousKeys + m.notComparableKeys).toBe(m.totalHistoryKeys);
+    // records must be >= keys (one key may span multiple yearly rows)
+    expect(m.totalHistoryRecords).toBeGreaterThanOrEqual(m.totalHistoryKeys);
   });
 });

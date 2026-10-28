@@ -174,13 +174,17 @@ export interface RuleDiffReport {
     byYear: Record<number, { total: number; withQuota: number; withChecks: number; withRates: number; withOverQuota: number; withTieBreak: number; withSecondStage: number; parseFailed: number }>;
   };
   matching: {
+    // totalHistoryRecords: RAW history rows (111-114). totalHistoryKeys and the matched*/noMatch*/...
+    // fields below count UNIQUE identity keys (school|department|channel). One key may span several
+    // yearly rows, so records and keys are different statistical units and must not be compared.
     totalHistoryRecords: number;
-    matched: number;
-    highConfidenceCandidate: number;
-    ambiguousMultiple: number;
-    noMatch: number;
-    identifierConflict: number;
-    notComparable: number;
+    totalHistoryKeys: number;
+    matchedKeys: number;
+    highConfidenceKeys: number;
+    ambiguousKeys: number;
+    noMatchKeys: number;
+    identifierConflictKeys: number;
+    notComparableKeys: number;
   };
   anomalies: Anomaly[];
   summaryByCategory: Record<AnomalyCategory, number>;
@@ -191,6 +195,8 @@ export interface RuleDiffReport {
   ocrSuspected: Anomaly[];
   insufficientEvidence: Anomaly[];
   recommendations: string[];
+  anomalyRecords: number;
+  uniqueAnomalyIds: number;
 }
 
 /** ------------------------------------------------------------------ */
@@ -362,7 +368,8 @@ export function buildDepartmentMatches(
       matchStatus = "no_match";
       confidence = "none";
       basis.push("no 115 reference record for this school/department/channel");
-      identityIssues.push("no 115 reference identity found");
+      // no_match is insufficient_evidence (handled by the history-only block below);
+      // do NOT categorize it as identity_mapping_issue nor attribute it to year 115.
     } else if (r115.length > 1) {
       matchStatus = "ambiguous_multiple";
       confidence = "low";
@@ -375,11 +382,24 @@ export function buildDepartmentMatches(
       for (const [yr, recs] of historyByYear) {
         for (const r of recs) namesByYear.set(yr, r.department_name);
       }
-      const uniqueNames = new Set([...namesByYear.values(), r115[0]!.department_name].map(normName));
-      if (uniqueNames.size > 1) {
+      const allNames = [...namesByYear.values(), r115[0]!.department_name];
+      const normed = allNames.map(normName);
+      const nonNullNames = new Set(normed.filter(Boolean));
+      const hasNull = normed.some((n) => n === null);
+      if (nonNullNames.size > 1) {
+        // Genuine non-null name difference for the same code: possible code reuse /
+        // rename, but cannot be confirmed as an error without complete history data.
         matchStatus = "identifier_conflict";
         confidence = "medium";
-        identityIssues.push(`code reuse suspected: department code ${departmentCode} maps to different names across years`);
+        identityIssues.push(
+          `code reuse suspected: department code ${departmentCode} maps to different non-null names across years (some history names missing); human confirmation required before use as a cross-year key`,
+        );
+      } else if (hasNull) {
+        // Only "difference" is a missing (null) history name. That is missing data,
+        // not code reuse: do NOT flag as identifier_conflict / data error.
+        identityIssues.push(
+          `history department name missing (null) for code ${departmentCode}; identity continuity cannot be confirmed from name alone, treat as insufficient_evidence not code reuse`,
+        );
       }
     }
 
@@ -733,25 +753,84 @@ function auditHistoryInternal(h: ParsedRuleRecord, anomalies: Anomaly[], mapping
     matchStatus: "no_match" as MatchStatus,
   };
 
-  // OCR suspected: filter vs ocr_filter mismatch
+  // OCR suspected: filter vs ocr_filter mismatch.
+  // The normalized filter (parser output) uses subject abbreviations (社/英/國/數A)
+  // and half-width symbols, while OCR raw text uses full names (社會/英文/國文) and
+  // full-width symbols. Those are normalization / representation differences, NOT
+  // confirmed OCR errors; only genuine discrepancies are kept as ocr_suspected_error.
+  function isFilterNormalizationDifference(f: string, of: string): boolean {
+    const nf = String(f), no = String(of);
+    const sf = filterSubjects(nf);
+    const so = filterSubjects(no);
+    // Same subject(s) expressed in a different format (abbreviation vs full name,
+    // half-width vs full-width symbol, spacing) => normalization difference,
+    // not a confirmed OCR error.
+    if (sf.size > 0 && so.size > 0) {
+      const same = sf.size === so.size && [...sf].every((s) => so.has(s));
+      if (same) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Extract canonical subject names from a filter string. The normalized parser
+   * output uses abbreviations (社/英/國/數A/數B); OCR raw text uses full names
+   * (社會/英文/國文/數學A/數學B).
+   */
+  function filterSubjects(s: string): Set<string> {
+    const subj = new Set<string>();
+    const t = String(s);
+    const fullMap: [string, string][] = [
+      ["社會", "社會"], ["英文", "英文"], ["國文", "國文"], ["數學A", "數學A"],
+      ["數學B", "數學B"], ["科學", "科學"],
+    ];
+    for (const [full, canon] of fullMap) if (t.includes(full)) subj.add(canon);
+    const abbrMap: [string, string][] = [
+      ["社", "社會"], ["英", "英文"], ["國", "國文"], ["數A", "數學A"],
+      ["數B", "數學B"], ["數", "數學"],
+    ];
+    for (const [abbr, canon] of abbrMap) {
+      const re = new RegExp(`(?:^|[\\+\\s])${abbr}(?:[=+\\s]|$)`, "g");
+      if (re.test(t)) subj.add(canon);
+    }
+    return subj;
+  }
+
   for (let i = 1; i <= 6; i++) {
     const f = h.raw_fields[`filter_${i}`];
     const of = h.raw_fields[`ocr_filter_${i}`];
     if (f !== undefined && of !== undefined && String(f) !== String(of) && String(f).trim() !== "" && String(of).trim() !== "") {
-      anomalies.push(buildAnomaly({
-        ...base,
-        field: `raw_fields.filter_${i} vs ocr_filter_${i}`,
-        category: "ocr_suspected_error",
-        priority: "medium",
-        historicValue: f,
-        ref115Value: of,
-        diff: `filter_${i}="${f}" vs ocr_filter_${i}="${of}"`,
-        ruleTriggered: "OCR raw text differs from normalized filter",
-        supportingEvidence: [`filter_${i}=${fmt(f)}`, `ocr_filter_${i}=${fmt(of)}`],
-        contradictingEvidence: [],
-        ocrRaw: of,
-        structuredValue: f,
-      }));
+      if (isFilterNormalizationDifference(String(f), String(of))) {
+        anomalies.push(buildAnomaly({
+          ...base,
+          field: `raw_fields.filter_${i} vs ocr_filter_${i}`,
+          category: "insufficient_evidence",
+          priority: "low",
+          historicValue: f,
+          ref115Value: of,
+          diff: `filter_${i}="${f}" vs ocr_filter_${i}="${of}"`,
+          ruleTriggered: "parser normalized form vs OCR raw text: abbreviation / full-width-symbol normalization difference, not a confirmed OCR error",
+          supportingEvidence: [`filter_${i}=${fmt(f)}`, `ocr_filter_${i}=${fmt(of)}`],
+          contradictingEvidence: [],
+          ocrRaw: of,
+          structuredValue: f,
+        }));
+      } else {
+        anomalies.push(buildAnomaly({
+          ...base,
+          field: `raw_fields.filter_${i} vs ocr_filter_${i}`,
+          category: "ocr_suspected_error",
+          priority: "medium",
+          historicValue: f,
+          ref115Value: of,
+          diff: `filter_${i}="${f}" vs ocr_filter_${i}="${of}"`,
+          ruleTriggered: "OCR raw text differs from normalized filter beyond normalization",
+          supportingEvidence: [`filter_${i}=${fmt(f)}`, `ocr_filter_${i}=${fmt(of)}`],
+          contradictingEvidence: [],
+          ocrRaw: of,
+          structuredValue: f,
+        }));
+      }
     }
   }
 
@@ -783,8 +862,11 @@ function auditHistoryInternal(h: ParsedRuleRecord, anomalies: Anomaly[], mapping
 /* Anomaly builder                                                    */
 /** ------------------------------------------------------------------ */
 
-function anomalyId(year: number, schoolCode: string, departmentCode: string, channel: string, field: string, category: AnomalyCategory): string {
-  const payload = `${year}|${schoolCode}|${departmentCode}|${channel}|${field}|${category}`;
+function anomalyId(params: {
+  year: number; schoolCode: string; departmentCode: string; channel: string;
+  field: string; category: AnomalyCategory; diff?: string | null; ruleTriggered?: string;
+}): string {
+  const payload = `${params.year}|${params.schoolCode}|${params.departmentCode}|${params.channel}|${params.field}|${params.category}|${params.diff ?? ""}|${params.ruleTriggered ?? ""}`;
   return `p75:${crypto.createHash("sha256").update(payload).digest("hex").slice(0,16)}`;
 }
 
@@ -803,7 +885,16 @@ function buildAnomaly(params: {
       ? "evidence_insufficient"
       : "unconfirmed";
   return {
-    anomalyId: anomalyId(params.year, params.schoolCode, params.departmentCode, params.admissionChannel, params.field, params.category),
+    anomalyId: anomalyId({
+      year: params.year,
+      schoolCode: params.schoolCode,
+      departmentCode: params.departmentCode,
+      channel: params.admissionChannel,
+      field: params.field,
+      category: params.category,
+      diff: params.diff,
+      ruleTriggered: params.ruleTriggered,
+    }),
     year: params.year,
     schoolCode: params.schoolCode,
     schoolName: params.schoolName,
@@ -992,11 +1083,11 @@ export function runAnalysis(
   }
 
   // History-only records with no 115 match -> insufficient evidence / identity
-  const matchedKeys = new Set(matches.filter((m) => m.matchStatus === "matched").map((m) => `${m.schoolCode}|${m.departmentCode}|${m.channel}`));
+  const matchedKeySet = new Set(matches.filter((m) => m.matchStatus === "matched").map((m) => `${m.schoolCode}|${m.departmentCode}|${m.channel}`));
   for (const [yr, yrules] of history) {
     const idx = buildYearIndex(yrules.records);
     for (const [key, recs] of idx) {
-      if (matchedKeys.has(key)) continue;
+      if (matchedKeySet.has(key)) continue;
       const [schoolCode, departmentCode, channel] = key.split("|") as [string, string, string];
       for (const r of recs) {
         anomalies.push(buildAnomaly({
@@ -1061,16 +1152,28 @@ export function runAnalysis(
     };
   }
 
+  const matchedKeys = matches.filter((m) => m.matchStatus === "matched").length;
+  const highConfidenceKeys = matches.filter((m) => m.year115MatchConfidence === "high").length;
+  const ambiguousKeys = matches.filter((m) => m.matchStatus === "ambiguous_multiple").length;
+  const noMatchKeys = matches.filter((m) => m.matchStatus === "no_match").length;
+  const identifierConflictKeys = matches.filter((m) => m.matchStatus === "identifier_conflict").length;
+  const notComparableKeys = matches.filter((m) => m.matchStatus === "not_comparable").length;
+  const totalHistoryKeys = matchedKeys + noMatchKeys + identifierConflictKeys + ambiguousKeys + notComparableKeys;
+
+  // totalHistoryRecords counts RAW history rows (111-114); the matched/noMatch/etc. counts above
+  // count UNIQUE identity keys (school|department|channel). One key may span multiple yearly rows,
+  // so these are different statistical units and must not be compared directly.
   const matching = {
     totalHistoryRecords: [...yearRules.keys()]
       .filter((y) => y !== referenceYear)
       .reduce((acc, y) => acc + (recordsByYear[y] ?? 0), 0),
-    matched: matches.filter((m) => m.matchStatus === "matched").length,
-    highConfidenceCandidate: matches.filter((m) => m.year115MatchConfidence === "high").length,
-    ambiguousMultiple: matches.filter((m) => m.matchStatus === "ambiguous_multiple").length,
-    noMatch: matches.filter((m) => m.matchStatus === "no_match").length,
-    identifierConflict: matches.filter((m) => m.matchStatus === "identifier_conflict").length,
-    notComparable: matches.filter((m) => m.matchStatus === "not_comparable").length,
+    totalHistoryKeys,
+    matchedKeys,
+    highConfidenceKeys,
+    ambiguousKeys,
+    noMatchKeys,
+    identifierConflictKeys,
+    notComparableKeys,
   };
 
   const recommendations: string[] = [];
@@ -1089,6 +1192,9 @@ export function runAnalysis(
   recommendations.push("115 reference values must never be overwritten onto historical years.");
   recommendations.push("No admission results / labels are derived from this analysis; do not use for acceptance-rate modeling.");
 
+  const anomalyRecords = anomalies.length;
+  const uniqueAnomalyIds = new Set(anomalies.map((a) => a.anomalyId)).size;
+
   return {
     generatedAt: now,
     version: CROSS_YEAR_RULE_DIFF_VERSION,
@@ -1101,6 +1207,8 @@ export function runAnalysis(
     summaryByCategory,
     summaryByPriority,
     summaryByYear,
+    anomalyRecords,
+    uniqueAnomalyIds,
     highPriorityAnomalies: highPriority,
     ruleChanges,
     ocrSuspected,
@@ -1199,13 +1307,16 @@ export function writeMarkdownReport(report: RuleDiffReport, outDir: string, anom
   md.push("");
   md.push("| 項目 | 數量 |");
   md.push("|------|------|");
-  md.push(`| 歷史總筆數 (111-114) | ${report.matching.totalHistoryRecords} |`);
-  md.push(`| 確定配對 (matched) | ${report.matching.matched} |`);
-  md.push(`| 高可信候選 | ${report.matching.highConfidenceCandidate} |`);
-  md.push(`| 多重候選/歧義 | ${report.matching.ambiguousMultiple} |`);
-  md.push(`| 找不到對應 (no_match) | ${report.matching.noMatch} |`);
-  md.push(`| 識別碼衝突 (identifier_conflict) | ${report.matching.identifierConflict} |`);
-  md.push(`| 無法直接比較 | ${report.matching.notComparable} |`);
+  md.push(`| 歷史總列數 (111-114) | ${report.matching.totalHistoryRecords} |`);
+  md.push(`| 歷史唯一識別鍵數 | ${report.matching.totalHistoryKeys} |`);
+  md.push(`| 確定配對鍵 (matched keys) | ${report.matching.matchedKeys} |`);
+  md.push(`| 高可信候選鍵 | ${report.matching.highConfidenceKeys} |`);
+  md.push(`| 多重候選/歧義鍵 | ${report.matching.ambiguousKeys} |`);
+  md.push(`| 找不到對應鍵 (no_match keys) | ${report.matching.noMatchKeys} |`);
+  md.push(`| 識別碼衝突鍵 (identifier_conflict keys) | ${report.matching.identifierConflictKeys} |`);
+  md.push(`| 無法直接比較鍵 | ${report.matching.notComparableKeys} |`);
+  md.push("");
+  md.push("> 說明：總列數為原始歷史資料列數；配對／無法配對／衝突等為「唯一識別鍵」（學校｜系所｜管道）數，一個鍵可能跨多個年度列，因此兩者為不同統計單位，不宜直接相減。");
   md.push("");
   md.push("## 3. 異常彙總（依類別）");
   md.push("");

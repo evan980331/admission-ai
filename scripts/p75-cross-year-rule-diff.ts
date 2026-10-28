@@ -47,12 +47,13 @@ async function main(): Promise<void> {
   console.log("");
   console.log("=== P7.5 稽核結果 ===");
   console.log(`參照年度：${report.referenceYear}`);
-  console.log(`歷史總筆數：${report.matching.totalHistoryRecords}`);
-  console.log(`確定配對：${report.matching.matched}`);
-  console.log(`高可信候選：${report.matching.highConfidenceCandidate}`);
-  console.log(`多重候選/歧義：${report.matching.ambiguousMultiple}`);
-  console.log(`找不到對應：${report.matching.noMatch}`);
-  console.log(`識別碼衝突：${report.matching.identifierConflict}`);
+  console.log(`歷史總列數：${report.matching.totalHistoryRecords}`);
+  console.log(`歷史唯一鍵數：${report.matching.totalHistoryKeys}`);
+  console.log(`確定配對鍵：${report.matching.matchedKeys}`);
+  console.log(`高可信候選鍵：${report.matching.highConfidenceKeys}`);
+  console.log(`多重候選/歧義鍵：${report.matching.ambiguousKeys}`);
+  console.log(`找不到對應鍵：${report.matching.noMatchKeys}`);
+  console.log(`識別碼衝突鍵：${report.matching.identifierConflictKeys}`);
   console.log("");
   console.log("異常彙總（類別）：");
   for (const [cat, n] of Object.entries(report.summaryByCategory)) {
