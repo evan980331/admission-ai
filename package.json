@@ -41,7 +41,13 @@
     "p7:ground-truth": "tsx scripts/ground-truth-mgmt.ts",
     "p7:ocr-metrics": "tsx scripts/ocr-quality-metrics.ts",
     "p7:historical-sources": "tsx scripts/historical-sources.ts",
-    "p7:db-performance": "tsx scripts/db-performance.ts"
+    "p7:db-performance": "tsx scripts/db-performance.ts",
+    "p74:ocr-source-mapping": "tsx scripts/ocr-source-mapping.ts",
+    "p74:ocr-provenance-repair": "tsx scripts/ocr-provenance-repair.ts",
+    "p74:photo-review-batch": "tsx scripts/photo-review-batch.ts",
+    "p74:ground-truth-build": "tsx scripts/ground-truth-build.ts",
+    "p74:review-queue-rebuild": "tsx scripts/review-queue-rebuild.ts",
+    "p74:db-performance": "tsx scripts/db-performance.ts"
   },
   "dependencies": {
     "@google/genai": "^2.28.0",
