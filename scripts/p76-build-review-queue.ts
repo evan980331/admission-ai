@@ -1,9 +1,10 @@
 /**
  * P7.7 Build Review Queue from P7.5 anomalies (research_only, read-only).
  *
- * Reads the P7.5 full anomaly JSON (p75-anomalies-<runId>.json), deduplicates
- * by anomalyId, and produces a human-review queue JSON + Markdown under
- * data/research/p77/. The queue drives the P7.7 review store
+ * Reads the P7.5 full anomaly JSON (p75-anomalies-<runId>.json), collapses
+ * identical evidence fingerprints and splits reused anomalyIds with changed
+ * source/diff content, then produces a human-review queue JSON + Markdown
+ * under data/research/p77/. The queue drives the P7.7 review store
  * (src/data/historical/p77-review-store.ts).
  *
  * No database access, no formal data writes, no modifications to P7.5 output.
@@ -18,7 +19,12 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { buildP77Queue, type P77QueueItem, type P77BuildResult } from "../src/data/historical/p77-review-store";
+import {
+  buildP77Queue,
+  buildPhotoIndex,
+  loadP77Decisions,
+  type P77BuildResult,
+} from "../src/data/historical/p77-review-store";
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(name);
@@ -172,11 +178,21 @@ async function main(): Promise<void> {
   const anomalies = loadAnomalies(anomaliesPath);
   console.log(`  載入異常筆數：${anomalies.length}`);
 
-  const result = buildP77Queue(anomalies);
+  // Load existing decisions so queue rebuild preserves review statuses.
+  const existingDecisions = loadP77Decisions();
+  console.log(`  既存決策筆數：${Object.keys(existingDecisions).length}`);
+
+  // Build photo index for photo availability lookup.
+  const photoRoot = path.join(process.cwd(), "data", "raw", "official");
+  const photoIndex = buildPhotoIndex(photoRoot);
+  console.log(`  照片索引：${photoIndex.size} 個 (year, schoolCode) 鍵`);
+
+  const result = buildP77Queue(anomalies, existingDecisions, photoIndex);
   console.log(`  去重後唯一異常：${result.uniqueAnomalies}`);
   console.log(`  需要人工複核：${result.needsReviewCount}`);
   console.log(`  依類別：${JSON.stringify(result.byCategory)}`);
   console.log(`  依優先級：${JSON.stringify(result.byPriority)}`);
+  console.log(`  依狀態：${JSON.stringify(result.byStatus)}`);
 
   // Write queue JSON
   fs.mkdirSync(outDir, { recursive: true });

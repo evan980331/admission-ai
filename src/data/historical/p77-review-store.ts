@@ -18,9 +18,9 @@
  *   in_review         → unresolvable        (needs_evidence, cannot be reliably determined)
  *   any               → superseded          (mark_superseded, replaced by newer review)
  *
- * Review IDs are stable and unique: derived from the P7.5 anomalyId
- * (which now includes the diff value, so distinct anomalies get distinct IDs).
- * Re-importing the same anomaly file never creates duplicate review IDs.
+ * Review IDs normally use the P7.5 anomalyId. If that ID is reused for
+ * different source evidence or a different diff, content-fingerprinted
+ * variants remain separate review items instead of being silently merged.
  */
 
 import fs from "node:fs";
@@ -82,12 +82,24 @@ export interface P77HistoryEntry {
   to: P77ReviewStatus | null;
   reason: string;
   reviewer: string | null;
+  sourceFingerprint: string | null;
+  supersededByReviewId: string | null;
+  photoEvidence: P77PhotoEvidence | null;
+}
+
+export interface P77PhotoEvidence {
+  photoPath: string;
+  actualSha256: string;
+  metadataSha256: string;
+  fieldsCompared: boolean;
 }
 
 /** Full review record. */
 export interface P77ReviewRecord {
-  /** Stable, unique review ID (P7.5 anomalyId; includes diff to avoid collisions). */
+  /** Stable review item ID; content variants may have a fingerprint suffix. */
   reviewId: string;
+  /** Original P7.5 ID retained to trace derived variant review IDs. */
+  sourceAnomalyId: string;
   issueType: P77IssueType;
   year: number;
   schoolCode: string;
@@ -105,6 +117,9 @@ export interface P77ReviewRecord {
   sourceFile: string;
   sourceUrl: string | null;
   sourceSha256: string | null;
+  sourceFingerprint: string | null;
+  supersededByReviewId: string | null;
+  photoEvidence: P77PhotoEvidence | null;
   ruleTriggered: string;
   reasoning: string;
   supportingEvidence: string[];
@@ -123,6 +138,7 @@ export interface P77ReviewRecord {
 /** Queue listing item (lightweight). */
 export interface P77QueueItem {
   reviewId: string;
+  sourceAnomalyId: string;
   issueType: P77IssueType;
   priority: "high" | "medium" | "low";
   year: number;
@@ -132,8 +148,16 @@ export interface P77QueueItem {
   status: P77ReviewStatus;
   needsHumanReview: boolean;
   sourceSha256: string | null;
+  sourceFingerprint: string;
+  sourceChangedSinceReview: boolean | null;
   ruleTriggered: string;
   diff: string | null;
+  /** Whether an original photo file exists for this (year, schoolCode). */
+  photoAvailable: boolean;
+  /** Path to the photo file, if available. */
+  photoPath: string | null;
+  /** Whether the sourceSha256 corresponds to the rules file (not the photo). */
+  sourceShaIsRulesFile: boolean;
 }
 
 /** Raw anomaly as produced by P7.5 analyzer (subset of fields we consume). */
@@ -172,6 +196,7 @@ export interface P75Anomaly {
 export interface P77BuildResult {
   totalAnomalies: number;
   uniqueAnomalies: number;
+  sourceAnomalyIds: number;
   queueItems: P77QueueItem[];
   byCategory: Record<string, number>;
   byStatus: Record<string, number>;
@@ -183,17 +208,25 @@ export interface P77BuildResult {
 export interface P77SubmitInput {
   reviewId: string;
   action: P77Action;
+  sourceAnomalyId?: string;
+  reviewContext?: P75Anomaly;
   reason?: string;
   reviewer?: string | null;
   reviewerConclusion?: string | null;
   dispositionSuggestion?: string | null;
   needsSecondReview?: boolean;
+  sourceFingerprint?: string;
+  supersededByReviewId?: string;
+  photoEvidence?: P77PhotoEvidence;
 }
 
 /** Validate a submission. Returns error string or null. Pure. */
 export function validateP77Decision(input: P77SubmitInput): string | null {
   if (typeof input.reviewId !== "string" || input.reviewId.trim() === "") {
     return "reviewId is required";
+  }
+  if (input.reviewContext && input.reviewContext.anomalyId !== (input.sourceAnomalyId ?? input.reviewId)) {
+    return "reviewContext.anomalyId must match sourceAnomalyId or reviewId";
   }
   if (!Object.keys(P77_ACTION_LABELS).includes(input.action as string)) {
     return `unknown action: ${String(input.action)}`;
@@ -210,28 +243,135 @@ export function validateP77Decision(input: P77SubmitInput): string | null {
   if (input.reviewer !== undefined && input.reviewer !== null && typeof input.reviewer !== "string") {
     return "reviewer must be a string or null";
   }
+  if (input.sourceFingerprint !== undefined && !/^[a-f0-9]{64}$/i.test(input.sourceFingerprint)) {
+    return "sourceFingerprint must be a 64-character SHA-256 hex string";
+  }
+  if (input.action === "mark_superseded") {
+    if (!(input.supersededByReviewId ?? "").trim()) {
+      return "mark_superseded requires a supersededByReviewId";
+    }
+    if (input.supersededByReviewId === input.reviewId) {
+      return "supersededByReviewId must differ from reviewId";
+    }
+  }
+  if (input.photoEvidence !== undefined) {
+    if (
+      typeof input.photoEvidence.photoPath !== "string" ||
+      typeof input.photoEvidence.actualSha256 !== "string" ||
+      typeof input.photoEvidence.metadataSha256 !== "string" ||
+      typeof input.photoEvidence.fieldsCompared !== "boolean"
+    ) {
+      return "photoEvidence must include path, actual SHA-256, metadata SHA-256, and fieldsCompared";
+    }
+  }
   return null;
 }
 
-function loadJsonFile<T>(filePath: string): T | null {
-  try {
-    return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
-  } catch {
-    return null;
+function stableSerialize(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableSerialize).join(",")}]`;
+  if (value !== null && typeof value === "object") {
+    const entries = Object.entries(value as Record<string, unknown>)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([key, item]) => `${JSON.stringify(key)}:${stableSerialize(item)}`);
+    return `{${entries.join(",")}}`;
   }
+  return JSON.stringify(value) ?? "null";
+}
+
+export function p77AnomalyFingerprint(anomaly: P75Anomaly): string {
+  const content = {
+    year: anomaly.year,
+    schoolCode: anomaly.schoolCode,
+    schoolName: anomaly.schoolName,
+    departmentCode: anomaly.departmentCode,
+    departmentName: anomaly.departmentName,
+    admissionChannel: anomaly.admissionChannel,
+    field: anomaly.field,
+    category: anomaly.category,
+    priority: anomaly.priority,
+    matchConfidence: anomaly.matchConfidence,
+    matchStatus: anomaly.matchStatus,
+    historicValue: anomaly.historicValue,
+    ref115Value: anomaly.ref115Value,
+    sourceFile: anomaly.sourceFile,
+    sourceUrl: anomaly.sourceUrl,
+    sourceSha256: anomaly.sourceSha256,
+    ocrRaw: anomaly.ocrRaw,
+    structuredValue: anomaly.structuredValue,
+    diff: anomaly.diff,
+    ruleTriggered: anomaly.ruleTriggered,
+    mappingBasis: anomaly.mappingBasis,
+    supportingEvidence: anomaly.supportingEvidence,
+    contradictingEvidence: anomaly.contradictingEvidence,
+    verificationStatus: anomaly.verificationStatus,
+    needsHumanReview: anomaly.needsHumanReview,
+    reviewerNotes: anomaly.reviewerNotes,
+  };
+  return crypto.createHash("sha256").update(stableSerialize(content)).digest("hex");
+}
+
+export function findP77SourceAnomaly(
+  anomalies: P75Anomaly[],
+  queueItem: Pick<P77QueueItem, "sourceAnomalyId" | "sourceFingerprint">,
+): P75Anomaly | null {
+  return anomalies.find((anomaly) =>
+    anomaly.anomalyId === queueItem.sourceAnomalyId &&
+    p77AnomalyFingerprint(anomaly) === queueItem.sourceFingerprint
+  ) ?? null;
 }
 
 function loadP77DecisionsInternal(): Record<string, P77ReviewRecord> {
-  const raw = loadJsonFile<{ version: number; records: Record<string, P77ReviewRecord> }>(storeFile());
-  if (raw && typeof raw === "object" && raw.records && typeof raw.records === "object") return raw.records;
-  return {};
+  const filePath = storeFile();
+  if (!fs.existsSync(filePath)) return {};
+
+  let raw: unknown;
+  try {
+    raw = JSON.parse(fs.readFileSync(filePath, "utf8"));
+  } catch (error: unknown) {
+    throw new Error(`Failed to parse review decisions at ${filePath}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  if (
+    !raw ||
+    typeof raw !== "object" ||
+    (raw as { version?: unknown }).version !== 1 ||
+    !(raw as { records?: unknown }).records ||
+    typeof (raw as { records?: unknown }).records !== "object" ||
+    Array.isArray((raw as { records?: unknown }).records)
+  ) {
+    throw new Error(`Invalid review decision store format at ${filePath}; expected { version: 1, records: object }`);
+  }
+  const records = (raw as { records: Record<string, P77ReviewRecord> }).records;
+  for (const [reviewId, record] of Object.entries(records)) {
+    if (
+      !record ||
+      typeof record !== "object" ||
+      record.reviewId !== reviewId ||
+      !["pending", "in_review", "confirmed_issue", "confirmed_valid", "needs_more_evidence", "unresolvable", "superseded"].includes(record.status) ||
+      !Array.isArray(record.history)
+    ) {
+      throw new Error(`Invalid review record "${reviewId}" in ${filePath}`);
+    }
+  }
+  return records;
 }
 
 function saveP77DecisionsInternal(records: Record<string, P77ReviewRecord>): void {
   fs.mkdirSync(p77Dir(), { recursive: true });
-  const tmp = storeFile() + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify({ version: 1, records }, null, 2));
-  fs.renameSync(tmp, storeFile());
+  const target = storeFile();
+  const tmp = `${target}.${process.pid}.${crypto.randomUUID()}.tmp`;
+  let fd: number | null = null;
+  try {
+    fd = fs.openSync(tmp, "wx", 0o600);
+    fs.writeFileSync(fd, JSON.stringify({ version: 1, records }, null, 2) + "\n", "utf8");
+    fs.fsyncSync(fd);
+    fs.closeSync(fd);
+    fd = null;
+    fs.renameSync(tmp, target);
+  } catch (error: unknown) {
+    if (fd !== null) fs.closeSync(fd);
+    if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
+    throw new Error(`Failed to save review decisions at ${target}: ${error instanceof Error ? error.message : String(error)}`);
+  }
 }
 
 /** Map a P7.5 anomaly category to a P7.7 issue type. */
@@ -266,31 +406,129 @@ function initialStatus(a: P75Anomaly): P77ReviewStatus {
   return "pending";
 }
 
-/** Build a review queue from raw P7.5 anomaly records, deduplicated by anomalyId. */
-export function buildP77Queue(anomalies: P75Anomaly[]): P77BuildResult {
+/** Photo index entry. */
+export interface PhotoIndexEntry {
+  year: number;
+  schoolCode: string;
+  path: string;
+  sha256: string;
+  metaShaMatches: boolean;
+}
+
+/** Build a photo index from the raw photo directory, keyed by "year|schoolCode". */
+export function buildPhotoIndex(photoRoot: string): Map<string, PhotoIndexEntry[]> {
+  const index = new Map<string, PhotoIndexEntry[]>();
+  for (const year of [111, 112, 113, 114, 115]) {
+    const dir = path.join(photoRoot, String(year), "apply-sieve", "report");
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir)) {
+      if (!f.endsWith(".png")) continue;
+      const fullPath = path.join(dir, f);
+      const m = f.match(/^(\d{3})_(\d{3})\.png$/);
+      if (!m) continue;
+      const y = Number(m[1]);
+      const s = m[2];
+      const key = `${y}|${s}`;
+      const sha = crypto.createHash("sha256").update(fs.readFileSync(fullPath)).digest("hex");
+      const metaPath = fullPath.replace(".png", ".png.meta.json");
+      let metaShaMatches = false;
+      if (fs.existsSync(metaPath)) {
+        try {
+          const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+          metaShaMatches = meta.sha256 === sha;
+        } catch {
+          metaShaMatches = false;
+        }
+      }
+      if (!index.has(key)) index.set(key, []);
+      index.get(key)!.push({ year: y, schoolCode: s, path: fullPath, sha256: sha, metaShaMatches });
+    }
+  }
+  return index;
+}
+
+/** Look up photo entries for a (year, schoolCode) pair. */
+function findPhotos(photoIndex: Map<string, PhotoIndexEntry[]>, year: number, schoolCode: string): PhotoIndexEntry[] | null {
+  return photoIndex.get(`${year}|${schoolCode}`) ?? null;
+}
+
+/** Build a review queue from raw P7.5 anomaly records, deduplicated by evidence fingerprint.
+ *
+ * Existing decisions are merged in so that re-building the queue never resets
+ * a previously decided item back to "pending". The decision record is the
+ * source of truth for status; the queue is a derived view.
+ */
+export function buildP77Queue(
+  anomalies: P75Anomaly[],
+  existingDecisions: Record<string, P77ReviewRecord> = {},
+  photoIndex: Map<string, PhotoIndexEntry[]> = new Map()
+): P77BuildResult {
   const byId = new Map<string, P75Anomaly>();
+  const fingerprintsById = new Map<string, Map<string, P75Anomaly>>();
   for (const a of anomalies) {
-    // Keep the first occurrence per anomalyId; duplicates are legitimate
-    // multi-row occurrences of the same anomaly type and share one review item.
+    const fingerprint = p77AnomalyFingerprint(a);
+    const variants = fingerprintsById.get(a.anomalyId) ?? new Map<string, P75Anomaly>();
+    if (!variants.has(fingerprint)) variants.set(fingerprint, a);
+    fingerprintsById.set(a.anomalyId, variants);
     if (!byId.has(a.anomalyId)) byId.set(a.anomalyId, a);
   }
 
-  const unique = Array.from(byId.values());
+  const unique: Array<{ sourceAnomalyId: string; reviewId: string; anomaly: P75Anomaly; sourceFingerprint: string }> = [];
+  for (const [sourceAnomalyId, variants] of fingerprintsById) {
+    const fingerprints = Array.from(variants.keys()).sort();
+    const existingDecision = existingDecisions[sourceAnomalyId];
+    const preservedFingerprint = existingDecision?.sourceFingerprint &&
+      variants.has(existingDecision.sourceFingerprint)
+      ? existingDecision.sourceFingerprint
+      : fingerprints[0];
+    for (const fingerprint of fingerprints) {
+      const variant = variants.get(fingerprint)!;
+      unique.push({
+        sourceAnomalyId,
+        reviewId: fingerprints.length === 1 || fingerprint === preservedFingerprint
+          ? sourceAnomalyId
+          : `${sourceAnomalyId}:variant:${fingerprint}`,
+        anomaly: variant,
+        sourceFingerprint: fingerprint,
+      });
+    }
+  }
+  const reviewIds = new Set<string>();
+  for (const item of unique) {
+    if (reviewIds.has(item.reviewId)) throw new Error(`Review ID collision while disambiguating ${item.sourceAnomalyId}`);
+    reviewIds.add(item.reviewId);
+  }
   const queueItems: P77QueueItem[] = [];
   const byCategory: Record<string, number> = {};
   const byPriority: Record<string, number> = { high: 0, medium: 0, low: 0 };
   let needsReviewCount = 0;
 
-  for (const a of unique) {
+  for (const item of unique) {
+    const a = item.anomaly;
     const issueType = categoryToIssueType(a.category);
     const needsReview = anomalyNeedsReview(a);
-    const status = initialStatus(a);
-    if (needsReview) needsReviewCount++;
+    // Decision is the source of truth for status; fall back to "pending" only
+    // when no decision exists yet.
+    const existing = existingDecisions[item.reviewId];
+    const status = existing ? existing.status : initialStatus(a);
+    const sourceFingerprint = item.sourceFingerprint;
+    const sourceChangedSinceReview = existing?.sourceFingerprint
+      ? existing.sourceFingerprint !== sourceFingerprint
+      : null;
+    if (needsReview && !existing) needsReviewCount++;
     byCategory[a.category] = (byCategory[a.category] ?? 0) + 1;
     byPriority[a.priority] = (byPriority[a.priority] ?? 0) + 1;
 
+    const photos = findPhotos(photoIndex, a.year, a.schoolCode);
+    const photoAvailable = photos ? photos.length > 0 : false;
+    const photoPath = photos && photos.length > 0 ? photos[0].path : null;
+    // sourceSha256 in P7.5 anomalies is the SHA of the rules JSON file, not
+    // the photo. Flag this so reviewers don't mistake it for photo verification.
+    const sourceShaIsRulesFile = true;
+
     queueItems.push({
-      reviewId: a.anomalyId,
+      reviewId: item.reviewId,
+      sourceAnomalyId: item.sourceAnomalyId,
       issueType,
       priority: a.priority,
       year: a.year,
@@ -300,8 +538,13 @@ export function buildP77Queue(anomalies: P75Anomaly[]): P77BuildResult {
       status,
       needsHumanReview: needsReview,
       sourceSha256: a.sourceSha256 ?? null,
+      sourceFingerprint,
+      sourceChangedSinceReview,
       ruleTriggered: a.ruleTriggered,
       diff: a.diff ?? null,
+      photoAvailable,
+      photoPath,
+      sourceShaIsRulesFile,
     });
   }
 
@@ -333,6 +576,7 @@ export function buildP77Queue(anomalies: P75Anomaly[]): P77BuildResult {
   return {
     totalAnomalies: anomalies.length,
     uniqueAnomalies: unique.length,
+    sourceAnomalyIds: byId.size,
     queueItems,
     byCategory,
     byStatus,
@@ -363,34 +607,71 @@ export function submitP77Decision(input: P77SubmitInput, existingRecord?: P77Rev
   const now = new Date().toISOString();
   const records = loadP77DecisionsInternal();
   const prev = existingRecord ?? records[input.reviewId];
-
-  // Determine new status.
-  let newStatus: P77ReviewStatus;
-  if (input.action === "mark_superseded") {
-    newStatus = "superseded";
-  } else if (!prev) {
-    // No existing record: start_review -> in_review; other actions create a new pending record first.
-    const action = input.action;
-    if (action === "start_review") newStatus = "in_review";
-    else newStatus = "pending";
-  } else {
-    const cur = prev.status;
-    const action: string = input.action;
-    if (action === "start_review") {
-      // Reactivation: always allowed, moves to in_review (even from superseded).
-      newStatus = "in_review";
-    } else if (action === "mark_superseded") {
-      newStatus = "superseded";
-    } else if (cur === "in_review" && action === "confirm_issue") {
-      newStatus = "confirmed_issue";
-    } else if (cur === "in_review" && action === "confirm_valid") {
-      newStatus = "confirmed_valid";
-    } else if (cur === "in_review" && action === "needs_evidence") {
-      newStatus = "needs_more_evidence";
-    } else {
-      // Invalid transition: keep current status.
-      newStatus = cur;
+  if (input.reviewContext && input.sourceFingerprint) {
+    if (p77AnomalyFingerprint(input.reviewContext) !== input.sourceFingerprint) {
+      throw new Error("reviewContext does not match sourceFingerprint");
     }
+  }
+  const isOcrConclusion =
+    input.reviewContext?.category === "ocr_suspected_error" &&
+    (input.action === "confirm_issue" || input.action === "confirm_valid");
+  if (isOcrConclusion) {
+    const evidence = input.photoEvidence;
+    if (!evidence || !evidence.fieldsCompared) {
+      throw new Error("OCR conclusions require a readable source photo and explicit field comparison");
+    }
+    const expectedFileName = `${input.reviewContext!.year}_${input.reviewContext!.schoolCode}.png`;
+    const resolvedPhoto = path.resolve(evidence.photoPath);
+    const expectedPath = path.resolve(
+      process.cwd(),
+      "data",
+      "raw",
+      "official",
+      String(input.reviewContext!.year),
+      "apply-sieve",
+      "report",
+      expectedFileName,
+    );
+    if (path.basename(resolvedPhoto) !== expectedFileName) {
+      throw new Error(`OCR photo path does not match year/school: expected ${expectedFileName}`);
+    }
+    if (resolvedPhoto.toLowerCase() !== expectedPath.toLowerCase()) {
+      throw new Error(`OCR photo is not under the expected official-source path: ${expectedPath}`);
+    }
+    const actualSha256 = crypto.createHash("sha256").update(fs.readFileSync(resolvedPhoto)).digest("hex");
+    const metadata = JSON.parse(fs.readFileSync(`${resolvedPhoto}.meta.json`, "utf8")) as { sha256?: unknown };
+    if (
+      evidence.actualSha256 !== actualSha256 ||
+      evidence.metadataSha256 !== actualSha256 ||
+      metadata.sha256 !== actualSha256
+    ) {
+      throw new Error(`OCR photo SHA-256 verification failed for ${resolvedPhoto}`);
+    }
+    if (
+      !input.reviewContext!.field ||
+      input.reviewContext!.ocrRaw === null ||
+      input.reviewContext!.ocrRaw === undefined ||
+      input.reviewContext!.structuredValue === null ||
+      input.reviewContext!.structuredValue === undefined
+    ) {
+      throw new Error("OCR conclusion requires a field, OCR raw value, and structured value");
+    }
+  }
+  const currentStatus = prev?.status ?? "pending";
+  let newStatus: P77ReviewStatus;
+  const sourceVersionChanged = Boolean(input.sourceFingerprint && input.sourceFingerprint !== prev?.sourceFingerprint);
+  if (input.action === "start_review" && (currentStatus !== "in_review" || sourceVersionChanged)) {
+    newStatus = "in_review";
+  } else if (input.action === "confirm_issue" && currentStatus === "in_review") {
+    newStatus = "confirmed_issue";
+  } else if (input.action === "confirm_valid" && currentStatus === "in_review") {
+    newStatus = "confirmed_valid";
+  } else if (input.action === "needs_evidence" && currentStatus === "in_review") {
+    newStatus = "needs_more_evidence";
+  } else if (input.action === "mark_superseded" && currentStatus !== "superseded") {
+    newStatus = "superseded";
+  } else {
+    throw new Error(`Invalid P7.7 status transition: ${currentStatus} -> ${input.action}`);
   }
 
   const historyEntry: P77HistoryEntry = {
@@ -400,6 +681,9 @@ export function submitP77Decision(input: P77SubmitInput, existingRecord?: P77Rev
     to: newStatus,
     reason: (input.reason ?? "").slice(0, 500),
     reviewer: input.reviewer ?? null,
+    sourceFingerprint: input.sourceFingerprint ?? prev?.sourceFingerprint ?? null,
+    supersededByReviewId: input.action === "mark_superseded" ? input.supersededByReviewId! : null,
+    photoEvidence: input.photoEvidence ?? prev?.photoEvidence ?? null,
   };
 
   const record: P77ReviewRecord = prev
@@ -420,29 +704,41 @@ export function submitP77Decision(input: P77SubmitInput, existingRecord?: P77Rev
           input.dispositionSuggestion !== undefined ? input.dispositionSuggestion : prev.dispositionSuggestion,
         needsSecondReview:
           input.needsSecondReview !== undefined ? input.needsSecondReview : prev.needsSecondReview,
+        sourceFingerprint: input.sourceFingerprint ?? prev.sourceFingerprint ?? null,
+        supersededByReviewId:
+          input.action === "mark_superseded"
+            ? input.supersededByReviewId!
+            : input.action === "start_review"
+              ? null
+              : prev.supersededByReviewId ?? null,
+        photoEvidence: input.photoEvidence ?? prev.photoEvidence ?? null,
         history: [...prev.history, historyEntry],
       }
     : {
         reviewId: input.reviewId,
-        issueType: "other",
-        year: 0,
-        schoolCode: "",
-        schoolName: null,
-        departmentCode: null,
-        departmentName: null,
-        admissionChannel: "",
-        originalCode: null,
-        candidateCode: null,
-        field: "",
-        originalValue: null,
-        candidateValue: null,
-        sourceFile: "",
-        sourceUrl: null,
-        sourceSha256: null,
-        ruleTriggered: "manual review",
-        reasoning: "",
-        supportingEvidence: [],
-        contradictingEvidence: [],
+      sourceAnomalyId: input.sourceAnomalyId ?? input.reviewContext?.anomalyId ?? input.reviewId,
+        issueType: input.reviewContext ? categoryToIssueType(input.reviewContext.category) : "other",
+        year: input.reviewContext?.year ?? 0,
+        schoolCode: input.reviewContext?.schoolCode ?? "",
+        schoolName: input.reviewContext?.schoolName ?? null,
+        departmentCode: input.reviewContext?.departmentCode ?? null,
+        departmentName: input.reviewContext?.departmentName ?? null,
+        admissionChannel: input.reviewContext?.admissionChannel ?? "",
+        originalCode: input.reviewContext?.departmentCode ?? null,
+        candidateCode: input.reviewContext?.ref115Value == null ? null : String(input.reviewContext.ref115Value),
+        field: input.reviewContext?.field ?? "",
+        originalValue: input.reviewContext?.historicValue ?? null,
+        candidateValue: input.reviewContext?.ref115Value ?? null,
+        sourceFile: input.reviewContext?.sourceFile ?? "",
+        sourceUrl: input.reviewContext?.sourceUrl ?? null,
+        sourceSha256: input.reviewContext?.sourceSha256 ?? null,
+        sourceFingerprint: input.sourceFingerprint ?? null,
+        supersededByReviewId: input.action === "mark_superseded" ? input.supersededByReviewId! : null,
+        photoEvidence: input.photoEvidence ?? null,
+        ruleTriggered: input.reviewContext?.ruleTriggered ?? "manual review",
+        reasoning: input.reviewContext?.diff ?? "",
+        supportingEvidence: input.reviewContext?.supportingEvidence ?? [],
+        contradictingEvidence: input.reviewContext?.contradictingEvidence ?? [],
         status: newStatus,
         reviewerConclusion: input.reviewerConclusion ?? null,
         reviewerReason:

@@ -20,6 +20,7 @@
 
 import {
   buildP77Queue,
+  buildPhotoIndex,
   validateP77Decision,
   submitP77Decision,
   loadP77Decisions,
@@ -28,12 +29,19 @@ import {
   pendingReview,
   confirmedIssues,
   hasDecision,
+  findP77SourceAnomaly,
   type P77Action,
   type P77SubmitInput,
   type P77ReviewRecord,
   type P75Anomaly,
 } from "../src/data/historical/p77-review-store";
-import { describe, expect, it, beforeEach } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it, beforeEach, afterEach } from "vitest";
+
+const originalResearchRoot = process.env.REVIEW_RESEARCH_ROOT;
+let testResearchRoot: string | null = null;
 
 function anomaly(overrides: Partial<P75Anomaly> = {}): P75Anomaly {
   return {
@@ -70,19 +78,17 @@ function anomaly(overrides: Partial<P75Anomaly> = {}): P75Anomaly {
 }
 
 function clearStore(): void {
-  // Directly reset the underlying store file by calling submit with a
-  // throwaway ID then removing it is not possible via the public API;
-  // instead we manipulate the file directly for test isolation.
-  const fs = require("node:fs");
-  const path = require("node:path");
-  const p = path.join(process.cwd(), "data", "research", "p77", "review-decisions.json");
-  try {
-    fs.mkdirSync(path.dirname(p), { recursive: true });
-    fs.writeFileSync(p, JSON.stringify({ version: 1, records: {} }, null, 2));
-  } catch {
-    /* ignore */
-  }
+  if (testResearchRoot) fs.rmSync(testResearchRoot, { recursive: true, force: true });
+  testResearchRoot = fs.mkdtempSync(path.join(os.tmpdir(), "admission-ai-p77-review-"));
+  process.env.REVIEW_RESEARCH_ROOT = testResearchRoot!;
 }
+
+afterEach(() => {
+  if (testResearchRoot) fs.rmSync(testResearchRoot, { recursive: true, force: true });
+  testResearchRoot = null;
+  if (originalResearchRoot === undefined) delete process.env.REVIEW_RESEARCH_ROOT;
+  else process.env.REVIEW_RESEARCH_ROOT = originalResearchRoot;
+});
 
 /** ------------------------------------------------------------------ */
 /* Deduplication                                                        */
@@ -110,12 +116,64 @@ describe("P7.7 deduplication", () => {
   });
 
   it("duplicates are legitimate multi-row occurrences sharing one review item", () => {
-    const a1 = anomaly({ anomalyId: "p75:shared-1", departmentCode: "001012", field: "quota" });
-    const a2 = anomaly({ anomalyId: "p75:shared-1", departmentCode: "001012", field: "quota", diff: "quota 114=68 vs 115=70" });
+    const a1 = anomaly({ anomalyId: "p75:shared-1", departmentCode: "001012", field: "quota", variantIndex: 1 });
+    const a2 = anomaly({ anomalyId: "p75:shared-1", departmentCode: "001012", field: "quota", variantIndex: 2 });
     const result = buildP77Queue([a1, a2]);
     expect(result.uniqueAnomalies).toBe(1);
-    // First occurrence wins; its diff is kept.
     expect(result.queueItems[0].diff).toBeNull();
+  });
+
+  it("splits one anomalyId reused with changed source or difference content", () => {
+    const a1 = anomaly({ anomalyId: "p75:changed-content", sourceSha256: "a".repeat(64), diff: "old value" });
+    const a2 = anomaly({ anomalyId: "p75:changed-content", sourceSha256: "b".repeat(64), diff: "new value" });
+    const result = buildP77Queue([a1, a2]);
+    expect(result.uniqueAnomalies).toBe(2);
+    expect(result.queueItems[0].reviewId).not.toBe(result.queueItems[1].reviewId);
+    expect(result.queueItems.map((item) => item.sourceAnomalyId)).toEqual([
+      "p75:changed-content",
+      "p75:changed-content",
+    ]);
+  });
+
+  it("keeps a prior decision attached to the matching evidence variant", () => {
+    const first = anomaly({
+      anomalyId: "p75:variant-history",
+      category: "ocr_suspected_error",
+      historicValue: "A",
+      structuredValue: "A",
+      diff: "A vs B",
+    });
+    const second = anomaly({
+      anomalyId: "p75:variant-history",
+      category: "ocr_suspected_error",
+      historicValue: "C",
+      structuredValue: "C",
+      diff: "C vs D",
+    });
+    const sourceFingerprint = buildP77Queue([first]).queueItems[0].sourceFingerprint;
+    submitP77Decision({
+      reviewId: first.anomalyId,
+      sourceAnomalyId: first.anomalyId,
+      action: "start_review",
+      reviewContext: first,
+      sourceFingerprint,
+    });
+    submitP77Decision({
+      reviewId: first.anomalyId,
+      sourceAnomalyId: first.anomalyId,
+      action: "needs_evidence",
+      reviewContext: first,
+      sourceFingerprint,
+      reason: "photo unavailable",
+    });
+
+    const result = buildP77Queue([first, second], loadP77Decisions());
+    const preserved = result.queueItems.find((item) => item.sourceFingerprint === sourceFingerprint)!;
+    const newVariant = result.queueItems.find((item) => item.sourceFingerprint !== sourceFingerprint)!;
+    expect(preserved.reviewId).toBe(first.anomalyId);
+    expect(preserved.status).toBe("needs_more_evidence");
+    expect(newVariant.reviewId).toContain(":variant:");
+    expect(newVariant.status).toBe("pending");
   });
 });
 
@@ -328,26 +386,39 @@ describe("P7.7 status transitions", () => {
     expect(rec.status).toBe("needs_more_evidence");
   });
 
-  it("any -> superseded via mark_superseded", () => {
+  it("retains the replacement link when an item is superseded", () => {
+    submitP77Decision({ reviewId: "p75:trans-5", action: "start_review", reason: "start", reviewer: "r1" });
     submitP77Decision({ reviewId: "p75:trans-5", action: "confirm_issue", reason: "x", reviewer: "r1" });
     const rec = submitP77Decision({
       reviewId: "p75:trans-5",
       action: "mark_superseded",
       reason: "replaced by newer review p75:new-1",
       reviewer: "r1",
+      supersededByReviewId: "p75:new-1",
     });
     expect(rec.status).toBe("superseded");
+    expect(rec.supersededByReviewId).toBe("p75:new-1");
+    expect(rec.history[2].supersededByReviewId).toBe("p75:new-1");
   });
 
-  it("invalid transition keeps current status", () => {
-    // confirm_issue without start_review goes to pending (no prior record).
-    const rec = submitP77Decision({
+  it("rejects invalid transitions without appending history", () => {
+    submitP77Decision({ reviewId: "p75:trans-6", action: "start_review", reason: "start", reviewer: "r1" });
+    submitP77Decision({
       reviewId: "p75:trans-6",
-      action: "confirm_issue",
-      reason: "no prior review",
+      action: "confirm_valid",
+      reason: "first confirm",
       reviewer: "r1",
     });
-    expect(rec.status).toBe("pending");
+    const before = loadP77Decisions()["p75:trans-6"];
+    expect(() => submitP77Decision({
+      reviewId: "p75:trans-6",
+      action: "confirm_issue",
+      reason: "then try confirm_issue",
+      reviewer: "r1",
+    })).toThrow(/Invalid P7\.7 status transition/);
+    const after = loadP77Decisions()["p75:trans-6"];
+    expect(after.status).toBe("confirmed_valid");
+    expect(after.history).toHaveLength(before.history.length);
   });
 
   it("confirm_issue requires a non-empty reason", () => {
@@ -376,7 +447,13 @@ describe("P7.7 history persistence", () => {
   it("review history is not lost across multiple decisions", () => {
     submitP77Decision({ reviewId: "p75:hist-1", action: "start_review", reason: "s1", reviewer: "r1" });
     submitP77Decision({ reviewId: "p75:hist-1", action: "confirm_issue", reason: "s2", reviewer: "r2" });
-    submitP77Decision({ reviewId: "p75:hist-1", action: "mark_superseded", reason: "s3", reviewer: "r1" });
+    submitP77Decision({
+      reviewId: "p75:hist-1",
+      action: "mark_superseded",
+      reason: "s3",
+      reviewer: "r1",
+      supersededByReviewId: "p75:hist-2",
+    });
     const rec = submitP77Decision({ reviewId: "p75:hist-1", action: "start_review", reason: "s4", reviewer: "r3" });
     expect(rec.history.length).toBe(4);
     expect(rec.history.map((h) => h.action)).toEqual(["start_review", "confirm_issue", "mark_superseded", "start_review"]);
@@ -384,11 +461,20 @@ describe("P7.7 history persistence", () => {
   });
 
   it("decisions persist across load calls", () => {
+    submitP77Decision({ reviewId: "p75:persist-1", action: "start_review", reason: "start", reviewer: "r1" });
     submitP77Decision({ reviewId: "p75:persist-1", action: "confirm_valid", reason: "persist", reviewer: "r1" });
     const records = loadP77Decisions();
-    expect(records["p75:persist-1"]?.status).toBe("pending");
-    // confirm_valid without prior start_review -> pending (invalid transition keeps current)
-    expect(records["p75:persist-1"]?.history.length).toBe(1);
+    expect(records["p75:persist-1"]?.status).toBe("confirmed_valid");
+    expect(records["p75:persist-1"]?.history.length).toBe(2);
+  });
+
+  it("does not overwrite a damaged decision file", () => {
+    const file = path.join(testResearchRoot!, "p77", "review-decisions.json");
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, "{ damaged", "utf8");
+    expect(() => submitP77Decision({ reviewId: "p75:corrupt", action: "start_review" }))
+      .toThrow(/Failed to parse review decisions/);
+    expect(fs.readFileSync(file, "utf8")).toBe("{ damaged");
   });
 });
 
@@ -400,6 +486,7 @@ describe("P7.7 disposition separation", () => {
   beforeEach(clearStore);
 
   it("disposition suggestion is stored but separate from formal data", () => {
+    submitP77Decision({ reviewId: "p75:disp-1", action: "start_review", reason: "start", reviewer: "r1" });
     const rec = submitP77Decision({
       reviewId: "p75:disp-1",
       action: "confirm_issue",
@@ -497,5 +584,219 @@ describe("P7.7 validation helpers", () => {
 
   it("validateP77Decision accepts valid start_review", () => {
     expect(validateP77Decision({ reviewId: "p75:val", action: "start_review", reason: "ok", reviewer: "r1" } as P77SubmitInput)).toBeNull();
+  });
+});
+
+/** ------------------------------------------------------------------ */
+/* P7.8 Decision persistence & photo availability                     */
+/** ------------------------------------------------------------------ */
+
+describe("P7.8 decision persistence across queue rebuild", () => {
+  beforeEach(clearStore);
+
+  it("rebuilding queue preserves existing decision status (not reset to pending)", () => {
+    // Submit a decision first: start_review then confirm_issue
+    submitP77Decision({
+      reviewId: "p75:persist-1",
+      action: "start_review",
+      reason: "開始複核",
+      reviewer: "r1",
+    });
+    submitP77Decision({
+      reviewId: "p75:persist-1",
+      action: "confirm_issue",
+      reason: "證據支持存在問題",
+      reviewer: "r1",
+    });
+    // Rebuild queue with existing decisions
+    const a = anomaly({ anomalyId: "p75:persist-1", category: "identity_mapping_issue", priority: "high", matchStatus: "identifier_conflict" });
+    const result = buildP77Queue([a], loadP77Decisions());
+    const q = result.queueItems[0];
+    expect(q.status).toBe("confirmed_issue");
+    expect(q.reviewId).toBe("p75:persist-1");
+  });
+
+  it("adds a new anomaly without changing an existing decision", () => {
+    const reviewed = anomaly({ anomalyId: "p75:retained", category: "ocr_suspected_error" });
+    const firstQueueItem = buildP77Queue([reviewed]).queueItems[0];
+    submitP77Decision({
+      reviewId: reviewed.anomalyId,
+      action: "start_review",
+      sourceFingerprint: firstQueueItem.sourceFingerprint,
+    });
+    submitP77Decision({
+      reviewId: reviewed.anomalyId,
+      action: "needs_evidence",
+      sourceFingerprint: firstQueueItem.sourceFingerprint,
+      reason: "pending source evidence",
+    });
+
+    const added = anomaly({ anomalyId: "p75:new-anomaly", category: "ocr_suspected_error" });
+    const result = buildP77Queue([reviewed, added], loadP77Decisions());
+    expect(result.uniqueAnomalies).toBe(2);
+    expect(result.queueItems.find((item) => item.reviewId === reviewed.anomalyId)?.status).toBe("needs_more_evidence");
+    expect(result.queueItems.find((item) => item.reviewId === added.anomalyId)?.status).toBe("pending");
+    expect(loadP77Decisions()[reviewed.anomalyId].history).toHaveLength(2);
+  });
+
+  it("rebuilding queue does not reset confirmed_valid to pending", () => {
+    submitP77Decision({
+      reviewId: "p75:persist-2",
+      action: "start_review",
+      reason: "start",
+      reviewer: "r1",
+    });
+    submitP77Decision({
+      reviewId: "p75:persist-2",
+      action: "confirm_valid",
+      reason: "data is sound",
+      reviewer: "r1",
+    });
+    const a = anomaly({ anomalyId: "p75:persist-2", category: "cross_year_rule_change", priority: "medium" });
+    const result = buildP77Queue([a], loadP77Decisions());
+    expect(result.queueItems[0].status).toBe("confirmed_valid");
+  });
+
+  it("duplicate import does not create duplicate review IDs", () => {
+    const a1 = anomaly({ anomalyId: "p75:dup-persist", category: "ocr_suspected_error", priority: "medium" });
+    const a2 = anomaly({ anomalyId: "p75:dup-persist", category: "ocr_suspected_error", priority: "medium" });
+    const result = buildP77Queue([a1, a2], loadP77Decisions());
+    const ids = result.queueItems.map((q) => q.reviewId);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(result.uniqueAnomalies).toBe(1);
+  });
+
+  it("missing photo is explicitly flagged as not available", () => {
+    // Identity conflicts are year 115, no photos exist for 115
+    const a = anomaly({ anomalyId: "p75:no-photo", category: "identity_mapping_issue", priority: "high", matchStatus: "identifier_conflict", year: 115 });
+    const result = buildP77Queue([a], loadP77Decisions(), buildPhotoIndex(path.join(process.cwd(), "data", "raw", "official")));
+    const q = result.queueItems[0];
+    expect(q.photoAvailable).toBe(false);
+    expect(q.photoPath).toBeNull();
+  });
+
+  it("reports a photo SHA mismatch instead of treating the photo as verified", () => {
+    const photoRoot = path.join(testResearchRoot!, "photos");
+    const reportDir = path.join(photoRoot, "111", "apply-sieve", "report");
+    fs.mkdirSync(reportDir, { recursive: true });
+    const photoPath = path.join(reportDir, "111_001.png");
+    fs.writeFileSync(photoPath, "test photo bytes");
+    fs.writeFileSync(`${photoPath}.meta.json`, JSON.stringify({ sha256: "0".repeat(64) }));
+    const index = buildPhotoIndex(photoRoot);
+    expect(index.get("111|001")?.[0].metaShaMatches).toBe(false);
+  });
+
+  it("does not allow a confirmed OCR status without a verified source photo", () => {
+    const review = anomaly({
+      anomalyId: "p75:ocr-no-photo",
+      category: "ocr_suspected_error",
+      year: 111,
+      field: "raw_fields.filter_1",
+      ocrRaw: "國交13",
+      structuredValue: "國=13",
+    });
+    submitP77Decision({ reviewId: review.anomalyId, action: "start_review", reviewContext: review });
+    expect(() => submitP77Decision({
+      reviewId: review.anomalyId,
+      action: "confirm_valid",
+      reason: "test",
+      reviewContext: review,
+    })).toThrow(/require a readable source photo/);
+    expect(loadP77Decisions()[review.anomalyId].status).toBe("in_review");
+  });
+
+  it("OCR suspects (year 111-113) have photo available", () => {
+    const a = anomaly({ anomalyId: "p75:has-photo", category: "ocr_suspected_error", priority: "medium", year: 111, schoolCode: "001" });
+    const result = buildP77Queue([a], loadP77Decisions(), buildPhotoIndex(path.join(process.cwd(), "data", "raw", "official")));
+    const q = result.queueItems[0];
+    expect(q.photoAvailable).toBe(true);
+    expect(q.photoPath).not.toBeNull();
+    expect(q.photoPath).toContain("111_001.png");
+  });
+
+  it("sourceSha256 is flagged as rules file SHA, not photo SHA", () => {
+    const a = anomaly({ anomalyId: "p75:sha-flag", category: "ocr_suspected_error", priority: "medium", sourceSha256: "some-sha" });
+    const result = buildP77Queue([a], loadP77Decisions());
+    const q = result.queueItems[0];
+    expect(q.sourceShaIsRulesFile).toBe(true);
+  });
+
+  it("decisions are not lost when queue is regenerated", () => {
+    // Submit decision: start_review then needs_evidence
+    submitP77Decision({
+      reviewId: "p75:rebuild-1",
+      action: "start_review",
+      reason: "start",
+      reviewer: "r1",
+    });
+    submitP77Decision({
+      reviewId: "p75:rebuild-1",
+      action: "needs_evidence",
+      reason: "insufficient source",
+      reviewer: "r1",
+    });
+
+    // Rebuild queue
+    const a = anomaly({ anomalyId: "p75:rebuild-1", category: "missing_or_invalid_value", priority: "low" });
+    const result = buildP77Queue([a], loadP77Decisions());
+    const q = result.queueItems[0];
+    expect(q.status).toBe("needs_more_evidence");
+
+    // Verify history preserved
+    const records = loadP77Decisions();
+    const rec = records["p75:rebuild-1"];
+    expect(rec.history.length).toBe(2);
+    expect(rec.history.map((h) => h.action)).toEqual(["start_review", "needs_evidence"]);
+    expect(rec.history[1].from).toBe("in_review");
+    expect(rec.history[1].to).toBe("needs_more_evidence");
+  });
+
+  it("different SHA or diff produces different anomalyId", () => {
+    const a1 = anomaly({ anomalyId: "p75:sha-diff-1", field: "quota", diff: "quota 114=68 vs 115=70" });
+    const a2 = anomaly({ anomalyId: "p75:sha-diff-2", field: "quota", diff: "quota 114=68 vs 115=75" });
+    const result = buildP77Queue([a1, a2]);
+    expect(result.uniqueAnomalies).toBe(2);
+    expect(result.queueItems[0].reviewId).not.toBe(result.queueItems[1].reviewId);
+    expect(result.queueItems[0].sourceFingerprint).not.toBe(result.queueItems[1].sourceFingerprint);
+  });
+
+  it("resolves same-ID content variants to their exact source anomaly", () => {
+    const first = anomaly({ anomalyId: "p75:same-id", field: "quota", diff: "old value" });
+    const second = anomaly({ anomalyId: "p75:same-id", field: "score", diff: "different value" });
+    const result = buildP77Queue([first, second]);
+    expect(result.uniqueAnomalies).toBe(2);
+    for (const item of result.queueItems) {
+      expect(findP77SourceAnomaly([first, second], item)?.field).toBe(item.field);
+    }
+  });
+
+  it("marks changed source content for re-review without resetting its decision", () => {
+    const original = anomaly({ anomalyId: "p75:source-version", diff: "old", sourceSha256: "a".repeat(64) });
+    const originalQueue = buildP77Queue([original]);
+    submitP77Decision({
+      reviewId: original.anomalyId,
+      action: "start_review",
+      reason: "start",
+      sourceFingerprint: originalQueue.queueItems[0].sourceFingerprint,
+    });
+    submitP77Decision({
+      reviewId: original.anomalyId,
+      action: "confirm_issue",
+      reason: "confirmed",
+      sourceFingerprint: originalQueue.queueItems[0].sourceFingerprint,
+    });
+    const changed = anomaly({ ...original, diff: "new", sourceSha256: "b".repeat(64) });
+    const item = buildP77Queue([changed], loadP77Decisions()).queueItems[0];
+    expect(item.status).toBe("confirmed_issue");
+    expect(item.sourceChangedSinceReview).toBe(true);
+    submitP77Decision({
+      reviewId: original.anomalyId,
+      action: "start_review",
+      reason: "source changed; re-review required",
+      sourceFingerprint: item.sourceFingerprint,
+    });
+    const refreshed = buildP77Queue([changed], loadP77Decisions()).queueItems[0];
+    expect(refreshed.status).toBe("in_review");
+    expect(refreshed.sourceChangedSinceReview).toBe(false);
   });
 });
