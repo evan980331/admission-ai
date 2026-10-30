@@ -2869,3 +2869,47 @@ P6.5 現有 847 筆歷史記錄與 163 筆模型特徵候選不等於合格個�
 - 照片可用率定義為去重後 review item 的年度／學校照片實際存在且能讀取的比例；SHA 相符另以照片 bytes 對 metadata／P7.4 mapping 重算。列定位及 OCR 原文／結構值完整性是另外的可用性條件。
 - 本次報告決策 store 0 筆，歷史完整性無實際決策可供抽驗；append-only、損壞保護、重複匯入、來源變體及狀態轉換以隔離測試覆蓋。
 - 驗證退出碼：`npm run typecheck` 0；`npx vitest run tests/p77-review-store.test.ts` 0（45 項）；`npm test` 0（131 檔／1,455 項）；`npm run lint` 0；`npm run build` 0；P7.8 範圍 `git diff --check` 0。
+
+## P7.9 歷史資料稽核缺口收斂與 OCR 定位自動化（2026-10-30；research_only，零 DB 寫入）
+
+延續 P7.8，針對三類尚未解決的問題進行實際處理，建立更完整的證據定位工具，並明確區分已驗證、待人工審查及無法確認的資料。
+
+### P7.9-A：Queue/Store Drift 修復（4 筆）
+
+- 發現：`data/research/p77/p77-review-queue.json` 中有 4 筆非 pending 狀態（needs_more_evidence ×1、confirmed_issue ×1、confirmed_valid ×2），但 `review-decisions.json` 決策檔為 0 筆，該 4 筆狀態變更無對應的 append-only 決策紀錄（僅存在未提交的 `first-batch-decisions.json` 候選檔，不可作為有效人工決策證據）。
+- 處理：依「未能證明狀態變更來自有效人工決策」原則，將 4 筆還原為 `pending`；未偽造任何決策紀錄。
+- 機制：新增 `validateQueueStoreConsistency()` 與 `deriveQueueStatusesFromStore()`（`src/data/historical/p77-review-store.ts`），決策檔為狀態權威來源，佇列為派生視圖。
+- 修復前後：漂移 4 → 0，還原 pending 4，偽造決策 0。
+- 報告：`data/research/p79/p79-queue-drift-report.json` / `.md`。
+- 迴歸測試：`tests/p79-queue-drift.test.ts`（6 項）。
+
+### P7.9-B：OCR 自動定位（2,501 筆）
+
+- 輸入：2,504 筆 OCR 原始異常（去重後 2,501），全部照片可讀取且 SHA-256 相符。
+- 流程：以 (年度,學校,系所,管道) 主鍵比對 p610 候選資料集（含 rowLocation 座標）；未命中者再比對 111–113 年規則 JSON；獨立驗證照片 SHA 與 rowLocation 路徑/座標；OCR 原文與候選欄位文字交叉驗證。
+- 結果：339 筆已定位（strong_candidate ×339、exact_match ×0、ambiguous ×0），2,162 筆未定位。
+- 未定位真正原因：p610 候選集僅涵蓋 244 個 (年度,學校,系所,管道) 主鍵的 rowLocation 座標；其餘系所雖存在於規則 JSON，但無列座標，無法定位至照片具體資料列（非照片缺失）。
+- 原有 339 筆重新驗證：全部 339 筆仍可定位（strong_candidate），0 筆 exact_match（符合 OCR 疑似錯誤定義）。
+- 報告：`data/research/p79/p79-ocr-locate-report.json` / `.md`。
+- 迴歸測試：`tests/p79-ocr-locate.test.ts`（4 項）。
+
+### P7.9-C：校系身分衝突證據追查（89 筆）
+
+- 89 筆皆為 115 年，歷史名稱 historicValue 均為 null，ref115Value 全有，來源皆可讀取且 SHA-256 相符，但歷史來源皆為 third_party，無官方歷史名稱可供比對。
+- 判定：全部 89 筆維持 pending，分類 official_evidence_insufficient；0 筆已確認同一、0 筆已確認不同、0 筆更名、0 筆管道變動。
+- 缺少的官方證據：大學官方系所招生頁面／系所代碼歷年資料／更名公告／招生委員會官方資料；115 年無照片目錄。
+- 報告：`data/research/p79/p79-identity-evidence-report.json` / `.md`。
+- 迴歸測試：`tests/p79-identity-evidence.test.ts`（4 項）。
+
+### 整合報告與驗收
+
+- 整合報告：`data/research/p79/p79-report.json` / `.md`。
+- P7.8 acceptance 已擴充 `sectionF_p79ExtendedVerification`，驗證 Queue/Store 一致性、OCR 定位結果、身分衝突證據狀態（`npm run p78:acceptance`）。
+- 驗證：`npm test` 134 檔／1,469 項全過；`npm run typecheck` 0；`npm run lint` 0；`npm run build` 0。
+- 資料庫：零 migration / INSERT / UPDATE / DELETE / DDL；不連接 Neon；未修改正式招生資料、人工決策紀錄或 OCR 原始資料。
+
+### 尚未解決問題
+
+- 89 筆身分衝突缺乏官方證據，需取得大學官方網頁或授權來源後方能確認。
+- 2,162 筆 OCR 未定位，需補充對應系所的 rowLocation 座標資料，或取得官方結構化資料。
+- P4.1 術科 `table.tech` 二階提取（008432、009432）仍為另開任務，本階段未動。

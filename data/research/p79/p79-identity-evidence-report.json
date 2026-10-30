@@ -1,0 +1,3768 @@
+{
+  "generatedAt": "2026-10-30T15:00:49.917Z",
+  "version": "p79-identity-evidence-v1.0.0",
+  "researchOnly": true,
+  "formalDataChanged": false,
+  "inputs": {
+    "anomaliesFile": "data/research/p75/p75-anomalies-5abb3ee5222c.json",
+    "rulesDir": "data/processed/rules",
+    "photoBase": "data/raw/official"
+  },
+  "summary": {
+    "total": 89,
+    "sourceReadable": 89,
+    "sourceShaMatches": 89,
+    "identityConfirmed": 0,
+    "identityPending": 89,
+    "confirmedSameIdentity": 0,
+    "confirmedDifferentIdentity": 0,
+    "departmentRenamed": 0,
+    "departmentMerged": 0,
+    "channelOrCodeChange": 0,
+    "officialEvidenceInsufficient": 89,
+    "sourceUnreliable": 0
+  },
+  "classifications": {
+    "official_evidence_insufficient": 89
+  },
+  "decisions": {
+    "pending": 89,
+    "confirmed": 0
+  },
+  "missingEvidenceTally": {
+    "官方歷史系所名稱（111–114；115 年無照片目錄）": 89,
+    "大學官方系所沿革／更名公告": 89,
+    "大學官方系所招生頁面": 89,
+    "大學官方系所代碼或歷年招生資料（官方）": 89,
+    "招生委員會官方資料（代碼重編／更名紀錄）": 89
+  },
+  "results": [
+    {
+      "reviewId": "p75:5a2229859160db19",
+      "anomalyId": "p75:5a2229859160db19",
+      "year": 115,
+      "schoolCode": "030",
+      "schoolName": "長庚大學",
+      "departmentCode": "030232",
+      "departmentName": "工商管理學系(雙聯學位組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "030232",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：工商管理學系(雙聯學位組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：工商管理學系(雙聯學位組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:acb4ddd4e31f3b54",
+      "anomalyId": "p75:acb4ddd4e31f3b54",
+      "year": 115,
+      "schoolCode": "031",
+      "schoolName": "國立臺中教育大學",
+      "departmentCode": "031132",
+      "departmentName": "臺灣語文學系（青年儲蓄帳戶組)",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "031132",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：臺灣語文學系（青年儲蓄帳戶組)",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：臺灣語文學系(青年儲蓄帳戶組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:eb7f4e656e0a7fb5",
+      "anomalyId": "p75:eb7f4e656e0a7fb5",
+      "year": 115,
+      "schoolCode": "031",
+      "schoolName": "國立臺中教育大學",
+      "departmentCode": "031192",
+      "departmentName": "數位內容科技學系（青年儲蓄帳戶組)",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "031192",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：數位內容科技學系（青年儲蓄帳戶組)",
+        "歷史年度記錄 6 筆（111–114）",
+        "歷史名稱：數位內容科技學系(青年儲蓄帳戶組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:1e60b399dda1b7d4",
+      "anomalyId": "p75:1e60b399dda1b7d4",
+      "year": 115,
+      "schoolCode": "032",
+      "schoolName": "國立臺北教育大學",
+      "departmentCode": "032022",
+      "departmentName": "教育學系（芝山組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "032022",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：教育學系（芝山組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：教育學系(芝山組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:8a19f20907e7e607",
+      "anomalyId": "p75:8a19f20907e7e607",
+      "year": 115,
+      "schoolCode": "032",
+      "schoolName": "國立臺北教育大學",
+      "departmentCode": "032032",
+      "departmentName": "教育學系（公費生）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "032032",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：教育學系（公費生）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：教育學系(公費生)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:d02491466d3b6499",
+      "anomalyId": "p75:d02491466d3b6499",
+      "year": 115,
+      "schoolCode": "032",
+      "schoolName": "國立臺北教育大學",
+      "departmentCode": "032052",
+      "departmentName": "教育經營與管理學系（芝山組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "032052",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：教育經營與管理學系（芝山組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：教育經營與管理學系(芝山組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:8660ec27d135a231",
+      "anomalyId": "p75:8660ec27d135a231",
+      "year": 115,
+      "schoolCode": "032",
+      "schoolName": "國立臺北教育大學",
+      "departmentCode": "032072",
+      "departmentName": "幼兒與家庭教育學系（芝山組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "032072",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：幼兒與家庭教育學系（芝山組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：幼兒與家庭教育學系(芝山組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:800db369f59a2f12",
+      "anomalyId": "p75:800db369f59a2f12",
+      "year": 115,
+      "schoolCode": "032",
+      "schoolName": "國立臺北教育大學",
+      "departmentCode": "032082",
+      "departmentName": "幼兒與家庭教育學系（公費生）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "032082",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：幼兒與家庭教育學系（公費生）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：幼兒與家庭教育學系(公費生)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:878f0d33a41cf642",
+      "anomalyId": "p75:878f0d33a41cf642",
+      "year": 115,
+      "schoolCode": "032",
+      "schoolName": "國立臺北教育大學",
+      "departmentCode": "032102",
+      "departmentName": "特殊教育學系（芝山組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "032102",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：特殊教育學系（芝山組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：特殊教育學系(芝山組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:3d0b5d95ab19aca0",
+      "anomalyId": "p75:3d0b5d95ab19aca0",
+      "year": 115,
+      "schoolCode": "032",
+      "schoolName": "國立臺北教育大學",
+      "departmentCode": "032122",
+      "departmentName": "心理與諮商學系（芝山組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "032122",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：心理與諮商學系（芝山組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：心理與諮商學系(芝山組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:4e183a812f7e5026",
+      "anomalyId": "p75:4e183a812f7e5026",
+      "year": 115,
+      "schoolCode": "032",
+      "schoolName": "國立臺北教育大學",
+      "departmentCode": "032162",
+      "departmentName": "兒童英語教育學系（公費生）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "032162",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：兒童英語教育學系（公費生）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：兒童英語教育學系(公費生)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:ddcbf4bb42674f32",
+      "anomalyId": "p75:ddcbf4bb42674f32",
+      "year": 115,
+      "schoolCode": "032",
+      "schoolName": "國立臺北教育大學",
+      "departmentCode": "032252",
+      "departmentName": "數學暨資訊教育學系人工智慧與資訊教育組（公費生）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "032252",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：數學暨資訊教育學系人工智慧與資訊教育組（公費生）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：數學暨資訊教育學系人工智慧與資訊教育組(公費生)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:453628f7317a2b63",
+      "anomalyId": "p75:453628f7317a2b63",
+      "year": 115,
+      "schoolCode": "032",
+      "schoolName": "國立臺北教育大學",
+      "departmentCode": "032272",
+      "departmentName": "自然科學教育學系（芝山組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "032272",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：自然科學教育學系（芝山組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：自然科學教育學系(芝山組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:d254c8abddc46b12",
+      "anomalyId": "p75:d254c8abddc46b12",
+      "year": 115,
+      "schoolCode": "035",
+      "schoolName": "臺北市立大學",
+      "departmentCode": "035142",
+      "departmentName": "應用物理暨化學系應用化學組（青年儲蓄帳戶組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "035142",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：應用物理暨化學系應用化學組（青年儲蓄帳戶組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：應用物理暨化學系應用化學組(青年儲蓄帳戶組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:4399d1d0e105c09d",
+      "anomalyId": "p75:4399d1d0e105c09d",
+      "year": 115,
+      "schoolCode": "035",
+      "schoolName": "臺北市立大學",
+      "departmentCode": "035182",
+      "departmentName": "資訊科學系（資安組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "035182",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：資訊科學系（資安組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：資訊科學系(資安組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:0247c918b45d6a4c",
+      "anomalyId": "p75:0247c918b45d6a4c",
+      "year": 115,
+      "schoolCode": "035",
+      "schoolName": "臺北市立大學",
+      "departmentCode": "035232",
+      "departmentName": "衛生福利學系（青年儲蓄帳戶組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "035232",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：衛生福利學系（青年儲蓄帳戶組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：衛生福利學系(青年儲蓄帳戶組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:4356e4a28abee664",
+      "anomalyId": "p75:4356e4a28abee664",
+      "year": 115,
+      "schoolCode": "040",
+      "schoolName": "元智大學",
+      "departmentCode": "040022",
+      "departmentName": "管理學院學士班(主修：數位行銷與人力資源)",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "040022",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：管理學院學士班(主修：數位行銷與人力資源)",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：管理學院學士班(主修:數位行銷與人力資源)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:9eaff3c9147ce864",
+      "anomalyId": "p75:9eaff3c9147ce864",
+      "year": 115,
+      "schoolCode": "040",
+      "schoolName": "元智大學",
+      "departmentCode": "040032",
+      "departmentName": "管理學院學士班(主修：財務金融)",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "040032",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：管理學院學士班(主修：財務金融)",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：管理學院學士班(主修:財務金融)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:e8fc442d2dc7a47f",
+      "anomalyId": "p75:e8fc442d2dc7a47f",
+      "year": 115,
+      "schoolCode": "040",
+      "schoolName": "元智大學",
+      "departmentCode": "040042",
+      "departmentName": "管理學院學士班(主修：國際企業管理)",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "040042",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：管理學院學士班(主修：國際企業管理)",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：管理學院學士班(主修:國際企業管理)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:ca39aca928c3fb31",
+      "anomalyId": "p75:ca39aca928c3fb31",
+      "year": 115,
+      "schoolCode": "040",
+      "schoolName": "元智大學",
+      "departmentCode": "040052",
+      "departmentName": "管理學院學士班(主修：會計)",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "040052",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：管理學院學士班(主修：會計)",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：管理學院學士班(主修:會計)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:354a92638053799c",
+      "anomalyId": "p75:354a92638053799c",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046012",
+      "departmentName": "企業管理學系品牌行銷組（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046012",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：企業管理學系品牌行銷組（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：企業管理學系品牌行銷組(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:8ee23cba3daf508e",
+      "anomalyId": "p75:8ee23cba3daf508e",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046022",
+      "departmentName": "企業管理學系企業管理組（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046022",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：企業管理學系企業管理組（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：企業管理學系企業管理組(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:8dabb38084032322",
+      "anomalyId": "p75:8dabb38084032322",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046032",
+      "departmentName": "會計學系會計審計組（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046032",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：會計學系會計審計組（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：會計學系會計審計組(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:86dbde34e31ddf60",
+      "anomalyId": "p75:86dbde34e31ddf60",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046042",
+      "departmentName": "會計學系稅務規劃組（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046042",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：會計學系稅務規劃組（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：會計學系稅務規劃組(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:0196c38b3d96ada0",
+      "anomalyId": "p75:0196c38b3d96ada0",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046052",
+      "departmentName": "財務金融學系（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046052",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：財務金融學系（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：財務金融學系(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:72fd67a6359aaee2",
+      "anomalyId": "p75:72fd67a6359aaee2",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046062",
+      "departmentName": "資訊應用與金融保險學系金融組（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046062",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：資訊應用與金融保險學系金融組（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：資訊應用與金融保險學系金融組(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:b2a2a3251408b221",
+      "anomalyId": "p75:b2a2a3251408b221",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046072",
+      "departmentName": "資訊應用與金融保險學系資訊組（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046072",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：資訊應用與金融保險學系資訊組（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：資訊應用與金融保險學系資訊組(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:23a0d508c169b5ae",
+      "anomalyId": "p75:23a0d508c169b5ae",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046082",
+      "departmentName": "國際企業學系跨境電商經營組（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046082",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：國際企業學系跨境電商經營組（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：國際企業學系跨境電商經營組(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:510ae36c6f4906c0",
+      "anomalyId": "p75:510ae36c6f4906c0",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046092",
+      "departmentName": "國際企業學系外貿行銷管理組（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046092",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：國際企業學系外貿行銷管理組（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：國際企業學系外貿行銷管理組(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:8f602eb37e73de54",
+      "anomalyId": "p75:8f602eb37e73de54",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046102",
+      "departmentName": "人工智慧應用暨管理學士學位學程（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046102",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：人工智慧應用暨管理學士學位學程（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：人工智慧應用暨管理學士學位學程(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:affcb173495907fa",
+      "anomalyId": "p75:affcb173495907fa",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046112",
+      "departmentName": "新媒體暨傳播管理學系（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046112",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：新媒體暨傳播管理學系（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：新媒體暨傳播管理學系(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:1f98458878b27a70",
+      "anomalyId": "p75:1f98458878b27a70",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046122",
+      "departmentName": "廣播電視學系（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046122",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：廣播電視學系（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：廣播電視學系(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:062fd8aa26d23e34",
+      "anomalyId": "p75:062fd8aa26d23e34",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046132",
+      "departmentName": "廣告暨策略行銷學系（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046132",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：廣告暨策略行銷學系（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：廣告暨策略行銷學系(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:04c1d99bbccdaf5c",
+      "anomalyId": "p75:04c1d99bbccdaf5c",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046142",
+      "departmentName": "影音新聞暨社群傳播學系（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046142",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：影音新聞暨社群傳播學系（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：影音新聞暨社群傳播學系(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:8a51d98751dd4a95",
+      "anomalyId": "p75:8a51d98751dd4a95",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046152",
+      "departmentName": "傳播學院全媒體大一不分系學士班（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046152",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：傳播學院全媒體大一不分系學士班（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：傳播學院全媒體大一不分系學士班(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:200009d4820ee702",
+      "anomalyId": "p75:200009d4820ee702",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046162",
+      "departmentName": "法律學系（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046162",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：法律學系（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：法律學系(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:3bc8022595e29971",
+      "anomalyId": "p75:3bc8022595e29971",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046172",
+      "departmentName": "財金法律學系（臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046172",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：財金法律學系（臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：財金法律學系(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:7a388b3845a0aac5",
+      "anomalyId": "p75:7a388b3845a0aac5",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046182",
+      "departmentName": "國際企業與貿易學士學位學程（全英語授課．臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046182",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：國際企業與貿易學士學位學程（全英語授課．臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：國際企業與貿易學士學位學程(全英語授課.臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:f2d23210895c61f8",
+      "anomalyId": "p75:f2d23210895c61f8",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046192",
+      "departmentName": "新聞與大眾傳播學士學位學程（全英語授課．臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046192",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：新聞與大眾傳播學士學位學程（全英語授課．臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：新聞與大眾傳播學士學位學程(全英語授課.臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:3aa7e223a9cade45",
+      "anomalyId": "p75:3aa7e223a9cade45",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046202",
+      "departmentName": "時尚與創新管理學士學位學程（全英語授課．臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046202",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：時尚與創新管理學士學位學程（全英語授課．臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：時尚與創新管理學士學位學程(全英語授課.臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:c7eda09633f681c1",
+      "anomalyId": "p75:c7eda09633f681c1",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046212",
+      "departmentName": "國際事務與外交學士學位學程（全英語授課．臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046212",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：國際事務與外交學士學位學程（全英語授課．臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：國際事務與外交學士學位學程(全英語授課.臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:f35617f4b6b95ab6",
+      "anomalyId": "p75:f35617f4b6b95ab6",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046222",
+      "departmentName": "資訊科技應用與管理學士學位學程（全英語授課．桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046222",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：資訊科技應用與管理學士學位學程（全英語授課．桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：資訊科技應用與管理學士學位學程(全英語授課.桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:e1ba3c279e0ac82e",
+      "anomalyId": "p75:e1ba3c279e0ac82e",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046232",
+      "departmentName": "應用中文與華語文教學系文教傳播組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046232",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：應用中文與華語文教學系文教傳播組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：應用中文與華語文教學系文教傳播組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:0da27374f7ad887e",
+      "anomalyId": "p75:0da27374f7ad887e",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046242",
+      "departmentName": "應用中文與華語文教學系語文創作組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046242",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：應用中文與華語文教學系語文創作組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：應用中文與華語文教學系語文創作組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:97efce70cbd7c52c",
+      "anomalyId": "p75:97efce70cbd7c52c",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046252",
+      "departmentName": "應用英語學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046252",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：應用英語學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：應用英語學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:7892af24fa4ec930",
+      "anomalyId": "p75:7892af24fa4ec930",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046262",
+      "departmentName": "應用日語學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046262",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：應用日語學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：應用日語學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:4f6396da07d01a3a",
+      "anomalyId": "p75:4f6396da07d01a3a",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046272",
+      "departmentName": "商業設計學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046272",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：商業設計學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：商業設計學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:f8713044c74ad2a0",
+      "anomalyId": "p75:f8713044c74ad2a0",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046282",
+      "departmentName": "商品設計學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046282",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：商品設計學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：商品設計學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:3a104bb2898d42fb",
+      "anomalyId": "p75:3a104bb2898d42fb",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046292",
+      "departmentName": "數位媒體設計學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046292",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：數位媒體設計學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：數位媒體設計學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:71cb7153d8cb27b4",
+      "anomalyId": "p75:71cb7153d8cb27b4",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046302",
+      "departmentName": "建築學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046302",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：建築學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：建築學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:952fde44f5fec92c",
+      "anomalyId": "p75:952fde44f5fec92c",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046312",
+      "departmentName": "都市設計與永續發展學系智慧城市與無人機應用組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046312",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：都市設計與永續發展學系智慧城市與無人機應用組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：都市設計與永續發展學系智慧城市與無人機應用組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:623fdd8221317b37",
+      "anomalyId": "p75:623fdd8221317b37",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046322",
+      "departmentName": "都市設計與永續發展學系都市更新與土地開發組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046322",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：都市設計與永續發展學系都市更新與土地開發組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：都市設計與永續發展學系都市更新與土地開發組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:ab6d08a9f690b494",
+      "anomalyId": "p75:ab6d08a9f690b494",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046332",
+      "departmentName": "觀光事業學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046332",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：觀光事業學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：觀光事業學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:6c739147ed681b65",
+      "anomalyId": "p75:6c739147ed681b65",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046342",
+      "departmentName": "休閒遊憩管理學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046342",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：休閒遊憩管理學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：休閒遊憩管理學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:31b57328ccbab552",
+      "anomalyId": "p75:31b57328ccbab552",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046352",
+      "departmentName": "餐旅管理學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046352",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：餐旅管理學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：餐旅管理學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:c0b485b73a07887e",
+      "anomalyId": "p75:c0b485b73a07887e",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046362",
+      "departmentName": "犯罪防治學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046362",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：犯罪防治學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：犯罪防治學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:0df8f1bdd43d675a",
+      "anomalyId": "p75:0df8f1bdd43d675a",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046372",
+      "departmentName": "公共事務與行政管理學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046372",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：公共事務與行政管理學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：公共事務與行政管理學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:3a35da53971650ad",
+      "anomalyId": "p75:3a35da53971650ad",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046382",
+      "departmentName": "諮商臨床與工商心理學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046382",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：諮商臨床與工商心理學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：諮商臨床與工商心理學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:231f89655e7712ee",
+      "anomalyId": "p75:231f89655e7712ee",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046392",
+      "departmentName": "金融學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046392",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：金融學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：金融學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:e0511baaa824ea41",
+      "anomalyId": "p75:e0511baaa824ea41",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046402",
+      "departmentName": "金融科技應用學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046402",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：金融科技應用學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：金融科技應用學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:dcb33039e56ce8b6",
+      "anomalyId": "p75:dcb33039e56ce8b6",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046412",
+      "departmentName": "資訊管理學系人工智慧應用組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046412",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：資訊管理學系人工智慧應用組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：資訊管理學系人工智慧應用組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:434f3a0c7ce8948b",
+      "anomalyId": "p75:434f3a0c7ce8948b",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046422",
+      "departmentName": "資訊管理學系巨量資料管理組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046422",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：資訊管理學系巨量資料管理組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：資訊管理學系巨量資料管理組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:d3166d98a4913ba0",
+      "anomalyId": "p75:d3166d98a4913ba0",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046432",
+      "departmentName": "資訊管理學系電子商務管理組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046432",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：資訊管理學系電子商務管理組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：資訊管理學系電子商務管理組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:765ffe41218267b1",
+      "anomalyId": "p75:765ffe41218267b1",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046442",
+      "departmentName": "人工智慧應用學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046442",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：人工智慧應用學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：人工智慧應用學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:8808be583e8440cb",
+      "anomalyId": "p75:8808be583e8440cb",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046452",
+      "departmentName": "資訊工程學系甲組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046452",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：資訊工程學系甲組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：資訊工程學系甲組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:79dcd6eee0a38fcd",
+      "anomalyId": "p75:79dcd6eee0a38fcd",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046462",
+      "departmentName": "資訊工程學系乙組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046462",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：資訊工程學系乙組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：資訊工程學系乙組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:5ac6267ae4f4a1fa",
+      "anomalyId": "p75:5ac6267ae4f4a1fa",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046472",
+      "departmentName": "電機工程學系（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046472",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：電機工程學系（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：電機工程學系(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:e617155f3eed32a9",
+      "anomalyId": "p75:e617155f3eed32a9",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046482",
+      "departmentName": "半導體應用學士學位學程（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046482",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：半導體應用學士學位學程（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：半導體應用學士學位學程(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:fa2541ac6194f013",
+      "anomalyId": "p75:fa2541ac6194f013",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046492",
+      "departmentName": "智慧醫療與永續管理學系健康永續管理組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046492",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：智慧醫療與永續管理學系健康永續管理組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：智慧醫療與永續管理學系健康永續管理組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:1011cdca132afece",
+      "anomalyId": "p75:1011cdca132afece",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046502",
+      "departmentName": "智慧醫療與永續管理學系智慧醫療產業組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046502",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：智慧醫療與永續管理學系智慧醫療產業組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：智慧醫療與永續管理學系智慧醫療產業組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:22f33a66b4563261",
+      "anomalyId": "p75:22f33a66b4563261",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046512",
+      "departmentName": "生物科技學系智慧應用生技組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046512",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：生物科技學系智慧應用生技組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：生物科技學系智慧應用生技組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:d82f619015cc38cd",
+      "anomalyId": "p75:d82f619015cc38cd",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046532",
+      "departmentName": "生物醫學工程學系生醫光電組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046532",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：生物醫學工程學系生醫光電組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：生物醫學工程學系生醫光電組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:c3db2b5691fee2dd",
+      "anomalyId": "p75:c3db2b5691fee2dd",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046552",
+      "departmentName": "資訊應用與金融保險學系（青年儲蓄帳戶組．臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046552",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：資訊應用與金融保險學系（青年儲蓄帳戶組．臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：資訊應用與金融保險學系(青年儲蓄帳戶組.臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:841f0816a19f6526",
+      "anomalyId": "p75:841f0816a19f6526",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046562",
+      "departmentName": "影音新聞暨社群傳播學系（青年儲蓄帳戶組．臺北校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046562",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：影音新聞暨社群傳播學系（青年儲蓄帳戶組．臺北校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：影音新聞暨社群傳播學系(青年儲蓄帳戶組.臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:17cb0fe9f0c04c1a",
+      "anomalyId": "p75:17cb0fe9f0c04c1a",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046572",
+      "departmentName": "金融科技應用學系（青年儲蓄帳戶組．桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046572",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：金融科技應用學系（青年儲蓄帳戶組．桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：金融科技應用學系(青年儲蓄帳戶組.桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:d311e0cd6f074f58",
+      "anomalyId": "p75:d311e0cd6f074f58",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046542",
+      "departmentName": "生物醫學工程學系人工智慧醫療組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046542",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：生物醫學工程學系人工智慧醫療組（桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：生物醫學工程學系人工智慧醫療組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:c191bec160c0404a",
+      "anomalyId": "p75:c191bec160c0404a",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046582",
+      "departmentName": "智慧醫療與永續管理學系（青年儲蓄帳戶組．桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046582",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：智慧醫療與永續管理學系（青年儲蓄帳戶組．桃園校區）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：智慧醫療與永續管理學系(青年儲蓄帳戶組.桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:e604d614ae92ccce",
+      "anomalyId": "p75:e604d614ae92ccce",
+      "year": 115,
+      "schoolCode": "050",
+      "schoolName": "實踐大學",
+      "departmentCode": "050262",
+      "departmentName": "企業管理學系ＡＩ行銷組(臺北校區)",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "050262",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：企業管理學系ＡＩ行銷組(臺北校區)",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：企業管理學系AI行銷組(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:47a7f2922b758e9a",
+      "anomalyId": "p75:47a7f2922b758e9a",
+      "year": 115,
+      "schoolCode": "050",
+      "schoolName": "實踐大學",
+      "departmentCode": "050762",
+      "departmentName": "音樂學系Ｂ組(臺北校區)",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "050762",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：音樂學系Ｂ組(臺北校區)",
+        "歷史年度記錄 3 筆（111–114）",
+        "歷史名稱：音樂學系B組(臺北校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:a6c67c6496482209",
+      "anomalyId": "p75:a6c67c6496482209",
+      "year": 115,
+      "schoolCode": "109",
+      "schoolName": "臺北醫學大學",
+      "departmentCode": "109172",
+      "departmentName": "醫學系（展翅A組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "109172",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：醫學系（展翅A組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：醫學系(展翅A組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:187dc1d3036bbeda",
+      "anomalyId": "p75:187dc1d3036bbeda",
+      "year": 115,
+      "schoolCode": "109",
+      "schoolName": "臺北醫學大學",
+      "departmentCode": "109182",
+      "departmentName": "牙醫學系（展翅B組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "109182",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：牙醫學系（展翅B組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：牙醫學系(展翅B組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:47f2f3813528c358",
+      "anomalyId": "p75:47f2f3813528c358",
+      "year": 115,
+      "schoolCode": "130",
+      "schoolName": "佛光大學",
+      "departmentCode": "130212",
+      "departmentName": "產品與媒體設計學系（智慧產品設計組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "130212",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：產品與媒體設計學系（智慧產品設計組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：產品與媒體設計學系(智慧產品設計組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:40ae6861aa497ad7",
+      "anomalyId": "p75:40ae6861aa497ad7",
+      "year": 115,
+      "schoolCode": "130",
+      "schoolName": "佛光大學",
+      "departmentCode": "130222",
+      "departmentName": "產品與媒體設計學系（視覺媒體設計組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "130222",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：產品與媒體設計學系（視覺媒體設計組）",
+        "歷史年度記錄 4 筆（111–114）",
+        "歷史名稱：產品與媒體設計學系(視覺媒體設計組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "111:https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:4944d2a420777dbe",
+      "anomalyId": "p75:4944d2a420777dbe",
+      "year": 115,
+      "schoolCode": "032",
+      "schoolName": "國立臺北教育大學",
+      "departmentCode": "032282",
+      "departmentName": "自然科學教育學系（公費生A組)",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "032282",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：自然科學教育學系（公費生A組)",
+        "歷史年度記錄 3 筆（111–114）",
+        "歷史名稱：自然科學教育學系(公費生A組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:bd723fa94e32f9a0",
+      "anomalyId": "p75:bd723fa94e32f9a0",
+      "year": 115,
+      "schoolCode": "032",
+      "schoolName": "國立臺北教育大學",
+      "departmentCode": "032292",
+      "departmentName": "自然科學教育學系（公費生B組)",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "032292",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：自然科學教育學系（公費生B組)",
+        "歷史年度記錄 3 筆（111–114）",
+        "歷史名稱：自然科學教育學系(公費生B組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:40c4b870d080c42b",
+      "anomalyId": "p75:40c4b870d080c42b",
+      "year": 115,
+      "schoolCode": "035",
+      "schoolName": "臺北市立大學",
+      "departmentCode": "035112",
+      "departmentName": "地球環境暨生物資源學系（青年儲蓄帳戶組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "035112",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：地球環境暨生物資源學系（青年儲蓄帳戶組）",
+        "歷史年度記錄 3 筆（111–114）",
+        "歷史名稱：地球環境暨生物資源學系(青年儲蓄帳戶組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:baa240930e14dddc",
+      "anomalyId": "p75:baa240930e14dddc",
+      "year": 115,
+      "schoolCode": "046",
+      "schoolName": "銘傳大學",
+      "departmentCode": "046522",
+      "departmentName": "生物科技學系食品生技組（桃園校區）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "046522",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：生物科技學系食品生技組（桃園校區）",
+        "歷史年度記錄 3 筆（111–114）",
+        "歷史名稱：生物科技學系食品生技組(桃園校區)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "112:https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+        "113:https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:753567be6bf5e901",
+      "anomalyId": "p75:753567be6bf5e901",
+      "year": 115,
+      "schoolCode": "031",
+      "schoolName": "國立臺中教育大學",
+      "departmentCode": "031232",
+      "departmentName": "音樂學系（B組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "031232",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：音樂學系（B組）",
+        "歷史年度記錄 1 筆（111–114）",
+        "歷史名稱：音樂學系(B組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    },
+    {
+      "reviewId": "p75:96ffd11e25f9ea58",
+      "anomalyId": "p75:96ffd11e25f9ea58",
+      "year": 115,
+      "schoolCode": "035",
+      "schoolName": "臺北市立大學",
+      "departmentCode": "035302",
+      "departmentName": "運動健康科學系（青年儲蓄帳戶組）",
+      "admissionChannel": "application",
+      "historicValue": null,
+      "ref115Value": "035302",
+      "classification": "official_evidence_insufficient",
+      "evidence": [
+        "115 年官方來源記錄存在（cac.edu.tw）",
+        "115 年系所名稱：運動健康科學系（青年儲蓄帳戶組）",
+        "歷史年度記錄 1 筆（111–114）",
+        "歷史名稱：運動健康科學系(青年儲蓄帳戶組)",
+        "原始照片檔案存在",
+        "歷史來源皆為 third_party，非官方"
+      ],
+      "missingEvidence": [
+        "官方歷史系所名稱（111–114；115 年無照片目錄）",
+        "大學官方系所沿革／更名公告",
+        "大學官方系所招生頁面",
+        "大學官方系所代碼或歷年招生資料（官方）",
+        "招生委員會官方資料（代碼重編／更名紀錄）"
+      ],
+      "officialSources": [
+        "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/TotalGsdShow.htm"
+      ],
+      "historicalSources": [
+        "114:https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv"
+      ],
+      "photoAvailable": true,
+      "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+      "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+      "decision": "pending",
+      "reason": "歷史系所名稱為 null 且僅有 third_party 來源，無官方名稱可供比對；115 年官方記錄僅確認代碼存在，不足以判斷代碼重編或更名。官方證據不足，維持 pending。"
+    }
+  ]
+}

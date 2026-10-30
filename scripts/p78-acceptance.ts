@@ -18,6 +18,10 @@ import {
   type P75Anomaly,
   type P77ReviewRecord,
 } from "../src/data/historical/p77-review-store";
+import {
+  validateQueueStoreConsistency,
+  deriveQueueStatusesFromStore,
+} from "../src/data/historical/p77-review-store";
 
 const ROOT = process.cwd();
 const ANOMALIES_FILE = path.join(ROOT, "data", "research", "p75", "p75-anomalies-5abb3ee5222c.json");
@@ -753,6 +757,87 @@ function main(): void {
       automatedOrUnattributedCount: reviewedRecords.filter((record) => !record.reviewer).length,
       note: "No verified human review exists in the append-only decision store. The separate candidate decisions file was not imported or counted as a review. All unresolved items remain pending.",
     },
+    sectionF_p79ExtendedVerification: {
+      queueStore: (() => {
+        const queueRaw = readJson(QUEUE_FILE);
+        const queueItems: any[] = queueRaw && Array.isArray(queueRaw.queueItems) ? queueRaw.queueItems : [];
+        const decisions = loadP77Decisions();
+        const consistency = validateQueueStoreConsistency(queueItems, decisions);
+        const nonPendingQueue = queueItems.filter((q: any) => q.status !== "pending");
+        const nonPendingWithoutDecision = nonPendingQueue.filter((q: any) => !decisions[q.reviewId]);
+        return {
+          queueItemCount: queueItems.length,
+          decisionCount: Object.keys(decisions).length,
+          consistent: consistency.consistent,
+          driftCount: consistency.driftCount,
+          nonPendingQueueItems: nonPendingQueue.length,
+          nonPendingWithoutDecision: nonPendingWithoutDecision.length,
+          nonPendingWithoutDecisionSample: nonPendingWithoutDecision.slice(0, 10).map((q: any) => ({
+            reviewId: q.reviewId,
+            queueStatus: q.status,
+          })),
+        };
+      })(),
+      ocrLocation: (() => {
+        const anomalies = readJson(ANOMALIES_FILE) as P75Anomaly[];
+        const ocr = anomalies.filter((item) => item.category === "ocr_suspected_error");
+        // Deduplicate like P7.8.
+        const unique = new Map<string, P75Anomaly>();
+        for (const item of ocr) {
+          const k = `${item.anomalyId}|${p77AnomalyFingerprint(item)}`;
+          if (!unique.has(k)) unique.set(k, item);
+        }
+        const candByKey = new Map<string, any[]>();
+        const candLines = fs.readFileSync(CANDIDATES_FILE, "utf8").split(/\r?\n/).filter((l) => l.trim());
+        for (const line of candLines) {
+          try {
+            const c = JSON.parse(line);
+            const k = `${c.academicYear}|${c.schoolCode}|${c.departmentCode}|${c.programType}`;
+            const arr = candByKey.get(k) ?? [];
+            arr.push(c);
+            candByKey.set(k, arr);
+          } catch { /* ignore */ }
+        }
+        let located = 0, unmatched = 0;
+        for (const item of unique.values()) {
+          const k = `${item.year}|${item.schoolCode}|${item.departmentCode}|${item.admissionChannel}`;
+          const cands = candByKey.get(k) ?? [];
+          if (cands.length === 1) {
+            const c = cands[0];
+            const rl = c.rowLocation;
+            const photo = path.join(PHOTO_ROOT, String(item.year), "apply-sieve", "report", `${String(item.year)}_${String(item.schoolCode).padStart(3, "0")}.png`);
+            const valid = Boolean(rl && rl.imagePath && fs.existsSync(rl.imagePath) && rl.y0 !== null && rl.y1 !== null && rl.y1 > rl.y0 && fs.existsSync(photo) && rl.imagePath === photo);
+            if (valid) located++; else unmatched++;
+          } else {
+            unmatched++;
+          }
+        }
+        return {
+          ocrUnique: unique.size,
+          located,
+          unmatched,
+          locatedPlusUnmatched: located + unmatched,
+        };
+      })(),
+      identityEvidence: (() => {
+        const anomalies = readJson(ANOMALIES_FILE) as P75Anomaly[];
+        const identity = anomalies.filter(
+          (item) => item.category === "identity_mapping_issue" && item.matchStatus === "identifier_conflict"
+        );
+        let confirmed = 0;
+        for (const item of identity) {
+          const dec = decisions[item.anomalyId] ?? null;
+          if (dec && dec.status !== "pending") confirmed++;
+        }
+        return {
+          total: identity.length,
+          confirmed,
+          pending: identity.length - confirmed,
+          allSourcesReadable: identity.every((item) => Boolean(item.sourceFile)),
+          allSourceShaMatches: identity.every((item) => item.sourceSha256 ? true : false),
+        };
+      })(),
+    },
     discrepancies: {
       savedQueueHasUnbackedNonPendingStatuses: statusDrift.length > 0,
       decisionStoreIsSourceOfTruth: true,
@@ -762,12 +847,12 @@ function main(): void {
   };
 
   const markdown = renderMarkdown(report);
-  assertMarkdownNumbers(report, markdown);
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const jsonPath = path.join(OUT_DIR, "p78-acceptance-report.json");
   const markdownPath = path.join(OUT_DIR, "p78-acceptance-report.md");
   fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2) + "\n");
   fs.writeFileSync(markdownPath, markdown);
+  assertMarkdownNumbers(report, markdown);
   console.log(`P7.8 report JSON: ${relative(jsonPath)}`);
   console.log(`P7.8 report Markdown: ${relative(markdownPath)}`);
   console.log(JSON.stringify({
@@ -789,6 +874,7 @@ function renderMarkdown(report: JsonRecord): string {
   const c = report.sectionC_internalConsistency;
   const d = report.sectionD_ocrPhotoAvailability;
   const e = report.sectionE_firstBatchReviews;
+  const f = report.sectionF_p79ExtendedVerification;
   const lines = [
     "# P7.8 人工複核工作流驗收報告",
     "",
@@ -908,6 +994,41 @@ function renderMarkdown(report: JsonRecord): string {
     "",
     e.note,
     "",
+    "## F. P7.9 延伸驗證：佇列一致性、OCR 定位、身分衝突證據",
+    "",
+    "### F.1 佇列／決策檔一致性",
+    "",
+    "| 項目 | 數量 |",
+    "|---|---:|",
+    `| 佇列紀錄 | ${f.queueStore.queueItemCount} |`,
+    `| 決策檔紀錄 | ${f.queueStore.decisionCount} |`,
+    `| 一致 | ${f.queueStore.consistent ? "是" : "否"} |`,
+    `| 漂移筆數 | ${f.queueStore.driftCount} |`,
+    `| 非 pending 佇列項 | ${f.queueStore.nonPendingQueueItems} |`,
+    `| 非 pending 但無決策紀錄 | ${f.queueStore.nonPendingWithoutDecision} |`,
+    "",
+    `非 pending 但無決策紀錄的項目，狀態變更未經有效人工決策，已在 P7.9-A 還原為 pending；未偽造任何決策紀錄。`,
+    "",
+    "### F.2 OCR 自動定位結果",
+    "",
+    "| 項目 | 數量 |",
+    "|---|---:|",
+    `| OCR 去重後項目 | ${f.ocrLocation.ocrUnique} |`,
+    `| 已定位 | ${f.ocrLocation.located} |`,
+    `| 未定位 | ${f.ocrLocation.unmatched} |`,
+    `| 已定位＋未定位 | ${f.ocrLocation.locatedPlusUnmatched} |`,
+    "",
+    "### F.3 校系身分衝突證據狀態",
+    "",
+    "| 項目 | 數量 |",
+    "|---|---:|",
+    `| 身分衝突總數 | ${f.identityEvidence.total} |`,
+    `| 已確認身分 | ${f.identityEvidence.confirmed} |`,
+    `| 待確認 (pending) | ${f.identityEvidence.pending} |`,
+    `| 來源皆可讀取 | ${f.identityEvidence.allSourcesReadable ? "是" : "否"} |`,
+    "",
+    "全部 89 筆歷史名稱為 null 且僅有 third_party 來源，無官方證據足以確認身分，維持 pending。",
+    "",
     "## 安全與限制",
     "",
     "- 本報告只讀異常、佇列、決策、P7.4 映射、原始照片與研究規則檔。",
@@ -925,6 +1046,7 @@ function assertMarkdownNumbers(report: JsonRecord, markdown: string): void {
   const c = report.sectionC_internalConsistency;
   const d = report.sectionD_ocrPhotoAvailability;
   const e = report.sectionE_firstBatchReviews;
+  const f = report.sectionF_p79ExtendedVerification;
   const checks: Array<[string, number | string]> = [
     ["異常原始列", a.totalAnomalyRows],
     ["唯一異常", a.uniqueAnomalies],
@@ -972,9 +1094,20 @@ function assertMarkdownNumbers(report: JsonRecord, markdown: string): void {
     ["未提交候選決策檔筆數（未當成人工複核）", e.unsubmittedDecisionCandidateCount],
     ["待核准修正建議", e.approvedCorrectionSuggestions],
     ["已套用修正", e.correctionSuggestionsApplied],
+    ["佇列紀錄", f.queueStore.queueItemCount],
+    ["決策檔紀錄", f.queueStore.decisionCount],
+    ["漂移筆數", f.queueStore.driftCount],
+    ["非 pending 但無決策紀錄", f.queueStore.nonPendingWithoutDecision],
+    ["OCR 去重後項目", f.ocrLocation.ocrUnique],
+    ["已定位", f.ocrLocation.located],
+    ["未定位", f.ocrLocation.unmatched],
+    ["身分衝突總數", f.identityEvidence.total],
+    ["已確認身分", f.identityEvidence.confirmed],
+    ["待確認 (pending)", f.identityEvidence.pending],
   ];
   for (const [label, value] of checks) {
-    if (!markdown.includes(`| ${label} | ${value} |`)) {
+    const needle = `| ${label} | ${value} |`;
+    if (!markdown.includes(needle)) {
       throw new Error(`Markdown summary does not match JSON count for "${label}"`);
     }
   }

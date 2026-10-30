@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-10-30T15:22:29.232Z",
+  "version": "p79-queue-drift-repair-v1.0.0",
+  "researchOnly": true,
+  "formalDataChanged": false,
+  "decisionStoreChanged": false,
+  "inputs": {
+    "queueFile": "data/research/p77/p77-review-queue.json",
+    "decisionFile": "data/research/p77/review-decisions.json",
+    "anomaliesFile": "data/research/p75/p75-anomalies-5abb3ee5222c.json",
+    "firstBatchCandidateFile": "data/research/p77/first-batch-decisions.json",
+    "queueGeneratedAt": null
+  },
+  "consistencyBefore": {
+    "consistent": false,
+    "driftCount": 4,
+    "queueItemCount": 68521,
+    "decisionCount": 0
+  },
+  "firstBatchCandidateFile": {
+    "exists": true,
+    "decisionCount": 4,
+    "ids": [
+      "p75:5a2229859160db19",
+      "p75:0d90cd8377bbd84e",
+      "p75:159821989aad187e",
+      "p75:77c10033e5f1735d"
+    ],
+    "note": "Candidate decisions were never submitted to the append-only store; they cannot be used as proof of valid manual decisions."
+  },
+  "driftItems": [
+    {
+      "reviewId": "p75:5a2229859160db19",
+      "queueStatusBefore": "needs_more_evidence",
+      "storeStatus": null,
+      "statusAfterRepair": "pending",
+      "hasBackingDecision": false,
+      "referencedInFirstBatchCandidateFile": true,
+      "reason": "No decision record in append-only store; status change is unproven. Restored to pending."
+    },
+    {
+      "reviewId": "p75:0d90cd8377bbd84e",
+      "queueStatusBefore": "confirmed_issue",
+      "storeStatus": null,
+      "statusAfterRepair": "pending",
+      "hasBackingDecision": false,
+      "referencedInFirstBatchCandidateFile": true,
+      "reason": "No decision record in append-only store; status change is unproven. Restored to pending."
+    },
+    {
+      "reviewId": "p75:159821989aad187e",
+      "queueStatusBefore": "confirmed_valid",
+      "storeStatus": null,
+      "statusAfterRepair": "pending",
+      "hasBackingDecision": false,
+      "referencedInFirstBatchCandidateFile": true,
+      "reason": "No decision record in append-only store; status change is unproven. Restored to pending."
+    },
+    {
+      "reviewId": "p75:77c10033e5f1735d",
+      "queueStatusBefore": "confirmed_valid",
+      "storeStatus": null,
+      "statusAfterRepair": "pending",
+      "hasBackingDecision": false,
+      "referencedInFirstBatchCandidateFile": true,
+      "reason": "No decision record in append-only store; status change is unproven. Restored to pending."
+    }
+  ],
+  "summary": {
+    "totalDrift": 4,
+    "restoredToPending": 4,
+    "fabricatedDecisions": 0,
+    "unchangedVerifiedDecisions": 0
+  },
+  "repaired": true,
+  "backupFile": null
+}

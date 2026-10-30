@@ -787,3 +787,99 @@ export function hasDecision(reviewId: string): boolean {
   const records = loadP77DecisionsInternal();
   return reviewId in records;
 }
+
+/** One item in a queue/store consistency comparison. */
+export interface QueueStoreDriftItem {
+  reviewId: string;
+  queueStatus: P77ReviewStatus | null;
+  storeStatus: P77ReviewStatus | null;
+  inQueue: boolean;
+  inStore: boolean;
+}
+
+/** Result of comparing the on-disk review queue against the decision store.
+ *
+ * The decision store is the source of truth for review status. The queue is a
+ * derived view. Any queue item whose status differs from the store, or any item
+ * present in only one of the two, is a drift that must be resolved by rebuilding
+ * the queue from the store (never by fabricating decision records).
+ */
+export interface QueueStoreConsistencyResult {
+  consistent: boolean;
+  driftCount: number;
+  drift: QueueStoreDriftItem[];
+  queueItemCount: number;
+  decisionCount: number;
+}
+
+/** Compare a set of queue items against the decision store and report every
+ * status drift. Read-only: never writes the queue or decision store.
+ *
+ * The decision store is the source of truth for review status. A queue item
+ * with no decision record is treated as "pending" (the initial status), so an
+ * unreviewed queue item is NOT drift. Drift occurs only when the queue status
+ * differs from the effective store status (store status, or "pending" when no
+ * decision record exists).
+ */
+export function validateQueueStoreConsistency(
+  queueItems: P77QueueItem[],
+  decisions: Record<string, P77ReviewRecord>
+): QueueStoreConsistencyResult {
+  const storeIds = new Set(Object.keys(decisions));
+  const queueIds = new Set(queueItems.map((q) => q.reviewId));
+  const drift: QueueStoreDriftItem[] = [];
+
+  for (const q of queueItems) {
+    const inStore = storeIds.has(q.reviewId);
+    const effectiveStoreStatus = inStore ? decisions[q.reviewId].status : "pending";
+    if (q.status !== effectiveStoreStatus) {
+      drift.push({
+        reviewId: q.reviewId,
+        queueStatus: q.status,
+        storeStatus: inStore ? decisions[q.reviewId].status : null,
+        inQueue: true,
+        inStore,
+      });
+    }
+  }
+
+  for (const id of storeIds) {
+    if (!queueIds.has(id)) {
+      drift.push({
+        reviewId: id,
+        queueStatus: null,
+        storeStatus: decisions[id].status,
+        inQueue: false,
+        inStore: true,
+      });
+    }
+  }
+
+  return {
+    consistent: drift.length === 0,
+    driftCount: drift.length,
+    drift,
+    queueItemCount: queueItems.length,
+    decisionCount: storeIds.size,
+  };
+}
+
+/** Rebuild queue statuses from the decision store.
+ *
+ * Returns queue items whose `status` is taken from the decision store when a
+ * decision exists, otherwise "pending". This is the same derivation used by
+ * `buildP77Queue` and is the only supported way to clear queue/store drift:
+ * decision records are never fabricated from queue statuses.
+ */
+export function deriveQueueStatusesFromStore(
+  queueItems: P77QueueItem[],
+  decisions: Record<string, P77ReviewRecord>
+): P77QueueItem[] {
+  return queueItems.map((q) => {
+    const existing = decisions[q.reviewId];
+    return {
+      ...q,
+      status: existing ? existing.status : "pending",
+    };
+  });
+}
