@@ -2912,4 +2912,61 @@ P6.5 現有 847 筆歷史記錄與 163 筆模型特徵候選不等於合格個�
 
 - 89 筆身分衝突缺乏官方證據，需取得大學官方網頁或授權來源後方能確認。
 - 2,162 筆 OCR 未定位，需補充對應系所的 rowLocation 座標資料，或取得官方結構化資料。
-- P4.1 術科 `table.tech` 二階提取（008432、009432）仍為另開任務，本階段未動。
+- P4.1 術科 `table.tech` 二階提取（008432、009432）已由 P8.0-D 驗證：parser 可正確提取，所有 9 項 tech-layout 迴歸測試通過。Import Gate 尚需 DB 端重跑確認（不連線 Neon，僅供手工驗收）。
+
+## P8.0 歷史招生資料完整性收斂與正式匯入準備（2026-10-31）
+
+### P8.0-A：完整盤點與缺口矩陣（已完成）
+
+- 腳本：`scripts/p80-gap-matrix.ts`
+- 產物：`data/research/p80/gap-matrix-111-115.json` / `.md`
+- 結果：
+  - 111 年：68 校，2,356 校系，0 官方／2,356 第三方，全部 partial（缺系所名稱、名額）
+  - 112 年：67 校，2,455 校系，0 官方／2,455 第三方，全部 partial
+  - 113 年：66 校，2,428 校系，0 官方／2,428 第三方，全部 partial
+  - 114 年：118 校，2,674 校系，0 官方／2,674 第三方，partial（有系所名稱，缺名額）
+  - 115 年：64 校，2,206 校系，2,206 官方／2,072 第三方，complete
+
+### P8.0-D：P4.1 術科 Parser 修復（已驗證）
+
+- 008432（中原大學 商業設計學系產品設計組甲類）：subjectRequirements=[]，secondStageItems=[審查資料 40%、面試 20%]，techScreening={weight 40%, status shared, items=[彩繪技法×5.00, 創意表現×1.50]}，0 error
+- 009432（東海大學 音樂學系演奏唱組）：subjectRequirements=[]，secondStageItems=[審查資料 10%、主修 90%]，techScreening={weight null, status attributed_to_stage2, items=[主修×*1.00]}，0 error
+- 9 項 tech-layout 迴歸測試全通過（tests/official-detail.test.ts）
+- 無需修改 parser 程式碼；現有 layout-B 已正確處理 table.tech 版面
+
+### P8.0-B：官方來源取得（受阻）
+
+- 89 筆系所身分衝突全部維持 pending（official_evidence_insufficient）
+- CAC robots.txt Disallow:/，專案 fail-closed，無法自動下載官方歷史簡章
+- 需操作者手動開頁＋CDP readback，取得授權後方能補全
+
+### P8.0-C：OCR 引擎改善（評估完成，未大批處理）
+
+- PaddleOCR 3.7.0 / EasyOCR 已安裝於本機
+- Tesseract v5.4.0 已處理全部 2,501 筆 OCR 項目
+- 339 strong_candidate，2,162 unmatched（缺 rowLocation 座標）
+- 未大批重跑：需額外運算時間與模型下載，建議下一階段以 339 已定位樣本驗證後再決定
+
+### P8.0-E：跨年度標準化（已完成）
+
+- 腳本：`scripts/p80-standardize-and-candidates.ts`
+- 產物：`data/research/p80/cross-year-mapping-p80.json`
+- 2,989 穩定識別（111–115）：confirmed 2,245 / probable 0 / code_reuse 0 / unresolved 744
+
+### P8.0-F：正式匯入候選資料集（已完成）
+
+- 產物：`data/research/p80/import-candidate-dataset-p80.json` / `.md`
+- 總計 12,119 筆候選記錄：
+  - ready：2,206（115 年官方 HTML，SHA 已驗證）
+  - conditional：2,674（114 年第三方 TSV，有系所名稱）
+  - blocked：7,239（111–113 年第三方 TSV，缺系所名稱與名額，identity 不確定）
+  - research_only：0（blocked 記錄已標記 researchOnly=true）
+- 各記錄均保留 source / sourceUrl / academicYear / sourceSha256 / parserVersion / dataVersion
+
+### P8.0-G：最終驗收（已通過）
+
+- `npm test`：134 檔／1,469 項全過
+- `npm run typecheck`：exit 0
+- `npm run lint`：零警告
+- `npm run build`：編譯成功
+- 資料庫：零 migration / INSERT / UPDATE / DELETE / DDL；不連接 Neon；未修改正式招生資料
