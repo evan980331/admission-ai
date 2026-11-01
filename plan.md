@@ -3021,3 +3021,51 @@ P6.5 現有 847 筆歷史記錄與 163 筆模型特徵候選不等於合格個�
 
 ---
 
+
+
+## P8.3 111-114 年歷史招生資料補全、匯入與整合（2026-10-31）
+
+### P8.3-A：匯入前 Preflight（已完成）
+- 腳本：`scripts/p83-preflight.ts`
+- 報告：`docs/handoff/p83-preflight.md` / `.json`
+- 重新產生（不重複使用 P8.2 舊預估值）
+- 總記錄數：9,913（111:2,356 / 112:2,455 / 113:2,428 / 114:2,674）
+- 分類：A=0 / B=2,470 / C=7,443 / D=0
+  - A（官方驗證完整）：0（無官方來源）
+  - B（第三方完整身分明確）：2,470（114 年有 depName+enrollment）
+  - C（第三方部分研究用）：7,443（111-113 全部 + 114 年 204 筆缺 enrollment）
+  - D（阻擋）：0（無無效代碼）
+- 所有來源皆為 third_party（FingerTips 鏡像），無 official_verified 來源
+
+### P8.3-B：匯入計畫 SQL（已完成）
+- 腳本：`scripts/p83-import-plan.ts`
+- 報告：`docs/handoff/p83-import-plan.md` / SQL 檔
+- 可匯入記錄：2,470（僅 114 年 B 分類）
+- 研究資料記錄：7,443（C 分類，跳過正式匯入）
+- 阻擋記錄：0
+- 產生可重複執行的 upsert SQL，支援 transaction 與 rollback
+- 未寫入 DB，僅產生 SQL 報告
+
+### P8.3-C：跨年度系所識別改善（已完成）
+- 腳本：`scripts/p83-identity-mapping.ts`
+- 報告：`docs/handoff/p83-identity-mapping.md` / `.json`
+- 總建議數：6,504（111-113 獨特系所代碼）
+- 高信心：6,107 / 中信心：397 / 低信心：0
+- 僅供人工審查參考，不自動寫入資料庫
+
+### 驗收
+- `npm test`：134 檔 / 1,469 項全過
+- `npm run typecheck`：exit 0
+- `npm run lint`：零警告
+- `npm run build`：編譯成功
+- 資料庫：零寫入，不連接 Neon 寫入
+
+### 後續工作（需使用者授權）
+- 115 年正式匯入：需取得 Neon 寫入授權
+- 114 年 B 分類（2,470 筆）可進入匯入評估，需官方驗證
+- 111-113 年 C 分類（7,443 筆）存放於研究資料區，需官方來源補全系所名稱與名額
+- 89 筆身分衝突維持 pending，需官方歷史證據
+- OCR 環境未安裝 Tesseract / PaddleOCR / EasyOCR，無法進行 OCR 引擎比較
+
+---
+
