@@ -2970,3 +2970,54 @@ P6.5 現有 847 筆歷史記錄與 163 筆模型特徵候選不等於合格個�
 - `npm run lint`：零警告
 - `npm run build`：編譯成功
 - 資料庫：零 migration / INSERT / UPDATE / DELETE / DDL；不連接 Neon；未修改正式招生資料
+
+
+## P8.2 歷史招生資料補全與資料庫現況稽核（2026-11-01）
+
+### P8.2-A：歷史來源盤點（已完成）
+- 腳本：`scripts/p82-source-discovery.ts`
+- 報告：`docs/handoff/p82-source-inventory.md` / `.json`
+- 265 個來源項目（官方 5 / 第三方 260）
+- 111–113：第三方 TSV，depName+enrollment 全 NULL
+- 114：第三方 TSV，depName 有，enrollment 204 筆 NULL
+- CEEC 五標：112-115 官方 XLSX，SHA 已驗證
+
+### P8.2-B：114 年官方驗證（已完成）
+- 腳本：`scripts/p82-114-verify.ts`
+- 報告：`docs/handoff/p82-114-verification.md` / `.json`
+- GT 12 列（001/002/008）vs TSV 2,674 筆
+- 完全匹配：0 筆（0%）
+- 名額不符：2 筆；篩選條件不符：6 筆
+- 結論：114 年第三方 TSV 無法直接當作官方資料
+
+### P8.2-C：匯入前 Preflight 比對（已完成）
+- 腳本：`scripts/p82-preflight.ts`
+- 報告：`docs/handoff/p82-preflight.md` / `.json`
+- 本地 9,913 筆（有效 2,470 / 無效 7,443）
+- DB：111-113=0，114=1 (TEST)，115=2,207
+- 預計新增：2,469；阻塞：7,443（欄位缺漏）
+
+### P8.2-D：OCR 環境評估（已完成，受阻）
+- 本環境未安裝 Tesseract / PaddleOCR / EasyOCR
+- 僅 Python 3.11.7 可用
+- 無法進行 OCR 引擎比較與批次處理
+- 需安裝 OCR 引擎後續處理 2,162 個 unmatched 資料
+
+### P8.2-E：Neon 唯讀稽核（已完成）
+- 連線成功（唯讀 SELECT）
+- 111-113：0 筆；114：1 筆 (TEST)；115：2,207 筆
+- 未寫入，未執行 migration，未輸出機密
+
+### P8.2-F：交付報告（已完成）
+- 報告：`docs/handoff/P8.2-historical-data-recovery.md`
+- 包含各年度完整度、來源可信度、OCR 結果、Neon 狀態、下一階段工作
+
+### 驗收
+- `npm test`：134 檔 / 1,469 項全過
+- `npm run typecheck`：exit 0
+- `npm run lint`：零警告
+- `npm run build`：編譯成功
+- 資料庫：零寫入，不連接 Neon 寫入
+
+---
+
