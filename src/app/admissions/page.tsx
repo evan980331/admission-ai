@@ -1,6 +1,12 @@
 import { apiGet } from "@/lib/api";
 
 const PROGRAMS = ["application", "stars", "distribution", "tech_application"] as const;
+const PROGRAM_LABELS: Record<(typeof PROGRAMS)[number], string> = {
+  application: "大學個人申請",
+  stars: "繁星推薦",
+  distribution: "分發入學",
+  tech_application: "技職甄試",
+};
 
 interface Admission {
   id: string;
@@ -24,7 +30,7 @@ interface Admission {
 interface ApiResponse {
   ok: boolean;
   data: Admission[];
-  meta: { count: number; year: number; programType: string };
+  meta: { count: number; totalCount: number; year: number; programType: string };
 }
 
 export const revalidate = 0;
@@ -37,18 +43,25 @@ export default async function AdmissionsPage({
     programType?: string;
     departmentCode?: string;
     schoolCode?: string;
+    q?: string;
+    offset?: string;
   };
 }) {
   const yearRaw = searchParams.year ?? "115";
   const programType = (searchParams.programType ?? "application").trim();
   const departmentCode = (searchParams.departmentCode ?? "").trim();
   const schoolCode = (searchParams.schoolCode ?? "").trim();
+  const q = (searchParams.q ?? "").trim();
+  const requestedOffset = Number(searchParams.offset ?? "0");
+  const offset = Number.isInteger(requestedOffset) && requestedOffset >= 0 ? requestedOffset : 0;
   const year = Number(yearRaw);
   const validYear = Number.isInteger(year) && year >= 100 && year <= 200 ? year : 115;
-  const validProgram = PROGRAMS.includes(programType as any) ? programType : "application";
+  const validProgram = (PROGRAMS as readonly string[]).includes(programType)
+    ? (programType as (typeof PROGRAMS)[number])
+    : "application";
 
   let data: Admission[] = [];
-  let count = 0;
+  let totalCount = 0;
   let err: string | null = null;
 
   try {
@@ -58,18 +71,34 @@ export default async function AdmissionsPage({
         programType: validProgram,
         departmentCode,
         schoolCode,
+        q,
         limit: "100",
+        offset: String(offset),
       }).toString()}`,
     )) as ApiResponse;
     if (j.ok) {
       data = j.data;
-      count = j.meta.count;
+      totalCount = j.meta.totalCount;
     } else {
       err = "載入招生資料失敗";
     }
   } catch (e) {
     err = e instanceof Error ? e.message : "載入失敗";
   }
+
+  const pageUrl = (nextOffset: number) => {
+    const params = new URLSearchParams({
+      year: String(validYear),
+      programType: validProgram,
+      departmentCode,
+      schoolCode,
+      q,
+      offset: String(nextOffset),
+    });
+    return `/admissions?${params.toString()}`;
+  };
+  const hasPreviousPage = offset > 0;
+  const hasNextPage = offset + data.length < totalCount;
 
   return (
     <main style={{ padding: 24, maxWidth: 1100, margin: "0 auto", fontFamily: "system-ui, sans-serif" }}>
@@ -93,10 +122,19 @@ export default async function AdmissionsPage({
         >
           {PROGRAMS.map((p) => (
             <option key={p} value={p}>
-              {p === "application" ? "大學入學共同考試（指考）" : p === "stars" ? "繁星推薦" : p === "distribution" ? "分發入學" : "技職甄試"}
+              {PROGRAM_LABELS[p]}
             </option>
           ))}
         </select>
+        <label style={{ fontSize: 14 }} htmlFor="q">學校／科系搜尋</label>
+        <input
+          id="q"
+          name="q"
+          defaultValue={q}
+          maxLength={100}
+          placeholder="輸入學校或科系名稱"
+          style={{ padding: "6px 10px", minWidth: 180 }}
+        />
         <label style={{ fontSize: 14 }}>校系代碼</label>
         <input
           name="departmentCode"
@@ -132,19 +170,38 @@ export default async function AdmissionsPage({
             <tr key={a.id} style={{ borderBottom: "1px solid #eee" }}>
               <td style={{ padding: "5px 4px", fontFamily: "ui-monospace, monospace" }}>{a.year}</td>
               <td style={{ padding: "5px 4px" }}>{a.program_type}</td>
-              <td style={{ padding: "5px 4px" }}>{a.school_name}</td>
+              <td style={{ padding: "5px 4px" }}>
+                <a href={`/schools?schoolCode=${encodeURIComponent(a.school_code)}`}>{a.school_name}</a>
+              </td>
               <td style={{ padding: "5px 4px", fontFamily: "ui-monospace, monospace" }}>{a.department_code}</td>
-              <td style={{ padding: "5px 4px" }}>{a.department_name}</td>
-              <td style={{ padding: "5px 4px", fontFamily: "ui-monospace, monospace" }}>{a.quota}</td>
+              <td style={{ padding: "5px 4px" }}>
+                <a href={`/admissions/${encodeURIComponent(a.id)}`}>{a.department_name}</a>
+              </td>
+              <td style={{ padding: "5px 4px", fontFamily: "ui-monospace, monospace" }}>{a.quota ?? "—"}</td>
               <td style={{ padding: "5px 4px", fontSize: 12, color: "#666" }}>
-                {a.source_type ?? "—"}（{a.source_name ?? "—"}）
+                {a.source_url ? (
+                  <a href={a.source_url} target="_blank" rel="noreferrer">
+                    {a.source_type ?? "來源"}（{a.source_name ?? "官方頁面"}）
+                  </a>
+                ) : (
+                  <>{a.source_type ?? "—"}（{a.source_name ?? "—"}）</>
+                )}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+      {totalCount > 0 && (
+        <nav aria-label="招生資料分頁" style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 16 }}>
+          {hasPreviousPage ? <a href={pageUrl(Math.max(0, offset - 100))}>上一頁</a> : <span aria-disabled="true">上一頁</span>}
+          <span>
+            顯示 {offset + 1}–{offset + data.length} / {totalCount}
+          </span>
+          {hasNextPage ? <a href={pageUrl(offset + 100)}>下一頁</a> : <span aria-disabled="true">下一頁</span>}
+        </nav>
+      )}
       <p style={{ marginTop: 12, fontSize: 12, color: "#777" }}>
-        共 {count} 筆資料，年度 {validYear}，管道 {validProgram}，來源：正式資料庫（唯讀 API）。
+        共 {totalCount} 筆資料，年度 {validYear}，管道 {PROGRAM_LABELS[validProgram]}，來源：唯讀 API。
       </p>
     </main>
   );

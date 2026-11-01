@@ -14,6 +14,7 @@ export async function GET(req: Request): Promise<Response> {
   const programType = (searchParams.get("programType") ?? "application").trim();
   const departmentCode = (searchParams.get("departmentCode") ?? "").trim();
   const schoolCode = (searchParams.get("schoolCode") ?? "").trim();
+  const search = (searchParams.get("q") ?? "").trim();
   const limit = safeLimit(searchParams.get("limit"));
   const offset = safeOffset(searchParams.get("offset"));
   const orderBy = safeOrder(
@@ -34,31 +35,49 @@ export async function GET(req: Request): Promise<Response> {
       { status: 400 },
     );
   }
+  if (search.length > 100) {
+    return NextResponse.json(
+      { ok: false, error: "q must be at most 100 characters" },
+      { status: 400 },
+    );
+  }
 
-  let sql = `
+  let where = `
+    WHERE a.year = $1 AND ap.program_type = $2
+  `;
+  const filterParams: unknown[] = [year, programType];
+  if (departmentCode) {
+    filterParams.push(departmentCode);
+    where += ` AND d.department_code = $${filterParams.length}`;
+  }
+  if (schoolCode) {
+    filterParams.push(schoolCode);
+    where += ` AND s.school_code = $${filterParams.length}`;
+  }
+  if (search) {
+    filterParams.push(search);
+    where += ` AND (position(lower($${filterParams.length}) in lower(s.name)) > 0
+      OR position(lower($${filterParams.length}) in lower(d.name)) > 0
+      OR position(lower($${filterParams.length}) in lower(d.department_code)) > 0)`;
+  }
+
+  const sql = `
     SELECT a.id, a.year, ap.program_type, a.quota, a.final_quota,
            a.first_stage_weight, a.second_stage_weight, a.source_url,
            s.school_code, s.name AS school_name,
            d.department_code, d.name AS department_name, d.group_name,
-           ds.source_name, ds.source_type, ds.data_version
+           ds.source_name, ds.source_type, ds.data_version,
+           count(*) OVER()::int AS total_count
     FROM department_admissions a
     JOIN departments d ON d.id = a.department_id
     JOIN schools s ON s.id = d.school_id
     JOIN admission_programs ap ON ap.id = a.program_id
     LEFT JOIN data_sources ds ON ds.id = a.source_id
-    WHERE a.year = $1 AND ap.program_type = $2
+    ${where}
+    ORDER BY ${orderBy}
+    LIMIT $${filterParams.length + 1} OFFSET $${filterParams.length + 2}
   `;
-  const params: unknown[] = [year, programType];
-  if (departmentCode) {
-    params.push(departmentCode);
-    sql += ` AND d.department_code = $${params.length}`;
-  }
-  if (schoolCode) {
-    params.push(schoolCode);
-    sql += ` AND s.school_code = $${params.length}`;
-  }
-  sql += ` ORDER BY ${orderBy} LIMIT $${params.length + 1} OFFSET $${params.length + 2}`;
-  params.push(limit, offset);
+  const params = [...filterParams, limit, offset];
 
   try {
     const { rows } = await runQuery<{
@@ -78,13 +97,14 @@ export async function GET(req: Request): Promise<Response> {
       source_name: string | null;
       source_type: string | null;
       data_version: string | null;
+      total_count: number;
     }>(sql, params);
     return NextResponse.json({
       ok: true,
       data: rows,
       meta: {
-        count: rows.length, limit, offset, orderBy, year, programType,
-        departmentCode: departmentCode || null, schoolCode: schoolCode || null,
+        count: rows[0]?.total_count ?? 0, totalCount: rows[0]?.total_count ?? 0, limit, offset, orderBy, year, programType,
+        departmentCode: departmentCode || null, schoolCode: schoolCode || null, q: search || null,
       },
     });
   } catch (err) {
