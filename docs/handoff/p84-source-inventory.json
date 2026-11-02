@@ -1,0 +1,2157 @@
+{
+  "generatedAt": "2026-11-01T14:43:58.716Z",
+  "reportVersion": "p84-source-inventory-v1.0.0",
+  "totalSources": 73,
+  "byYear": [
+    {
+      "year": 106,
+      "sourceCount": 1,
+      "officialCount": 1,
+      "thirdPartyCount": 0,
+      "acquiredCount": 1,
+      "entries": [
+        {
+          "year": 106,
+          "sourceId": "moe-open-106-admissions",
+          "sourceName": "MOE Open Data 106 admissions (school-level)",
+          "sourceType": "official",
+          "sourceUrl": null,
+          "localPath": "D:\\落點\\data\\raw\\official\\moe\\106_25.csv",
+          "sha256": "5818d4302934796ad1095e1bcffb08f16395473fb78d5885e81ff1b2aa786137",
+          "bytes": 2723,
+          "recordCount": null,
+          "availableFields": [
+            "school_code",
+            "school_name",
+            "admission_channel",
+            "gender"
+          ],
+          "missingFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_requirements"
+          ],
+          "tier": "official",
+          "status": "acquired",
+          "importBlockedReason": "School-level aggregate only - no department-level granularity; year 106 outside 111-115 range",
+          "notes": [
+            "Official MOE source - school-level aggregate",
+            "Year 106 - outside 111-114 range",
+            "Department-level granularity: NO",
+            "Use only for independent cross-check of school-level sums"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 111,
+      "sourceCount": 1,
+      "officialCount": 0,
+      "thirdPartyCount": 1,
+      "acquiredCount": 1,
+      "entries": [
+        {
+          "year": 111,
+          "sourceId": "cac-111-sieve-results",
+          "sourceName": "CAC 111 sieve results TSV (third_party mirror)",
+          "sourceType": "third_party",
+          "sourceUrl": "https://gsat.fingertipsuniverse.com/data/cac-111-sieve-results.tsv",
+          "localPath": "D:\\落點\\data\\research\\p5r\\acquired\\cac-111-sieve-results\\records.json",
+          "sha256": "12cd985619ec1d6a2396928de3a4bbfba049ce22f7e1982030aa186cd3420127",
+          "bytes": 215238,
+          "recordCount": 2356,
+          "availableFields": [
+            "school_code",
+            "department_code",
+            "filters",
+            "ocr_raw"
+          ],
+          "missingFields": [
+            "department_name",
+            "enrollment",
+            "subject_requirements",
+            "screening_ratios"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "third_party source - not officially verified; department_name and enrollment missing",
+          "notes": [
+            "Source: FingerTips mirror (gsat.fingertipsuniverse.com)",
+            "Third-party source - cannot be promoted to official",
+            "Missing department_name and enrollment fields",
+            "SHA-256 verified"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 112,
+      "sourceCount": 2,
+      "officialCount": 1,
+      "thirdPartyCount": 1,
+      "acquiredCount": 2,
+      "entries": [
+        {
+          "year": 112,
+          "sourceId": "cac-112-sieve-results",
+          "sourceName": "CAC 112 sieve results TSV (third_party mirror)",
+          "sourceType": "third_party",
+          "sourceUrl": "https://gsat.fingertipsuniverse.com/data/cac-112-sieve-results.tsv",
+          "localPath": "D:\\落點\\data\\research\\p5r\\acquired\\cac-112-sieve-results\\records.json",
+          "sha256": "c578f6df60885c9548178929a6aa6039f97d4bd808ee475a826dcdbf475f8060",
+          "bytes": 223559,
+          "recordCount": 2455,
+          "availableFields": [
+            "school_code",
+            "department_code",
+            "filters",
+            "ocr_raw"
+          ],
+          "missingFields": [
+            "department_name",
+            "enrollment",
+            "subject_requirements",
+            "screening_ratios"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "third_party source - not officially verified; department_name and enrollment missing",
+          "notes": [
+            "Source: FingerTips mirror (gsat.fingertipsuniverse.com)",
+            "Third-party source - cannot be promoted to official",
+            "Missing department_name and enrollment fields",
+            "SHA-256 verified"
+          ]
+        },
+        {
+          "year": 112,
+          "sourceId": "ceec-112-score-standards",
+          "sourceName": "CEEC 112 GSAT score standards",
+          "sourceType": "official",
+          "sourceUrl": null,
+          "localPath": "D:\\落點\\data\\raw\\official\\ceec\\112\\score_standards_112.xls",
+          "sha256": "fe90d3fbfebc2fde51681b1744c14919ee7cc69e95697661331ab8c34c154119",
+          "bytes": 46080,
+          "recordCount": null,
+          "availableFields": [
+            "chinese_requirement",
+            "english_requirement",
+            "math_a_requirement",
+            "math_b_requirement",
+            "social_requirement",
+            "science_requirement",
+            "english_listening_requirement"
+          ],
+          "missingFields": [
+            "department_code",
+            "quota",
+            "screening_ratios"
+          ],
+          "tier": "official",
+          "status": "acquired",
+          "importBlockedReason": "Reference data only - not admission results; useful for screening rule cross-validation",
+          "notes": [
+            "Official CEEC source - GSAT five-standard score standards",
+            "SHA-256 verified",
+            "Useful for cross-verifying screening requirements",
+            "Not admission results - cannot be used for quota/enrollment data"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 113,
+      "sourceCount": 2,
+      "officialCount": 1,
+      "thirdPartyCount": 1,
+      "acquiredCount": 2,
+      "entries": [
+        {
+          "year": 113,
+          "sourceId": "cac-113-sieve-results",
+          "sourceName": "CAC 113 sieve results TSV (third_party mirror)",
+          "sourceType": "third_party",
+          "sourceUrl": "https://gsat.fingertipsuniverse.com/data/cac-113-sieve-results.tsv",
+          "localPath": "D:\\落點\\data\\research\\p5r\\acquired\\cac-113-sieve-results\\records.json",
+          "sha256": "216507314a67c378e1aa97bfd5c6fbc95ea245478541d7625c4d5740c0642fa1",
+          "bytes": 220678,
+          "recordCount": 2428,
+          "availableFields": [
+            "school_code",
+            "department_code",
+            "filters",
+            "ocr_raw"
+          ],
+          "missingFields": [
+            "department_name",
+            "enrollment",
+            "subject_requirements",
+            "screening_ratios"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "third_party source - not officially verified; department_name and enrollment missing",
+          "notes": [
+            "Source: FingerTips mirror (gsat.fingertipsuniverse.com)",
+            "Third-party source - cannot be promoted to official",
+            "Missing department_name and enrollment fields",
+            "SHA-256 verified"
+          ]
+        },
+        {
+          "year": 113,
+          "sourceId": "ceec-113-score-standards",
+          "sourceName": "CEEC 113 GSAT score standards",
+          "sourceType": "official",
+          "sourceUrl": null,
+          "localPath": "D:\\落點\\data\\raw\\official\\ceec\\113\\score_standards_113.xls",
+          "sha256": "fe442511d58b326adffedec8115b2e4947752b28635f2186d0fd39fc079b3668",
+          "bytes": 44544,
+          "recordCount": null,
+          "availableFields": [
+            "chinese_requirement",
+            "english_requirement",
+            "math_a_requirement",
+            "math_b_requirement",
+            "social_requirement",
+            "science_requirement",
+            "english_listening_requirement"
+          ],
+          "missingFields": [
+            "department_code",
+            "quota",
+            "screening_ratios"
+          ],
+          "tier": "official",
+          "status": "acquired",
+          "importBlockedReason": "Reference data only - not admission results; useful for screening rule cross-validation",
+          "notes": [
+            "Official CEEC source - GSAT five-standard score standards",
+            "SHA-256 verified",
+            "Useful for cross-verifying screening requirements",
+            "Not admission results - cannot be used for quota/enrollment data"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 114,
+      "sourceCount": 66,
+      "officialCount": 1,
+      "thirdPartyCount": 65,
+      "acquiredCount": 66,
+      "entries": [
+        {
+          "year": 114,
+          "sourceId": "university-tw-114-results",
+          "sourceName": "UTW-114 results TSV (third_party mirror)",
+          "sourceType": "third_party",
+          "sourceUrl": "https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv",
+          "localPath": "D:\\落點\\data\\research\\p5r\\acquired\\university-tw-114-results\\records.json",
+          "sha256": "cc54d3925b1f4f44e2cbd1d71120d9d20a49c5234c72e0480d4445111d904e0b",
+          "bytes": 416361,
+          "recordCount": 2674,
+          "availableFields": [
+            "school_code",
+            "department_code",
+            "department_name",
+            "enrollment",
+            "filters"
+          ],
+          "missingFields": [
+            "subject_requirements",
+            "screening_ratios",
+            "second_stage_items"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "third_party source - not officially verified; 204 records missing enrollment",
+          "notes": [
+            "Source: FingerTips mirror (gsat.fingertipsuniverse.com)",
+            "Third-party source - cannot be promoted to official",
+            "2,470 records have both department_name and enrollment (import-ready)",
+            "204 records missing enrollment",
+            "SHA-256 verified"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "ceec-114-score-standards",
+          "sourceName": "CEEC 114 GSAT score standards",
+          "sourceType": "official",
+          "sourceUrl": null,
+          "localPath": "D:\\落點\\data\\raw\\official\\ceec\\114\\score_standards_114.xls",
+          "sha256": "83ebbdd3f700d8a96739dbd86f8a7b2a9fb0dc70af3bbd30dc5b255a27dd9700",
+          "bytes": 44032,
+          "recordCount": null,
+          "availableFields": [
+            "chinese_requirement",
+            "english_requirement",
+            "math_a_requirement",
+            "math_b_requirement",
+            "social_requirement",
+            "science_requirement",
+            "english_listening_requirement"
+          ],
+          "missingFields": [
+            "department_code",
+            "quota",
+            "screening_ratios"
+          ],
+          "tier": "official",
+          "status": "acquired",
+          "importBlockedReason": "Reference data only - not admission results; useful for screening rule cross-validation",
+          "notes": [
+            "Official CEEC source - GSAT five-standard score standards",
+            "SHA-256 verified",
+            "Useful for cross-verifying screening requirements",
+            "Not admission results - cannot be used for quota/enrollment data"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_001",
+          "sourceName": "CAC 114 apply-sieve report 114_001.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/001.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_001.png",
+          "sha256": "35dcc4d818f0cfb32e677806aaf6a30175ea92903348612f46e0edc20e99b5f4",
+          "bytes": 1063758,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_002",
+          "sourceName": "CAC 114 apply-sieve report 114_002.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/002.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_002.png",
+          "sha256": "f4180e684e7413e1d42a192a909e51621f72fc63c5330168e79251d3981c952b",
+          "bytes": 1323306,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_003",
+          "sourceName": "CAC 114 apply-sieve report 114_003.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/003.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_003.png",
+          "sha256": "1ee006f6bee02435d6875d708dc5679221dade5bbdc727053f65f15b5c3bec46",
+          "bytes": 579356,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_004",
+          "sourceName": "CAC 114 apply-sieve report 114_004.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/004.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_004.png",
+          "sha256": "0c69e9b0c1aa2e8a6bab54ecb5d911bafc83ec0bd962409c1a2b5e868b09276a",
+          "bytes": 639433,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_005",
+          "sourceName": "CAC 114 apply-sieve report 114_005.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/005.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_005.png",
+          "sha256": "37c0a4beb2a43d39d8c025ad88cf0388f6cf754b79752bbe5eed15500071aecf",
+          "bytes": 587034,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_006",
+          "sourceName": "CAC 114 apply-sieve report 114_006.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/006.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_006.png",
+          "sha256": "0bd45255b8f8027dc6e3cc62d9bfef913bcdeb5a0fbe5a426f187da0ab2aee7e",
+          "bytes": 534410,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_007",
+          "sourceName": "CAC 114 apply-sieve report 114_007.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/007.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_007.png",
+          "sha256": "68ac6d2e1685ab7b4096dfdce5ae1fb3c90d68de41054c1150138dc7ba459e24",
+          "bytes": 385597,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_008",
+          "sourceName": "CAC 114 apply-sieve report 114_008.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/008.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_008.png",
+          "sha256": "a181de043229e86b5bfbc83fb443f9dabf6c9ec642141d290d6f05cad3e9a4d1",
+          "bytes": 679540,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_009",
+          "sourceName": "CAC 114 apply-sieve report 114_009.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/009.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_009.png",
+          "sha256": "22051f90f6944d858776c13058b1bce661fcf29bb80b28989d27b4a3ad34f300",
+          "bytes": 817834,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_011",
+          "sourceName": "CAC 114 apply-sieve report 114_011.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/011.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_011.png",
+          "sha256": "84d7dae332a8ba13a755bec19e5b917de2a9f80eacf6e576ffe8522758c74d43",
+          "bytes": 960827,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_012",
+          "sourceName": "CAC 114 apply-sieve report 114_012.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/012.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_012.png",
+          "sha256": "da2c6f837ffe18ebc4f534498ba60e664487689b7ee3274f0e6842fc0d1b0494",
+          "bytes": 200020,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_013",
+          "sourceName": "CAC 114 apply-sieve report 114_013.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/013.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_013.png",
+          "sha256": "5c14eeae15c8b4dfc67644df7e384e4bbe092cee58feca85aa52996d6a65adb4",
+          "bytes": 668121,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_014",
+          "sourceName": "CAC 114 apply-sieve report 114_014.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/014.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_014.png",
+          "sha256": "2e1deb68b4cbaffd1a5a86480cd1a67d68b363ef551cb13be5bfdfa62732a2ab",
+          "bytes": 543307,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_015",
+          "sourceName": "CAC 114 apply-sieve report 114_015.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/015.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_015.png",
+          "sha256": "dce4316aa57290174beacf129681894fcf439a8f1cc46afc4c7ae3f8ddf32022",
+          "bytes": 550160,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_016",
+          "sourceName": "CAC 114 apply-sieve report 114_016.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/016.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_016.png",
+          "sha256": "cea32aa5ca012af73c4c529869d40addf7914bd1e9d92bd2125f9c14bbc99d4a",
+          "bytes": 485658,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_017",
+          "sourceName": "CAC 114 apply-sieve report 114_017.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/017.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_017.png",
+          "sha256": "8f84a588a9459c333df03f7c6d04943b7fec4d2311104f15db77b79ef4e9ef05",
+          "bytes": 666737,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_018",
+          "sourceName": "CAC 114 apply-sieve report 114_018.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/018.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_018.png",
+          "sha256": "e90fbaf946fa22f769136b10db8d4a14dd352223848cdf2eb5f2b33148144ee1",
+          "bytes": 389523,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_019",
+          "sourceName": "CAC 114 apply-sieve report 114_019.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/019.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_019.png",
+          "sha256": "9c64ec363a68011f2477ca37f428dfc16cc105ff777346dea6ca65ad142486da",
+          "bytes": 162186,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_020",
+          "sourceName": "CAC 114 apply-sieve report 114_020.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/020.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_020.png",
+          "sha256": "f02b4f02ecde30141e8519a47b800a158d9e4e2adcb7206766b241e66643bd4a",
+          "bytes": 1060119,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_021",
+          "sourceName": "CAC 114 apply-sieve report 114_021.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/021.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_021.png",
+          "sha256": "61a4d8326ca14b9f01ef9a3aa3c821c2f6f5795effeba55bc2c0c7ffadd91eb6",
+          "bytes": 362563,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_022",
+          "sourceName": "CAC 114 apply-sieve report 114_022.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/022.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_022.png",
+          "sha256": "7d8e333a5a5e7773d45a37402720b4e6d9db5f16526d9f9d6e8dcd74991ee010",
+          "bytes": 748809,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_023",
+          "sourceName": "CAC 114 apply-sieve report 114_023.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/023.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_023.png",
+          "sha256": "bc8be0283d4f3d120103fc58754f65cb8dff64d409c5e4ed8999b2c91bdf3a9e",
+          "bytes": 606399,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_026",
+          "sourceName": "CAC 114 apply-sieve report 114_026.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/026.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_026.png",
+          "sha256": "22cc6909ebdff7c64e23a7a81760c89f97ee609a1c86fb645f90769e99cd6566",
+          "bytes": 354174,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_027",
+          "sourceName": "CAC 114 apply-sieve report 114_027.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/027.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_027.png",
+          "sha256": "31f19d99ceb4ec665772a3c31d7a8ba02aed8bd1ef87a8f2caf39fda7f9409c2",
+          "bytes": 769764,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_028",
+          "sourceName": "CAC 114 apply-sieve report 114_028.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/028.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_028.png",
+          "sha256": "7c45236ca2b1ca48ee4c6c1db3aa5a4a0ee96206dce1d6267d7ee28cb8c3417c",
+          "bytes": 221292,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_030",
+          "sourceName": "CAC 114 apply-sieve report 114_030.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/030.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_030.png",
+          "sha256": "ac31bd062d3b52627d836de25c0c85cc72e9ee4636c5cfbb948f37afda65a27e",
+          "bytes": 303800,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_031",
+          "sourceName": "CAC 114 apply-sieve report 114_031.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/031.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_031.png",
+          "sha256": "7e0f80e4e98c12138853d56be4ad9d9feef43d58e26827ccda45ac28d4334cfb",
+          "bytes": 652104,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_032",
+          "sourceName": "CAC 114 apply-sieve report 114_032.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/032.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_032.png",
+          "sha256": "237a3946e1af46823fc9bb84d4f2ef5ba6fc788b45963a527c26da9a3f2c215a",
+          "bytes": 618795,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_033",
+          "sourceName": "CAC 114 apply-sieve report 114_033.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/033.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_033.png",
+          "sha256": "a6cc5ceeb39a3f29df7fb53eec96d783df021018c8dec8de9b7f7681d446b8cd",
+          "bytes": 724787,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_034",
+          "sourceName": "CAC 114 apply-sieve report 114_034.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/034.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_034.png",
+          "sha256": "8096fc1b679aec31c9095d5211d0873fcfd1d59872df637f1c8712efded90b58",
+          "bytes": 844915,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_035",
+          "sourceName": "CAC 114 apply-sieve report 114_035.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/035.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_035.png",
+          "sha256": "5cf9c5c70e9d5b3c557e2cc495039a79f3948af4a2650ff25d99d2d8befb9d07",
+          "bytes": 721423,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_036",
+          "sourceName": "CAC 114 apply-sieve report 114_036.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/036.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_036.png",
+          "sha256": "cc885a97d0c2106ac56475a6f07d6783f39424ba40b3657d36f595853a1dca96",
+          "bytes": 624893,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_038",
+          "sourceName": "CAC 114 apply-sieve report 114_038.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/038.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_038.png",
+          "sha256": "a5df92515922ffde2e842b7b809c18734082fc58dc16635887964e5d0e480ac6",
+          "bytes": 465445,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_039",
+          "sourceName": "CAC 114 apply-sieve report 114_039.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/039.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_039.png",
+          "sha256": "9daff40c547e86d300010294c9d5cdbaa3fe21d478797444dd0c8547ffa1218f",
+          "bytes": 246042,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_040",
+          "sourceName": "CAC 114 apply-sieve report 114_040.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/040.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_040.png",
+          "sha256": "30499e6c4412bea4b69c80646ab171b4ba724fd779031806c371d50edeb1e608",
+          "bytes": 505087,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_041",
+          "sourceName": "CAC 114 apply-sieve report 114_041.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/041.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_041.png",
+          "sha256": "6b28ef63a124b22bd4e45dc0c7f64e183de1ae9828913991e0dc6d4db4d2f74e",
+          "bytes": 452818,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_042",
+          "sourceName": "CAC 114 apply-sieve report 114_042.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/042.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_042.png",
+          "sha256": "de0629aef2b939dbba6cccffc8cd59e7deaa7ca5b468e60fd26485f90429fb71",
+          "bytes": 690964,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_044",
+          "sourceName": "CAC 114 apply-sieve report 114_044.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/044.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_044.png",
+          "sha256": "b5a4dc7fa5adb1b26bd2e0cda57e84e142781aec46cde0bd0e4d03eeedffd1b3",
+          "bytes": 250031,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_045",
+          "sourceName": "CAC 114 apply-sieve report 114_045.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/045.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_045.png",
+          "sha256": "12babb059f35c5e7d9fbd414b0a640278a2441c3837f3d4a587a546758a2c555",
+          "bytes": 410572,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_046",
+          "sourceName": "CAC 114 apply-sieve report 114_046.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/046.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_046.png",
+          "sha256": "f528bbf9e8cb0bec3170cb9ce6d40f062bfcf6f2641fe7c19cfd61345003e013",
+          "bytes": 624521,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_047",
+          "sourceName": "CAC 114 apply-sieve report 114_047.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/047.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_047.png",
+          "sha256": "dad4f5fcbff787cb1067d57ef0a626b17e2af61e676f0e183414ffb42fd00644",
+          "bytes": 252728,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_050",
+          "sourceName": "CAC 114 apply-sieve report 114_050.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/050.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_050.png",
+          "sha256": "fe8dab8428b8d05db4f90df1fa22f9c08f900e4a6fcafb853d35aae30531b77d",
+          "bytes": 1269513,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_051",
+          "sourceName": "CAC 114 apply-sieve report 114_051.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/051.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_051.png",
+          "sha256": "19230617670717f0234b64a15cceaa75236ec47dc26ba08305174cd5637bdba7",
+          "bytes": 719965,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_056",
+          "sourceName": "CAC 114 apply-sieve report 114_056.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/056.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_056.png",
+          "sha256": "00e302fb4c0e95c01202ef8be139d803f60504ebb7ff0a285ef23519ce9b3b62",
+          "bytes": 806345,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_058",
+          "sourceName": "CAC 114 apply-sieve report 114_058.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/058.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_058.png",
+          "sha256": "335a686143eaa8d9c4d2b2f25202c5954be74924257177edc4d9e66e9113c10c",
+          "bytes": 377697,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_059",
+          "sourceName": "CAC 114 apply-sieve report 114_059.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/059.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_059.png",
+          "sha256": "79b383c095429b6027ecddd5f8256b780a9332c8163b8e07a9cf7cfeb31f47e2",
+          "bytes": 445887,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_060",
+          "sourceName": "CAC 114 apply-sieve report 114_060.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/060.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_060.png",
+          "sha256": "49d6a40226ac73d67577f47238561cfd733d8d0933355f04343587ff7aaa510c",
+          "bytes": 238562,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_063",
+          "sourceName": "CAC 114 apply-sieve report 114_063.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/063.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_063.png",
+          "sha256": "aa5a11c25b17f3bb49adff108b11efefa7362dea015986be7fc9bbc7ef288fef",
+          "bytes": 279021,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_065",
+          "sourceName": "CAC 114 apply-sieve report 114_065.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/065.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_065.png",
+          "sha256": "5307f11fb389b3b2928fd47da24d2a489e0b639cdcdc89a95bb9bfe4c87a7192",
+          "bytes": 227062,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_079",
+          "sourceName": "CAC 114 apply-sieve report 114_079.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/079.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_079.png",
+          "sha256": "7899334feca9bdb90710701824a960d50e703e3e62ace0e649f050a3742f4a71",
+          "bytes": 374331,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_099",
+          "sourceName": "CAC 114 apply-sieve report 114_099.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/099.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_099.png",
+          "sha256": "5db87804fca6814edd60649772a2df0e060740561de3a51ce0c2280ac9f9eab3",
+          "bytes": 495780,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_100",
+          "sourceName": "CAC 114 apply-sieve report 114_100.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/100.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_100.png",
+          "sha256": "e8a1101fa0107bff0dd7727c7d23f7c385822b0255f9270dcdb983a1a829f1df",
+          "bytes": 868128,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_101",
+          "sourceName": "CAC 114 apply-sieve report 114_101.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/101.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_101.png",
+          "sha256": "c8092d5c0afaf3616e36df63ce59e672c477e14890d687a100d006ddec124b5a",
+          "bytes": 477205,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_108",
+          "sourceName": "CAC 114 apply-sieve report 114_108.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/108.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_108.png",
+          "sha256": "6c0d42738094273f45c3eb9aaa3a2f3ab3452ef3d7953999ac5137d34b8ebd21",
+          "bytes": 237566,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_109",
+          "sourceName": "CAC 114 apply-sieve report 114_109.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/109.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_109.png",
+          "sha256": "2f578dcb4a4199547ae1e04db3cceae35456fece5d4db998c60bc9089177f1c1",
+          "bytes": 262885,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_110",
+          "sourceName": "CAC 114 apply-sieve report 114_110.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/110.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_110.png",
+          "sha256": "7f0b5842812de09e9286c8cf7cc87b1da00cf9d343440e4265dff57dbc7c89fb",
+          "bytes": 283289,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_112",
+          "sourceName": "CAC 114 apply-sieve report 114_112.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/112.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_112.png",
+          "sha256": "20859fcaeea8949818e16f5d3441efbd0f6170da096c3cab4bad7bc6bad5e940",
+          "bytes": 117630,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_113",
+          "sourceName": "CAC 114 apply-sieve report 114_113.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/113.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_113.png",
+          "sha256": "82ac0b68d96e73e05f1d59f11ed62e60514a33550f5913b232eff7c735336fd6",
+          "bytes": 143626,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_130",
+          "sourceName": "CAC 114 apply-sieve report 114_130.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/130.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_130.png",
+          "sha256": "6e1217f0f0b36be8a128036a4f510b91b4154579c2cc770439a8d6db8cf18adc",
+          "bytes": 407142,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_134",
+          "sourceName": "CAC 114 apply-sieve report 114_134.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/134.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_134.png",
+          "sha256": "a0fe9b720e57aac6bf0fd77c29fc77a08b79279aa3336766a9b4254848dd66d6",
+          "bytes": 430114,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_150",
+          "sourceName": "CAC 114 apply-sieve report 114_150.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/150.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_150.png",
+          "sha256": "60e16c7e4eb021733ba6ddb31210d5a7098a971138f7b5f6b713c59991014824",
+          "bytes": 267999,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_151",
+          "sourceName": "CAC 114 apply-sieve report 114_151.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/151.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_151.png",
+          "sha256": "ea88b15e791bba32a0edc1d23cee5dad111f961ae5b57e89a2586afe477153df",
+          "bytes": 279772,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_152",
+          "sourceName": "CAC 114 apply-sieve report 114_152.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/152.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_152.png",
+          "sha256": "c39cc214c9abfbf3de6dbc06da50978148cc3fd8fa310e6587e5a4c5de741a62",
+          "bytes": 176608,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        },
+        {
+          "year": 114,
+          "sourceId": "cac-114-sieve-114_153",
+          "sourceName": "CAC 114 apply-sieve report 114_153.png",
+          "sourceType": "third_party",
+          "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/153.png",
+          "localPath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_153.png",
+          "sha256": "7cef8b209d546468464faa8815f21429a7c779d439e6bfe75b400428b7f10358",
+          "bytes": 289077,
+          "recordCount": null,
+          "availableFields": [
+            "department_code",
+            "department_name",
+            "quota",
+            "screening_rules"
+          ],
+          "missingFields": [
+            "structured_data"
+          ],
+          "tier": "third_party",
+          "status": "acquired",
+          "importBlockedReason": "Image-only source - requires OCR parsing; not officially verified",
+          "notes": [
+            "PNG image from CAC apply-sieve report",
+            "Third-party source - requires OCR",
+            "Has ground truth for 001 only"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 115,
+      "sourceCount": 1,
+      "officialCount": 1,
+      "thirdPartyCount": 0,
+      "acquiredCount": 1,
+      "entries": [
+        {
+          "year": 115,
+          "sourceId": "ceec-115-score-standards",
+          "sourceName": "CEEC 115 GSAT score standards",
+          "sourceType": "official",
+          "sourceUrl": null,
+          "localPath": "D:\\落點\\data\\raw\\official\\ceec\\115\\score_standards_115.xls",
+          "sha256": "aeaf769ae5327b8a870b540c1b9e0db0ec49077e5f61a02856d28ff6d978915e",
+          "bytes": 38400,
+          "recordCount": null,
+          "availableFields": [
+            "chinese_requirement",
+            "english_requirement",
+            "math_a_requirement",
+            "math_b_requirement",
+            "social_requirement",
+            "science_requirement",
+            "english_listening_requirement"
+          ],
+          "missingFields": [
+            "department_code",
+            "quota",
+            "screening_ratios"
+          ],
+          "tier": "official",
+          "status": "acquired",
+          "importBlockedReason": "Reference data only - not admission results; useful for screening rule cross-validation",
+          "notes": [
+            "Official CEEC source - GSAT five-standard score standards",
+            "SHA-256 verified",
+            "Useful for cross-verifying screening requirements",
+            "Not admission results - cannot be used for quota/enrollment data"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "officialSources": 5,
+    "thirdPartySources": 68,
+    "shaVerified": 73,
+    "importApproved": 0,
+    "importBlocked": 73
+  }
+}

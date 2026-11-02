@@ -3069,3 +3069,45 @@ P6.5 現有 847 筆歷史記錄與 163 筆模型特徵候選不等於合格個�
 
 ---
 
+
+
+## P8.4 歷史招生資料來源取得與正式整合（2026-10-31）
+
+### P8.4-A：歷史來源盤點（已完成）
+- 腳本：scripts/p84-source-discovery.ts
+- 報告：docs/handoff/p84-source-inventory.md / .json
+- 總來源數：73（官方 5 / 第三方 68）
+- 111-113：第三方 TSV，depName+enrollment 全缺漏
+- 114：第三方 TSV，depName 有，enrollment 204 筆缺漏
+- CEEC 五標：112-115 官方 XLSX，SHA 已驗證
+
+### P8.4-B：OCR 環境評估（已完成，受阻）
+- 腳本：scripts/p84-ocr-assessment.ts
+- 報告：docs/handoff/p84-ocr-assessment.md / .json
+- Tesseract：Python 套件已安裝，但二進位檔未安裝
+- PaddleOCR 3.7.0：Python 套件已安裝，但與 PaddlePaddle 3.3.1 不相容
+- 無法執行 OCR 引擎比較與批次處理
+
+### P8.4-C：匯入計畫（P8.3 已完成，未變更）
+- 腳本：scripts/p83-import-plan.ts
+- 報告：docs/handoff/p83-import-plan.md / .sql
+- 可匯入：2,470 筆（114 年 B 分類）
+- 研究資料：7,443 筆（C 分類）
+- 阻擋：0 筆
+- 零 DB 寫入，僅產生 SQL 報告
+
+### 驗收
+- npm test：134 檔 / 1,469 項全過
+- npm run typecheck：exit 0
+- npm run lint：零警告
+- npm run build：編譯成功
+- 資料庫：零寫入，不連接 Neon 寫入
+
+### 後續工作（需使用者核准）
+- 114 年 B 分類（2,470 筆）正式匯入：需 Neon 寫入授權
+- 111-113 年欄位補齊：需官方招生簡章
+- 89 筆身分衝突確認：需官方歷史證據
+- OCR 處理：需安裝相容 OCR 引擎
+
+---
+

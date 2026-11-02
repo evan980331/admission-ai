@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-11-01T14:45:44.728Z",
+  "reportVersion": "p84-ocr-assessment-v1.0.0",
+  "engines": [
+    {
+      "name": "pytesseract (Python)",
+      "version": null,
+      "installed": true,
+      "executableAvailable": false,
+      "pythonPackageAvailable": true,
+      "testResult": "failed",
+      "errorMessage": "Tesseract executable not found in PATH",
+      "sampleText": null,
+      "confidence": null
+    },
+    {
+      "name": "PaddleOCR (Python)",
+      "version": "3.7.0",
+      "installed": true,
+      "executableAvailable": true,
+      "pythonPackageAvailable": true,
+      "testResult": "failed",
+      "errorMessage": "ConvertPirAttribute2RuntimeAttribute not support [pir::ArrayAttribute<pir::DoubleAttribute>] - compatibility issue with PaddlePaddle 3.3.1",
+      "sampleText": null,
+      "confidence": null
+    }
+  ],
+  "imageCounts": {
+    "111": {
+      "pngCount": 64,
+      "ocrJsonCount": 64,
+      "gtCount": 0
+    },
+    "112": {
+      "pngCount": 64,
+      "ocrJsonCount": 11,
+      "gtCount": 0
+    },
+    "113": {
+      "pngCount": 64,
+      "ocrJsonCount": 0,
+      "gtCount": 0
+    },
+    "114": {
+      "pngCount": 64,
+      "ocrJsonCount": 3,
+      "gtCount": 1
+    }
+  },
+  "conclusion": {
+    "ocrAvailable": false,
+    "reason": "Tesseract binary not installed; PaddleOCR 3.7.0 incompatible with PaddlePaddle 3.3.1",
+    "recommendation": "Install Tesseract OCR or upgrade PaddlePaddle to compatible version",
+    "strongCandidateCount": 339,
+    "unmatchedCount": 2162
+  }
+}
