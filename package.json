@@ -50,7 +50,11 @@
     "p74:photo-review-batch": "tsx scripts/photo-review-batch.ts",
     "p74:ground-truth-build": "tsx scripts/ground-truth-build.ts",
     "p74:review-queue-rebuild": "tsx scripts/review-queue-rebuild.ts",
-    "p74:db-performance": "tsx scripts/db-performance.ts"
+    "p74:db-performance": "tsx scripts/db-performance.ts",
+    "p11:nchu-parse": "tsx scripts/p10/nchu-parse.ts",
+    "p11:reconcile": "tsx scripts/p10/p86-p97-reconcile.ts",
+    "p11:import-nchu": "tsx scripts/p10/import-nchu-official.ts",
+    "p11:freeze-115": "tsx scripts/p10/freeze-115.ts"
   },
   "dependencies": {
     "@google/genai": "^2.28.0",
@@ -58,11 +62,15 @@
     "@neon/env": "^1.5.0",
     "@neondatabase/serverless": "^0.10.4",
     "dotenv": "^16.4.5",
+    "jimp": "^1.6.1",
     "next": "14.2.5",
     "node-html-parser": "^9.0.4",
+    "pdf-parse": "^2.4.5",
     "pg": "^8.12.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "tesseract.js": "^7.0.0",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",

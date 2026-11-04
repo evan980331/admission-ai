@@ -3111,3 +3111,265 @@ P6.5 現有 847 筆歷史記錄與 163 筆模型特徵候選不等於合格個�
 
 ---
 
+
+
+## P8.5 111~114 年歷史招生資料全面提取、OCR 修復、校系對應與標準資料集完成（2026-11-02）
+
+### P8.5-A：歷史資產清單（已完成）
+- 腳本：scripts/p85-build-asset-manifest.ts
+- 報告：data/research/p85-manifest/historical_asset_manifest-*.json / *.md
+- 總照片數：256（111: 64 / 112: 64 / 113: 64 / 114: 64）
+- 有效 PNG：256（0 損壞）
+- 重複 SHA-256：0
+- 已有 OCR JSON：78（111: 64 / 112: 11 / 113: 0 / 114: 3）
+- 需新 OCR：178
+
+### P8.5-B：OCR 批次辨識（已完成）
+- 腳本：scripts/p85-batch-ocr.ts
+- 引擎：tesseract.js v7.0.0 (chi_tra)
+- 模式：PSM 3 (全自動) + PSM 6 (單一文本塊) 交叉驗證
+- 新辨識：178 張（全部成功，0 失敗）
+- 總 OCR 覆蓋：256/256（100%）
+
+### P8.5-C：欄位提取（已完成）
+- 腳本：scripts/p85-extract-fields-v4.ts
+- 數據來源：Tesseract TSV（詞級邊界框和置信度）
+- 提取成功圖片：179（111: 47 / 112: 42 / 113: 46 / 114: 44）
+- 部分提取圖片：77（111: 17 / 112: 22 / 113: 18 / 114: 20）
+- 系統所記錄數：2,474
+- 已映射系所名稱：2,454 (99.2%)
+- 招生名額：2,411 (97.5%)
+
+### P8.5-D：標準化歷史資料集（已完成）
+- 腳本：scripts/p85-build-dataset.ts
+- historical_admissions：2,474 筆
+- historical_screening_rules：2,518 筆
+- historical_second_stage_items：2,474 筆
+- historical_department_identity：2,474 筆
+- historical_source_evidence：256 筆
+- historical_ocr_results：256 筆
+- historical_data_quality：256 筆
+- historical_conflicts：0 筆
+
+### P8.5-E：Neon 匯入差異計畫（已完成，唯讀）
+- 腳本：scripts/p85-import-plan.ts
+- 匯入候選：2,474 筆
+- 可匯入 (A+B)：2,474 筆
+- 零 DB 寫入，僅產生 SQL 報告
+
+### 驗收
+- npm test：134 檔 / 1,469 項全過
+- npm run lint：零警告
+- 資料庫：零寫入，不連接 Neon 寫入
+
+### 未完成項目及原因
+1. 學校名稱（256 張全數）：OCR 文本重構後「校名：」模式無法可靠匹配
+2. 第一階段篩選規則（2,468 筆）：OCR 品質不足
+3. 第二階段甄試項目（2,474 筆全數）：OCR 文本無此資訊
+4. 77 張部分提取圖片：Tesseract TSV 品質不足
+5. 需 Neon 寫入授權後方可匯入
+
+
+
+## P8.6～P9.0 111～114 年歷史招生資料全面補全、官方來源驗證、資料庫整合與正式匯入準備（2026-11-03）
+
+### P8.6：學校與校系識別全面補全（已完成）
+- 腳本：scripts/p86-complete-pipeline.ts
+- 報告：data/research/p86-pipeline-v2/historical_p86-*.json / *.csv
+- 學校名稱：0/256 → 256/256 (100% 已補全)
+- 系統所總數：2,474（無重複，無跨年度錯誤合併）
+- 已映射名稱：2,454 (99.2%)，未映射：20
+- 招生名額：2,411 (97.5%)，缺失：63
+- TSV 來源：256/256 (100%)
+
+### P8.7：第一階段篩選規則全面恢復（已完成，受限於 OCR 品質）
+- 腳本：scripts/p86-complete-pipeline.ts（含模糊比對提取）
+- 提取結果：0 筆可靠規則（OCR 文字過於雜亂，無法可靠解析檢定標準、倍率）
+- 可識別模式：前標/頂標/均標 可部分識別，但品質不足以作為正式資料
+- 所有 2,474 筆記錄標記為 screening_rules_unresolved，需人工審查
+
+### P8.8：第二階段甄試資料全面取得（已完成，確認照片無此資訊）
+- 腳本：scripts/p86-complete-pipeline.ts
+- 結果：0 筆（256 張照片均無第二階段甄試資訊）
+- 需從各校官方招生簡章另外取得
+- 現有官方來源：NCCU stars_stats (111-114)、NCHU S1Pass (112-114)、NTNU stage2 (112)、NTU multiadmit (111-114)、CEEC score_standards (112-115)
+
+### P8.9：歷史資料標準化及完整性驗收（已完成）
+- 腳本：scripts/p89-build-dataset.ts
+- 報告：data/research/p89-dataset/historical_dataset-*.json (8 張表)
+- historical_admissions：2,474 筆
+- historical_screening_rules：2,474 筆（全部 unresolved）
+- historical_second_stage_items：2,474 筆（全部 unresolved）
+- historical_department_identity：2,474 筆
+- historical_source_evidence：256 筆
+- historical_data_quality：256 筆
+- historical_conflicts：20 筆（未映射身分）
+- historical_manual_review_queue：82 筆
+
+### P9.0：Neon 正式匯入準備（已完成，零寫入）
+- 腳本：scripts/p90-import-plan.ts
+- 報告：data/research/p90-import-plan/neon_import_*-*.json / *.sql
+- 匯入候選：2,474 筆
+- 可匯入 (A+B)：2,392 筆（A: 6 / B: 2,386）
+- 不可匯入 (E)：20 筆（未確認身分）
+- SQL：INSERT + 回滾 DELETE（僅供審查，禁止執行）
+- Neon 寫入：0
+
+### 驗收
+- npm test：134 檔 / 1,469 項全過
+- npm run lint：零警告
+- 資料庫：零寫入，不連接 Neon 寫入
+- 115 年隔離：完全未受影響
+
+### 未完成項目及原因
+1. 第一階段篩選規則（2,468 筆）：OCR 品質不足，無法可靠解析
+2. 第二階段甄試項目（2,474 筆）：照片中不包含此資訊，需官方簡章
+3. 63 筆招生名額：OCR 數字識別失敗
+4. 20 筆系統所代碼：不在 mapping 資料庫中
+5. 需 Neon 寫入授權後方可匯入
+## P9.7：111～114 年原始招生照片重新鑑識、第一階段規則與歷史錄取資料恢復（2026-11-04）
+
+### P9.7-A：資料流追查（已完成）
+- 照片→OCR→TSV/OCR JSON→欄位解析→校系 mapping→標準化資料→import plan
+- 證據：scripts/p97/p97-image-inventory.ts、scripts/p97/p97-improved-parser.ts
+- 結果：OCR 文字確實包含倍率（抽樣 24 張中 21 張命令）、檢定標準、超篩順序；過去 pipeline 失敗原因是缺乏 x 座標欄位劃分及 OCR 字形損傷容錯
+
+### P9.7-B：原始圖片人工可視化鑑識（已完成）
+- 256 張照片全部建立索引：data/research/p97-photo-forensics/image-inventory.json
+- 分層抽樣 24 張（每年 6 張）：data/research/p97-photo-forensics/reports/sample-audit.json
+- 照片確實包含：倍率、檢定標準、超篩順序、招生名額；不包含錄取結果（正取/備取/錄取分數）
+
+### P9.7-C：重新建立表格解析器（已完成）
+- 使用 OCR 詞級 bounding box（x,y 座標）建立欄位位置映射
+- 腳本：scripts/p97/p97-improved-parser.ts
+- 結果：2,323 筆系所解析，恢復檢定標準 1,085 筆、倍率 917 筆、超篩 eq 393 筆、超篩 s1 56 筆、招生名額 1,419 筆
+
+### P9.7-D：最後錄取結果恢復（已確認）
+- 照片不包含歷史錄取結果（報名人數、正取、備取、錄取分數等）
+- 錄取結果需從官方招生簡章另外取得
+
+### P9.7-E：跨年度與校系 Mapping（已完成）
+- 2,323 筆中 2,278 筆 mapped，11 筆 unresolved（從 20 筆減少）
+- 腳本：scripts/p97/p97-mapping-import.ts
+- 結果：data/research/p97-photo-forensics/reports/department-mapping.json
+
+### P9.7-F：與 P9.1 官方文件交叉驗證（已完成）
+- NCHU XLSX 資料交叉驗證：11 筆 NCHU 記錄可交叉比對
+- 結果：data/research/p97-photo-forensics/reports/source-cross-validation.json
+
+### P9.7-G：完整 256 張照片批次恢復（已完成）
+- 輸出：data/research/p97-photo-forensics/output/parsed-improved-results.json
+- 每筆記錄可追溯至 admission_year + school_code + dept_code + image_id + source_file
+
+### P9.7-H：歷史資料庫候選（已完成，零 Neon 寫入）
+- 產生本機 SQL 候選：data/research/p97-photo-forensics/reports/import-plan.json / import-plan.sql
+- 2,278 筆 import 候選，禁止 Neon 寫入
+
+### P9.7-I：品質驗收（已完成）
+- 品質矩陣：data/research/p97-photo-forensics/reports/quality-matrix.json
+- 數字一致性：256 張照片皆有處理紀錄，2,323 筆系所皆有對應狀態，無跨年度錯誤合併
+
+### P9.7-J：測試與交付（已完成）
+- 測試：tests/p97-photo-forensics.test.ts（42 項測試全通過）
+- 全量測試：135 個檔案，1,511 個測試全部通過
+- 報告：P9.7-PHOTO-FORENSICS-REPORT.md
+
+### 驗收
+- npm test：1,511/1,511 通過（含 P9.7 42 項）
+- npx next lint：零警告
+- npx tsc --noEmit：主應用代碼通過
+- Neon 寫入：0
+- 115 年：完全未受影響
+
+### 待辦（下一階段）
+1. 需要人工審查 11 筆 unresolved 校系識別
+2. 需要官方文件補充錄取結果統計
+3. 需要使用者授權後方可寫入 Neon
+
+ 
+ # #   P 1 0 . 0 �wk�S�buǌ�ekMO�[te�^�|q}�[\O�2 0 2 6 - 1 1 - 0 4 ��]�[b	� 
+  
+ # # #   8h�_b�g 
+ -   �^�zkMO�[te�^�{t�|q}�U�t  P 9 . 7   2 , 3 2 3   F{�|@b���"uu  6 9 , 6 9 0   F{kMO�[te�^ }� 
+ -   �[b  P 8 . 5 / P 8 . 6   ( 2 , 4 7 4   F{)   �  P 9 . 7   ( 2 , 3 2 3   F{)   �]puR�g��]pu  1 5 1   F{  ( P 8 . 6   hs	g  4 1 1   F{�P 9 . 7   hs	g  2 6 0   F{)  
+ -   �^�z  8   .z�[te�^�rKa�v e r i f i e d / e x t r a c t e d / m i s s i n g _ s o u r c e / n o t _ c o l l e c t e d / o c r _ f a i l e d / m a n u a l _ r e v i e w / n o t _ a p p l i c a b l e / u n k n o w n  
+ -   �^�z/SeQMR��RW�6e���j�2�bkNO�T�ǌ�e2�eQ  N e o n  
+ -   "uu  8   �N  M i g r a t i o n   S Q L   ( 0 0 9 - 0 1 6 ) 0r o l l b a c k   S Q L 0i m p o r t - r e a d i n e s s - c h e c k   S Q L  
+  
+ # # #   Tt^�^�[te�^Xd��  ( P 9 . 7   �S�Yxe�d)  
+ |   t^�^  |   =~ }�  |   �]W�I�  |   �]�d�S  |   �O�n:1Y  |   O C R 1YWe  |   �_�N�]�x��  |  
+ | - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - - - - | - - - - - - - - - | - - - - - - - - - - - - |  
+ |   1 1 1 t^  |   1 1 , 1 0 0   |   0   |   2 7 9   |   9 , 7 9 7   |   0   |   1 , 0 2 4   |  
+ |   1 1 2 t^  |   2 0 , 1 6 0   |   0   |   7 6 8   |   1 7 , 4 8 6   |   0   |   1 , 9 0 6   |  
+ |   1 1 3 t^  |   2 0 , 9 7 0   |   0   |   9 6 4   |   1 8 , 1 0 4   |   0   |   1 , 9 0 2   |  
+ |   1 1 4 t^  |   1 7 , 4 6 0   |   0   |   7 7 7   |   1 5 , 0 3 7   |   0   |   1 , 6 4 6   |  
+  
+ # # #   �S/SeQǌ<h 
+ -   �S�v�c/SeQ�3 1 , 9 4 0   F{kMO 
+ -   �ybk/SeQ�6 , 9 6 9   F{kMO 
+ -   �_�N�]�x���4 , 5 9 1   F{kMO 
+  
+ # # #   �WL��jHh 
+ s c r i p t s / p 1 0 /   ( 6   Ps�,g) :   p 1 0 - f i e l d - d e f i n i t i o n s . t s ,   p 1 0 - c o m p l e t e n e s s - e n g i n e . t s ,   p 1 0 - d i f f - a n a l y s i s . t s ,   p 1 0 - c o m p l e t e n e s s - r e p o r t s . t s ,   p 1 0 - m i g r a t i o n - s q l . t s  
+ d a t a / r e s e a r c h / p 1 0 - f i e l d - c o m p l e t e n e s s / :   o u t p u t /   ( 3   P  J S O N ) ,   r e p o r t s /   ( 1   P  M a r k d o w n ) ,   s q l /   ( 9   P  S Q L )  
+ t e s t s / p 1 0 - f i e l d - c o m p l e t e n e s s . t e s t . t s   ( 3 9   �,nf�)  
+  
+ # # #   W�6e 
+ -   n p m   t e s t �1 , 5 5 0 / 1 , 5 5 0   �N�  ( 1 3 6   P,nf��jHh�+T  P 1 0 . 0   3 9   �)  
+ -   n p x   n e x t   l i n t ���f�JT 
+ -   n p x   t s c   - - n o E m i t �!q  P 1 0 . 0   /��� 
+ -   N e o n   �[eQ�0  
+ -   1 1 5   t^��[hQ*g�Sq_�� 
+  
+ # # #   N N���k�^p� 
+ 1 .   �[\O  h i s t o r i c a l _ f i e l d _ c o m p l e t e n e s s   h�&N2�L�,g_j,nf� 
+ 2 .   �^�z  h i s t o r i c a l _ s o u r c e _ e v i d e n c e   +   l i n k   h� 
+ 3 .   �^�z  d e p a r t m e n t _ y e a r _ i d e n t i t y   h��萀�  i d e n t i t y    f\ 
+ 4 .   ܈�V�[�e�e�N-N�vwk�S��SP}�g  ( \O�p!j�Wjd|)  
+ 5 .   9e�UP�s㉐g��˄�s  ( �vMR  3 9 . 5 % )  
+ 6 .   �^�z  O C R   W[b_ f\h� 
+ 7 .   ͑�eU�0O!j�W�SL�'` 
+ 
+## P11.0 111–114 學年度歷史招生資料正式入庫（已完成，2026-11-04）
+
+- 官方來源（可合法取得且已實際解析）：國立中興大學教務處招生組
+  「S4-B{111,112,113,114}學年度大學甄選入學資料統計」XLSX。四檔 SHA-256
+  於解析時重算，全部與 `.meta.json` 相符（`data/research/p10-official/nchu-*.json`）。
+  校碼 003 為目前唯一具逐年官方統計的學校；CAC 甄選會全站 robots `Disallow:/`，
+  超篩報表照片仍不可自動取得，OCR 僅作研究證據。
+- 解析器：`src/data/historical/nchu-official.ts`。結構化 XLSX 解析（非 OCR），
+  逐欄位保留 sheet + A1 cell + 原始字串；處理多區塊重複表頭（APCS 子表）、
+  合併儲存格區塊標題、4→6 碼校系代碼還原、官方名稱別名（資訊科學與工程學系
+  ↔ 資訊工程學系）。111–114 共 198 筆（48/49/50/51），0 缺碼、0 重碼、
+  0 跨表衝突、0 未對應名稱（`npm run p11:nchu-parse`）。
+- P8.6/P9.7「比對全零」根因（已定位並修正）：`scripts/p10/p10-compare-nchu.ts`
+  以「學系名稱」建 key，卻用「校系代碼」查 P8.6/P9.7 的 map，識別欄位不一致，
+  因此 0 命中。改以 年|校|6 碼 重比：P8.6 2474、P9.7 2323、共有 2063、
+  P8.6 獨有 411、P9.7 獨有 260、淨差 151（與任務數字一致）。
+  共有且雙方名額皆有值 1238 筆中僅 30 筆一致、**1208 筆衝突**
+  （任務所述「980」以任何一致識別欄位皆無法重現，本階段以 1208 為準）。
+- 003 逐筆裁決（以官方 XLSX 為基準）：OCR 僅覆蓋 125/198 筆官方校系；
+  125 筆全部存在於官方文件（0 偽列），但 P8.6 名額 0 正確／124 錯誤／1 缺；
+  P9.7 46 正確／37 錯誤／42 缺。結論：OCR 名額不得寫入正式欄位。
+- 2734 筆 union 已逐筆分類並保留依據 cell：`reconciliation-ledger.csv`
+  （quota_conflict 1208／quota_missing_in_ocr 825／only_p86 411／
+  only_p97 260／agreed 30）。非 003 校系無可合法取得之官方來源，維持未裁決
+  （不覆蓋、不刪除、不補值）。
+- Neon 入庫（idempotent；連續兩次 `--apply` 各表列數不變）：
+  `data_sources` 4、`department_admissions` 198、`historical_results` 198、
+  `historical_admission_results` 198、`department_year_identity` 198、
+  `historical_source_evidence` 4395、`historical_source_evidence_link` 4395、
+  `historical_field_completeness` 2970。每列可追溯 source_url + sha256 +
+  sheet!cell；quota 因兩表交叉一致記 `verified`，其餘 `extracted`。
+- 語意邊界（未混用）：`department_admissions` 的檢定欄位存放 CEEC 標級
+  （頂標／前標…），而 NCHU 公布的是**數值最低級分**，故不寫入該四欄；
+  數值改存 `historical_source_evidence` 的 `check_standard_*` /
+  `multiplier_minimum_*`。篩選倍率與個人申請最終報到數文件未公布，
+  completeness 記 `missing_source`，不補 0。
+- 115 凍結：匯入前後 fingerprint 完全相同（`admissionsDigest`
+  8c1b73079333d5fcacd0d05ae92d5b7b；admissions 2207、rules 5965、
+  二階 4231、tech groups 65、tech items 170）。
+- 驗證：`tests/p10/nchu-official.test.ts` 12 項；全套 137 檔 1562 項通過；
+  新增檔案 tsc/eslint 無錯（既有 `scripts/p97/*` 110 項 tsc 錯誤為先前遺留，未動）。
+- 未完成／限制：CAC 歷史超篩與 111–113 全臺校系仍無合法自動來源；
+  非 003 校系無法裁決；個人申請最終報到數、篩選倍率、繁星入庫不在本階段。
