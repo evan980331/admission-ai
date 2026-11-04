@@ -54,7 +54,9 @@
     "p11:nchu-parse": "tsx scripts/p10/nchu-parse.ts",
     "p11:reconcile": "tsx scripts/p10/p86-p97-reconcile.ts",
     "p11:import-nchu": "tsx scripts/p10/import-nchu-official.ts",
-    "p11:freeze-115": "tsx scripts/p10/freeze-115.ts"
+    "p11:freeze-115": "tsx scripts/p10/freeze-115.ts",
+    "p12:inventory": "node scripts/p12/inventory.mjs",
+    "p12:vision": "node scripts/p12/vision-batch.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.28.0",

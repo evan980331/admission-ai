@@ -3390,3 +3390,28 @@ P6.5 現有 847 筆歷史記錄與 163 筆模型特徵候選不等於合格個�
   重跑後各表列數不變（198／198／198／4395／4395／2970）。
 - `p1` 研究種子（TEST-CS，114）未受 reset 影響；115 fingerprint 仍為
   `8c1b73079333d5fcacd0d05ae92d5b7b`（admissions 2207 列不變）。
+
+## P12.0 全臺 111–114 圖片重建：盤點完成、視覺抽取受 API 額度阻塞（2026-11-04）
+
+- 圖片盤點（實測，非沿用舊報告）：`data/raw/official/{111,112,113,114}/apply-sieve/report/`
+  共 **256 張**（各 64）。逐張重算 SHA-256 與下載時 `.meta.json` 全部相符，
+  256 個唯一雜湊、0 重複；產出 `data/research/p12-vision/inventory.{json,csv}`。
+- 既有 OCR 覆蓋率被高估：實際只有 78 張有 `.ocr.json`（111:64、112:11、114:3、113:0），
+  而 `p97-photo-forensics/image-inventory.json` 記為 256，屬該報告錯誤。
+  且既有 OCR 內容不可用（例：111_001 `001012` 中國文學系被辨識為「了國學」）。
+- 重新以 tesseract 5.4（chi_tra）在原生解析度重跑：111_001 耗時 36 秒、confidence 45，
+  欄位仍被打散（「捧。耳國文學系」），**不足以為資料來源**。
+- 視覺模型（gemini-3.6-flash，JSON 模式、temperature 0）對 111_001 抽出 73 列，
+  與人工目視逐列核對一致（`001012` 名額 21、檢定 前標/均標/--/均標/均標；
+  P8.6 對同列記 23 → 證明 P8.6/P9.7 的名額衝突可用原圖裁決）。
+- 阻塞（外部，非程式問題）：此 Gemini 金鑰為免費層，每模型每日上限 **20 次**；
+  `gemini-3.6-flash` 當日額度已用盡（建議 14h48m 後重試），`3.5/3.7/3.8-flash` 回 503。
+  本機無其他視覺執行環境（無 ollama／torch／lm-studio）。故 256 張無法於本日完成。
+- 已建立可續跑管線：`scripts/p12/inventory.mjs`、`scripts/p12/vision-prompt.mjs`、
+  `scripts/p12/vision-batch.mjs`（模型輪替、指數退避、斷點續跑、SHA 驗證、逐張 provenance）。
+  額度恢復後單一指令即可續跑：`node scripts/p12/vision-batch.mjs --concurrency 4`。
+- 本階段**未寫入 Neon**：除 P11.0 已驗證的 198 筆中興官方資料外，沒有新增可驗證欄位；
+  依「未複核 OCR 不得進正式欄位」原則，不匯入 78 張舊 OCR 或任何低信心數值。
+- 115 學年度未變：`admissionsDigest` 8c1b73079333d5fcacd0d05ae92d5b7b（admissions 2207）。
+- P8.6／P9.7 差異數字已獨立重算，與 P11.0 一致：2474／2323／共有 2063／
+  only 411／260／淨差 151／兩邊有名額 1238（一致 30、衝突 1208）／ledger 2734。
