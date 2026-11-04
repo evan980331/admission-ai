@@ -22,6 +22,7 @@ import dotenv from "dotenv";
 import {
   NCHU_PARSER_VERSION,
   NCHU_SCHOOL_CODE,
+  canonicalName,
   checkNchuConsistency,
   parseNchuWorkbook,
   type NchuDepartmentRecord,
@@ -164,6 +165,8 @@ async function main(): Promise<void> {
     console.error("DATABASE_URL is not set");
     process.exit(2);
   }
+  const reset = process.argv.includes("--reset");
+
   // Bound every statement so a stale lock fails fast instead of hanging the run.
   const client = new pg.Client({ connectionString: url, statement_timeout: 60_000 });
   await client.connect();
@@ -188,6 +191,49 @@ async function main(): Promise<void> {
     const school = await client.query("SELECT id FROM schools WHERE school_code = $1", [NCHU_SCHOOL_CODE]);
     if (school.rowCount !== 1) throw new Error(`school ${NCHU_SCHOOL_CODE} not found`);
     const schoolId: string = school.rows[0].id;
+
+    // Remove rows written by an earlier run of this importer (never touches other
+    // sources such as the p1 research seed).
+    if (reset) {
+      const del = async (sql: string) => (await client.query(sql)).rowCount ?? 0;
+      const removed = {
+        links: await del(
+          `DELETE FROM historical_source_evidence_link l USING historical_source_evidence e
+            WHERE l.evidence_id = e.id AND e.admission_year BETWEEN 111 AND 114 AND e.school_code = '003'`,
+        ),
+        evidence: await del(
+          "DELETE FROM historical_source_evidence WHERE admission_year BETWEEN 111 AND 114 AND school_code = '003'",
+        ),
+        completeness: await del(
+          "DELETE FROM historical_field_completeness WHERE admission_year BETWEEN 111 AND 114 AND school_code = '003'",
+        ),
+        identity: await del(
+          "DELETE FROM department_year_identity WHERE academic_year BETWEEN 111 AND 114 AND school_code = '003'",
+        ),
+        historicalResults: await del(
+          `DELETE FROM historical_results h USING data_sources ds
+            WHERE h.source_id = ds.id AND ds.source_name = '${SOURCE_NAME}' AND h.year BETWEEN 111 AND 114`,
+        ),
+        admissions: await del(
+          `DELETE FROM department_admissions da USING data_sources ds
+            WHERE da.source_id = ds.id AND ds.source_name = '${SOURCE_NAME}' AND da.year BETWEEN 111 AND 114`,
+        ),
+      };
+      console.log(`reset removed: ${JSON.stringify(removed)}`);
+    }
+
+    // Department identity is resolved by NAME, not by 6-digit code: CAC codes are
+    // reassigned when new programs appear (e.g. 111 003082 = 會計學系, while the
+    // 115 catalog uses 003082 for 資訊管理學系(APCS組)). The year-specific code is
+    // preserved in department_year_identity.department_code_year.
+    const catalogRows = await client.query(
+      "SELECT department_code, id, name FROM departments WHERE school_id = $1",
+      [schoolId],
+    );
+    const catalogByName = new Map<string, { id: string; name: string; code: string }>();
+    for (const r of catalogRows.rows) {
+      catalogByName.set(canonicalName(r.name), { id: r.id, name: r.name, code: r.department_code });
+    }
 
     for (const parse of parses) {
       const year = parse.academicYear;
@@ -227,39 +273,46 @@ async function main(): Promise<void> {
       const programId: string = prog.rows[0].id;
 
       // ---- departments (unique: school_id, department_code) ----
-      const codes = parse.records.map((r) => r.departmentCode!);
-      const existing = await client.query(
-        "SELECT department_code, id, name FROM departments WHERE school_id = $1 AND department_code = ANY($2::text[])",
-        [schoolId, codes],
-      );
+      // Resolve by canonical name; fall back to the year code only for a department
+      // that does not exist in the catalog yet.
       const deptByCode = new Map<string, { id: string; name: string }>();
-      for (const r of existing.rows) deptByCode.set(r.department_code, { id: r.id, name: r.name });
-
-      const missing = parse.records.filter((r) => !deptByCode.has(r.departmentCode!));
-      if (missing.length > 0) {
+      const codeDiffers = new Map<string, { yearCode: string; catalogCode: string }>();
+      for (const rec of parse.records) {
+        const yearCode = rec.departmentCode!;
+        const byName = catalogByName.get(canonicalName(rec.departmentName));
+        if (byName) {
+          deptByCode.set(yearCode, { id: byName.id, name: byName.name });
+          if (byName.code !== yearCode) {
+            codeDiffers.set(yearCode, { yearCode, catalogCode: byName.code });
+          }
+          continue;
+        }
         const ins = await client.query(
           `INSERT INTO departments (school_id, department_code, name, academic_year)
-           SELECT $1, x.code, x.name, $3
-             FROM unnest($2::text[], $4::text[]) AS x(code, name)
+           VALUES ($1, $2, $3, $4)
            ON CONFLICT (school_id, department_code) DO NOTHING
-           RETURNING department_code, id, name`,
-          [schoolId, missing.map((r) => r.departmentCode!), year, missing.map((r) => r.departmentName)],
+           RETURNING id, name`,
+          [schoolId, yearCode, rec.departmentName, year],
         );
-        for (const r of ins.rows) deptByCode.set(r.department_code, { id: r.id, name: r.name });
-        counts.departmentsCreated += ins.rowCount ?? 0;
+        if (ins.rowCount === 1) {
+          deptByCode.set(yearCode, { id: ins.rows[0].id, name: ins.rows[0].name });
+          catalogByName.set(canonicalName(rec.departmentName), {
+            id: ins.rows[0].id,
+            name: ins.rows[0].name,
+            code: yearCode,
+          });
+          counts.departmentsCreated++;
+        } else {
+          const again = await client.query(
+            "SELECT id, name FROM departments WHERE school_id = $1 AND department_code = $2",
+            [schoolId, yearCode],
+          );
+          deptByCode.set(yearCode, again.rows[0]);
+        }
       }
       const unresolved = parse.records.filter((r) => !deptByCode.has(r.departmentCode!));
       if (unresolved.length > 0) {
         throw new Error(`unresolved departments: ${unresolved.map((r) => r.departmentCode).join(",")}`);
-      }
-
-      // Track whether the department name changed across years (identity evidence).
-      const nameMismatch = new Map<string, { yearName: string; currentName: string }>();
-      for (const rec of parse.records) {
-        const cur = deptByCode.get(rec.departmentCode!)!.name;
-        if (cur !== rec.departmentName) {
-          nameMismatch.set(rec.departmentCode!, { yearName: rec.departmentName, currentName: cur });
-        }
       }
 
       // ---- department_admissions (rules; unique: year, department_id, program_id) ----
@@ -400,12 +453,12 @@ async function main(): Promise<void> {
           parse.records.map((r) => deptByCode.get(r.departmentCode!)!.id),
           parse.records.map((r) => r.departmentCode!),
           parse.records.map((r) => r.departmentName),
-          parse.records.map((r) => (nameMismatch.has(r.departmentCode!) ? 95 : 100)),
+          parse.records.map(() => 100),
           parse.records.map((r) => {
-            const m = nameMismatch.get(r.departmentCode!);
+            const m = codeDiffers.get(r.departmentCode!);
             return m
-              ? `同一 6 碼校系代碼，年度名稱為「${m.yearName}」，現行 catalog 為「${m.currentName}」（NCHU 官方統計 XLSX）`
-              : "同一 6 碼校系代碼且名稱與現行 catalog 一致（NCHU 官方統計 XLSX）";
+              ? `名稱比對一致；該年度校系代碼為 ${m.yearCode}，現行 catalog 代碼為 ${m.catalogCode}（代碼隨新增組別逐年重編，NCHU 官方統計 XLSX）`
+              : "名稱與校系代碼皆與現行 catalog 一致（NCHU 官方統計 XLSX）";
           }),
         ],
       );
