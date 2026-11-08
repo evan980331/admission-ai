@@ -100,12 +100,13 @@ export interface SchoolIndex {
 }
 
 export function buildSchoolIndex(parsed: TotalGsdShowParseResult, opts: {
+  academicYear: number;
   sourceUrl: string;
   retrievedAt: string;
   sha256: string;
 }): SchoolIndex {
   return {
-    academicYear: 115,
+    academicYear: opts.academicYear,
     source: "official-cac",
     sourceUrl: opts.sourceUrl,
     retrievedAt: opts.retrievedAt,
@@ -127,11 +128,20 @@ export function buildSchoolIndex(parsed: TotalGsdShowParseResult, opts: {
  * not part of the address). Candidate-only: existence is confirmed solely
  * by a later manual or runner-driven open of the official page.
  */
-const VERIFIED_DETAIL_YEARS = [115] as const;
+const VERIFIED_DETAIL_YEARS: readonly number[] = [115, 116];
 const OFFICIAL_ORIGIN = "https://www.cac.edu.tw";
 
 function desktopDetailDir(year: number): string {
   return `/apply${year}/system/ColQry_${year}xappLyfOrStu_Azd5gP29/html`;
+}
+
+function mobileDetailDir(year: number): string {
+  if (year === 116) {
+    // 116 年行動版目錄已通過實際瀏覽器存取確認:
+    // https://www.cac.edu.tw/mobile_apply116/coLqrys_appLyk_cK84rTs6/html/116_001012.htm
+    return `/mobile_apply${year}/coLqrys_appLyk_cK84rTs6/html`;
+  }
+  return `/mobile_apply${year}/colqRy_Apply_8Rfsd57q/html`;
 }
 
 export function buildOfficialDetailUrl(academicYear: number, departmentCode: string): string {
@@ -143,6 +153,10 @@ export function buildOfficialDetailUrl(academicYear: number, departmentCode: str
   }
   if (!/^\d{6}$/.test(departmentCode)) {
     throw new Error(`departmentCode must be 6 digits, got ${JSON.stringify(departmentCode)}`);
+  }
+  // 116 年目前僅驗證行動版 detail URL；桌機版 URL pattern 未驗證，使用行動版
+  if (academicYear === 116) {
+    return `${OFFICIAL_ORIGIN}${mobileDetailDir(academicYear)}/${academicYear}_${departmentCode}.htm`;
   }
   return `${OFFICIAL_ORIGIN}${desktopDetailDir(academicYear)}/${academicYear}_${departmentCode}.htm`;
 }

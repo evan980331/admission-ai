@@ -1,5 +1,5 @@
 import { parse, HTMLElement } from "node-html-parser";
-import { DETAIL_PARSER_VERSION, DETAIL_YEAR } from "./types";
+import { DETAIL_PARSER_VERSION, DEFAULT_DETAIL_YEAR } from "./types";
 import { parseLayoutB } from "./layout-b";
 import type {
   ApcsScreening,
@@ -22,6 +22,7 @@ export interface ParseOptions {
   sourceUrl: string;
   retrievedAt?: string | null;
   dataVersion?: string;
+  academicYear?: number;
 }
 
 const KNOWN_SUBJECTS = ["國文", "英文", "數學A", "數學B", "社會", "自然", "英聽", "術科"];
@@ -303,7 +304,7 @@ export function parseDetailHtml(html: string, opts: ParseOptions): DetailParseRe
   }
 
   const record: DetailRecord = {
-    academicYear: DETAIL_YEAR,
+    academicYear: opts.academicYear ?? DEFAULT_DETAIL_YEAR,
     schoolCode,
     departmentCode,
     schoolName,

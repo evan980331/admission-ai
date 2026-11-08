@@ -59,7 +59,7 @@ describe("parseTotalGsdShow", () => {
   });
   it("buildSchoolIndex carries provenance", () => {
     const r = parseTotalGsdShow(SYNTHETIC, TOTAL);
-    const idx = buildSchoolIndex(r, { sourceUrl: TOTAL, retrievedAt: "2026-10-05T00:00:00.000Z", sha256: "abc" });
+    const idx = buildSchoolIndex(r, { academicYear: 115, sourceUrl: TOTAL, retrievedAt: "2026-10-05T00:00:00.000Z", sha256: "abc" });
     expect(idx).toMatchObject({ academicYear: 115, source: "official-cac", sourceUrl: TOTAL });
     expect(idx.schools).toHaveLength(2);
   });

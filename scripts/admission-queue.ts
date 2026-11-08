@@ -28,7 +28,13 @@ function arg(name: string): string | undefined {
  * never navigates. Statuses: DB canonical > raw capture > inventory.
  */
 async function main() {
-  const rawRoot = path.join(process.cwd(), "data", "raw", "official", "115", "application");
+  const yearRaw = arg("--year");
+  const year = yearRaw === undefined ? 115 : Number(yearRaw);
+  if (!Number.isInteger(year) || year < 100 || year > 130) {
+    console.error("--year must be an integer between 100 and 130");
+    process.exit(2);
+  }
+  const rawRoot = path.join(process.cwd(), "data", "raw", "official", String(year), "application");
   const rawDir = path.join(rawRoot, "departments");
   const schoolFilter = arg("--school");
   const deptFilter = arg("--department");
@@ -51,8 +57,9 @@ async function main() {
   const rawHtm = new Set<string>();
   const rawMeta = new Set<string>();
   if (fs.existsSync(rawDir)) {
+    const htmRe = new RegExp(`^${year}_(\\d{6})\\.htm(\\.meta\\.json)?$`, "i");
     for (const f of fs.readdirSync(rawDir)) {
-      const m = f.match(/^115_(\d{6})\.htm(\.meta\.json)?$/i);
+      const m = f.match(htmRe);
       if (!m) continue;
       rawHtm.add(m[1]!);
       if (f.endsWith(".meta.json")) rawMeta.add(m[1]!);
@@ -69,7 +76,8 @@ async function main() {
       // globally unique, so DB state is read for the whole inventory.
       // (A hardcoded IN-list here hid 004+ LOADED rows as LOAD_REQUIRED.)
       const r = await client.query(
-        `SELECT d.department_code FROM department_admissions a JOIN departments d ON d.id = a.department_id JOIN schools s ON s.id = d.school_id WHERE a.year = 115`,
+        `SELECT d.department_code FROM department_admissions a JOIN departments d ON d.id = a.department_id JOIN schools s ON s.id = d.school_id WHERE a.year = $1`,
+        [year],
       );
       for (const row of r.rows) dbLoaded.add(row.department_code as string);
       dbChecked = true;

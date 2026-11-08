@@ -5,7 +5,7 @@
  */
 
 export const DETAIL_PARSER_VERSION = "official-detail-parser-v0.1.0";
-export const DETAIL_YEAR = 115;
+export const DEFAULT_DETAIL_YEAR = 115;
 
 export interface SubjectScreening {
   subject: string;

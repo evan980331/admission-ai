@@ -5,6 +5,7 @@ import { toP3Input } from "../../importers/official/application115/detail/normal
 import { captureCurrentPage, listTargets, type HttpGet, type WsEvaluate } from "./cdp";
 import { storeCapture } from "./capture";
 import { deriveSchoolCode } from "./identity";
+import { DEFAULT_DETAIL_YEAR } from "../../importers/official/application115/detail/types";
 import { selectCurrentTab } from "./tabs";
 import { validateCapturedPage, validateTabUrl } from "./validate";
 import { BROWSER_DEFAULT_PORT, type BrowserImportResult } from "./types";
@@ -16,6 +17,7 @@ export interface BrowserImportOptions {
   httpGet?: HttpGet;
   wsEvaluate?: WsEvaluate;
   capturedAt?: string;
+  academicYear?: number;
 }
 
 /**
@@ -76,13 +78,14 @@ export async function runBrowserImport(opts: BrowserImportOptions = {}): Promise
   }
 
   // Identity via P3.7 (content first, never filename/URL alone).
-  const parsed = parseDetailHtml(page.outerHtml, { sourceUrl, dataVersion: "browser-cdp" });
+  const year = opts.academicYear ?? DEFAULT_DETAIL_YEAR;
+  const parsed = parseDetailHtml(page.outerHtml, { sourceUrl, dataVersion: "browser-cdp", academicYear: year });
   const rawDir =
-    opts.rawDir ?? `${process.cwd()}/data/raw/official/115/application/departments`;
+    opts.rawDir ?? `${process.cwd()}/data/raw/official/${year}/application/departments`;
   if (!parsed.record) {
     // Raw HTML is still persisted for forensics, marked parse_error.
-    // URL groups are (year, departmentCode): group 1 is the `115` year
-    // prefix, NOT the school — schoolCode comes from the department code.
+    // URL groups are (year, departmentCode): group 1 is the year prefix,
+    // NOT the school — schoolCode comes from the department code.
     const fallback = sourceUrl.match(/(\d{3})_(\d{6})\.htm/i);
     const fallbackDept = fallback?.[2] ?? "unknown";
     const stored = storeCapture({
@@ -93,6 +96,7 @@ export async function runBrowserImport(opts: BrowserImportOptions = {}): Promise
       browserPort: port,
       page,
       capturedAt: opts.capturedAt,
+      academicYear: year,
     });
     return {
       ...blank,
@@ -126,13 +130,14 @@ export async function runBrowserImport(opts: BrowserImportOptions = {}): Promise
     browserPort: port,
     page,
     capturedAt: opts.capturedAt,
+    academicYear: year,
   });
 
   const problems = [...parsed.issues, ...validateDetail(detail)];
   const parserOk = !problems.some((p) => p.level === "error");
   let normalizationStatus: BrowserImportResult["normalizationStatus"] = "skipped";
   if (parserOk) {
-    const batch = normalizeHistoricalBatch([toP3Input(detail)], { academicYear: 115, dataVersion: "browser-cdp" });
+    const batch = normalizeHistoricalBatch([toP3Input(detail)], { academicYear: year, dataVersion: "browser-cdp" });
     normalizationStatus = batch.records.length === 1 && batch.report.errors === 0 ? "success" : "failed";
   }
 

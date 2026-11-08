@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import type { BrowserCaptureStatus, CaptureMeta, CapturedPage } from "./types";
-import { DETAIL_PARSER_VERSION } from "../../importers/official/application115/detail/types";
+import { DETAIL_PARSER_VERSION, DEFAULT_DETAIL_YEAR } from "../../importers/official/application115/detail/types";
 
 /**
  * Raw capture store. Never overwrites different content silently:
@@ -22,8 +22,8 @@ export function sha256Hex(s: string | Uint8Array): string {
   return createHash("sha256").update(s).digest("hex");
 }
 
-export function filenameFor(code: string): string {
-  return `115_${code}.htm`;
+export function filenameFor(year: number, code: string): string {
+  return `${year}_${code}.htm`;
 }
 
 export function storeCapture(opts: {
@@ -34,11 +34,13 @@ export function storeCapture(opts: {
   browserPort: number;
   page: CapturedPage;
   capturedAt?: string;
+  academicYear?: number;
 }): StoreOutcome {
   const capturedAt = opts.capturedAt ?? new Date().toISOString();
   const sha = sha256Hex(opts.page.outerHtml);
+  const year = opts.academicYear ?? DEFAULT_DETAIL_YEAR;
   fs.mkdirSync(opts.rawDir, { recursive: true });
-  const filePath = path.join(opts.rawDir, filenameFor(opts.departmentCode));
+  const filePath = path.join(opts.rawDir, filenameFor(year, opts.departmentCode));
   const metaPath = `${filePath}.meta.json`;
 
   let previousSha: string | null = null;
@@ -49,7 +51,7 @@ export function storeCapture(opts: {
       return { status: "already_captured", filePath, metaPath, sha256: sha, previousSha256: null };
     }
     previousSha = existingSha;
-    const versioned = path.join(opts.rawDir, `115_${opts.departmentCode}.${existingSha.slice(0, 8)}.htm`);
+    const versioned = path.join(opts.rawDir, filenameFor(year, opts.departmentCode).replace(/\.htm$/i, `.${existingSha.slice(0, 8)}.htm`));
     fs.renameSync(filePath, versioned);
   }
 
@@ -58,7 +60,7 @@ export function storeCapture(opts: {
     sourceType: "official",
     sourceUrl: opts.sourceUrl,
     capturedAt,
-    academicYear: 115,
+    academicYear: year,
     departmentCode: opts.departmentCode,
     schoolCode: opts.schoolCode,
     sha256: sha,

@@ -1,5 +1,6 @@
 import type { CapturedPage } from "./types";
 import { isCacDetailTabUrl } from "./tabs";
+import { DEFAULT_DETAIL_YEAR } from "../../importers/official/application115/detail/types";
 
 /**
  * Official-page + HTML validation for browser-captured content.
@@ -8,12 +9,12 @@ import { isCacDetailTabUrl } from "./tabs";
  * call, not a rejection reason here.
  */
 
-export function validateTabUrl(url: string): { ok: boolean; reasons: string[] } {
+export function validateTabUrl(url: string, academicYear: number = DEFAULT_DETAIL_YEAR): { ok: boolean; reasons: string[] } {
   const reasons: string[] = [];
   if (!url || /^(about:blank|chrome-?newtab)/i.test(url.trim())) reasons.push("blank page");
   else if (/^\s*javascript:/i.test(url)) reasons.push("javascript: url rejected");
   else if (/^\s*data:/i.test(url)) reasons.push("data: url rejected");
-  else if (!isCacDetailTabUrl(url)) reasons.push("not a CAC 115 official detail URL (official host …/115_<6code>.htm)");
+  else if (!isCacDetailTabUrl(url, academicYear)) reasons.push(`not a CAC ${academicYear} official detail URL (official host …/${academicYear}_<6code>.htm)`);
   return { ok: reasons.length === 0, reasons };
 }
 

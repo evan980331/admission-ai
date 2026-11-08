@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { captureCurrentPage, listTargets } from "./cdp";
 import { sha256Hex } from "./capture";
-import { DETAIL_PARSER_VERSION } from "../../importers/official/application115/detail/types";
+import { DETAIL_PARSER_VERSION, DEFAULT_DETAIL_YEAR } from "../../importers/official/application115/detail/types";
 
 /**
  * P1-C.2A index capture adapter (TotalGsdShow / ShowSchGsd).
@@ -67,7 +67,7 @@ export async function selectIndexTarget(port: number): Promise<IndexTarget> {
 }
 
 export interface UniverseMeta {
-  academicYear: 115;
+  academicYear: number;
   sourceType: "official-cac-universe";
   sourceUrl: string;
   retrievedAt: string;
@@ -88,9 +88,11 @@ export function storeUniverseIndex(opts: {
   universeDir: string;
   sourceUrl: string;
   outerHtml: string;
+  academicYear?: number;
   retrievedAt?: string;
 }): StoreUniverseOutcome {
   const retrievedAt = opts.retrievedAt ?? new Date().toISOString();
+  const year = opts.academicYear ?? DEFAULT_DETAIL_YEAR;
   fs.mkdirSync(opts.universeDir, { recursive: true });
   const htmlPath = path.join(opts.universeDir, "total-gsd-show.html");
   const metaPath = `${htmlPath}.meta.json`;
@@ -99,7 +101,7 @@ export function storeUniverseIndex(opts: {
   }
   fs.writeFileSync(htmlPath, opts.outerHtml);
   const meta: UniverseMeta = {
-    academicYear: 115,
+    academicYear: year,
     sourceType: "official-cac-universe",
     sourceUrl: opts.sourceUrl,
     retrievedAt,
@@ -141,7 +143,7 @@ export function isTrafficLimitedHtml(html: string): boolean {
 }
 
 export interface SchoolPageMeta {
-  academicYear: 115;
+  academicYear: number;
   sourceKind: "official-cac-school";
   sourceUrl: string;
   retrievedAt: string;
@@ -168,21 +170,23 @@ export function storeSchoolPage(opts: {
   schoolCode: string;
   sourceUrl: string;
   outerHtml: string;
+  academicYear?: number;
   retrievedAt?: string;
 }): StoreSchoolOutcome {
   const retrievedAt = opts.retrievedAt ?? new Date().toISOString();
+  const year = opts.academicYear ?? DEFAULT_DETAIL_YEAR;
   if (!/^\d{3}$/.test(opts.schoolCode)) {
     throw new Error(`refusing to store school page with non-3-digit code: ${opts.schoolCode}`);
   }
   fs.mkdirSync(opts.schoolDir, { recursive: true });
-  const htmlPath = path.join(opts.schoolDir, `115_${opts.schoolCode}.html`);
+  const htmlPath = path.join(opts.schoolDir, `${year}_${opts.schoolCode}.html`);
   const metaPath = `${htmlPath}.meta.json`;
   const sha = sha256Hex(opts.outerHtml);
   if (fs.existsSync(htmlPath)) {
     const existingSha = sha256Hex(fs.readFileSync(htmlPath, "utf8"));
     if (existingSha === sha) {
       const meta: SchoolPageMeta = {
-        academicYear: 115,
+        academicYear: year,
         sourceKind: "official-cac-school",
         sourceUrl: opts.sourceUrl,
         retrievedAt,
@@ -196,7 +200,7 @@ export function storeSchoolPage(opts: {
   }
   fs.writeFileSync(htmlPath, opts.outerHtml);
   const meta: SchoolPageMeta = {
-    academicYear: 115,
+    academicYear: year,
     sourceKind: "official-cac-school",
     sourceUrl: opts.sourceUrl,
     retrievedAt,

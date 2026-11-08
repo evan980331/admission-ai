@@ -44,6 +44,12 @@ async function main() {
   const yes = flag("--yes");
   const delayMs = num(process.env.ADMISSION_ACQUIRE_DELAY_MS ?? arg("--delay-ms"), 5000);
   const settleMs = num(process.env.ADMISSION_PAGE_SETTLE_MS ?? arg("--settle-ms"), 1500);
+  const yearRaw = arg("--year");
+  const year = yearRaw === undefined ? 115 : Number(yearRaw);
+  if (!Number.isInteger(year) || year < 100 || year > 130) {
+    console.error("--year must be an integer between 100 and 130");
+    process.exit(2);
+  }
   if (schoolFilter !== undefined && !/^\d{3}$/.test(schoolFilter)) {
     console.error("--school must be 3 digits");
     process.exit(2);
@@ -57,7 +63,7 @@ async function main() {
     process.exit(2);
   }
 
-  const rawRoot = path.join(process.cwd(), "data", "raw", "official", "115", "application");
+  const rawRoot = path.join(process.cwd(), "data", "raw", "official", String(year), "application");
   const rawDir = path.join(rawRoot, "departments");
   const pdfTexts: Record<string, string> = {};
   for (const [school, file] of Object.entries(PDF_FILES)) {
@@ -82,8 +88,9 @@ async function main() {
   const rawHtm = new Set<string>();
   const rawMeta = new Set<string>();
   if (fs.existsSync(rawDir)) {
+    const htmRe = new RegExp(`^${year}_(\\d{6})\\.htm(\\.meta\\.json)?$`, "i");
     for (const f of fs.readdirSync(rawDir)) {
-      const m = f.match(/^115_(\d{6})\.htm(\.meta\.json)?$/i);
+      const m = f.match(htmRe);
       if (!m) continue;
       rawHtm.add(m[1]!);
       if (f.endsWith(".meta.json")) rawMeta.add(m[1]!);
@@ -100,7 +107,8 @@ async function main() {
     client = new pg.Client({ connectionString: process.env.DATABASE_URL });
     await client.connect();
     const r = await client.query(
-      `SELECT d.department_code FROM department_admissions a JOIN departments d ON d.id = a.department_id JOIN schools s ON s.id = d.school_id WHERE a.year = 115`,
+      `SELECT d.department_code FROM department_admissions a JOIN departments d ON d.id = a.department_id JOIN schools s ON s.id = d.school_id WHERE a.year = $1`,
+      [year],
     );
     for (const row of r.rows) dbLoaded.add(row.department_code as string);
   }
@@ -126,7 +134,7 @@ async function main() {
 
   console.log("Admission Acquisition Runner");
   for (const line of accessPolicyLines()) console.log(line);
-  console.log(`Academic Year: 115`);
+  console.log(`Academic Year: ${year}`);
   if (schoolFilter) console.log(`School: ${schoolFilter}`);
   if (deptFilter) console.log(`Department: ${deptFilter}`);
   console.log(`Queue: ${inventory.length} total, ${skippedLoaded.length} loaded, ${pending.length} pending, ${reloads.length} load-required`);
@@ -200,7 +208,7 @@ async function main() {
     const target = toRunnerTarget(r.entry);
     console.log(`Current: ${target.departmentCode} ${target.departmentName ?? ""} (LOAD_REQUIRED, from raw)`);
     try {
-      const html = fs.readFileSync(path.join(rawDir, `115_${target.departmentCode}.htm`), "utf8");
+      const html = fs.readFileSync(path.join(rawDir, `${year}_${target.departmentCode}.htm`), "utf8");
       const outcome = await loadFromRawHtml(target, {
         html,
         sourceUrl: r.entry.detailUrl,

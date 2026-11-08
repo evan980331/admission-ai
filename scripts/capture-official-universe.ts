@@ -49,7 +49,7 @@ async function main() {
   const parsed = parseTotalGsdShow(outerHtml, sourceUrl);
   console.log(`schools: ${parsed.schools.length} failures: ${parsed.failures.length} duplicates: ${parsed.duplicateCodes.length}`);
   for (const f of parsed.failures) console.log(`parse-failure: ${f}`);
-  const index = buildSchoolIndex(parsed, { sourceUrl, retrievedAt: stored.meta.retrievedAt, sha256: stored.meta.sha256 });
+  const index = buildSchoolIndex(parsed, { academicYear: 115, sourceUrl, retrievedAt: stored.meta.retrievedAt, sha256: stored.meta.sha256 });
   const indexPath = path.join(universeDir, "school-index.json");
   if (fs.existsSync(indexPath)) {
     throw new Error(`refusing to overwrite ${indexPath} (universe raw is append-only this phase)`);

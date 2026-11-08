@@ -6,6 +6,7 @@
 
 export const MANIFEST_VERSION = "official-manifest-v0.1.0";
 export const MANIFEST_YEAR = 115;
+export const VERIFIED_YEARS: readonly number[] = [115, 116];
 export const OFFICIAL_HOST = "www.cac.edu.tw";
 
 export type ManifestStatus = "discovered";

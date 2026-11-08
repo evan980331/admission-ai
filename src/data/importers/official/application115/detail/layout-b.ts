@@ -9,7 +9,7 @@ import {
   toRatio,
   type ParseOptions,
 } from "./parser";
-import { DETAIL_PARSER_VERSION, DETAIL_YEAR, type DetailIssue, type DetailParseResult, type DetailRecord } from "./types";
+import { DETAIL_PARSER_VERSION, DEFAULT_DETAIL_YEAR, type DetailIssue, type DetailParseResult, type DetailRecord } from "./types";
 
 /**
  * Layout-B parser: desktop single-table CAC template (no section IDs).
@@ -357,7 +357,7 @@ export function parseLayoutB(root: HTMLElement, opts: ParseOptions): DetailParse
   }
 
   const record: DetailRecord = {
-    academicYear: DETAIL_YEAR,
+    academicYear: opts.academicYear ?? DEFAULT_DETAIL_YEAR,
     schoolCode,
     departmentCode,
     schoolName,

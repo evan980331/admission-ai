@@ -16,7 +16,7 @@ import {
 
 const DETAIL_FILE_RE = /(\d{3})_(\d{6})\.htm$/i;
 
-export function validateDetailUrl(rawUrl: string, baseUrl: string): UrlValidation {
+export function validateDetailUrl(rawUrl: string, baseUrl: string, academicYear: number = MANIFEST_YEAR): UrlValidation {
   const fail = (reason: string): UrlValidation => ({ valid: false, reason, canonicalUrl: null });
   if (!rawUrl || !rawUrl.trim()) return fail("empty url");
   const t = rawUrl.trim();
@@ -34,14 +34,14 @@ export function validateDetailUrl(rawUrl: string, baseUrl: string): UrlValidatio
     return fail(`non-official host: ${u.hostname}`);
   }
   // Scope: both the desktop (/apply115/) and mobile (/mobile_apply115/) trees
-  // are official CAC 115 hierarchies carrying the same detail files.
-  if (!/(^|\/)mobile_apply115\/|(^|\/)apply115\//.test(u.pathname)) {
-    return fail(`path outside apply115 scope: ${u.pathname.slice(0, 80)}`);
+  // are official CAC hierarchies carrying the same detail files.
+  if (!/(^|\/)mobile_apply\d{3}\/|(^|\/)apply\d{3}\//.test(u.pathname)) {
+    return fail(`path outside applyXXX scope: ${u.pathname.slice(0, 80)}`);
   }
   const m = u.pathname.match(DETAIL_FILE_RE);
   if (!m) return fail(`not an official detail file: ${u.pathname.slice(-60)}`);
   const year = Number(m[1]);
-  if (year !== MANIFEST_YEAR) return fail(`year ${year} != ${MANIFEST_YEAR}`);
+  if (year !== academicYear) return fail(`year ${year} != ${academicYear}`);
   u.hash = "";
   return { valid: true, reason: null, canonicalUrl: u.toString() };
 }
