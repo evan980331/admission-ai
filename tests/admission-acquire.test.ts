@@ -67,9 +67,14 @@ describe("URL rules", () => {
     expect(() => assertAnnotationMatchesBuilder(ANN_001032, 115, "001032")).not.toThrow();
     expect(() => assertAnnotationMatchesBuilder(ANN_001042, 115, "001042")).not.toThrow();
   });
-  it("6. mismatched year rejected", () => {
+  it("6. mismatched year rejected; 116 now verified (mobile detail URL)", () => {
     expect(() => assertAnnotationMatchesBuilder(ANN_001032.replace("115_001032", "114_001032"), 115, "001032")).toThrow();
-    expect(() => buildOfficialDetailUrl(116, "001032")).toThrow(/VERIFIED/);
+    // 116 is verified: builds mobile detail URL without throwing
+    expect(buildOfficialDetailUrl(116, "001032")).toBe("https://www.cac.edu.tw/mobile_apply116/coLqrys_appLyk_cK84rTs6/html/116_001032.htm");
+    // unverified years still throw (114 passes range but not verified list)
+    expect(() => buildOfficialDetailUrl(114, "001032")).toThrow(/VERIFIED/);
+    // out-of-range years throw at the range check
+    expect(() => buildOfficialDetailUrl(99, "001032")).toThrow(/100-130/);
   });
   it("7. mismatched department rejected", () => {
     expect(() => assertAnnotationMatchesBuilder(ANN_001032, 115, "001042")).toThrow();

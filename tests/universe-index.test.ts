@@ -121,9 +121,56 @@ describe("buildOfficialDetailUrl (desktop, candidate-only)", () => {
     expect(() => buildOfficialDetailUrl(115, "1012")).toThrow();
     expect(() => buildOfficialDetailUrl(115, "ABCDEF")).toThrow();
   });
+  it("116 builds mobile detail URL with verified pattern", () => {
+    const url = buildOfficialDetailUrl(116, "001012");
+    expect(url).toBe("https://www.cac.edu.tw/mobile_apply116/coLqrys_appLyk_cK84rTs6/html/116_001012.htm");
+  });
+  it("116 rejects bad department code", () => {
+    expect(() => buildOfficialDetailUrl(116, "1012")).toThrow();
+    expect(() => buildOfficialDetailUrl(116, "ABCDEF")).toThrow();
+  });
   it("verify script performs no network (source scan)", () => {
     const src = fs.readFileSync(path.join(__dirname, "..", "scripts", "verify-pdf-detail-url.ts"), "utf8");
     expect(src).not.toMatch(/fetch\(|axios|https?\.get|child_process|curl|page\.goto|newPage/i);
+  });
+});
+
+describe("116 year compatibility (index URL gate)", () => {
+  const TOTAL116 = "https://www.cac.edu.tw/apply116/system/ColQry_116ApplyxForStudent_F75reOza/TotalGsdShow.htm";
+  const SCHOOL116 = "https://www.cac.edu.tw/apply116/system/ColQry_116ApplyxForStudent_F75reOza/ShowSchGsd.php?colno=001";
+  const DETAIL116 = "https://www.cac.edu.tw/mobile_apply116/coLqrys_appLyk_cK84rTs6/html/116_001012.htm";
+
+  it("accepts 116 TotalGsdShow index URL", () => {
+    expect(isCacApplicationIndexUrl(TOTAL116)).toEqual({ kind: "total", schoolCode: null });
+  });
+  it("accepts 116 ShowSchGsd school URL", () => {
+    expect(isCacApplicationIndexUrl(SCHOOL116)).toEqual({ kind: "school", schoolCode: "001" });
+  });
+  it("rejects 116 detail page from index gate (detail gate is separate)", () => {
+    expect(isCacApplicationIndexUrl(DETAIL116)).toBeNull();
+  });
+  it("116 detail tab URL is accepted by detail gate", () => {
+    expect(isCacDetailTabUrl(DETAIL116, 116)).toBe(true);
+    expect(isCacDetailTabUrl(DETAIL116, 115)).toBe(false);
+  });
+  it("116 school tab URL is accepted by school gate", () => {
+    expect(isCacSchoolTabUrl(SCHOOL116)).toBe("001");
+  });
+});
+
+describe("traffic limit / error page detection (116 observed patterns)", () => {
+  it("isTrafficLimitedHtml detects 流量過大 (P2 observed)", () => {
+    expect(isTrafficLimitedHtml('<html><body>流量過大，請稍後再試</body></html>')).toBe(true);
+    expect(isTrafficLimitedHtml('<html><body>系統流量過高，請稍後再試</body></html>')).toBe(true);
+    expect(isTrafficLimitedHtml('<html><body>中國文學系(001012)</body></html>')).toBe(false);
+  });
+  it("isErrorPageHtml detects 流量過大 (P2 observed)", () => {
+    expect(isErrorPageHtml("流量過大，請稍後再試")).toBe(true);
+    expect(isErrorPageHtml("系統流量過高")).toBe(true);
+    expect(isErrorPageHtml("找不到資料")).toBe(true);
+    expect(isErrorPageHtml("查無資料")).toBe(true);
+    expect(isErrorPageHtml("系統錯誤")).toBe(true);
+    expect(isErrorPageHtml("中國文學系(001012)")).toBe(false);
   });
 });
 

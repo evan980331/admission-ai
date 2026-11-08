@@ -49,10 +49,19 @@ async function main() {
   }
 
   const pdfTexts: Record<string, string> = {};
+  let pdfMissing = false;
   for (const [school, file] of Object.entries(PDF_FILES)) {
-    pdfTexts[school] = fs.readFileSync(path.join(rawRoot, file), "latin1");
+    const full = path.join(rawRoot, file);
+    if (!fs.existsSync(full)) {
+      pdfMissing = true;
+      continue;
+    }
+    pdfTexts[school] = fs.readFileSync(full, "latin1");
   }
-  const inventory = buildInventory(pdfTexts);
+  if (pdfMissing) {
+    console.error(`WARNING: PDF inventory files missing for year ${year} in ${rawRoot}. Inventory may be incomplete.`);
+  }
+  const inventory = pdfMissing ? [] : buildInventory(pdfTexts);
 
   const rawHtm = new Set<string>();
   const rawMeta = new Set<string>();
@@ -93,7 +102,7 @@ async function main() {
     const result = { parsed: false, validated: false };
     if (rawHtm.has(code)) {
       try {
-        const html = fs.readFileSync(path.join(rawDir, `115_${code}.htm`), "utf8");
+        const html = fs.readFileSync(path.join(rawDir, `${year}_${code}.htm`), "utf8");
         const parsed = parseDetailHtml(html, { sourceUrl: `local-file:115_${code}.htm`, dataVersion: "queue-audit" });
         if (parsed.record) {
           result.parsed = true;

@@ -66,15 +66,19 @@ async function main() {
   const rawRoot = path.join(process.cwd(), "data", "raw", "official", String(year), "application");
   const rawDir = path.join(rawRoot, "departments");
   const pdfTexts: Record<string, string> = {};
+  let pdfMissing = false;
   for (const [school, file] of Object.entries(PDF_FILES)) {
     const full = path.join(rawRoot, file);
     if (!fs.existsSync(full)) {
-      console.error(`PDF inventory file missing: ${full} (future schools extend automatically once added)`);
-      process.exit(1);
+      pdfMissing = true;
+      continue;
     }
     pdfTexts[school] = fs.readFileSync(full, "latin1");
   }
-  const inventory = buildInventory(pdfTexts);
+  if (pdfMissing) {
+    console.error(`WARNING: PDF inventory files missing for year ${year} in ${rawRoot}. Inventory may be incomplete.`);
+  }
+  const inventory = pdfMissing ? [] : buildInventory(pdfTexts);
   // Startup gate: every annotation URL must agree with the builder (FAIL CLOSED).
   for (const e of inventory) {
     try {

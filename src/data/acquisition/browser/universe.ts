@@ -36,8 +36,8 @@ export function isCacApplicationIndexUrl(url: string): { kind: IndexKind; school
   }
   if (u.protocol !== "https:") return null;
   if (u.hostname.toLowerCase() !== "www.cac.edu.tw") return null;
-  if (!/(^|\/)apply115\//.test(u.pathname)) return null;
-  if (/mobile_apply115\//.test(u.pathname)) return null;
+  if (!/(^|\/)apply11[56]\//.test(u.pathname)) return null;
+  if (/mobile_apply11[56]\//.test(u.pathname)) return null;
   const total = /\/TotalGsdShow\.htm$/i.test(u.pathname);
   const school = /\/ShowSchGsd\.php$/i.test(u.pathname);
   if (total && !school) return { kind: "total", schoolCode: null };
@@ -139,7 +139,7 @@ export function isCacSchoolTabUrl(url: string): string | null {
 
 /** CAC traffic-limit page marker. Such pages must never be stored as raw. */
 export function isTrafficLimitedHtml(html: string): boolean {
-  return html.includes("流量過高");
+  return html.includes("流量過高") || html.includes("流量過大");
 }
 
 export interface SchoolPageMeta {
@@ -240,6 +240,7 @@ export function matchDepartmentTab<T extends { url: string }>(
 export function isErrorPageHtml(html: string): boolean {
   return (
     html.includes("流量過高") ||
+    html.includes("流量過大") ||
     html.includes("找不到資料") ||
     html.includes("查無資料") ||
     html.includes("系統錯誤")
