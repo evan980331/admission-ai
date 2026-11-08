@@ -1,3417 +1,3105 @@
-# 歷史超篩資料自動比對與管線稽核 — 執行計畫（P5-Q／P5-R／P4.4）
+# 歷史超篩資�??��?比�??�管線稽?????��?計畫（P5-Q／P5-R／P4.4�?
 
-> research_only。全程離線：無網路抓取、無 DB 寫入、無正式匯入。
-> 115 資料僅為一致性參照，絕非 114 的正確答案。
+> research_only?�全程離線�??�網路�??�、無 DB 寫入?�無�???�入??
+> 115 資�??�為一?�性�??��?絕�? 114 ?�正確�?案�?
 
-## P0 現況（已核對，2026-10-15）
+## P0 ?��?（已?��?�?026-10-15�?
 
-- 照片來源：CAC `apply_his_report/114/.../report/{001,002,008}.htm` 下 `pict/*.png`，
-  以使用者自有 Chrome 單分頁 CDP canvas-readback 取得（3 張）。
-  `scripts/acquire-sieve-report.ts` live 模式 fail-closed（robots `Disallow:/`，
-  見 `src/data/acquisition/browser/policy.ts`），`--live` 一律 exit 3。
-  重試僅存在於通用 115 爬蟲（`Pacer`），sieve 下載鏈無 queue/retry。
-  保存：`data/raw/official/114/apply-sieve/report/114_{001,002,008}.png`
-  ＋ `.png.meta.json`（sourceUrl/capturedAt/sha256/acquisitionNote）＋
-  `.manifest.json`。位元組為瀏覽器重編碼（manifest 自證與伺服器原檔不同），
-  `origin_verified=false`。總母體未知（無 collegeList）。
-- 確實存在：3 PNG（001 1063758B／002 1323306B／008 679540B）；
-  OCR 產物 `114_*.ocr.json`；候選 `114_{002,008}.candidates.json`；
-  僅 001 有 GT（`114_001.groundtruth.json`，约 12 列，多 `?` 排除）。
-  其餘皆為研究候選，無正式資格、未入庫。
-- 審查紀錄：`data/research/review/v1/records.json`（正式 store，預設路徑）僅 2 筆
-  （`008012:2` corrected→`?????` 理由 `curl-verify`，疑為測試污染；
-  `114-002:002502#1:0` confirmed）；`data/research/p5-n1.11/walkthrough-store/records.json`
-  為隔離手動測試 store（`REVIEW_STORE_DIR` 覆寫），25 筆全屬 `114-008:008012#0`
-  col0–24（21 confirmed／4 corrected）。兩者資料集與用途不同。
-- 115 年：`departments/115_*.htm` 2206 ＋ meta 2206 ＋ PDF 65；
-  抽查 `115_008*.htm` 43/43 離線解析成功（`parseDetailHtml`）；
-  `processed/.../detail/*.json` 僅 4 筆試點。檔案存在≠解析成功≠驗證通過≠已入庫
-  （線上 Neon 未連線驗證）。P4.1 gate FAIL（`008432`／`009432` 術科二階未提取，禁 `--import`）。
-- `historical_results`：schema 存在（`001_initial_schema.sql:89`），讀寫程式存在
-  （`normalize-result.ts`、`normalize-historical.ts`），但無真實列
-  （本地 `processed/historical/114/canonical-records.json` 僅 TEST 1 筆）；
-  模型呼叫路徑為佔位（`predictPlaceholder` 全 null、`probability:{available:false}`）。
-  歷史超篩**未接入**正式流程與模型。**已驗證完成**。
-- 五標／級分分布／年度統計：僅 `db/seed.ts` TEST 種子，無真實檔案。
-  校系對應：64 校 inventory／2206 系組（`pdf-inventory.ts`、`school-index.json`）。**已驗證完成**。
+- ?��?來�?：CAC `apply_his_report/114/.../report/{001,002,008}.htm` �?`pict/*.png`�?
+  以使?�者自??Chrome ?��???CDP canvas-readback ?��?�? 張�???
+  `scripts/acquire-sieve-report.ts` live 模�? fail-closed（robots `Disallow:/`�?
+  �?`src/data/acquisition/browser/policy.ts`）�?`--live` 一�?exit 3??
+  ?�試?��??�於?�用 115 ?�蟲（`Pacer`）�?sieve 下�??�無 queue/retry??
+  保�?：`data/raw/official/114/apply-sieve/report/114_{001,002,008}.png`
+  �?`.png.meta.json`（sourceUrl/capturedAt/sha256/acquisitionNote）�?
+  `.manifest.json`?��??��??�瀏覽?��?編碼（manifest ?��??�伺?�器?��?不�?）�?
+  `origin_verified=false`?�總母�??�知（無 collegeList）�?
+- 確實存在�? PNG�?01 1063758B�?02 1323306B�?08 679540B）�?
+  OCR ?�物 `114_*.ocr.json`；候選 `114_{002,008}.candidates.json`�?
+  ??001 ??GT（`114_001.groundtruth.json`，约 12 ?��?�?`?` ?�除）�?
+  ?��??�為?�究?�選，無�??資格?�未?�庫??
+- 審查紀?��?`data/research/review/v1/records.json`（正�?store，�?設路徑�???2 �?
+  （`008012:2` corrected?�`?????` ?�由 `curl-verify`，�??�測試污?��?
+  `114-002:002502#1:0` confirmed）�?`data/research/p5-n1.11/walkthrough-store/records.json`
+  ?��??��??�測�?store（`REVIEW_STORE_DIR` 覆寫）�?25 筆全�?`114-008:008012#0`
+  col0??4�?1 confirmed�? corrected）。兩?��??��??�用?��??��?
+- 115 年�?`departments/115_*.htm` 2206 �?meta 2206 �?PDF 65�?
+  ?�查 `115_008*.htm` 43/43 ?��?�???��?（`parseDetailHtml`）�?
+  `processed/.../detail/*.json` ??4 筆試點。�?案�??��?�???��??��?證通�??�已?�庫
+  （�?�?Neon ?��??驗�?）。P4.1 gate FAIL（`008432`／`009432` 術�?二�??��??��?�?`--import`）�?
+- `historical_results`：schema 存在（`001_initial_schema.sql:89`）�?讀寫�?式�???
+  （`normalize-result.ts`?�`normalize-historical.ts`）�?但無?�實??
+  （本??`processed/historical/114/canonical-records.json` ??TEST 1 筆�?�?
+  模�??�叫路�??��?位�?`predictPlaceholder` ??null?�`probability:{available:false}`）�?
+  歷史超篩**?�接??*�??流�??�模?��?*已�?證�???*??
+- 五�?／�??��?布�?年度統�?：�? `db/seed.ts` TEST 種�?，無?�實檔�???
+  ?�系對�?�?4 ??inventory�?206 系�?（`pdf-inventory.ts`?�`school-index.json`）�?*已�?證�???*??
 
 ## 已知缺口
 
-1. 超篩總母體未知；001 頂部 5 碼未覆蓋；002 主表體缺；008 尾欄脫落 37 格。
-2. P5-G A-output CJK 欄含歷史 Big5 解碼損傷（字面 `?`），名稱欄不可自動採用。
-3. 008 無凍結 GT；walkthrough 25 筆僅單一系組全列，非全報表真值。
-4. 正式 store 2 筆中 `008012:2→?????` 疑為污染，待清理（另案，不在此動）。
+1. 超篩總�?體未?��?001 ?�部 5 碼未覆�?�?02 主表體缺�?08 尾�??�落 37 ?��?
+2. P5-G A-output CJK 欄含歷史 Big5 �?��?�傷（�???`?`）�??�稱欄�??�自?�採?��?
+3. 008 ?��?�?GT；walkthrough 25 筆�??��?系�??��?，�??�報表�??��?
+4. �?? store 2 筆中 `008012:2??????` ?�為污�?，�?清�?（另案�?不在此�?）�?
 
-## P1 008 試點（已實作，未匯入）
+## P1 008 試�?（已實�?，未?�入�?
 
-- 核心：`src/data/sieve/p5q-compare.ts`（`P5Q_CODE_VERSION=p5q-008-v1`，純函數）。
-- 執行：`npx tsx scripts/p5q-compare-008.ts [--out data/research/p5q]`。
-- 輸入：`p5g/a-008/a-table{0..3}.json`（42 列）＋ `114_008` meta/manifest/candidates
-  ＋ `115_008*.htm` 43 檔（離線解析，0 錯誤）＋ `p5e/review-008` region_hint（3 碼）。
-- 輸出：`data/research/p5q/174d0532543f/` 內 `compare.json`／`review-queue.json`／
-  `diff-report.md`／`run-manifest.json`（run ID＝輸入雜湊＋程式版本前 12 碼，
-  重跑冪等，已驗證兩次同 ID）。
-- 分類（8 類）結果：total 43；高信心一致 11；人工覆核 32
- （疑似年度變動 29／疑似 OCR 錯誤 2／無對照 1）；115 解析錯誤 0。
-- 案例：成功 `008062`（quota 74=74, eq*）；OCR 錯誤 `008392`（eq `-–` 偽影，
-  已知 artifact）與 `008382`（eq `英文8`，疑欄位錯位）；
-  年度差異 `008012`（114 quota 68＝人工已確認值 vs 115 quota 70）；
-  無法匹配 `008432`（115-only，即 P4.1 術科缺口系組）。
-- 驗證：8 項單元測試（`tests/p5q-compare-008.test.ts`）全過；
-  人工樣本 `008012` quota `68` 與 walkthrough confirmed 一致；
-  全量 precision/recall **尚無法驗證**（008 無凍結 GT，不虛報）。
-  人工工作：43 列中 11 列（25.6%）自動通過，32 列進覆核清單；
-  以往全量逐格謄寫對比，首輪機器分流證據為 `review-queue.json` 32 筆。
+- ?��?：`src/data/sieve/p5q-compare.ts`（`P5Q_CODE_VERSION=p5q-008-v1`，�??�數）�?
+- ?��?：`npx tsx scripts/p5q-compare-008.ts [--out data/research/p5q]`??
+- 輸入：`p5g/a-008/a-table{0..3}.json`�?2 ?��?�?`114_008` meta/manifest/candidates
+  �?`115_008*.htm` 43 檔�??��?�??�? ?�誤）�? `p5e/review-008` region_hint�? 碼�???
+- 輸出：`data/research/p5q/174d0532543f/` ??`compare.json`／`review-queue.json`�?
+  `diff-report.md`／`run-manifest.json`（run ID＝輸?��?湊�?程�??�本??12 碼�?
+  ?��??��?，已驗�??�次??ID）�?
+- ?��?�? 類�?結�?：total 43；�?信�?一??11；人工�???32
+ （�?似年度�???29／�?�?OCR ?�誤 2／無對照 1）�?115 �???�誤 0??
+- 案�?：�???`008062`（quota 74=74, eq*）�?OCR ?�誤 `008392`（eq `-?�` ?�影�?
+  已知 artifact）�? `008382`（eq `?��?8`，�?欄�??��?）�?
+  年度差異 `008012`�?14 quota 68＝人工已確�???vs 115 quota 70）�?
+  ?��??��? `008432`�?15-only，即 P4.1 術�?缺口系�?）�?
+- 驗�?�? ?�單?�測試�?`tests/p5q-compare-008.test.ts`）全?��?
+  人工�?�� `008012` quota `68` ??walkthrough confirmed 一?��?
+  ?��? precision/recall **尚無法�?�?*�?08 ?��?�?GT，�??�報）�?
+  人工工�?�?3 ?�中 11 ?��?25.6%）自?�通�?�?2 ?�進�??��??��?
+  以�??��??�格謄寫對�?，�?輪�??��?流�??�為 `review-queue.json` 32 筆�?
 
-## P2 自動化（已實作）
+## P2 ?��??��?已實作�?
 
-- 高信心自動通過研究流程，其餘進 `review-queue.json`。
-- `run-manifest.json` 保存 run ID、程式版本、輸入 SHA、輸出清單、錯誤、統計與
-  import 不合格聲明；同輸入重跑同 ID 原地重寫（安全重跑，無重複紀錄）。
-- 不覆寫影像／OCR 原文／已驗證資料（僅寫 `p5q/<runId>/`；review stores 經
-  `git diff` 確認未動）；研究候選不進 `historical_results`（無 DB 寫入程式碼）。
+- 高信心自?�通�??�究流�?，其餘�?`review-queue.json`??
+- `run-manifest.json` 保�? run ID?��?式�??�、輸??SHA?�輸?��??�、錯誤、統計�?
+  import 不�??�聲?��??�輸?��?跑�? ID ?�地?�寫（�??��?跑�??��?複�??��???
+- 不�?寫影?��?OCR ?��?／已驗�?資�?（�?�?`p5q/<runId>/`；review stores �?
+  `git diff` 確�??��?）�??�究?�選不�?`historical_results`（無 DB 寫入程�?碼�???
 
-## P3 Docker 評估（結論：現階段不需要）
+## P3 Docker 評估（�?論�??��?段�??�要�?
 
-- 試點零新增環境依賴（Node＋tsx＋既有 parser；Paddle/Gemini/WinRT 皆未呼叫）。
-- Docker 能解決的是 OCR 引擎 pin 與長跑隔離，試點兩者皆無；不能解決 robots 授權、
-  GT 缺人力、解碼損傷。待受控 OCR 批次或需鎖定 Paddle/PP-StructureV3 環境時再評估。
+- 試�??�新增環境�?賴�?Node＋tsx＋既??parser；Paddle/Gemini/WinRT ?�未?�叫）�?
+- Docker ?�解決�???OCR 引�? pin ?�長跑�??��?試�??�者�??��?不能�?�� robots ?��???
+  GT 缺人?�、解碼�??�。�??�控 OCR ?�次?��??��? Paddle/PP-StructureV3 ?��??��?評估??
 
-## 驗收條件（本階段）
+## 驗收條件（本?�段�?
 
-- [x] 輸入／輸出清單與執行命令（見 P1）。
-- [x] 匹配統計（見 P1）與四組案例（成功／OCR 錯誤／年度差異／無法匹配）。
-- [x] 精度聲明：單元測試 8/8；人工單樣本一致；全量準確率明確標示無法驗證。
-- [x] DB 變更：零（無 migration、無 INSERT／UPDATE／DELETE／DDL）。
-- [x] 正式匯入風險：無（無匯入路徑；全列 `sourceUnverified=true`）。
+- [x] 輸入／輸?��??��??��??�令（�? P1）�?
+- [x] ?��?統�?（�? P1）�??��?案�?（�??��?OCR ?�誤／年度差?��??��??��?）�?
+- [x] 精度?��?：單?�測�?8/8；人工單�?��一?��??��?準確?��?確�?示無法�?證�?
+- [x] DB 變更：零（無 migration?�無 INSERT／UPDATE／DELETE／DDL）�?
+- [x] �???�入風險：無（無?�入路�?；全??`sourceUnverified=true`）�?
 
-## P4.1 資料品質與來源稽核（已完成，2026-10-15）
+## P4.1 資�??�質?��?源稽?��?已�??��?2026-10-15�?
 
-- 污染紀錄：正式 store `008012:2→?????`（reason `curl-verify`）為人工 curl 測試
-  寫入預設 store（repo 無程式產生該字串；測試一律隔離 tmpdir）。
-  證據備份 `data/research/p5r-audit/evidence/review-v1-records.20261015.json`
- （sha256 `ff5d993a…7538a5`）；隔離宣告見
-  `data/research/p5r-audit/quarantine-008012-2.md`（原檔未刪未改；
-  GT／比對／匯入必須排除該 key，以 `ocrRaw` 為準）。
-- 六態語意：`data/research/p5r-audit/semantics.md`（NULL／null／`--`／空字串／
-  OCR 未辨識／來源缺漏永不合併）。walkthrough null→`--` 路徑為人工 `correct`
-  動作（`store.ts:292-314`：`correct` 僅空字串需 reason，null→`--` 無需 reason
-  屬缺口，僅提案未修）；P5-Q 自動流程不寫 store（`git diff` 可驗）。
-- 115 盤點：htm 2206＝meta 2206（1:1，64 校；001=73…011=57 吻合 P4.1 範圍）、
-  PDF 65、detail JSON 4；全量離線解析 2206/2206 成功（`parseDetailHtml`，
-  0 例外）。解析成功≠驗證通過≠已入庫（線上 Neon 未連線驗證）。
-- Gate FAIL 判定條件（程式層證據，未放寬）：`normalize-admission-115.ts:283`
+- 污�?紀?��?�?? store `008012:2??????`（reason `curl-verify`）為人工 curl 測試
+  寫入?�設 store（repo ?��?式產?�該字串；測試�?律�???tmpdir）�?
+  證�??�份 `data/research/p5r-audit/evidence/review-v1-records.20261015.json`
+ （sha256 `ff5d993a??538a5`）�??�離�??�?
+  `data/research/p5r-audit/quarantine-008012-2.md`（�?檔未?�未?��?
+  GT／�?對�??�入必�??�除�?key，以 `ocrRaw` ?��?）�?
+- ?��?語�?：`data/research/p5r-audit/semantics.md`（NULL／null／`--`／空字串�?
+  OCR ?�辨識�?來�?缺�?永�??�併）。walkthrough null?�`--` 路�??�人�?`correct`
+  ?��?（`store.ts:292-314`：`correct` ?�空字串?� reason，null?�`--` ?��? reason
+  屬缺????��?案未修�?；P5-Q ?��?流�?不寫 store（`git diff` ?��?）�?
+- 115 ?��?：htm 2206＝meta 2206�?:1�?4 ?��?001=73??11=57 ?��? P4.1 範�?）�?
+  PDF 65?�detail JSON 4；全?�離線解??2206/2206 ?��?（`parseDetailHtml`�?
+  0 例�?）。解?��??��?驗�??��??�已?�庫（�?�?Neon ?��??驗�?）�?
+- Gate FAIL ?��?條件（�?式層證�?，未?�寬）�?`normalize-admission-115.ts:283`
   `IMPORT BLOCKED: ${errors.length} errors`；`corroborateTechRow`
-  （`admission115.ts:195-216`）對 008432／009432 回 `failed`
- （DB tech 證據與 raw 重解析不一致）。Live 重跑需 DB，本次未執行。
+  （`admission115.ts:195-216`）�? 008432�?09432 ??`failed`
+ （DB tech 證�???raw ?�解?��?一?��??�Live ?��??� DB，本次未?��???
 
-## P4.2 008 凍結 GT 與品質評估（已完成）
+## P4.2 008 ?��? GT ?��?質�?估�?已�??��?
 
-- 試點輸出確認：`data/research/p5q/174d0532543f/`（compare／review-queue／
-  diff-report／run-manifest，schema 14 欄）。
-- 凍結：`scripts/p5r-freeze-008.ts` → `data/research/p5r/gt-008-frozen.json`
- （43 列全凍結；輸入雜湊＋程式版本＋run ID；證據條帶 `p5r/strips/<code>.png` 14 張）。
-- 驗證方法：14 列影像直讀（code／quota／eq）＋walkthrough 008012 全列＋
-  candidates pilot-OCR 數字交叉（Tier C，pilot 有 quota 欄覆蓋缺口，僅 29/42 命中）。
-  CJK／名稱欄全列 `unresolved`；`008432` 列 `unresolved-absent-in-114`。
-- 五案例逐筆確認：`008062` 高信心正確；`008392`（影像 eq 為 `--`，
-  `-–` 為短橫變體偽影）、`008382`（影像 eq 為 `*`，a-table 為錯位超篩文）
-  皆正確攔截；`008012` 年度變動成立（影像＋人工皆 68 vs 115 的 70）；
-  `008432` 無對照正確。途中曾誤讀 `008332`（33 實為鄰列），由管線對帳發現並修正。
-- 指標：高信心 precision **11/11**，自動誤放 **0**，覆核比 32/43（74.4%），
-  影像覆蓋 14/43（32.6%），quota Tier V∪C 34/43（79.1%）；
-  **recall 不宣稱**（無全表 GT；32 覆核列中僅 3 列個別解決）。
-- 比對器修正決議：**不改程式**（OE 兩例攔截動作正確；單一樣本不足以放寬規則；
-  保持嚴格）。
+- 試�?輸出確�?：`data/research/p5q/174d0532543f/`（compare／review-queue�?
+  diff-report／run-manifest，schema 14 欄�???
+- ?��?：`scripts/p5r-freeze-008.ts` ??`data/research/p5r/gt-008-frozen.json`
+ �?3 ?�全?��?；輸?��?湊�?程�??�本＋run ID；�??��?�?`p5r/strips/<code>.png` 14 張�???
+- 驗�??��?�?4 ?�影?�直讀（code／quota／eq）�?walkthrough 008012 ?��?�?
+  candidates pilot-OCR ?��?交�?（Tier C，pilot ??quota 欄�??�缺?????29/42 ?�中）�?
+  CJK／�?稱�??��? `unresolved`；`008432` ??`unresolved-absent-in-114`??
+- 五�?例逐�?確�?：`008062` 高信心正確�?`008392`（影??eq ??`--`�?
+  `-?�` ?�短橫�?體偽影�??�`008382`（影??eq ??`*`，a-table ?�錯位�?篩�?�?
+  ?�正確�??��?`008012` 年度變�??��?（影?��?人工??68 vs 115 ??70）�?
+  `008432` ?��??�正確。途中?�誤讀 `008332`�?3 實為?��?）�??�管線�?帳發?�並修正??
+- ?��?：�?信�? precision **11/11**，自?�誤??**0**，�??��? 32/43�?4.4%）�?
+  影�?覆�? 14/43�?2.6%）�?quota Tier V?�C 34/43�?9.1%）�?
+  **recall 不宣�?*（無?�表 GT�?2 覆核?�中??3 ?�個別�?��）�?
+- 比�??�修�?��議�?**不改程�?**（OE ?��??�截?��?�?��；單一�?��不足以放寬�??��?
+  保�??�格）�?
 
-## P4.3 擴展評估（已完成，研究模式，零 DB 寫入）
+## P4.3 ?��?評估（已完�?，�?究模式�???DB 寫入�?
 
-- 同流程 `--school 001／002`：001 得 73 列（HC 28／覆核 45；115-only 33）；
-  002 得 63 列（HC 0／覆核 63；115-only 52），與已知覆蓋缺口一致
- （001 頂部 5 碼缺、002 主表體缺）。run ID `85d8205a4104`／`97f41b500d2c`。
-- 001 獨立 GT（弱，12 列）僅 6 列可覆蓋，其中 HC 1 列命中（1/1）——樣本過少，
-  不構成 precision 主張，僅證明 GT 稀疏是瓶頸。
-- 來源清單：`data/research/p5r/source-inventory.json`（年度／學校／種類／URL／
-  取得與驗證狀態／SHA；已取得 3／已解析 3／已驗證 0 全表；**母體未知，
-  不報完成率**）。官方自動取得仍不允許（robots／fail-closed 維持）；
-  後續只走授權或人工提供原檔＋自動後續。
-- Docker：**仍不需要**（新增依賴零；PIL 條帶裁切為既有 p5d 依賴，非新增）。
-- 正式匯入前條件：全未滿足（來源未驗證 43/43、GT 非全表、語意缺口未修、
-  授權無）；**本次無匯入、無 DB 變更**（migration／INSERT／UPDATE／DELETE／DDL 皆零）。
+- ?��?�?`--school 001�?02`�?01 �?73 ?��?HC 28／�???45�?15-only 33）�?
+  002 �?63 ?��?HC 0／�???63�?15-only 52）�??�已?��??�缺?????
+ �?01 ?�部 5 碼缺??02 主表體缺）。run ID `85d8205a4104`／`97f41b500d2c`??
+- 001 ?��? GT（弱�?2 ?��???6 ?�可覆�?，其�?HC 1 ?�命中�?1/1）——樣?��?少�?
+  不�???precision 主張，�?證�? GT 稀?�是?�頸??
+- 來�?清單：`data/research/p5r/source-inventory.json`（年度�?學校／種類�?URL�?
+  ?��??��?證�??��?SHA；已?��? 3／已�?? 3／已驗�? 0 ?�表�?*母�??�知�?
+  不報完�???*）。�??�自?��?得�?不�?許�?robots／fail-closed 維�?）�?
+  後�??�走?��??�人工�?供�?檔�??��?後�???
+- Docker�?*仍�??��?*（新增�?賴零；PIL 條帶裁�??�既??p5d 依賴，�??��?）�?
+- �???�入?��?件�??�未滿足（�?源未驗�? 43/43?�GT ?�全表、�??�缺??��修�?
+  ?��??��?�?*?�次?�匯?�、無 DB 變更**（migration／INSERT／UPDATE／DELETE／DDL ?�零）�?
 
-## P4.4-A 115 年資料與 Neon 唯讀稽核（已完成，2026-10-16；SELECT only，憑證零輸出）
+## P4.4-A 115 年�??��? Neon ?��?稽核（已完�?�?026-10-16；SELECT only，�?證零輸出�?
 
-- 五態區分（證據 `data/research/p5r/neon-audit-20261016.txt`）：
-  存在 htm 2206＝meta 2206（1:1）／PDF 65／detail JSON 4；
-  離線解析 2206/2206；結構驗證 `validate.ts` 8/8 PASS（orphan 0、dup 0）；
-  已入庫 `department_admissions@115` **2206**（queue LOADED 2206／0）；
-  正式查詢可用（`admission-queue` 同 join＋`app_probe` 前 3 列回傳）。
-- 表計數：schools 67／departments 2211（含 TEST 種子，超 2206＋64 之差待查）／
-  programs@115 1／subject_rules 5965／second_stage 4178／tech_groups 65／
-  tech_items 170／`historical_results` **1**（TEST 列，無真實歷史）。
-- 校系關聯：`department_admissions.department_id → departments.id → schools.id`
-  orphan 0；歷史鍵 `(year, department_id, program_id)` 唯一（沿用，不另立）。
-- Gate 追查：今日 dry-run **0 errors**（2150 warnings：apcs-absent 2143／
-  tech-only 6／notices-empty 1）；tech corroboration **verified 6/6**
-  含 `008432`（shared 40%）與 `009432`（attributed）——P4.1 FAIL 條件已不復現
-  （DB 側 tech 列齊備；判定式 `normalize-admission-115.ts:283` 未動，未放寬）。
-  附帶發現：`summary.errors=1`（101022 空備註列未 normalize）被證據門檻降級為
-  warning（`normalize-admission-115.ts:161-166,237-245`），屬文件化例外非放寬；
-  該列 raw 解析本身正常。
-- 附帶品質註記：Neon `departments.name` 含 Big5 誤讀 mojibake（與 htm→utf8 管線一致；
-  例 `中�??�學�?`），唯讀發現，未修改。
-- 工具：新增唯讀稽核腳本 `scripts/p5r-neon-audit.ts`（SELECT only＋`client.end()`）。
+- 五�??�?��?證�? `data/research/p5r/neon-audit-20261016.txt`）�?
+  存在 htm 2206＝meta 2206�?:1）�?PDF 65／detail JSON 4�?
+  ?��?�?? 2206/2206；�?構�?�?`validate.ts` 8/8 PASS（orphan 0?�dup 0）�?
+  已入�?`department_admissions@115` **2206**（queue LOADED 2206�?）�?
+  �???�詢?�用（`admission-queue` ??join＋`app_probe` ??3 ?��??��???
+- 表�??��?schools 67／departments 2211（含 TEST 種�?，�? 2206�?4 之差待查）�?
+  programs@115 1／subject_rules 5965／second_stage 4178／tech_groups 65�?
+  tech_items 170／`historical_results` **1**（TEST ?��??��?實歷?��???
+- ?�系?�聯：`department_admissions.department_id ??departments.id ??schools.id`
+  orphan 0；歷?�鍵 `(year, department_id, program_id)` ?��?（沿?��?不另立�???
+- Gate 追查：�???dry-run **0 errors**�?150 warnings：apcs-absent 2143�?
+  tech-only 6／notices-empty 1）�?tech corroboration **verified 6/6**
+  ??`008432`（shared 40%）�? `009432`（attributed）——P4.1 FAIL 條件已�?復現
+  （DB ??tech ?��??��??��?�?`normalize-admission-115.ts:283` ?��?，未?�寬）�?
+  ?�帶?�現：`summary.errors=1`�?01022 空�?註�???normalize）被證�??�檻�?級為
+  warning（`normalize-admission-115.ts:161-166,237-245`）�?屬�?件�?例�??�放寬�?
+  該�? raw �???�身�?��??
+- ?�帶?�質註�?：Neon `departments.name` ??Big5 誤�? mojibake（�? htm?�utf8 管�?一?��?
+  �?`中�??�學�?`）�??��??�現，未修改??
+- 工具：新增唯讀稽核?�本 `scripts/p5r-neon-audit.ts`（SELECT only＋`client.end()`）�?
 
-## P4.4-B 歷史來源與自動取得可行性（已完成，未抓取）
+## P4.4-B 歷史來�??�自?��?得可行性�?已�??��??��??��?
 
-- 擴充清單 `data/research/p5r/source-inventory-v2.json`（校名以 migration 005 核對）：
-  114 已取得 3（001:45 碼／A-output 40／弱 GT 12；002:51／11／GT 0；
-  008:42／42／凍結 GT 43），已解析 3，全表已驗證 0；**母體未知，不報完成率**。
-- 政策釐清：CAC 全站 `Disallow:/` 為站方政策訊號（非法律條文），專案不繞過
-  （`acquire-sieve-report --live` exit 3 維持）；UTW 僅禁 `/search`、`/go-to/`，
-  但無授權條款＋僅供參考 → third_party 最小比對、禁批量、禁入庫；
-  CAC 授權頁／正式 API／批次下載：repo 內**皆無**（未驗證／不存在）。
-- 可執行計畫：自動可做＝**零**；人工開頁＋CDP readback 後全自動
-  （OCR→P5-G→p5q，001／002／008 已驗）；失敗記 runs.jsonl、非零退出、不積極重試。
-- 115 sieve collegeList URL 僅列為 `source-found`（當年索引，非歷史源；同 robots 限制）。
+- ?��?清單 `data/research/p5r/source-inventory-v2.json`（校?�以 migration 005 ?��?）�?
+  114 已�?�?3�?01:45 碼�?A-output 40／弱 GT 12�?02:51�?1／GT 0�?
+  008:42�?2／�?�?GT 43）�?已解??3，全表已驗�? 0�?*母�??�知，�??��??��?**??
+- ?��??��?：CAC ?��? `Disallow:/` ?��??�政策�??��??��?律�??��?，�?案�?繞�?
+  （`acquire-sieve-report --live` exit 3 維�?）�?UTW ?��? `/search`?�`/go-to/`�?
+  但無?��?條款＋�?供�?????third_party ?�小�?對、�??��??��??�庫�?
+  CAC ?��??��?�?? API／批次�?載�?repo ??*?�無**（未驗�?／�?存在）�?
+- ?�執行�??��??��??��?�?*??*；人工�??��?CDP readback 後全?��?
+  （OCR?�P5-G?�p5q�?01�?02�?08 已�?）�?失�?�?runs.jsonl?��??�退?�、�?積極?�試??
+- 115 sieve collegeList URL ?��???`source-found`（當年索引�??�歷?��?；�? robots ?�制）�?
 
-## P4.4-C 語意缺口修正（已完成＋測試）
+## P4.4-C 語�?缺口修正（已完�?＋測試�?
 
-- 修復：`store.ts` 新增 `nullToDashNeedsReason`＋`validateSubmit` 拒絕無理由的
-  null→`--`（向後相容：舊紀錄零觸及；既有測試提交皆附 reason）。
-- 測試：`tests/review-semantics.test.ts` 6 項（守衛真值表／拒絕與放行／
-  自動流程六態直通／null quota 直通）；相關 63 項全過。
-- 方案文件 `p5r-audit/semantics-fix-plan.md`（影響分析：僅一種提交被拒；
-  備份策略；`008012:2` 修復待授權；變體短橫不擴大規則；OCR 原文零修改）。
+- 修復：`store.ts` ?��? `nullToDashNeedsReason`＋`validateSubmit` ?��??��??��?
+  null?�`--`（�?後相容�??��??�零觸�?；既?�測試�?交�???reason）�?
+- 測試：`tests/review-semantics.test.ts` 6 ?��?守�??�值表／�?絕�??��?�?
+  ?��?流�??��??�通�?null quota ?�通�?；相??63 ?�全?��?
+- ?��??�件 `p5r-audit/semantics-fix-plan.md`（影?��??��??��?種�?交被?��?
+  ?�份策略；`008012:2` 修復待�?權�?變�??�橫不擴大�??��?OCR ?��??�修?��???
 
-## P4.4-D 歷史模型資料契約（提案 only，零 schema 變更）
+## P4.4-D 歷史模�?資�?契�?（�?�?only，零 schema 變更�?
 
-- 定位：超篩報表＝一階規則層，`historical_results`＝結局計數層；
-  P5-Q quota／eq 候選**不可直寫** `historical_results`（見 `p5r/model-data-contract.md`）。
-- 訓練可用三條件（來源可追溯＋GT 凍結＋結局層具備）：現況**零筆達標**；
-  提案新表 `historical_screening_rules`（`source_id` NOT NULL）＋凍結
-  `minimum_score／average_score` 語意（新寫入須附註，另案 migration PR）。
-- 特徵矩陣：7 特徵全不可用（歷史門檻／分布／跨年計數缺）；
-  回測維持拒跑（標註 0 ＜ 30）。**不宣稱可訓練。**
+- 定�?：�?篩報表�?一?��??�層，`historical_results`＝�?局計數層�?
+  P5-Q quota／eq ?�選**不可?�寫** `historical_results`（�? `p5r/model-data-contract.md`）�?
+- 訓練?�用三�?件�?來�??�追溯�?GT ?��?＋�?局層具?��?：現�?*?��??��?**�?
+  ?��??�表 `historical_screening_rules`（`source_id` NOT NULL）�??��?
+  `minimum_score／average_score` 語�?（新寫入?��?註�??��? migration PR）�?
+- ?�徵?�陣�? ?�徵?��??�用（歷?��?檻�??��?／跨年�??�缺）�?
+  ?�測維�??��?（�?�?0 �?30）�?*不宣稱可訓練??*
 
-## 最終回答（P4.1–P4.3，保留）
+## ?�終�?答�?P4.1?�P4.3，�??��?
 
-- P4.1：污染已隔離（未刪）、語意已定義、115 全量解析 2206/2206、gate 條件有程式證據。
-- P4.2：GT 凍結 43 列；HC precision 11/11、誤放 0；recall 不宣稱。
-- P4.3：001／002 研究模式已跑；母體未知；Docker 不需要；匯入條件全未滿足，不匯入。
-- 未解決：32 覆核列多數未個別驗證；001／002 無可用 GT；null→`--` 缺口未修；
-  線上 Neon 入庫狀態未連線驗證；`008012:2` 修復待授權另案。
+- P4.1：污?�已?�離（未?��??��??�已定義??15 ?��?�?? 2206/2206?�gate 條件?��?式�??��?
+- P4.2：GT ?��? 43 ?��?HC precision 11/11?�誤??0；recall 不宣稱�?
+- P4.3�?01�?02 ?�究模�?已�?；�?體未?��?Docker 不�?要�??�入條件?�未滿足，�??�入??
+- ?�解決�?32 覆核?��??�未?�別驗�?�?01�?02 ?�可??GT；null?�`--` 缺口?�修�?
+  線�? Neon ?�庫?�?�未???驗�?；`008012:2` 修復待�?權另案�?
 
-## 最終回答（P4.4）
+## ?�終�?答�?P4.4�?
 
-1. 115 入庫且可查？**是，2206/2206**（`department_admissions@115`；queue LOADED；
-   正式同型 join 可查；validate 8/8；唯附帶 Big5 名稱 mojibake 與 101022 未
-   normalize 各一，皆已記錄未動）。
-2. 可合法自動取得的歷史來源？**零**（CAC 需授權／人工；UTW 禁批量；其餘未調查）。
-3. null vs `--`？**已修＋測試**（新提交守衛＋6 項測試＋63 項相關全過；舊證據保留）。
-4. 距模型訓練缺什麼？**規則層無表、結局層無列、來源驗證無、GT 非全表**
-   （7 特徵全不可用；回測 0＜30）。
-5. 下一步先做哪邊？**先完成正式招生資料接通**（115 已 2206 入庫可查、
-   gate 誤報已除、缺口收斂到單列與編碼問題），歷史擴大取決於授權＋人力，
-   屬外部依賴，不應先行。
+1. 115 ?�庫且可?��?**?��?2206/2206**（`department_admissions@115`；queue LOADED�?
+   �???��? join ?�查；validate 8/8；唯?�帶 Big5 ?�稱 mojibake ??101022 ??
+   normalize ?��?，�?已�??�未?��???
+2. ?��?法自?��?得�?歷史來�?�?*??*（CAC ?�?��?／人工�?UTW 禁批?��??��??�調?��???
+3. null vs `--`�?*已修＋測�?*（新?�交守�?�? ?�測試�?63 ?�相?�全?��??��??��??��???
+4. 距模?��?練缺什麼�?**規�?層無表、�?局層無?�、�?源�?證無?�GT ?�全�?*
+   �? ?�徵?��??�用；�?�?0�?0）�?
+5. 下�?步�??�哪?��?**?��??�正式�??��??�接??*�?15 �?2206 ?�庫?�查??
+   gate 誤報已除?�缺??��?�到?��??�編碼�?題�?，歷?�擴大�?決於?��?＋人?��?
+   屬�??��?賴�?不�??��???
 
-## 最終回答（P0–P3，保留）
+## ?�終�?答�?P0?�P3，�??��?
 
-- 歷史照片能否自動取得？**不能**。阻礙在站方授權（robots 全站禁自動抓取），
-  非技術：`acquire-sieve-report --live` 設計即拒絕執行；唯一合法路徑是人工
-  取得一次＋本地全自動處理。
-- 歷史超篩是否已接入 DB／模型？**否**。`historical_results` 無真實列，
-  模型全 null 佔位，回測因樣本不足拒跑。
-- 資料用途？錄取機率：115 檢定／倍率／名額為未來特徵（現未接），歷史闕值缺；
-  適配推薦：名稱關鍵字 heuristic（已實作，與機率嚴格分離）；地區表 TBD。
-- 自動比對減少多少人工？試點 43 列中 11 列免人工（25.6%），32 列精準分流；
-  證據為 `data/research/p5q/174d0532543f/review-queue.json` 與單人工樣本一致。
+- 歷史?��??�否?��??��?�?*不能**?�阻礙在站方?��?（robots ?��?禁自?��??��?�?
+  ?��?術�?`acquire-sieve-report --live` 設�??��?絕執行�??��??��?路�??�人�?
+  ?��?一次�??�地?�自?��??��?
+- 歷史超篩?�否已接??DB／模?��?**??*?�`historical_results` ?��?實�?�?
+  模�???null 佔�?，�?測�?�?��不足?��???
+- 資�??�途�??��?機�?�?15 檢�?／倍�?／�?額為?��??�徵（現?�接）�?歷史?�值缺�?
+  ?��??�薦：�?稱�??��? heuristic（已實�?，�?機�??�格?�離）�??��?�?TBD??
+- ?��?比�?減�?多�?人工？試�?43 ?�中 11 ?��?人工�?5.6%）�?32 ?�精準�?流�?
+  證�???`data/research/p5q/174d0532543f/review-queue.json` ?�單人工�?��一?��?
 
-## P4.5 111-115 歷年超篩資料庫建置研究（已完成，2026-10-16；唯讀＋單次第三方驗證）
+## P4.5 111-115 歷年超篩資�?庫建置�?究�?已�??��?2026-10-16；唯讀＋單次第三方驗�?�?
 
-- 完整度矩陣：`p5r/sieve-111-115-matrix.json`。本地 111-113 零檔；114 僅 001/002/008；
-  115 為當年規則（2206 入庫可查）；Neon `historical_results` 僅 TEST 1 列。
-  2211 vs 2206 差異＝TEST 種子 3 校 5 系（`db/seed.ts:32-53`；計數吻合）。
-- 結構化來源：FingerTips 新網域 `gsat.fingertipsuniverse.com`（舊 `it.com` 已斷線）；
-  `data.json` v115-v12（Big5 編碼，非 UTF-8；**無授權條款欄位**）載 history 111-115
- （覆盖 684/846/903/1767/1993）；斷言 TSV 鏡像 111/112/113/115＋UTW 114/115（附 SHA）。
-- `university-tw-114-results.tsv` 單次取得驗證：2674 列＝64 校 2072 唯一系碼＋
-  59 個 j 碼 602 列（語意未明，排除）；24 欄（檢定／倍率／filter_1-3／filter_excess）；
-  008 恰 42 列；008012 名額 68 與 GT 一致；008432 缺席（與 115-only 一致）；
-  部分 CJK `?` 損傷；`filter_excess`↔`eq=*` 語意未解。**第三方候選，不可標官方**。
-- 三源一致範例：008012（影像 68／數A=8 ＝ UTW ＝ FingerTips history[]）。
-- CAC 圖片：URL 型確定（report/{NNN}.htm＋pict/{NNN}.png）；Network 細節不可測
-  （測即抓取，政策禁止）；批量／Playwright 全自動維持 fail-closed；
-  半自動鏈已建成；母體未知（114 collegeList 未驗；FingerTips 111-113 collegeList
-  為第三方斷言）。
-- 工作量：已得 3 張；情境上限 64×5＝320（假設，標示）；校系量級 2072-2206／年；
-  結構化可替代 OCR 勞務（111:31%…115:90%），不可替代驗證。
-- Schema：`p5r/historical-schema-proposal.md`（沿用既有表；新 `historical_screening_rules`
-  提案，六態＋tier＋kind＋SHA＋版本；未執行）＋ `history-tiers.ts`（升級禁令，
-  3 項測試鎖定）。
-- 驗證策略：inventory→覆蓋率（分母註明）→重複→跨年對應→語意→追溯鏈→樣本交叉→
-  禁報率（8 步）。阻塞：111-113 零檔、母體未知、無授權、`j` 碼未明、語意映射未解、
-  Big5 編碼。最小下一步：UTW-114×002 十一列三方比對（不寫 DB 不下載）。
+- 完整度矩???`p5r/sieve-111-115-matrix.json`?�本??111-113 ?��?�?14 ??001/002/008�?
+  115 ?�當年�??��?2206 ?�庫?�查）�?Neon `historical_results` ??TEST 1 ?��?
+  2211 vs 2206 差異＝TEST 種�? 3 ??5 系�?`db/seed.ts:32-53`；�??�吻?��???
+- 結�??��?源�?FingerTips ?�網??`gsat.fingertipsuniverse.com`（�? `it.com` 已斷線�?�?
+  `data.json` v115-v12（Big5 編碼，�? UTF-8�?*?��?權�?款�?�?*）�? history 111-115
+ （�???684/846/903/1767/1993）�??��? TSV ?��? 111/112/113/115＋UTW 114/115（�? SHA）�?
+- `university-tw-114-results.tsv` ?�次?��?驗�?�?674 ?��?64 ??2072 ?��?系碼�?
+  59 ??j �?602 ?��?語�??��?，�??��?�?4 欄�?檢�?／倍�?／filter_1-3／filter_excess）�?
+  008 ??42 ?��?008012 ?��? 68 ??GT 一?��?008432 缺席（�? 115-only 一?��?�?
+  ?��? CJK `?` ?�傷；`filter_excess`?�`eq=*` 語�??�解??*第�??�候選，�??��?官方**??
+- 三�?一?��?例�?008012（影??68／數A=8 �?UTW �?FingerTips history[]）�?
+- CAC ?��?：URL ?�確定�?report/{NNN}.htm＋pict/{NNN}.png）�?Network 細�?不可�?
+  （測?��??��??��?禁止）�??��?／Playwright ?�自?�維??fail-closed�?
+  ?�自?��?已建?��?母�??�知�?14 collegeList ?��?；FingerTips 111-113 collegeList
+  ?�第三方?��?）�?
+- 工�??��?已�? 3 張�??��?上�? 64?5�?20（�?設�?標示）�??�系?��? 2072-2206／年�?
+  結�??�可?�代 OCR ?��?�?11:31%??15:90%）�?不可?�代驗�???
+- Schema：`p5r/historical-schema-proposal.md`（沿?�既?�表；新 `historical_screening_rules`
+  ?��?，六?��?tier＋kind＋SHA＋�??��??�執行�?�?`history-tiers.ts`（�?級�?令�?
+  3 ?�測試�?定�???
+- 驗�?策略：inventory?��??��?（�?母註?��??��?複�?跨年對�??��??��?追溯?��?�?��交�???
+  禁報?��?8 步�??�阻塞�?111-113 ?��??��?體未?�、無?��??�`j` 碼未?�、�??��?射未�?�?
+  Big5 編碼?��?小�?一步�?UTW-114?002 ?��??��??��?對�?不寫 DB 不�?載�???
 
-## 最終回答（P4.5）
+## ?�終�?答�?P4.5�?
 
-1. 完整度矩陣見 `sieve-111-115-matrix.json`（111-113 本地零；114 部分驗證僅 008；115 已入庫）。
-2. CAC：僅曾手動 3 圖（URL 型已知）；UTW：114 TSV 全表結構已驗（24 欄，候選級）。
-3. 結構化替代 OCR 可行（量級 31-90%），驗證不可替代；三源一致範例 008012。
-4. 全自動＝0 可行（政策）；半自動鏈現成；工作量上限 320 圖（假設）／校系 ~2.2k／年。
-5. Schema 提案已立（`historical_screening_rules`＋tier 測試鎖定），未執行。
-6. 阻塞：零檔年度、母體、授權、`j` 碼、語意映射、編碼。
-7. 下一步：002 三方比對差異報告（closure 導向，不寫 DB）。
+1. 完整度矩??? `sieve-111-115-matrix.json`�?11-113 ?�地?��?114 ?��?驗�???008�?15 已入庫�???
+2. CAC：�??��???3 ?��?URL ?�已?��?；UTW�?14 TSV ?�表結�?已�?�?4 欄�??�選級�???
+3. 結�??�替�?OCR ?��?（�?�?31-90%）�?驗�?不可?�代；�?源�??��?�?008012??
+4. ?�自?��?0 ?��?（政策�?；�??��??�現?��?工�??��???320 ?��??�設）�??�系 ~2.2k／年??
+5. Schema ?��?已�?（`historical_screening_rules`＋tier 測試?��?）�??�執行�?
+6. ?��?：零檔年度、�?體、�?權、`j` 碼、�??��?射、編碼�?
+7. 下�?步�?002 三方比�?差異?��?（closure 導�?，�?�?DB）�?
 
-## P4.6 UTW 優先策略（任務稱 P4.5；已完成，2026-10-16；Squared 探測＋唯讀）
+## P4.6 UTW ?��?策略（任?�稱 P4.5；已完�?�?026-10-16；Squared ?�測＋唯讀�?
 
-- 工作一：UTW 115 校頁（64 CAC 碼；排除術科／APCS／性別限制／外加，站方自述）；
-  114 系頁「114年篩選結果」＋115／114 雙年表；111–113 僅站外 CAC 連結（008012 頁驗
-  103–114 連結俱在），UTW 無表。批量不可（政策＋任務禁令；robots 僅禁 search／go-to，
-  但 bulk 仍禁）。矩陣：`p5r/utw-coverage-matrix.json`。
-- 工作二：字典 `p5r/utw-dictionary.md`（filter_1-3＝篩選順序門檻；filter_excess＝
-  超額發生 有／--；enrollment_114＝114 名額）。未解：`*`（與有 42/42 位置一致，
-  圖例待查）；`?`（全檔零字面損傷，先前為渲染假影，見更正註記）；`j` 碼 59 組
-  （技專體系，排除）。
-- 工作三：管線 `sieve/utw-verify.ts`＋`scripts/p5r-verify-utw-008.ts`＋8 項測試；
-  008 closure（`p5r/utw-cac-closure-008.json`）：42 列＝已驗證 14／UTW-only 27／
-  證據不足 1（008422 空白）；不一致 0；差異全有歸因（008382 欄位錯位、008392
-  短橫變體，皆正確攔截）。
-- 工作四：需求＝2030 列待驗＋111–113（母體未知）＋缺值補齊；圖片為最後手段。
-- 工作五：`historical_screening_rules` 足夠（補 `acquired_at`／`verified_at` 二欄）；
-  `historical_results` 不動；`j` 碼禁入；匯入設計未執行。評估見
-  `p5r/utw-schema-evaluation.md`。
-- 更正：`?` 損傷敘述誤述（見 `p5r/gt-008-correction-note.md`；凍結檔位元組不動；
-  腳本字串已更正；行為零影響）。
-- 證據：UTW-114 TSV 經 SHA 全等驗證（416361 位元組）；FingerTips data.json 為
-  Big5（CJK 不可讀，僅取 ASCII 層）；舊 `it.com` 網域已斷。
-- 未解決：CAC 圖例、111–113 取得、`j` 碼識別、批量授權、008422 等缺值補齊。
-- 下一步（最小可驗證）：002 十一列三方比對 closure（不寫 DB 不下載）。
+- 工�?一：UTW 115 ?��?�?4 CAC 碼�??�除術�?／APCS／性別?�制／�??��?站方?�述）�?
+  114 系�???14年篩?��??�」�?115�?14 ?�年表�?111??13 ?��?�?CAC ???�?08012 ?��?
+  103??14 ???俱在）�?UTW ?�表?�批?��??��??��?＋任?��?令�?robots ?��? search／go-to�?
+  �?bulk 仍�?）。矩???`p5r/utw-coverage-matrix.json`??
+- 工�?二�?字典 `p5r/utw-dictionary.md`（filter_1-3＝篩?��?序�?檻�?filter_excess�?
+  超�??��? ?��?--；enrollment_114�?14 ?��?）。未�??`*`（�???42/42 位置一?��?
+  ?��?待查）�?`?`（全檔零字面?�傷，�??�為渲�??�影，�??�正註�?）�?`j` �?59 �?
+  （�?專�?系�??�除）�?
+- 工�?三�?管�? `sieve/utw-verify.ts`＋`scripts/p5r-verify-utw-008.ts`�? ?�測試�?
+  008 closure（`p5r/utw-cac-closure-008.json`）�?42 ?��?已�?�?14／UTW-only 27�?
+  證�?不足 1�?08422 空白）�?不�???0；差?�全?�歸?��?008382 欄�??��???08392
+  ?�橫變�?，�?�?��?�截）�?
+- 工�??��??�求�?2030 ?��?驗�?111??13（�?體未?��?＋缺?��?齊�??��??��?後�?段�?
+- 工�?五�?`historical_screening_rules` 足�?（�? `acquired_at`／`verified_at` 二�?）�?
+  `historical_results` 不�?；`j` 碼�??��??�入設�??�執行。�?估�?
+  `p5r/utw-schema-evaluation.md`??
+- ?�正：`?` ?�傷?�述誤述（�? `p5r/gt-008-correction-note.md`；�?結�?位�?組�??��?
+  ?�本字串已更�??行為?�影?��???
+- 證�?：UTW-114 TSV �?SHA ?��?驗�?�?16361 位�?組�?；FingerTips data.json ??
+  Big5（CJK 不可讀，�???ASCII 層�?；�? `it.com` 網�?已斷??
+- ?�解決�?CAC ?��???11??13 ?��??�`j` 碼�??�、批?��?權�?08422 等缺?��?齊�?
+- 下�?步�??�小可驗�?）�?002 ?��??��??��?�?closure（�?�?DB 不�?載�???
 
-## 最終回答（P4.6）
+## ?�終�?答�?P4.6�?
 
-1. UTW 覆蓋：115 規則（64 校，排除類外）／114 結果（64 校 2072 系）／111–113 無表。
-2. 清單＋覆蓋率如上；批量皆不可（政策）。
-3. 字典＋未解清單已立；`*` 待圖例，`?` 已澄清，`j` 待識別。
-4. 008 closure 14／27／0／0／0／1；差異全歸因。
-5. 真實圖片需求：缺值＋未驗列，非 64×N。
-6. Schema 提案成立（補二欄），未執行。
+1. UTW 覆�?�?15 規�?�?4 ?��??�除類�?）�?114 結�?�?4 ??2072 系�?�?11??13 ?�表??
+2. 清單＋�??��?如�?；批?��?不可（政策�???
+3. 字典＋未�???�已立�?`*` 待�?例�?`?` 已�?清�?`j` 待�??��?
+4. 008 closure 14�?7�?�?�?�?；差?�全歸�???
+5. ?�實?��??�求�?缺值�??��??��???64?N??
+6. Schema ?��??��?（�?二�?）�??�執行�?
 
-## P4.7 002 closure 與歷史擴展規劃（已完成，2026-10-16；唯讀＋min-scope 探測）
+## P4.7 002 closure ?�歷?�擴展�??��?已�??��?2026-10-16；唯讀＋min-scope ?�測�?
 
-- 任務A：002 closure（`p5r/utw-cac-closure-002.json`）：UTW 51 列＝已驗證 0／
-  UTW-only 36／證據不足 9／無法對應 6／不一致 0。關鍵發現：6 碼組別錯位
- （UTW 晨光招生 vs CAC 常規／公費生系組；同碼不同組），code-only 對應作廢，
-  管線已加 name-check（`utw-verify.ts`＋2 項測試）。11 條帶已讀
- （`p5r/strips-002/`），quota／eq 全與 a-table 一致；002502 正式 store
-  confirmed 僅 col0 代碼轉錄，不受組別錯位影響。跨年度僅作結構識別，未比數值。
-- 任務B：111–113 逐年四態（`p5r/sources-111-113.json`）：歷史頁僅第三方斷言；
-  原始圖未驗；結構化僅斷言未下載；最終成績全範圍無。UTW 歷史連結實為站外
-  CAC 連結（008012 頁驗 103–114），UTW 無 111–113 表。
-- 任務C：缺口矩陣（`p5r/gap-matrix-111-115.json`），分母皆註明；母體未知不報率。
-- 任務D：三路線比較（`p5r/routes-comparison.md`）→ 建議路線1（UTW 為主＋CAC
-  針對性驗證）；圖片維持半自動研究，不停止。
-- MV 下一步：002 凍結為 provisional（含 11 條帶判讀），closure 全列具 CAC 側依據。
+- 任�?A�?02 closure（`p5r/utw-cac-closure-002.json`）�?UTW 51 ?��?已�?�?0�?
+  UTW-only 36／�??��?�?9／無法�???6／�?一??0?��??�發?��?6 碼�??�錯�?
+ （UTW ?��??��? vs CAC 常�?／公費�?系�?；�?碼�??��?）�?code-only 對�?作廢�?
+  管�?已�? name-check（`utw-verify.ts`�? ?�測試�???1 條帶已�?
+ （`p5r/strips-002/`）�?quota／eq ?��? a-table 一?��?002502 �?? store
+  confirmed ??col0 �?��轉�?，�??��??�錯位影?�。跨年度?��?結�?識別，未比數?��?
+- 任�?B�?11??13 ?�年?��?（`p5r/sources-111-113.json`）�?歷史?��?第�??�斷言�?
+  ?��??�未驗�?結�??��??��??��?載�??�終�?績全範�??�。UTW 歷史???實為站�?
+  CAC ???�?08012 ?��? 103??14）�?UTW ??111??13 表�?
+- 任�?C：缺??��???`p5r/gap-matrix-111-115.json`）�??��??�註?��?母�??�知不報?��?
+- 任�?D：�?路�?比�?（`p5r/routes-comparison.md`）�? 建議路�?1（UTW ?�主＋CAC
+  ?��??��?證�?；�??�維?��??��??�究，�??�止??
+- MV 下�?步�?002 ?��???provisional（含 11 條帶?��?）�?closure ?��???CAC ?��??��?
 
-## 最終回答（P4.7）
+## ?�終�?答�?P4.7�?
 
-1. 002 closure：51 列＝0／36／0／9／6（已驗／only／不一致／不足／無法對應）；
-   每差異皆有證據＋原因＋下一步（見 closure JSON）；阻擋匯入：是（全列未達訓練級）。
-2. 111–113：頁斷言有、圖未驗、結構化斷言未下載、最終成績無；UTW 無表。
-3. 缺口矩陣如上；分母：114 用 manifest／TSV 自帶分母；他年母體未知。
-4. 路線：1 建議、2 暫緩、3 併入 1；圖片半自動維持。
-5. MV：002 provisional 凍結。
+1. 002 closure�?1 ?��?0�?6�?�?�?（已驗�?only／�?一?��?不足／無法�??��?�?
+   每差?��??��??��??��?＋�?一步�?�?closure JSON）�??��??�入：是（全?�未?��?練�?）�?
+2. 111??13：�??��??�、�??��??��?構�??��??��?載、�?終�?績無；UTW ?�表??
+3. 缺口?�陣如�?；�?母�?114 ??manifest／TSV ?�帶?��?；�?年�?體未?��?
+4. 路�?�? 建議?? ?�緩?? 併入 1；�??��??��?維�???
+5. MV�?02 provisional ?��???
 
-## P4.8 歷史取得與管線建置（已完成，2026-10-16；合法單取＋本地實作）
+## P4.8 歷史?��??�管線建置�?已�??��?2026-10-16；�?法單?��??�地實�?�?
 
-- 任務A：5 鏡像逐一單取並 SHA 全等驗證（位元組亦合）：
-  111（2356 列／2115 系／26 多變體／complete 1070）、112（2455／2203／25／1156）、
-  113（2428／2186／22／1127）、UTW-114（2674 列／2072 標準系＋59 j 碼）、
-  UTW-115（2072 列）。管線 `sieve/tsv-acquire.ts`＋`scripts/p5r-acquire-tsv.ts`
- （雙 schema、原文保留、變體不合併、冪等）；產物 `p5r/acquired/<name>/`（manifest＋coverage 入庫；records.json 為 MB 級可重現產物而不入庫，見 .gitignore）
-  （records＋manifest＋coverage；TSV 本體不進 repo）。
-  111–113 缺名額／系名／檢定倍率欄（全空）；變體列需人工仲裁（008432 型先例）。
-- 任務B：半自動改善＝多頁批次擷取佇列（`sieve/capture-queue.ts`＋
-  `scripts/p5r-capture-sieve-batch.ts`＋`p5r/capture-queue.json`）：
-  預設 dry-run 規劃；live 僅讀已開頁（loopback CDP canvas readback，零新請求，
-  永不導航）；冪等跳過＋重試＋續跑＋錯誤報告＋SHA 去重；Network 細節仍不可測
-  （測即違規），改善點在本地編排而非存取本身。
-- 任務C：識別鍵（`sieve/identity.ts`＋6 項測試）：年｜校｜系碼｜管道｜全名正規形；
-  缺名顯式 unresolved 永不合併。增量驗證：001 closure 重跑檢出 3 列轉錄偏移
- （UTW 缺資安組列致 562→572→582 錯位；見 `p5r/utw-001-shift-note.md`），
-  判 unmappable 正確，無需改判。
-- 任務D：111–114 解析接入完成（覆蓋如上）；closure：008（14／27／0／1）維持、
-  001（68／0／3 unmappable 偏移列）、002（0／36／6 晨光錯位／9 不足）。
-  `*`↔有 42/42 位置一致（圖例待查）；`j` 碼禁入；未知不補零。
-- 任務E：`historical_screening_rules` 草案置 `p5r/migration-008-draft.sql`
- （PENDING AUTHORIZATION，絕不在 `db/migrations/`，防自動套用）；
-  dry-run 預覽器（`sieve/import-plan.ts`＋`scripts/p5r-import-dryrun.ts`，
-  全查詢經 `assertReadOnly`，檔內無寫入路徑）：008 產 14 條 preview、
-  28 跳過、issues 0。門檻／最終成績分離維持。
-- 驗證：typecheck、eslint、全套件 796/796（63 檔；新增 18）。
+- 任�?A�? ?��??��??��?�?SHA ?��?驗�?（�??��?亦�?）�?
+  111�?356 ?��?2115 系�?26 多�?體�?complete 1070）�?12�?455�?203�?5�?156）�?
+  113�?428�?186�?2�?127）、UTW-114�?674 ?��?2072 標�?系�?59 j 碼�???
+  UTW-115�?072 ?��??�管�?`sieve/tsv-acquire.ts`＋`scripts/p5r-acquire-tsv.ts`
+ （�? schema?��??��??�、�?體�??�併?�冪等�?；產??`p5r/acquired/<name>/`（manifest＋coverage ?�庫；records.json ??MB 級可?�現?�物?��??�庫，�? .gitignore�?
+  （records＋manifest＋coverage；TSV ?��?不�?repo）�?
+  111??13 缺�?額�?系�?／檢定倍�?欄�??�空）�?變�??��?人工仲�?�?08432 ?��?例�???
+- 任�?B：�??��??��?＝�??�批次擷?��??��?`sieve/capture-queue.ts`�?
+  `scripts/p5r-capture-sieve-batch.ts`＋`p5r/capture-queue.json`）�?
+  ?�設 dry-run 規�?；live ?��?已�??��?loopback CDP canvas readback，零?��?求�?
+  永�?導航）�??��?跳�?＋�?試�?續�?＋錯誤報?��?SHA ?��?；Network 細�?仍�??�測
+  （測?��?規�?，改?��??�本?�編?�而�?存�??�身??
+- 任�?C：�??�鍵（`sieve/identity.ts`�? ?�測試�?：年｜校｜系碼�?管�?｜全?�正規形�?
+  缺�?顯�? unresolved 永�??�併?��??��?證�?001 closure ?��?檢出 3 ?��??��?�?
+ （UTW 缺�?安�??�致 562??72??82 ?��?；�? `p5r/utw-001-shift-note.md`）�?
+  ??unmappable �?��，無?�?�判??
+- 任�?D�?11??14 �???�入完�?（�??��?上�?；closure�?08�?4�?7�?�?）維?��?
+  001�?8�?�? unmappable ?�移?��???02�?�?6�? ?��??��?�? 不足）�?
+  `*`?��? 42/42 位置一?��??��?待查）�?`j` 碼�??��??�知不�??��?
+- 任�?E：`historical_screening_rules` ?��?�?`p5r/migration-008-draft.sql`
+ （PENDING AUTHORIZATION，�?不在 `db/migrations/`，防?��?套用）�?
+  dry-run ?�覽?��?`sieve/import-plan.ts`＋`scripts/p5r-import-dryrun.ts`�?
+  ?�查詢�? `assertReadOnly`，�??�無寫入路�?）�?008 ??14 �?preview??
+  28 跳�??�issues 0?��?檻�??�終�?績�??�維?��?
+- 驗�?：typecheck?�eslint?�全套件 796/796�?3 檔�??��? 18）�?
 
-## 最終回答（P4.8）
+## ?�終�?答�?P4.8�?
 
-1. 逐年取得如上（5/5 SHA 驗證）；缺口：111–113 無名無額、變體待仲裁、114 待驗 2030 列。
-2. 可合法取得皆已取（單取＋證據）；CAC 批量仍禁。
-3. 半自動已改善（批次佇列＋測試）；阻塞證據：robots／min-scope／無授權 API。
-4. 組別規則已實作（name-check＋identity＋偏移檢出）；剩餘例外：變體仲裁。
-5. 契約＋草案＋dry-run 就緒；正式寫入待授權事項：migration 放置、preview 執行、
-   source_id／SHA 回填、`minimum_score` 語意凍結。
-6. 下一階段（依缺口排序）：①111–113 變體仲裁抽樣＋名額回填來源確認；
-   ②002 provisional 凍結；③授權後執行 008 preview 匯入；④114 他校 closure 擴展。
+1. ?�年?��?如�?�?/5 SHA 驗�?）�?缺口�?11??13 ?��??��??��?體�?仲�???14 待�? 2030 ?��?
+2. ?��?法�?得�?已�?（單?��?證�?）�?CAC ?��?仍�???
+3. ?�自?�已?��?（批次�??��?測試）�??��?證�?：robots／min-scope／無?��? API??
+4. 組別規�?已實作�?name-check＋identity＋�?移檢?��?；剩餘�?外�?變�?仲�???
+5. 契�?＋�?案�?dry-run 就�?；正式寫?��??��?事�?：migration ?�置?�preview ?��???
+   source_id／SHA ?�填?�`minimum_score` 語�??��???
+6. 下�??�段（�?缺口?��?）�???11??13 變�?仲�??�樣＋�?額�?填�?源確認�?
+   ??02 provisional ?��?；③?��?後執�?008 preview ?�入；④114 他校 closure ?��???
 
-## P4.9 品質修復與管線建置（已完成，2026-10-16；實作＋測試）
+## P4.9 ?�質修復?�管線建置�?已�??��?2026-10-16；實作�?測試�?
 
-- 一：統一管線（`sieve/history-pipeline.ts`＋`scripts/p5r-history-run.ts`）：
-  五年同一流程（canonical→仲裁→缺口→品質），冪等；111（2356 列／仲裁 keep2115
-  ＋dup238＋review3）、112（2455／2203／249／3）、113（2428／2186／240／2）、
-  114（2674／2674／0／0）、115（2072 全 keep）。canonical.json 因 MB 級可重現
-  不入庫（arbitration／gaps／quality 入庫）。
-- 二：001 偏移修復＝`detectOffset`（39 碼比對→唯一事件 {562,572,582}，008 零事件；
-  002 事件為組別系統性差異，已區分記載）；掉列／插列／重複／同名異組／更名／
-  欄序測試已加；008 closure 重跑（14／27／008422 由不足改不可對應，
-  半導體 vs 商設甲類，正確）；111–113 內部風險＝變體分歧（review 佇列）＋
-  115 缺碼清單。
-- 三：變體仲裁：代表樣本 001082 v1／v2 僅 filter_4 國12／13 一字之差（真 OCR
-  歧義，留待人工）；全同列自動去重（抽樣 002452 ×15 全異則全留，規則安全）。
-- 四：字典擴充（111–113 欄＋變體＋狀態）＋最終成績 verdict：**全範圍未確認**，
-  不得作標籤。
-- 五：三分類（`classifyForImport`）＋e2e＋授權計畫；dry-run 008 14 preview；
-  migration 草案維持 p5r（禁入 db／migrations）；回滾＝preview 無寫入＋正式
-  單事務＋ON CONFLICT DO NOTHING。
-- 六：圖片任務（`scripts/p5r-image-tasks.ts`）：002 45 碼條帶 backlog（已有 6）；
-  其餘為覆蓋註記（缺第二源不造碼）。
-- 七：品質報告（`scripts/p5r-quality-report.ts`→`quality-111-115.json`），
-  比例皆附分母；母體未知標未知。
-- e2e 曾抓獲真缺口一處（`filter_excess` 未映射，已修，測試鎖定）。
+- 一：統一管�?（`sieve/history-pipeline.ts`＋`scripts/p5r-history-run.ts`）�?
+  五年?��?流�?（canonical?�仲裁�?缺口?��?質�?，冪等�?111�?356 ?��?仲�? keep2115
+  ＋dup238＋review3）�?12�?455�?203�?49�?）�?13�?428�?186�?40�?）�?
+  114�?674�?674�?�?）�?15�?072 ??keep）。canonical.json ??MB 級可?�現
+  不入庫�?arbitration／gaps／quality ?�庫）�?
+- 二�?001 ?�移修復＝`detectOffset`�?9 碼�?對�??��?事件 {562,572,582}�?08 ?��?件�?
+  002 事件?��??�系統性差?��?已�??��?載�?；�??��??��?／�?複�??��??��?／更?��?
+  欄�?測試已�?�?08 closure ?��?�?4�?7�?08422 ?��?足改不可對�?�?
+  ?��?�?vs ?�設?��?，正確�?�?11??13 ?�部風險＝�?體�?歧�?review 佇�?）�?
+  115 缺碼清單??
+- 三�?變�?仲�?：代表樣??001082 v1／v2 ??filter_4 ??2�?3 一字�?差�???OCR
+  歧義，�?待人工�?；全?��??��??��?（抽�?002452 ?15 ?�異?�全?��?規�?安全）�?
+- ?��?字典?��?�?11??13 欄�?變�?＋�??��?＋�?終�?�?verdict�?*?��??�未確�?**�?
+  不�?作�?籤�?
+- 五�?三�?類�?`classifyForImport`）�?e2e＋�?權�??��?dry-run 008 14 preview�?
+  migration ?��?維�? p5r（�???db／migrations）�??�滾＝preview ?�寫?��?�??
+  ?��??��?ON CONFLICT DO NOTHING??
+- ?��??��?任�?（`scripts/p5r-image-tasks.ts`）�?002 45 碼�?�?backlog（已??6）�?
+  ?��??��??�註記�?缺第二�?不造碼）�?
+- 七�??�質?��?（`scripts/p5r-quality-report.ts`?�`quality-111-115.json`）�?
+  比�??��??��?；�?體未?��??�知??
+- e2e ?��??��?缺口一?��?`filter_excess` ?��?射�?已修，測試�?定�???
 
-## 最終回答（P4.9）
+## ?�終�?答�?P4.9�?
 
-1. 五年共用流程已建（history-pipeline＋run＋quality 三件）。
-2. 001 偏移已定界修復（事件唯一性有證據）；008 零事件；002 為組別非偏移。
-3. 變體：全同自動去重，歧義留佇列（3／2／3 列）；樣本已驗。
-4. 語意：門檻全分類；最終成績全範圍未確認。
-5. 匯入：dry-run＋三分類＋e2e＋授權計畫；正式寫入待授權。
-6. 圖片：002 backlog 45 碼；其餘待第二源。
-7. 品質報告＋plan 已更新；阻塞：授權、`*` 圖例、變體人工仲裁、111–113 名額源。
+1. 五年?�用流�?已建（history-pipeline＋run＋quality 三件）�?
+2. 001 ?�移已�??�修復�?事件?��??��?證�?）�?008 ?��?件�?002 ?��??��??�移??
+3. 變�?：全?�自?�去?��?歧義?��??��?3�?�? ?��?；樣?�已驗�?
+4. 語�?：�?檻全?��?；�?終�?績全範�??�確認�?
+5. ?�入：dry-run＋�??��?＋e2e＋�?權�??��?�??寫入待�?權�?
+6. ?��?�?02 backlog 45 碼�??��?待第二�???
+7. ?�質?��?＋plan 已更?��??��?：�?權、`*` ?��??��?體人工仲裁�?11??13 ?��?源�?
 
-## P5.0 缺口攻堅與凍結（已完成，2026-10-16；實作＋影像判讀）
+## P5.0 缺口?��??��?結�?已�??��?2026-10-16；實作�?影�??��?�?
 
-- 002 缺口：43 條帶＋2 搜尋條帶全讀，建 `visual-002.json`（52 列 provisional）。
-  結果：002312 實為科技應用（39,*，候選／a-table 漏列）；002542 報表無此列
- （UTW 獨有，僅 UTW-only）；其餘 43 碼 quota／eq 讀定。
-  對齊分析揭露**跨年度代碼重編**：UTW-114 用 115 碼攜 114 值
- （晨光 402–442→472–512 等；115 htm 八碼抽驗全合 UTW），影像碼為 114 真值。
-  UTW-114 002 重鍵 40 列（REVIEW 待人工確認）、11 空列不足。
-- 111–113 名額：TSV 本無此欄；站內 115 限定；CAC 名錄不可取 → 外部阻塞，
-  不補值。
-- `*` 定案：001／008 報表圖例原文（`legend-evidence.md`，附原圖 y 區間）；
-  `*`＝同級分超額篩選發生，與 UTW 有同一；`--` 對應；`*` 欄不公布級分。
-  最終成績：全範圍維持未確認。
-- 仲裁：8 變體逐列有 verdict（001082／028022／031192＋112／113 同規則）；
-  008422 查明（UTW 半導體空列 vs 影像商設甲類 14，組別錯位，規則不放寬）；
-  115 缺 134 全因閉合（63 APCS／65 術科／6 性別藝術；見 `gap-causes-115.json`）。
-- 凍結 v1（`p5r/freeze-v1/`）：166 列＝READY 0／REVIEW 165／REJECTED 1（j 碼政策項）；
-  阻擋：影像源未驗證、33 重鍵待確認、001 三列待 CAC 確認、變體待仲裁、
-  migration／source 回填待授權。
-- 驗證：全套件（見提交數字）；e2e 覆蓋採集→凍結鏈。
+- 002 缺口�?3 條帶�? ?��?條帶?��?，建 `visual-002.json`�?2 ??provisional）�?
+  結�?�?02312 實為科�??�用�?9,*，候選／a-table 漏�?）�?002542 ?�表?�此??
+ （UTW ?��?，�? UTW-only）�??��? 43 �?quota／eq 讀定�?
+  對�??��??�露**跨年度代碼�?�?*：UTW-114 ??115 碼�? 114 ??
+ （晨??402??42??72??12 等�?115 htm ?�碼?��??��? UTW）�?影�?碼為 114 ?�值�?
+  UTW-114 002 ?�鍵 40 ?��?REVIEW 待人工確認�???1 空�?不足??
+- 111??13 ?��?：TSV ?�無此�?；�???115 ?��?；CAC ?��?不可????外部?��?�?
+  不�??��?
+- `*` 定�?�?01�?08 ?�表?��??��?（`legend-evidence.md`，�??��? y ?�?��?�?
+  `*`＝�?級�?超�?篩選?��?，�? UTW ?��?一；`--` 對�?；`*` 欄�??��?級�???
+  ?�終�?績�??��??�維?�未確�???
+- 仲�?�? 變�??��???verdict�?01082�?28022�?31192�?12�?13 ?��??��?�?
+  008422 ?��?（UTW ?��?體空??vs 影�??�設?��? 14，�??�錯位�?規�?不放寬�?�?
+  115 �?134 ?��??��?�?3 APCS�?5 術�?�? ?�別?��?；�? `gap-causes-115.json`）�?
+- ?��? v1（`p5r/freeze-v1/`）�?166 ?��?READY 0／REVIEW 165／REJECTED 1（j 碼政策�?）�?
+  ?��?：影?��??��?證�?3 ?�鍵待確認�?01 三�?�?CAC 確�??��?體�?仲�???
+  migration／source ?�填待�?權�?
+- 驗�?：全套件（�??�交?��?）�?e2e 覆�??��??��?結�???
 
-## 最終回答（P5.0）
+## ?�終�?答�?P5.0�?
 
-1. HEAD 見提交；修改稀疏列下；測試全過。
-2. 新增可驗證：002 影像 52 列判讀（43＋2 搜尋＋6 既有＋legend 3）；
-   解決：002 backlog 全列有 CAC 側依據、115 缺因全閉合、`*` 定案。
-3. 002 前後：45 碼無依據 → 40 重鍵 REVIEW＋11 不足（含 002542 無報表列）。
-4. 111–113 名額／最終成績：無合法源（外部阻塞）；篩選門檻 TSV 既有。
-5. `*`＝超額發生（圖例原文）；filter 系＝順序門檻；最終成績無。
-6. 仲裁如上；008422 組別錯位維持 unmappable。
-7. READY 0／REVIEW 165／REJECTED 1（分母＝已知列 166；母體未知另註）。
-8. 阻擋：源驗證、人工確認（33＋3）、變體（8）、migration 授權、回填；
-   需使用者：瀏覽器開頁（111–113 報表，授權前提下）、授權 migration＋執行。
-9. Neon／migration／push／部署：零執行。
-10. P5.1 UI 中斷修復（2026-10-16，未提交）：`npm test` 實為 `vitest run`，66 檔 813 測試全過、
-   typecheck／lint 皆 exit 0；前次「測試出錯」疑為 Vite CJS-deprecated stderr 警告被
-   PowerShell 包成 `NativeCommandError` 的誤判。`invalid parameters` 在 repo 無對應請求紀錄，
-   queue／task API 唯讀重現皆 200，研判為工具呼叫層問題；本次 `edit` 實測可用。
-   真正程式問題（僅 `src/app/review/p50/page.tsx`）：修改欄預填現值卻標示「空白＝不修改」
-   → 改回全空；`correct` 空值檢查誤看舊 state → 改查送出值；操作列三鈕 → 移除「下一筆」
-   僅留 OK＋採用修改（跳過＝點他筆，`openTask` 不寫紀錄）；佇列／狀態／問題改用
-   `KIND_LABEL`／`STATUS_LABEL` 中文；`fontFamily` 誤植修正。失敗不清空輸入、成功才
-   `advance`；原始 JSON 僅收於 `<details>`。單測 p50 6/6、完整 813 全過，未刪測試。
-   localhost:3101 存活，queue 200（28663B）、頁面 200，操作列原始碼僅兩鈕；
-   瀏覽器手動拖曳待人眼確認；正式 store 零寫入、無 push／migration。
-
-
-## P5.1 歷史招生人工審查工作台（已完成；可運行於 localhost:3101）
-
-- 介面：`src/app/review/p50/page.tsx` 三欄（佇列／原圖＋縮放＋來源連結／證據＋四操作＋歷史），
-  既有 `/review` 原樣保留。API：`p50-queue`／`p50-task`／`p50-submit`＋`image?strip=`（白名單防遍歷，
-  404 可驗）。判定存 `p5r/review-decisions.json`（審查 store 外獨立，append-only，不覆寫），
-  零 DB、零付費 OCR／Gemini。
-- 佇列（77 筆，零虛構，去重）：rekey 33／offset 9／variant 8／unverified 36／
-  insufficient 20／unmapped 7／verify 14。008422 等全部有對應。
-- 圖片：43 條帶＋legend／search 圖直連顯示；缺圖顯示原因＋CAC 報表／UTAsp系連結
- （002542 等無 CAC 列者走連結）。strip 113KB 實測 200；report 原圖 679540 位元組與 manifest 一致；
-  `..` 遍歷回 404。
-- 啟動：`npx next dev -p 3101`（避開 3000；未改 package.json，`dev:review` 腳本未加），
-  頁面 `http://localhost:3101/review/p50`，已實測 queue／task／image 200。
-- 阻塞：002293 等 9 空資料列無圖可判（待 CAC 頁手開）；UTW 值預設讀 rekey 備援，
-  完整 TSV 需 `P50_UTW_TSV` 環境指向；寫入正式庫待授權＋migration。
+1. HEAD 見�?交�?修改稀?��?下�?測試?��???
+2. ?��??��?證�?002 影�? 52 ?�判讀�?3�? ?��?�? ?��?＋legend 3）�?
+   �?���?02 backlog ?��???CAC ?��??��?15 缺�??��??�、`*` 定�???
+3. 002 ?��?�?5 碼無依�? ??40 ?�鍵 REVIEW�?1 不足（含 002542 ?�報表�?）�?
+4. 111??13 ?��?／�?終�?績�??��?法�?（�??�阻塞�?；篩?��?�?TSV ?��???
+5. `*`＝�?額發?��??��??��?）�?filter 系�??��??�檻�??�終�?績無??
+6. 仲�?如�?�?08422 組別?��?維�? unmappable??
+7. READY 0／REVIEW 165／REJECTED 1（�?母�?已知??166；�?體未?�另註�???
+8. ?��?：�?驗�??�人工確認�?33�?）、�?體�?8）、migration ?��??��?填�?
+   ?�使用?��??�覽?��??��?111??13 ?�表，�?權�??��?）、�?�?migration＋執行�?
+9. Neon／migration／push／部署�??�執行�?
+10. P5.1 UI 中斷修復�?026-10-16，未?�交）�?`npm test` 實為 `vitest run`�?6 �?813 測試?��???
+   typecheck／lint ??exit 0；�?次「測試出?�」�???Vite CJS-deprecated stderr 警�?�?
+   PowerShell ?��? `NativeCommandError` ?�誤?�。`invalid parameters` ??repo ?��??��?求�??��?
+   queue／task API ?��??�現??200，�??�為工具?�叫層�?題�??�次 `edit` 實測?�用??
+   ?�正程�??��?（�? `src/app/review/p50/page.tsx`）�?修改欄�?填現?�卻標示?�空?��?不修?��?
+   ???��??�空；`correct` 空值檢?�誤?��? state ???�查?�出?��??��??��?????移除?��?一筆�?
+   ?��? OK＋採?�修?��?跳�?＝�?他�?，`openTask` 不寫紀?��?；�??��??�?��??��??�用
+   `KIND_LABEL`／`STATUS_LABEL` 中�?；`fontFamily` 誤�?修正?�失?��?清空輸入?��??��?
+   `advance`；�?�?JSON ?�收??`<details>`?�單�?p50 6/6?��???813 ?��?，未?�測試�?
+   localhost:3101 存活，queue 200�?8663B）、�???200，�?作�??��?碼�??��?�?
+   ?�覽?��??��??��?人眼確�?；正�?store ?�寫?�、無 push／migration??
 
 
-## P5.1 歷史招生人工審查工作台（已完成；可運行於 localhost:3101）
+## P5.1 歷史?��?人工審查工�??��?已�??��??��?行於 localhost:3101�?
 
-- 介面：`src/app/review/p50/page.tsx` 三欄（佇列／原圖＋縮放＋來源連結／證據＋四操作＋歷史），
-  既有 `/review` 原樣保留。API：`p50-queue`／`p50-task`／`p50-submit`＋`image?strip=`（白名單防遍歷，
-  404 可驗）。判定存 `p5r/review-decisions.json`（審查 store 外獨立，append-only，不覆寫），
-  零 DB、零付費 OCR／Gemini。
-- 佇列（77 筆，零虛構，去重）：rekey 33／offset 9／variant 8／unverified 36／
-  insufficient 20／unmapped 7／verify 14。008422 等全部有對應。
-- 圖片：43 條帶＋legend／search 圖直連顯示；缺圖顯示原因＋CAC 報表／UTAsp系連結
-  （002542 等無 CAC 列者走連結）。strip 113KB 實測 200；report 原圖 679540 位元組與 manifest 一致；
-  `..` 遍歷回 404。
-- 啟動：`npx next dev -p 3101`（避開 3000；未改 package.json，`dev:review` 腳本未加），
-  頁面 `http://localhost:3101/review/p50`，已實測 queue／task／image 200。
-- 阻塞：002293 等 9 空資料列無圖可判（待 CAC 頁手開）；UTW 值預設讀 rekey 備援，
-  完整 TSV 需 `P50_UTW_TSV` 環境指向；寫入正式庫待授權＋migration。
+- 介面：`src/app/review/p50/page.tsx` 三�?（�??��??��?＋縮?��?來�????／�??��??��?作�?歷史）�?
+  ?��? `/review` ?�樣保�??�API：`p50-queue`／`p50-task`／`p50-submit`＋`image?strip=`（白?�單?��?歷�?
+  404 ?��?）。判定�? `p5r/review-decisions.json`（審??store 外獨立�?append-only，�?覆寫）�?
+  ??DB?�零付費 OCR／Gemini??
+- 佇�?�?7 筆�??��?構�??��?）�?rekey 33／offset 9／variant 8／unverified 36�?
+  insufficient 20／unmapped 7／verify 14??08422 等全?��?對�???
+- ?��?�?3 條帶＋legend／search ?�直??��示�?缺�?顯示?��?＋CAC ?�表／UTAsp系�??
+ �?02542 等無 CAC ?�者走???）。strip 113KB 實測 200；report ?��? 679540 位�?組�? manifest 一?��?
+  `..` ?�歷??404??
+- ?��?：`npx next dev -p 3101`（避??3000；未??package.json，`dev:review` ?�本?��?）�?
+  ?�面 `http://localhost:3101/review/p50`，已實測 queue／task／image 200??
+- ?��?�?02293 �?9 空�??��??��??�判（�? CAC ?��??��?；UTW ?��?設�? rekey ?�援�?
+  完整 TSV ?� `P50_UTW_TSV` ?��??��?；寫?�正式庫待�?權�?migration??
 
-## P0 002452 錯配根因與修正（2026-10-16，未提交）
 
-- 根因：`getP50Task`（`src/server/review/p50.ts`）以 task key 的代碼字串同時查兩側：
-  UTW 側（`rekey-002.json`，utwCode 002452＝企業管理學系／17）與報表圖側
-  （`visual-002.json`，image code 002452＝音樂學系／1），完全忽略同檔的
-  rekey 提案（002452→002382，CROSS-YEAR CODE REASSIGNMENT）。
-  跨年度代碼重編使兩代碼空間以同字串指不同系，raw-code JOIN 即錯配。
-  實測舊行為：task `114|002|002452` 回 `imageValues` 音樂／1 對 `utw` 企管／17。
-- 修正（共用邏輯，非硬編碼）：`rekeyProposalFor()` 查提案；提案指向不同六碼時，
-  image 值＋strip 改以提案代碼解析，並附 `codeMapping{utwCode,imageCode,
-  proposed-unconfirmed,reason}`；UI 顯示「代碼重編待確認」橫幅。
-  修正後實測同 task 回企管／17＋strip `strips-002x/002382.png`＋mapping 標記。
-  另將 `stripFor` 改吃 `p5rDir()`（預設路徑不變，使隔離測試可用）。
-- 測試：`tests/review-p50.test.ts` 新增 4 項（音樂證據不配企管列、名額 1 不出現、
-  null 提案維持 pending＋insufficient 且空修正被拒、key 形狀與 value 規則）。
-- 限制：提案本身為單人判讀 provisional；mapping 僅供對照，確認前不消除 rekey issue。
+## P5.1 歷史?��?人工審查工�??��?已�??��??��?行於 localhost:3101�?
 
-## P1 001082 性別分組（2026-10-16，未提交）
+- 介面：`src/app/review/p50/page.tsx` 三�?（�??��??��?＋縮?��?來�????／�??��??��?作�?歷史）�?
+  ?��? `/review` ?�樣保�??�API：`p50-queue`／`p50-task`／`p50-submit`＋`image?strip=`（白?�單?��?歷�?
+  404 ?��?）。判定�? `p5r/review-decisions.json`（審??store 外獨立�?append-only，�?覆寫）�?
+  ??DB?�零付費 OCR／Gemini??
+- 佇�?�?7 筆�??��?構�??��?）�?rekey 33／offset 9／variant 8／unverified 36�?
+  insufficient 20／unmapped 7／verify 14??08422 等全?��?對�???
+- ?��?�?3 條帶＋legend／search ?�直??��示�?缺�?顯示?��?＋CAC ?�表／UTAsp系�??
+  �?02542 等無 CAC ?�者走???）。strip 113KB 實測 200；report ?��? 679540 位�?組�? manifest 一?��?
+  `..` ?�歷??404??
+- ?��?：`npx next dev -p 3101`（避??3000；未??package.json，`dev:review` ?�本?��?）�?
+  ?�面 `http://localhost:3101/review/p50`，已實測 queue／task／image 200??
+- ?��?�?02293 �?9 空�??��??��??�判（�? CAC ?��??��?；UTW ?��?設�? rekey ?�援�?
+  完整 TSV ?� `P50_UTW_TSV` ?��??��?；寫?�正式庫待�?權�?migration??
 
-- 事實：`115_001082.htm` 為單一招生名額 17＋性別要求男8女9；111–113 報表側皆單列
-  （多列為 OCR variant，非男女分列）。無任何來源產出同系同年兩筆性別列。
-- 模型：性別是屬性非分列——parser→`genderRequirement`→`fromDetail` special
-  `gender_restriction`→`special_requirements` 子表，驗證鏈要求不遺失；
-  單列模型下無合併／覆蓋路徑。`historical_results` UNIQUE 無分組維度，
-  但在無雙列來源下不構成阻塞。
-- 最小修正：`buildP50Queue` 的 variant 解析保留第 5 段分組（原 regex 直接丟棄），
-  存入 `P50Item.groups[]`；同 key 碰撞 >1 分組時追加 `group collision` issue
-  並保持 pending；UI 顯示分組。key 格式與 API 不變。
-- 測試：新增 1 項（男／女同 key → groups 保留＋collision＋pending）。
-- schema：本次不變更；草案與影響分析見
+## P0 002452 ?��??��??�修�??2026-10-16，未?�交�?
+
+- ?��?：`getP50Task`（`src/server/review/p50.ts`）以 task key ?�代碼�?串�??�查?�側�?
+  UTW ?��?`rekey-002.json`，utwCode 002452＝�?業管?�學系�?17）�??�表?�側
+  （`visual-002.json`，image code 002452＝音樂學系�?1）�?完全忽略?��???
+  rekey ?��?�?02452??02382，CROSS-YEAR CODE REASSIGNMENT）�?
+  跨年度代碼�?編使?�代碼空?�以?��?串�?不�?系�?raw-code JOIN ?�錯?��?
+  實測?��??��?task `114|002|002452` ??`imageValues` ?��?�? �?`utw` 企管�?7??
+- 修正（共?��?輯�??�硬編碼）�?`rekeyProposalFor()` ?��?案�??��??��?不�??�碼?��?
+  image ?��?strip ?�以?��?�?���??，並??`codeMapping{utwCode,imageCode,
+  proposed-unconfirmed,reason}`；UI 顯示?�代碼�?編�?確�??�橫幅�?
+  修正後實測�? task ?��?管�?17＋strip `strips-002x/002382.png`＋mapping 標�???
+  ?��? `stripFor` ?��? `p5rDir()`（�?設路徑�?變�?使�??�測試可?��???
+- 測試：`tests/review-p50.test.ts` ?��? 4 ?��??��?證�?不�?企管?�、�?�?1 不出?��?
+  null ?��?維�? pending＋insufficient 且空修正被�??�key 形�???value 規�?）�?
+- ?�制：�?案本身為?�人?��? provisional；mapping ?��?對照，確認�?不�???rekey issue??
+
+## P1 001082 ?�別?��?�?026-10-16，未?�交�?
+
+- 事實：`115_001082.htm` ?�單一?��??��? 17＋性別要�???�?�?11??13 ?�表?��??��?
+  （�??�為 OCR variant，�??�女?��?）。無任�?來�??�出?�系?�年?��??�別?��?
+- 模�?：性別?�屬?��??��??�—parser?�`genderRequirement`?�`fromDetail` special
+  `gender_restriction`?�`special_requirements` 子表，�?證�?要�?不遺失�?
+  ?��?模�?下無?�併／�??�路徑。`historical_results` UNIQUE ?��?組維度�?
+  但在?��??��?源�?不�??�阻塞�?
+- ?�小修�??`buildP50Queue` ??variant �??保�?�?5 段�?組�???regex ?�接丟�?）�?
+  存入 `P50Item.groups[]`；�? key 碰�? >1 ?��??�追??`group collision` issue
+  並�???pending；UI 顯示?��??�key ?��???API 不�???
+- 測試：新�?1 ?��??��?女�? key ??groups 保�?＋collision＋pending）�?
+- schema：本次�?變更；�?案�?影響?��?�?
   `data/research/p5r/group-support-001082.md`＋`historical-results-group.draft.sql`
-  （研究目錄，禁止執行、禁止移入 `db/migrations/`）。原則：無性別資訊不得推斷。
+  （�?究目?��?禁止?��??��?止移??`db/migrations/`）。�??��??�性別資�?不�??�斷??
 
-## P2 CAC 更多歷史資料擷取評估（2026-10-16，唯讀評估）
+## P2 CAC ?��?歷史資�??��?評估�?026-10-16，唯讀評估�?
 
-- 樣式：`apply_his_report/{YYY}/{YYY}_sieve_standard/report/{SSS}.htm` 內嵌
-  `pict/{SSS}.png`（028.htm 同式）。本地無 .htm 存檔（僅 PNG 重編碼＋meta／manifest），
-  詳細 DOM 結構未驗證，不宣稱。
-- 允許流程：操作者自有 Chrome 單分頁 CDP canvas-readback（除正常開頁外零新增請求），
-  附 sourceUrl／sourcePageUrl／capturedAt／sha256／origin_verified=false；
-  腳本 `--live` fail-closed（robots `Disallow:/`，exit 3）。未新建任何直接 HTTP 爬蟲。
-- 111–115：114 僅 001／002／008 已取得（其餘 unsurveyed，禁發明 URL）；
-  111–113 歷史頁僅雙源斷言（FingerTips collegeList＋UTW 對外連結 103–114），
-  raw pict 未驗證，結構化 TSV 僅斷言未下載（third_party）；115 為現行年 CacLink
-  新路徑索引，僅手動、非歷史源。詳 `source-inventory-v2.json`／`sources-111-113.json`。
-- 102–110：僅 UTW 連結文字涵蓋 103–114；102 無證據；全部列擴充候選，
-  與 111–115 正式範圍分開。頁面可取得≠已解析≠已驗證。
-- 本次 P2 無程式變更；未 fetch、未寫庫、未新增擷取碼。
+- �??：`apply_his_report/{YYY}/{YYY}_sieve_standard/report/{SSS}.htm` ?��?
+  `pict/{SSS}.png`�?28.htm ?��?）。本?�無 .htm 存�?（�? PNG ?�編碼�?meta／manifest）�?
+  詳細 DOM 結�??��?證�?不宣稱�?
+- ?�許流�?：�?作者自??Chrome ?��???CDP canvas-readback（除�?��?��?外零?��?請�?）�?
+  ??sourceUrl／sourcePageUrl／capturedAt／sha256／origin_verified=false�?
+  ?�本 `--live` fail-closed（robots `Disallow:/`，exit 3）。未?�建任�??�接 HTTP ?�蟲??
+- 111??15�?14 ??001�?02�?08 已�?得�??��? unsurveyed，�??��? URL）�?
+  111??13 歷史?��??��??��?（FingerTips collegeList＋UTW 對�???? 103??14）�?
+  raw pict ?��?證�?結�???TSV ?�斷言?��?載�?third_party）�?115 ?�現行年 CacLink
+  ?�路徑索引�??��??�、�?歷史源。詳 `source-inventory-v2.json`／`sources-111-113.json`??
+- 102??10：�? UTW ????��?涵�? 103??14�?02 ?��??��??�部?�擴?�候選�?
+  ??111??15 �??範�??��??��??�可?��??�已�???�已驗�???
+- ?�次 P2 ?��?式�??��???fetch?�未寫庫?�未?��??��?碼�?
 
-## 本輪驗證（2026-10-16）
+## ?�輪驗�?�?026-10-16�?
 
-- `tests/review-p50.test.ts` 11/11（含新增 5）；完整 `npm test` 66 檔 818 測試全過；
-  `typecheck` exit 0；`lint` 零警告。未刪測試、未放寬斷言。
-- localhost:3101 免重啟（Next dev 熱載）：002452 task 已回 mapping＋企管／17＋2382 strip。
-- `review-decisions.json` 正式 store 零寫入（append-only 保留）；無 Neon、無 migration、
-  無 push、無 deploy。既有未提交修改全數保留（僅加法修改，未還原）。
-- 未驗證：rekey 33 提案的人工確認；002 主表體缺列；111–113 pict 實圖；102–110 存在性；
-  瀏覽器手動拖曳手感。
+- `tests/review-p50.test.ts` 11/11（含?��? 5）�?完整 `npm test` 66 �?818 測試?��?�?
+  `typecheck` exit 0；`lint` ?�警?�。未?�測試、未?�寬?��???
+- localhost:3101 ?��??��?Next dev ?��?）�?002452 task 已�? mapping＋�?管�?17�?382 strip??
+- `review-decisions.json` �?? store ?�寫?��?append-only 保�?）�???Neon?�無 migration??
+  ??push?�無 deploy?�既?�未?�交修改?�數保�?（�??��?修改，未?��?）�?
+- ?��?證�?rekey 33 ?��??�人工確認�?002 主表體缺?��?111??13 pict 實�?�?02??10 存在?��?
+  ?�覽?��??��??��??��?
 
-## P5.2 映射安全、分組邊界、擷取驗證（2026-10-16，未提交）
+## P5.2 ?��?安全?��?組�??�、擷?��?證�?2026-10-16，未?�交�?
 
-### P0：002452→002382 映射安全性
+### P0�?02452??02382 ?��?安全??
 
-- 原始證據：UTW-114（申請管道，師大）列 dep 002452 企業管理學系／17
-  （`acquired/university-tw-114-results/records.json`，variantIndex 1）；
-  114 報表圖 `pict/002.png` 上 002382 列有企／業字元（anchor y=1174，
-  `114_002.candidates.json`）且 quota  corroboration 通過，
-  002452 列為音／樂／學／系（y≈1990）；
-  `p5r-rekey-002.ts`＋`proposeRekeys` 以 exact（正規化系名，quota）唯一命中
-  002382（歧義→null，空列→null），`visual-002.json` 判讀 002382 企管／17／*。
-- 共用邏輯加固（`src/server/review/p50.ts`，非硬編碼）：
-  `rekeyProposalFor` 限 school=002＋year=114（提案檔範圍，阻斷跨校／跨年度靜默套用）；
-  同 utwCode 多 distinct 目標視為歧義回 null；keep-code／null／非六碼不建映射。
-- 三態區分：`proposed-unconfirmed`（提案存在，僅供對照）／
-  `human-confirmed`（該 task 有 `confirm` 決策；`correct` 屬欄位修正不算）／
-  正式採用（無路徑：import 僅收 `cac_verified`，freeze 判 rekey 列 REVIEW；
-  回歸測試快照證明 `submitDecision` 只動 `review-decisions.json`）。
-  UI 橫幅顯示狀態＋「未確認僅供對照／確認仍非正式採用」。
-- 測試：`tests/review-p50.test.ts` ＋5（跨年度不繼承、跨校不繼承、
-  keep-code 無 task、malformed／衝突無映射、confirm 翻轉／correct 不翻轉、
-  決策寫入隔離）。舊行為：跨年度 task 本會靜默套用 114 映射（已堵）。
-- UI 三源區分：原始報表（報表代碼）／系統整理（UTW）／候選映射（橫幅＋reason），
-  皆有中文標示。
+- ?��?證�?：UTW-114（申請管?��?師大）�? dep 002452 企業管�?學系�?7
+  （`acquired/university-tw-114-results/records.json`，variantIndex 1）�?
+  114 ?�表??`pict/002.png` �?002382 ?��?企�?業�??��?anchor y=1174�?
+  `114_002.candidates.json`）�? quota  corroboration ?��?�?
+  002452 ?�為?��?樂�?學�?系�?y??990）�?
+  `p5r-rekey-002.ts`＋`proposeRekeys` �?exact（正規�?系�?，quota）唯一?�中
+  002382（歧義�?null，空?��?null）�?`visual-002.json` ?��? 002382 企管�?7�???
+- ?�用?�輯?�固（`src/server/review/p50.ts`，�?硬編碼�?�?
+  `rekeyProposalFor` ??school=002＋year=114（�?案�?範�?，阻?�跨?��?跨年度�?默�??��?�?
+  ??utwCode �?distinct ?��?視為歧義??null；keep-code／null／�??�碼不建?��???
+- 三�??�?��?`proposed-unconfirmed`（�?案�??��??��?對照）�?
+  `human-confirmed`（該 task ??`confirm` 決�?；`correct` 屬�?位修�??算�?�?
+  �???�用（無路�?：import ?�收 `cac_verified`，freeze ??rekey ??REVIEW�?
+  ?�歸測試快照證�? `submitDecision` ?��? `review-decisions.json`）�?
+  UI 橫�?顯示?�?��??�未確�??��?對照／確認�??�正式採?�」�?
+- 測試：`tests/review-p50.test.ts` �?（跨年度不繼?�、跨?��?繼承??
+  keep-code ??task?�malformed／�?突無?��??�confirm 翻�?／correct 不翻轉�?
+  決�?寫入?�離）。�?行為：跨年度 task ?��??��?套用 114 ?��?（已?��???
+- UI 三�??�?��??��??�表（報表代碼�?／系統整?��?UTW）�??�選?��?（橫幅�?reason）�?
+  ?��?中�?標示??
 
-### P1：分組模型邊界
+### P1：�?組模?��???
 
-- 語意（已寫入 `group-support-001082.md`）：`genderRequirement`＝官方明細屬性字串；
-  `special_requirements(gender_restriction)`＝其正式落點（單列之子表）；
-  代審 `groups[]`＝queue 去重防呆投影，不進正式鍵。三者禁混用。
-- 001082 不拆分：回歸測試以真實 `115_001082.htm` 端到端
-  parse→fromDetail→toDbRecords，鎖定恰一列 `gender_restriction=男8女9`、
-  `recordKey=115|001|001082`（`tests/official-detail.test.ts` ＋1）。
-- 真多組校系：sieve identity 第 5 段保留識別；正式層不支援時啟用既有 draft
-  （雙門檻：雙列來源凍結證據＋回歸測試；回填影響分析同文件；未執行）。
+- 語�?（已寫入 `group-support-001082.md`）�?`genderRequirement`＝�??��?細屬?��?串�?
+  `special_requirements(gender_restriction)`＝其�???��?（單?��?子表）�?
+  �?�� `groups[]`＝queue ?��??��??�影，�??�正式鍵?��??��?混用??
+- 001082 不�??��??�歸測試以�?�?`115_001082.htm` 端到�?
+  parse?�fromDetail?�toDbRecords，�?定恰一??`gender_restriction=??�?`??
+  `recordKey=115|001|001082`（`tests/official-detail.test.ts` �?）�?
+- ?��?組校系�?sieve identity �?5 段�??��??��?�??層�??�援?��??�既??draft
+  （�??�檻�??��?來�??��?證�?＋�?歸測試�??�填影響?��??��?件�??�執行�???
 
-### P2：小規模端到端驗證（唯讀）
+### P2：�?規模端到端�?證�??��?�?
 
-- 114 001／002／008：SHA-256 重算三圖皆 MATCH meta＋manifest
-  （位元完整；`origin_verified=false` 維持）。五態台帳
-  `data/research/p5r/cac-retrieval-status.json`：114×3 達 image_content_verified；
-  111–113×008 僅 link_exists 斷言＋third_party TSV 狀態；皆未達 page_readable。
-- 操作流程：`data/research/p5r/cac-manual-capture-runbook.md`
-  （單分頁手開＋CDP readback＋meta／manifest＋SHA 比對＋五態更新；禁批次／禁 live）。
-- 102–110：僅盤點（103–110 候選，102 無證據），未混入正式範圍。
-- 全量自動化：不評估（待手動 e2e＋授權）。
+- 114 001�?02�?08：SHA-256 ?��?三�???MATCH meta＋manifest
+  （�??��??��?`origin_verified=false` 維�?）。�??�台�?
+  `data/research/p5r/cac-retrieval-status.json`�?14?3 ??image_content_verified�?
+  111??13?008 ??link_exists ?��?＋third_party TSV ?�?��??�未??page_readable??
+- ?��?流�?：`data/research/p5r/cac-manual-capture-runbook.md`
+  （單?��??��?＋CDP readback＋meta／manifest＋SHA 比�?＋�??�更?��?禁批次�?�?live）�?
+- 102??10：�??��?�?03??10 ?�選�?02 ?��??��?，未混入�??範�???
+- ?��??��??��?不�?估�?待�???e2e＋�?權�???
 
-### 本輪驗證（P5.2，2026-10-16）
+### ?�輪驗�?（P5.2�?026-10-16�?
 
-- `tests/review-p50.test.ts` 16/16；`tests/official-detail.test.ts` 33/33；
-  完整 `npm test` 66 檔 824 測試全過；`typecheck` 0；`lint` 零警告。
-- localhost:3101 免重啟：002452 回 `proposed-unconfirmed`＋企管／17＋2382 strip。
-- 零寫入正式 store／Neon；無 migration（草案僅研究目錄）；無 push／deploy；
-  無付費 OCR／外部 AI；既有未提交修改全保留。
-- 未解決：33 rekey 提案人工確認；002 主表體缺列；111–113 實圖與 page_readable
-  （需操作者手開）；visual-002 單人判讀；瀏覽器拖曳手感。
+- `tests/review-p50.test.ts` 16/16；`tests/official-detail.test.ts` 33/33�?
+  完整 `npm test` 66 �?824 測試?��?；`typecheck` 0；`lint` ?�警?��?
+- localhost:3101 ?��??��?002452 ??`proposed-unconfirmed`＋�?管�?17�?382 strip??
+- ?�寫?�正�?store／Neon；無 migration（�?案�??�究?��?）�???push／deploy�?
+  ?��?�?OCR／�???AI；既?�未?�交修改?��??��?
+- ?�解決�?33 rekey ?��?人工確�?�?02 主表體缺?��?111??13 實�???page_readable
+  （�??��??��??��?；visual-002 ?�人?��?；瀏覽?��??��??��?
 
-## P5.3 缺口盤點與擷取流程（2026-10-16，未提交）
+## P5.3 缺口?��??�擷?��?程�?2026-10-16，未?�交�?
 
-### P0：缺口清單（`gap-inventory-111-115.json`，320 列，產生器 `scripts/p5r-gap-inventory.ts`）
+### P0：缺????��?`gap-inventory-111-115.json`�?20 ?��??��???`scripts/p5r-gap-inventory.ts`�?
 
-- 範圍 111–115 × 64 校，每列七態獨立
- （link_exists／page_read／image_acquired／sha_consistent／origin_verified／
-  content_reviewed／parsed_validated），值域 yes／no／partial／asserted-unverified／
-  unknown／na；回歸測試鎖定 320 列、七欄齊全、origin_verified 恆非 yes、
-  sha=yes 僅出現在已取圖列（`tests/gap-inventory.test.ts` ＋2）。
-- 計數：114 已取圖 3 校（001／002／008，sha 一致）其餘 61 校全 unknown；
-  111–113 每年僅 008 為 asserted-unverified（雙源斷言），其餘 63 校 unknown，
-  三年皆零取圖；115 六十四校 link 未驗證（his_report 路徑未確認）。
-  origin_verified 全 320 列皆 no。
-- 注意：115 在地 2206 明細 htm 屬另一管線（非篩選報表），台帳已註明，不混算。
+- 範�? 111??15 ? 64 ?��?每�?七�??��?
+ （link_exists／page_read／image_acquired／sha_consistent／origin_verified�?
+  content_reviewed／parsed_validated）�??��? yes／no／partial／asserted-unverified�?
+  unknown／na；�?歸測試�?�?320 ?�、�?欄�??�、origin_verified ?��? yes??
+  sha=yes ?�出?�在已�??��?（`tests/gap-inventory.test.ts` �?）�?
+- 計數�?14 已�???3 ?��?001�?02�?08，sha 一?��??��? 61 ?�全 unknown�?
+  111??13 每年??008 ??asserted-unverified（�?源斷言）�??��? 63 ??unknown�?
+  三年?�零?��?�?15 ?��??�校 link ?��?證�?his_report 路�??�確認�???
+  origin_verified ??320 ?��? no??
+- 注�?�?15 ?�地 2206 ?�細 htm 屬另一管�?（�?篩選?�表）�??�帳已註?��?不混算�?
 
-### P1：人工擷取工作流（runbook 已擴充）
+### P1：人工擷?�工作�?（runbook 已擴?��?
 
-- 單一校系單頁步驟＋失敗處理表（404／破圖／SHA 不符／錯頁／CDP 連不上／連敗兩次
-  即停升級）；新增不可變守則：不改 origin_verified、不判 READY、不擴成批次。
-  沿用 Chrome／CDP 限制，未建爬蟲，未安裝新工具。
+- ?��??�系?��?步�?＋失?��??�表�?04／破?��?SHA 不符／錯?��?CDP ???上�?????�次
+  ?��??��?）�??��?不可變�??��?不改 origin_verified?��???READY?��??��??�次??
+  沿用 Chrome／CDP ?�制，未建爬?��??��?裝新工具??
 
-### P2：高風險清單（`risk-register.json`，47 項：high 12／medium 34／low 1）
+### P2：�?風險清單（`risk-register.json`�?7 ?��?high 12／medium 34／low 1�?
 
-- high：11 筆無 candidates corroboration 的 rekey
- （002112／002152／002162／002172／002192／002202／002212／002282／002372／002472／002482）
-  ＋111–113 零取圖。
-- 002452 列 medium（有 corroboration 但單人判讀，配對邏輯已驗，待人工確認）。
-- 未取圖年度下一步：008 優先（有凍結 GT），其餘按 runbook 單頁手開；114 其餘 61 校同。
-- 防合併：sieve 第 5 段、utw-verify 拒絕、P50 groups＋collision、rekey 範圍／衝突守衛、
-  recordKey 單列測試（皆有測試覆蓋）。
+- high�?1 筆無 candidates corroboration ??rekey
+ �?02112�?02152�?02162�?02172�?02192�?02202�?02212�?02282�?02372�?02472�?02482�?
+  �?11??13 ?��??��?
+- 002452 ??medium（�? corroboration 但單人判讀，�?對�?輯已驗�?待人工確認�???
+- ?��??�年度�?一步�?008 ?��?（�??��? GT）�??��???runbook ?��??��?�?14 ?��? 61 ?��???
+- ?��?併�?sieve �?5 段、utw-verify ?��??�P50 groups＋collision?�rekey 範�?／�?突�?衛�?
+  recordKey ?��?測試（�??�測試�??��???
 
-### 本輪驗證（P5.3，2026-10-16）
+### ?�輪驗�?（P5.3�?026-10-16�?
 
-- 新增 `tests/gap-inventory.test.ts` 2/2；完整 `npm test` 67 檔 826 測試全過；
-  `typecheck` exit 0；`lint` 零警告。未刪測試、未放寬斷言。
-- 零寫入正式 store／Neon；無 migration／push／deploy；無付費 OCR／外部 AI；
-  既有未提交修改全保留（僅加法）。
-- 未解決：同 P5.2 尾段，另加 114 其餘 61 校 unsurveyed、111–113 實圖全無。
+- ?��? `tests/gap-inventory.test.ts` 2/2；�???`npm test` 67 �?826 測試?��?�?
+  `typecheck` exit 0；`lint` ?�警?�。未?�測試、未?�寬?��???
+- ?�寫?�正�?store／Neon；無 migration／push／deploy；無付費 OCR／�???AI�?
+  ?��??��?交修?�全保�?（�??��?）�?
+- ?�解決�???P5.2 尾段，另??114 ?��? 61 ??unsurveyed??11??13 實�??�無??
 
-## P5.4 高風險 rekey 核實（2026-10-16，未提交）
+## P5.4 高風??rekey ?�實�?026-10-16，未?�交�?
 
-### 逐筆證據（114／002／申請管道；UTW-114 列名額皆與目標圖列一致）
+### ?��?證�?�?14�?02／申請管?��?UTW-114 ?��?額�??�目標�??��??��?
 
-- 11 筆 UTW（名／額）→目標圖列皆同名同額：002112 特殊教育學系／15→002102；
-  002152 教育學院學士班／8→002132；002162 同系青年儲蓄帳戶組／1→002142；
-  002172 國文／36→002152；002192 英語／40→002162；002202 歷史／25→002172；
-  002212 地理／35→002182；002282 化學／37→002242；002372 科技應用人力／39→002312；
-  002472 晨光學習科學／3→002402；002482 晨光生命科學／3→002412。
-- 同碼圖列 11 筆全為他系（無矛盾證據）；115 官方同碼同名 11／11
-  （名額 10／11 延續，002152 為 8→9 年度變動）；提案器保證（名，額）唯一命中。
-- 弱點：002372 目標僅搜尋條帶、無 candidates 列；002472／002482 位於
-  offset shift 區間；002152／002172 為鏈式映射（各自獨立命中，一致）。
+- 11 �?UTW（�?／�?）�??��??��??��??��?額�?002112 ?��??�育學系�?5??02102�?
+  002152 ?�育學院學士?��?8??02132�?02162 ?�系?�年?��?帳戶組�?1??02142�?
+  002172 ?��?�?6??02152�?02192 ?��?�?0??02162�?02202 歷史�?5??02172�?
+  002212 ?��?�?5??02182�?02282 ?�學�?7??02242�?02372 科�??�用人�?�?9??02312�?
+  002472 ?��?學�?科學�???02402�?02482 ?��??�命科學�???02412??
+- ?�碼?��? 11 筆全?��?系�??��??��??��?�?15 官方?�碼?��? 11�?1
+  （�?�?10�?1 延�?�?02152 ??8?? 年度變�?）�??��??��?證�??��?額�??��??�中??
+- 弱�?�?02372 ?��??��?尋�?帶、無 candidates ?��?002472�?02482 位於
+  offset shift ?�?��?002152�?02172 ?��?式�?射�??�自?��??�中，�??��???
 
-### 判定：11 筆全 REVIEW，0 VERIFIED
+### ?��?�?1 筆全 REVIEW�? VERIFIED
 
-- VERIFIED 不可達：圖側為單人 provisional 判讀、002 無凍結 GT、
-  candidates OCR 與圖同源（非獨立佐證）；僅名額／名稱一致不得判 VERIFIED。
-- 非 REJECTED／INSUFFICIENT：提案證據充分、無矛盾。
-- 每筆 operator 需求已寫入 `risk-register.json`（第二人條帶判讀經代審 OK；
-  002372 另需確認搜尋條帶覆蓋；shift 兩筆先釐清位移脈絡）。
+- VERIFIED 不可?��??�側?�單�?provisional ?��???02 ?��?�?GT??
+  candidates OCR ?��??��?（�??��?佐�?）�??��?額�??�稱一?��?得判 VERIFIED??
+- ??REJECTED／INSUFFICIENT：�?案�??��??�、無?�盾??
+- 每�? operator ?�求已寫入 `risk-register.json`（第二人條帶?��?經代�?OK�?
+  002372 ?��?確�??��?條帶覆�?；shift ?��??��?清�?移�?絡�???
 
-### 共用邏輯 vs 單筆問題
+### ?�用?�輯 vs ?��??��?
 
-- 共用（已有測試）：鏈式各自獨立解析（P5.4 新增）、shift 區任務並存雙 issue、
-  歧義／空名／額撞／跨年度／跨校／衝突提案皆回 null（P5.2＋P5.4）。
-- 單筆：002372 佐證最弱；002152 115 名額漂移（年度變動，已註記）。
+- ?�用（已?�測試�?：�?式�??�獨立解?��?P5.4 ?��?）、shift ?�任�?並�???issue??
+  歧義／空?��?額�?／跨年度／跨?��?衝�??��??��? null（P5.2＋P5.4）�?
+- ?��?�?02372 佐�??�弱�?002152 115 ?��?漂移（年度�??��?已註記�???
 
-### 本輪驗證（P5.4，2026-10-16）
+### ?�輪驗�?（P5.4�?026-10-16�?
 
-- `tests/review-p50.test.ts` 18/18；`tests/utw-verify.test.ts` 全過；
-  完整 `npm test` 67 檔 830 測試全過；`typecheck` 0；`lint` 零警告。
-- `risk-register.json` 11 筆已記證據＋判定＋需求；review decisions 未動；
-  零 Neon／migration／push／deploy；無付費 OCR／AI；僅加法修改。
+- `tests/review-p50.test.ts` 18/18；`tests/utw-verify.test.ts` ?��?�?
+  完整 `npm test` 67 �?830 測試?��?；`typecheck` 0；`lint` ?�警?��?
+- `risk-register.json` 11 筆已記�??��??��?＋�?求�?review decisions ?��?�?
+  ??Neon／migration／push／deploy；無付費 OCR／AI；�??��?修改??
 
-### P5.5 可否進入
+### P5.5 ?�否?�入
 
-- 條件式可以：僅 114 001／002／008 三校已取圖範圍內的 REVIEW 複核
-  （代審第二人判讀）；111–113 實圖全無、33 提案零確認——全量圖片補齊
-  （新校新年度）不可搭便車，仍需逐校授權＋runbook 單頁流程。
+- 條件式可以�???114 001�?02�?08 三校已�??��??�內??REVIEW 複核
+  （代審第二人?��?）�?111??13 實�??�無??3 ?��??�確認——全?��??��?�?
+  （新?�新年度）�??�搭便�?，�??�?�校?��?＋runbook ?��?流�???
 
-## 工具評估：Playwright MCP 與 WinApp CLI（2026-10-16，未提交）
+## 工具評估：Playwright MCP ??WinApp CLI�?026-10-16，未?�交�?
 
-- 可用版本：Python Playwright **1.62.0**（自帶 chromium-1234 等，預裝）；
-  系統 Chrome 已安裝但實測時無執行中行程；Playwright MCP 本環境無工具面、
-  未安裝（`package.json` 無相關依賴）；WinAppDriver／inspect 皆不存在。
-  詳 `data/research/p5r/tooling-playwright-winapp.md`。
-- 本地實證（零網路）：自帶 chromium headless 渲染本地樣式頁成功；
-  img 檢查 `complete`＋2828×1800（與 114_008 manifest 一致）；截圖落地＋SHA 可算；
-  `connect_over_cdp(127.0.0.1:9222)` 被拒（無工作階段，未擅自建立）。
-  download 事件未實測（無授權目標，不假裝）。
-- 四案例：114／001・002・008 圖片在地、SHA MATCH meta（origin_verified=false 維持）；
-  113／008 本地無檔、未抓取，僅 link 斷言。未開新分頁、未啟不受控 Chrome、
-  未改瀏覽器設定、未新建 HTTP 爬蟲。
-- 適用範圍：Playwright 僅作本地渲染／檢查／截圖備援；MCP 在本環境不可用；
-  WinApp CLI 不存在且無 DOM 能力，不當下載引擎。
-- 建議：**不進入全量擷取**（缺授權、111–113 實圖全無、全自動化未驗證）；
-  沿用核准手動流程＋runbook。
+- ?�用?�本：Python Playwright **1.62.0**（自�?chromium-1234 等�??��?）�?
+  系統 Chrome 已�?裝�?實測?�無?��?中�?程�?Playwright MCP ?�環境無工具?��?
+  ?��?裝�?`package.json` ?�相?��?賴�?；WinAppDriver／inspect ?��?存在??
+  �?`data/research/p5r/tooling-playwright-winapp.md`??
+- ?�地實�?（零網路）�??�帶 chromium headless 渲�??�地�???��??��?
+  img 檢查 `complete`�?828?1800（�? 114_008 manifest 一?��?；截?�落?��?SHA ?��?�?
+  `connect_over_cdp(127.0.0.1:9222)` 被�?（無工�??�段，未?�自建�?）�?
+  download 事件?�實測�??��?權目標�?不�?裝�???
+- ?��?例�?114�?01??02??08 ?��??�地?�SHA MATCH meta（origin_verified=false 維�?）�?
+  113�?08 ?�地?��??�未?��?，�? link ?��??�未?�新?��??�未?��??�控 Chrome??
+  ?�改?�覽?�設定、未?�建 HTTP ?�蟲??
+- ?�用範�?：Playwright ?��??�地渲�?／檢?��??��??�援；MCP ?�本?��?不可?��?
+  WinApp CLI 不�??��???DOM ?��?，�??��?載�??��?
+- 建議�?*不進入?��??��?**（缺?��???11??13 實�??�無?�全?��??�未驗�?）�?
+  沿用?��??��?流�?＋runbook??
 
-### 本輪驗證（工具評估，2026-10-16）
+### ?�輪驗�?（工?��?估�?2026-10-16�?
 
-- 完整 `npm test` 66 檔 824 測試；`typecheck` 0；`lint` 零警告（本輪無程式變更，
-  僅研究文件＋plan.md，故沿用 P5.2 驗證數字；下述為本次重跑確認）。
-- 零寫入正式 store／Neon；無 migration／push／deploy；無付費 OCR／外部 AI；
-  既有未提交修改全保留；探針腳本留系統暫存，未進 repo。
+- 完整 `npm test` 66 �?824 測試；`typecheck` 0；`lint` ?�警?��??�輪?��?式�??��?
+  ?��?究�?件�?plan.md，�?沿用 P5.2 驗�??��?；�?述為?�次?��?確�?）�?
+- ?�寫?�正�?store／Neon；無 migration／push／deploy；無付費 OCR／�???AI�?
+  ?��??��?交修?�全保�?；探?�腳?��?系統?��?，未??repo??
 
-## P5.5 既有圖片複核與受控補齊（2026-10-16，未提交）
+## P5.5 ?��??��?複核?��??��?齊�?2026-10-16，未?�交�?
 
-### P0：第二人判讀（13 張條帶，`visual-002-second-review.json` 新檔）
+### P0：第二人?��?�?3 張�?帶�?`visual-002-second-review.json` ?��?�?
 
-- 範圍：11 映射目標列＋同碼位移對照列（002472／002482），第一人
-  `visual-002.json` 原封未動（測試鎖定全 002 列維持 provisional）。
-- 結果：**13／13 同意**，0 分歧、0 不確定：
-  002102 特殊教育／15、002132 教育學院／8、002142 青年儲蓄帳戶組／1、
-  002152 國文／36、002162 英語／40、002172 歷史／25、002182 地理／35、
-  002242 化學／37、002312 科技應用人力／39、002402 晨光學習科學／3、
-  002412 晨光生命科學／3；晨光兩列以括號學程區分（皆名額 3）。
-- 專項：002372 搜尋條帶覆蓋**完整列**（代碼＋系名＋名額＋篩選＋超篩），可審；
-  位移區同碼列為無關系所（設計視覺／10、美術繪畫／13），目標列在位移區間之外——
-  跨區重編，非鄰位平移；002152 的 8→9 為同碼同名 差1 的年度變動，非錯配。
-- 效力：加強不斷案——risk 11 筆維持 REVIEW（pending workbench confirm），
-  未自動關閉、未送正式。測試 `tests/second-review.test.ts` ＋2
-  （11 目標全覆蓋＋條帶存在＋首讀維持 provisional）。
+- 範�?�?1 ?��??��??��??�碼位移對照?��?002472�?02482）�?第�?�?
+  `visual-002.json` ?��??��?（測試�?定全 002 ?�維??provisional）�?
+- 結�?�?*13�?3 ?��?**�? ?�歧?? 不確定�?
+  002102 ?��??�育�?5??02132 ?�育學院�???02142 ?�年?��?帳戶組�?1??
+  002152 ?��?�?6??02162 ?��?�?0??02172 歷史�?5??02182 ?��?�?5??
+  002242 ?�學�?7??02312 科�??�用人�?�?9??02402 ?��?學�?科學�???
+  002412 ?��??�命科學�?；晨?�兩?�以?��?學�??�?��??��?�?3）�?
+- 專�?�?02372 ?��?條帶覆�?**完整??*（代碼�?系�?＋�?額�?篩選＋�?篩�?，可審�?
+  位移?�?�碼?�為?��?系�?（設計�?覺�?10?��?術繪?��?13）�??��??�在位移?�?��?外—�?
+  跨�??�編，�??��?平移�?02152 ??8?? ?��?碼�???�? ?�年度�??��??�錯?��?
+- ?��?：�?強�??��??�—risk 11 筆維??REVIEW（pending workbench confirm）�?
+  ?�自?��??�、未?�正式。測�?`tests/second-review.test.ts` �?
+  �?1 ?��??��??��?條帶存在＋�?讀維�? provisional）�?
 
-### P1：111–113×008 補齊（離線準備；等操作者）
+### P1�?11??13?008 補�?（離線�??��?等�?作者�?
 
-- 本輪**零新增圖片**（台帳已註記）；待辦清單
-  `operator-action-list-111-113-008.md`：三頁精確 URL、一次一頁、
-  每頁五欄回報＋代審 11 筆確認（不同意第二人判讀時回報代碼、不猜 OK）。
+- ?�輪**?�新增�???*（台帳已註�?）�?待辦清單
+  `operator-action-list-111-113-008.md`：�??�精�?URL?��?次�??��?
+  每�?五�??�報＋代�?11 筆確認�?不�??�第二人?��??��??�代碼、�???OK）�?
 
-### 本輪驗證（P5.5，2026-10-16）
+### ?�輪驗�?（P5.5�?026-10-16�?
 
-- `tests/second-review.test.ts` 2/2；完整 `npm test` 68 檔 832 測試全過；
-  `typecheck` 0；`lint` 零警告。
-- 原圖＋meta＋manifest 未動；review decisions 未動；零 Neon／migration／push／deploy；
-  無付費 OCR／AI；僅加法修改。
-- 未解決：11 筆 workbench 確認；111–113×008 實圖；其餘同前。
+- `tests/second-review.test.ts` 2/2；�???`npm test` 68 �?832 測試?��?�?
+  `typecheck` 0；`lint` ?�警?��?
+- ?��?＋meta＋manifest ?��?；review decisions ?��?；零 Neon／migration／push／deploy�?
+  ?��?�?OCR／AI；�??��?修改??
+- ?�解決�?11 �?workbench 確�?�?11??13?008 實�?；其餘�??��?
 
-## P5.6 映射編輯功能（2026-10-16，未提交）
+## P5.6 ?��?編輯?�能�?026-10-16，未?�交�?
 
-### 功能（`src/app/review/p50/page.tsx`）
+### ?�能（`src/app/review/p50/page.tsx`�?
 
-- 代碼映射區：系統任務代碼（唯讀，不因改報表代碼而變）／目前報表代碼／
-  映射狀態（待確認／已人工確認／已修改待確認／同碼直連）／報表側系名名額／證據來源。
-- 可編輯新報表代碼＋修改原因；四操作：確認目前映射／預覽摘要→確認送出／
-  還原（純本地，不發請求）／保留待審（不寫紀錄直接下一筆）。
-- 確認摘要含舊→新代碼、新代碼對應系名名額（唯讀預覽 endpoint）、
-  系統整理值、狀態與原因；明示人工確認≠CAC 驗證。
-- 002112 案例：線上 task 回 mapping proposed-unconfirmed＋特殊教育／15；
-  使用者在映射區填 002102＋原因→預覽→送出即記 `correct`＋mapping
-  （systemCode 002112 不變，imageCode 002102，amended-unconfirmed）。
+- �?��?��??�：系統任?�代碼�??��?，�??�改?�表�?��?��?）�??��??�表�?���?
+  ?��??�?��?待確認�?已人工確認�?已修?��?確�?／�?碼直???／報表側系�??��?／�??��?源�?
+- ?�編輯新?�表�?��＋修?��??��??��?作�?確�??��??��?／�?覽�?要�?確�??�出�?
+  ?��?（�??�地，�??��?求�?／�??��?審�?不寫紀?�直?��?一筆�???
+- 確�??��??��??�新�?��?�新�?��對�?系�??��?（唯讀?�覽 endpoint）�?
+  系統?��??�、�??��??��?；�?示人工確認�?CAC 驗�???
+- 002112 案�?：�?�?task ??mapping proposed-unconfirmed＋特殊�??��?15�?
+  使用?�在?��??��?002102＋�??��??�覽?�送出?��? `correct`＋mapping
+  （systemCode 002112 不�?，imageCode 002102，amended-unconfirmed）�?
 
-### 決策與守衛（`src/server/review/p50.ts`＋兩 API route）
+### 決�??��?衛�?`src/server/review/p50.ts`＋兩 API route�?
 
-- `P50Decision.mapping{systemCode,oldReportCode,newReportCode,reason}`（可選；
-  舊檔無此欄仍可讀）。最新 mapping 決策覆寫提案呈現；confirm 攜 mapping
-  即 human-confirmed，correct 攜 mapping 即 amended-unconfirmed。
-- 守衛：六碼格式（既有 key regex 不動）／校碼前綴防跨校／改碼必填原因／
-  名額系名雙不合拒收／同目標被他鍵佔用拒收（雙方 pending）／systemCode 必須等於
-  task code。新增唯讀 `p50-image-values` 預覽；`p50-submit` 透傳 mapping。
-- 人工確認永非 CAC 驗證：狀態詞彙無 verified；import／freeze 門檻未動。
+- `P50Decision.mapping{systemCode,oldReportCode,newReportCode,reason}`（可?��?
+  ?��??�此欄�??��?）。�???mapping 決�?覆寫?��??�現；confirm ??mapping
+  ??human-confirmed，correct ??mapping ??amended-unconfirmed??
+- 守�?：六碼格式�??��? key regex 不�?）�??�碼?�綴?�跨?��??�碼必填?��?�?
+  ?��?系�??��??��??��??�目標被他鍵佔用?�收（�???pending）�?systemCode 必�?等於
+  task code?�新增唯讀 `p50-image-values` ?�覽；`p50-submit` ?�傳 mapping??
+- 人工確�?永�? CAC 驗�?：�??��?彙無 verified；import／freeze ?�檻未?��?
 
 ### P4 svg 調查
 
-- `svg1 errorsvg` 在 repo（src／tests／scripts）、p50 SSR HTML、queue API、
-  p5r 資料中皆無來源；介面無 svg／icon 標記（測試鎖定）。
-  推測為瀏覽器擴充或誤讀，待使用者提供截圖確認；頁面 200 正常。
+- `svg1 errorsvg` ??repo（src／tests／scripts）、p50 SSR HTML?�queue API??
+  p5r 資�?中�??��?源�?介面??svg／icon 標�?（測試�?定�???
+  ?�測?�瀏覽?�擴?��?誤�?，�?使用?��?供截?�確認�??�面 200 �?��??
 
-### 本輪驗證（P5.6，2026-10-16）
+### ?�輪驗�?（P5.6�?026-10-16�?
 
-- `tests/review-p50.test.ts` P5.6 段 5 項＋`tests/review-p50-ui.test.ts` 4 項；
-  完整 `npm test` 69 檔 841 測試全過；`typecheck` 0；`lint` 零警告。
-- 正式 store 零寫入（測試全隔離 tmp）；review decisions 格式相容；
-  零 Neon／migration／push／deploy；無付費 OCR／AI；僅加法修改。
-- 未解決：11 筆 workbench 映射確認；svg 需使用者截圖確認來源。
+- `tests/review-p50.test.ts` P5.6 �?5 ?��?`tests/review-p50-ui.test.ts` 4 ?��?
+  完整 `npm test` 69 �?841 測試?��?；`typecheck` 0；`lint` ?�警?��?
+- �?? store ?�寫?��?測試?��???tmp）�?review decisions ?��??�容�?
+  ??Neon／migration／push／deploy；無付費 OCR／AI；�??��?修改??
+- ?�解決�?11 �?workbench ?��?確�?；svg ?�使用?�截?�確認�?源�?
 
-## P0-A 正式查詢隔離與五標可信度守衛（2026-10-16，未提交；不含 migration）
+## P0-A �???�詢?�離?��?標可信度守�?�?026-10-16，未?�交；�???migration�?
 
-### 工作一：正式查詢隔離（僅 fit-check，其餘註記不動）
+### 工�?一：正式查詢�??��???fit-check，其餘註記�??��?
 
-- `src/app/api/fit-check/route.ts` admissions 主查詢加
-  `JOIN data_sources ... source_type IN ('official','university')`。
-  唯讀驗證：114 回 0 列（TEST-TPU 排除）、115 回 2206 列（官方全留）。
-- 不動：`reconcile.ts`（鍵值維運查找）、`application115/index.ts`
- （按鍵 upsert，TEST 碼不碰撞）、`hcSeed.ts`（測試專用 990 命名空間）。
-  一律加條件會改變維運語意，故逐路徑決定。
+- `src/app/api/fit-check/route.ts` admissions 主查詢�?
+  `JOIN data_sources ... source_type IN ('official','university')`??
+  ?��?驗�?�?14 ??0 ?��?TEST-TPU ?�除）�?15 ??2206 ?��?官方?��?）�?
+- 不�?：`reconcile.ts`（鍵?�維?�查?��??�`application115/index.ts`
+ （�???upsert，TEST 碼�?碰�?）、`hcSeed.ts`（測試�???990 ?��?空�?）�?
+  一律�?條件?�改變維?��??��??�逐路徑決定�?
 
-### 工作二：五標可信度守衛
+### 工�?二�?五�??�信度�?�?
 
-- `thresholds.ts` 新增 `StandardsTrustInfo(official-verified|unverified|missing)`＋
-  `TRUST_TEST_DEFAULT`（機制測試預設，註明非資料背書）。
-- `engine.ts`：非 official-verified 時，有門檻科目一律 undecidable
-  （reason 明示五標未驗證；**非**不符合資格）；null 門檻仍 pass；英聽／術科不變；
-  verdict.provenance 加 optional standardsTrust；狀態自然落 insufficient-data。
-- `service.ts`：`FitCheckData.standardsTrust?` 可選；缺提供者即 fail-closed
-  unverified＋警告。route 實作：五標表無 provenance 欄→恆 unverified
-  （0 列時 missing），待 schema 草案落地才翻轉。
-- 測試：service mock 明示合成信任；新增缺 provider／顯式 unverified 降級測試；
-  fixtures 標題＋註解正名為合成值（數值未動）；engine provenance 斷言同步。
+- `thresholds.ts` ?��? `StandardsTrustInfo(official-verified|unverified|missing)`�?
+  `TRUST_TEST_DEFAULT`（�??�測試�?設�?註�??��??��??��???
+- `engine.ts`：�? official-verified ?��??��?檻�??��?�?undecidable
+  （reason ?�示五�??��?證�?**??*不符?��??��?；null ?�檻�? pass；英?��?術�?不�?�?
+  verdict.provenance ??optional standardsTrust；�??�自?�落 insufficient-data??
+- `service.ts`：`FitCheckData.standardsTrust?` ?�選；缺?��??�即 fail-closed
+  unverified＋警?�。route 實�?：�?標表??provenance 欄�???unverified
+  �? ?��? missing）�?�?schema ?��??�地?�翻轉�?
+- 測試：service mock ?�示?��?信任；新增缺 provider／顯�?unverified ?��?測試�?
+  fixtures 標�?＋註�?��?�為?��??��??�值未?��?；engine provenance ?��??�步??
 
-### 工作三：schema 草案（研究檔，未執行）
+### 工�?三�?schema ?��?（�?究�?，未?��?�?
 
-- `data/research/p5r/score-statistics-provenance.draft.sql`：
-  加 `source_id`＋`verified`（預設 NULL／FALSE）；30 舊列恆不可信，
-  不得原地重標；升級路徑為 verified upsert 同鍵。回滾安全。
-- 與程式修復分立，待審核；不假設官方來源已取得。
+- `data/research/p5r/score-statistics-provenance.draft.sql`�?
+  ??`source_id`＋`verified`（�?�?NULL／FALSE）�?30 ?��??��??�信�?
+  不�??�地?��?；�?級路徑為 verified upsert ?�鍵?��?滾�??��?
+- ?��?式修復�?立�?待審?��?不�?設�??��?源已?��???
 
-### 本輪驗證（P0-A，2026-10-16）
+### ?�輪驗�?（P0-A�?026-10-16�?
 
-- 相關 39 測試全過；完整 `npm test` 69 檔 844 測試全過；
-  `typecheck` 0；`lint` 零警告。
-- 正式庫唯讀驗證已做（read-only＋ROLLBACK）；TEST 資料未刪未動；
-  零 migration／push／deploy；無機率演算法新增。
-- 未解決：真實五標來源取得；schema 草案審核＋排程；115 入庫全量驗證。
+- ?��? 39 測試?��?；�???`npm test` 69 �?844 測試?��?�?
+  `typecheck` 0；`lint` ?�警?��?
+- �??庫唯讀驗�?已�?（read-only＋ROLLBACK）�?TEST 資�??�刪?��?�?
+  ??migration／push／deploy；無機�?演�?法新增�?
+- ?�解決�??�實五�?來�??��?；schema ?��?審核＋�?程�?115 ?�庫?��?驗�???
 
-## P0-A.1＋P0-B 稽核（2026-10-16，未提交；唯讀＋可重現腳本）
+## P0-A.1＋P0-B 稽核�?026-10-16，未?�交；唯讀＋可?�現?�本�?
 
-### P0-A.1 信任守衛完整性
+### P0-A.1 信任守�?完整??
 
-- 生產鏈唯一：route→service→evaluateBatch（trust 實算）；直接 engine 呼叫僅測試。
-  `evaluateBatch` 預設信任保留給機制測試（文件化）；未來呼叫者省略即默認可信——
-  列為接受的殘餘風險（大重構延後）。
-- Trust 為呼叫方聲明，權威構造點僅 route；`source_type` 只做隔離，
-  不作驗證證據。三回應路徑皆不把 undecidable 渲染成通過／失敗／機率。
-- 新增 engine 顯式 trust 測試 2 項（unverified／missing 皆降級、永不 fail／pass）。
+- ?�產?�唯一：route?�service?�evaluateBatch（trust 實�?）�??�接 engine ?�叫?�測試�?
+  `evaluateBatch` ?�設信任保�?給�??�測試�??�件?��?；未來呼?�者�??�即默�??�信?��?
+  ?�為?��??��?餘風?��?大�?構延後�???
+- Trust ?�呼?�方?��?，�?威�??��???route；`source_type` ?��??�離�?
+  不�?驗�?證�??��??��?路�??��???undecidable 渲�??�通�?／失?��?機�???
+- ?��? engine 顯�? trust 測試 2 ?��?unverified／missing ?��?級、永�?fail／pass）�?
 
-### P0-B 115 完整性（報告 `data/research/p5r/p0b-115-integrity-audit.md`）
+### P0-B 115 完整?��??��? `data/research/p5r/p0b-115-integrity-audit.md`�?
 
-- 2206 列＝2206 系＝64 校；重複鍵 0；孤兒 0；htm／meta 2206 1:1。
-- quota 全非空；requirement 4158／multiplier 3377；空字串全欄 0。
-- sequences `subjects` 欄全空（僅 description 文字，序列不可機讀）；
-  stage2 weight 全有、requirement 僅 337；specials 以 NULL 表「無」。
-- 來源：2187 列缺 parser 版本、官方 retrieved_at 全空；抽查 001082 全欄一致。
-- 缺口：`expectedInterviewCount` 有解析無 DB 欄（映射遺失）；htm 全量逐列比對未做。
-- 五標：30 列 TEST、無來源欄；分布 0 列；核驗方式列於報告（未執行）。
+- 2206 ?��?2206 系�?64 ?��??��???0；孤??0；htm／meta 2206 1:1??
+- quota ?��?空�?requirement 4158／multiplier 3377；空字串?��? 0??
+- sequences `subjects` 欄全空�???description ?��?，�??��??��?讀）�?
+  stage2 weight ?��??�requirement ??337；specials �?NULL 表「無?��?
+- 來�?�?187 ?�缺 parser ?�本?��???retrieved_at ?�空；抽??001082 ?��?一?��?
+- 缺口：`expectedInterviewCount` ?�解?�無 DB 欄�??��??�失）�?htm ?��??��?比�??��???
+- 五�?�?0 ??TEST?�無來�?欄�??��? 0 ?��??��??��??�於?��?（未?��?）�?
 
-### 交付與驗證（P0-A.1＋P0-B，2026-10-16）
+### 交�??��?證�?P0-A.1＋P0-B�?026-10-16�?
 
-- 可重現腳本 `scripts/p0b-audit-115.ts`（唯讀 SELECT＋讀檔，stdout JSON）。
-- 完整 `npm test` 69 檔 846 測試全過；`typecheck` 0；`lint` 零警告。
-- 零 DB 寫入；TEST 未動；零 migration／push／deploy；無機率宣稱。
-- 未解決：真實五標；schema 草案審核；115 全量逐列比對；6 系無 subject 規則確認。
+- ?��??�腳??`scripts/p0b-audit-115.ts`（唯讀 SELECT＋�?檔�?stdout JSON）�?
+- 完整 `npm test` 69 �?846 測試?��?；`typecheck` 0；`lint` ?�警?��?
+- ??DB 寫入；TEST ?��?；零 migration／push／deploy；無機�?�?��??
+- ?�解決�??�實五�?；schema ?��?審核�?15 ?��??��?比�?�? 系無 subject 規�?確�???
 
-## P0-A.2 Trust 預設安全化＋P0-C 缺口處理（2026-10-16，未提交）
+## P0-A.2 Trust ?�設安全?��?P0-C 缺口?��?�?026-10-16，未?�交�?
 
-### P0-A.2（`engine.ts`＋3 測試檔）
+### P0-A.2（`engine.ts`�? 測試檔�?
 
-- `evaluateEligibility`／`evaluateBatch` 預設改 `TRUST_DEFAULT_UNVERIFIED`
-  （`thresholds.ts` 新增）；可信路徑測試一律显式傳 `TRUST_TEST_DEFAULT`
-  （eligibility 7 處、fitcheck-cases 2 處）。介面不變（可選參數），後續可收緊為必填。
-- 新增：省略 trust 即 unverified 不可判定；僅显式 verified 才執行門檻判斷；
-  service 缺 provider／显式 unverified 照常降級（已有）。
-- fit-check 正式 API：undecidable 維持 insufficient-data＋reason，不轉通過／失敗／機率。
+- `evaluateEligibility`／`evaluateBatch` ?�設??`TRUST_DEFAULT_UNVERIFIED`
+  （`thresholds.ts` ?��?）�??�信路�?測試一律显式傳 `TRUST_TEST_DEFAULT`
+  （eligibility 7 ?�、fitcheck-cases 2 ?��??��??��?變�??�選?�數）�?後�??�收緊為必填??
+- ?��?：�???trust ??unverified 不可?��?；�??��? verified ?�執行�?檻判?��?
+  service �?provider／显�?unverified ?�常?��?（已?��???
+- fit-check �?? API：undecidable 維�? insufficient-data＋reason，�?轉通�?／失?��?機�???
 
-### P0-C/A（`expectedInterviewCount`）
+### P0-C/A（`expectedInterviewCount`�?
 
-- 全流：htm 預計甄試人數 → `toInt`（001012→69）→ `toP2Row.expected_screening_count`
-  → **無 DB 欄**（001／003 全表確認）。語意：該年系組預計進二階人數（人），
-  非報考／通過／名額；缺值 NULL。
-- 草案 `data/research/p5r/dept-admissions-expected-count.draft.sql`
-  （加欄＋loader 攜帶＋2206 本地回填路徑，未執行）；測試鎖定橋接值 69。
+- ?��?：htm ?��??�試人數 ??`toInt`�?01012??9）�? `toP2Row.expected_screening_count`
+  ??**??DB �?*�?01�?03 ?�表確�?）。�??��?該年系�??��??��??�人?��?人�?�?
+  ?�報?��??��?／�?額�?缺�?NULL??
+- ?��? `data/research/p5r/dept-admissions-expected-count.draft.sql`
+  （�?欄�?loader ?�帶�?206 ?�地?�填路�?，未?��?）�?測試?��?橋接??69??
 
-### P0-C/B（6 系無科目規則：來源本無，非缺漏）
+### P0-C/B�? 系無科目規�?：�?源本?��??�缺漏�?
 
-- 008432 商業設計甲類、009432 音樂演奏唱組、020672 音樂器樂組、
-  023292 美術學系、031222 音樂A組、050752 音樂臺北校區——皆術科型態，
-  來源零五標提及，parser 判讀 tech=Y、subjects=0、issues 空。
-- 不補 0／不限；引擎已有 pure-tech insufficient-data 路徑（測試覆蓋）。
+- 008432 ?�業設�??��???09432 ?��?演�??��???20672 ?��??��?組�?
+  023292 美�?學系??31222 ?��?A組�?50752 ?��??��??��??�—�?術�??��?�?
+  來�??��?標�??��?parser ?��? tech=Y?�subjects=0?�issues 空�?
+- 不�? 0／�??��?引�?已�? pure-tech insufficient-data 路�?（測試�??��???
 
-### P0-C/C（序列結構）
+### P0-C/C（�??��?構�?
 
-- 實測格式：超額 `一、學測{科}之級分總和`／`二、學測{科}級分`；
-  同分 `一、面試`／`二、審查資料`／`三、學測{科}級分`。
-- 新增純函數 `detail/sequence-parse.ts`（sum／single／stage-ref，
-  不符回 null 留原文；不產出任何倍率，科目倍率≠超篩倍率）＋單元測試；
-  未接 DB（無 migration）。
+- 實測?��?：�?�?`一?�學測{科}之�??�總?�`／`二、學測{科}級�?`�?
+  ?��? `一?�面試`／`二、審?��??�`／`三、學測{科}級�?`??
+- ?��?純函??`detail/sequence-parse.ts`（sum／single／stage-ref�?
+  不符??null ?��??��?不產?�任何倍�?，�??�倍�??��?篩倍�?）�??��?測試�?
+  ?�接 DB（無 migration）�?
 
-### P0-C/D（2206 逐列比對，`scripts/p0c-verify-115.ts`）
+### P0-C/D�?206 ?��?比�?，`scripts/p0c-verify-115.ts`�?
 
-- 名額／科目（名對名）／序列文字／性別／二階：**2206／2206 全一致**，0 差異 0 失敗。
-- 限制：比對對象為現行 parser 輸出（系統性盲點會兩側一致）；序列比文字；
-  expectedInterviewCount 不在 DB（另見上）；真值核驗僅 001082＋4 fixtures。
+- ?��?／�??��??��??��?／�??��?字�??�別／�??��?**2206�?206 ?��???*�? 差異 0 失�???
+- ?�制：�?對�?象為?��? parser 輸出（系統性盲點�??�側一?��?；�??��??��?�?
+  expectedInterviewCount 不在 DB（另見�?）�??�值核驗�? 001082�? fixtures??
 
-### P0-C/E（真實五標來源，未下載）
+### P0-C/E（�?實�?標�?源�??��?載�?
 
-- 官方來源：大考中心 `ceec.edu.tw` 學測統計資料說明會 PDF
-  （115 年檔案已定位 file_pool 路徑；定義：頂88／前75／均50／後25／底12百分位，不含缺考）。
-- 交叉值（第三方報導，待官方 PDF 核驗）：115 國英社自頂 13、數A頂 12、數B頂 11
-  （數B五標全降 1）；數學A 111–114 頂 10／11／12／11（翰林整理，第三方）。
-  種子均一值與之不符，佐證合成。
-- 阻塞：無抓取授權（ceec robots／條款未驗）；PDF 解析＋凍結＋審核未做；
-  schema 草案未執行；111–114 歷史檔存在性以 ceec 檔案庫為準，未確認。
-  未合成替代，未入庫。
+- 官方來�?：大?�中�?`ceec.edu.tw` 學測統�?資�?說�???PDF
+  �?15 年�?案已定�? file_pool 路�?；�?義�???8／�?75／�?50／�?25／�?12?��?位�?不含缺考�???
+- 交�??��?第�??�報導�?待�???PDF ?��?）�?115 ?�英社自??13?�數A??12?�數B??11
+  （數B五�??��? 1）�??�學A 111??14 ??10�?1�?2�?1（翰?�整?��?第�??��???
+  種�??��??��?之�?符�?佐�??��???
+- ?��?：無?��??��?（ceec robots／�?款未驗�?；PDF �??＋�?結�?審核?��?�?
+  schema ?��??�執行�?111??14 歷史檔�??�性以 ceec 檔�?庫為準�??�確認�?
+  ?��??�替�???�入庫�?
 
-### 本輪驗證（P0-A.2＋P0-C，2026-10-16）
+### ?�輪驗�?（P0-A.2＋P0-C�?026-10-16�?
 
-- 完整 `npm test` 69 檔 851 測試全過；`typecheck` 0；`lint` 零警告。
-- 零 DB 寫入（比對器 read-only＋ROLLBACK）；TEST 未動；正式庫僅 SELECT；
-  零 migration／push／deploy；無機率宣稱；工作區僅加法。
-- 未解決：schema 草案兩件審核；官方 PDF 授權抓取；111–114 五標檔確認；
-  序列結構入庫設計；6 系術科二階模型（另案）。
+- 完整 `npm test` 69 �?851 測試?��?；`typecheck` 0；`lint` ?�警?��?
+- ??DB 寫入（�?對器 read-only＋ROLLBACK）�?TEST ?��?；正式庫??SELECT�?
+  ??migration／push／deploy；無機�?�?��；工作�??��?法�?
+- ?�解決�?schema ?��??�件審核；�???PDF ?��??��?�?11??14 五�?檔確認�?
+  序�?結�??�庫設�?�? 系�?科�??�模?��??��?）�?
 
-## P0-D 官方五標核驗與模型準備（2026-10-16，未提交；未下載PDF）
+## P0-D 官方五�??��??�模?��??��?2026-10-16，未?�交；未下�?PDF�?
 
-### A. 核驗（`five-standards-verification.md`；直接 PDF 解析未達成）
+### A. ?��?（`five-standards-verification.md`；直??PDF �???��??��?
 
-- 115／114 一覽表 PDF 已定位（ceec file_pool，發布 2026-02-24／2025-02-23）；
-  111 工作報告＋說明會檔可定位；112／113 同模式待定位。
-  WebFetch 僅回二進制——直接凍結待操作者手動三份 PDF。
-- 全科表：115／114／113 三重交叉、112／111 雙源一致（見報告逐科表）；
-  定義頂88／前75／均50／後25／底12（不含缺考）；115 不得回填他年。
-- 尺度：15 級分制與輸入 0–15 一致，無需轉換；60 級分制永不混用。
+- 115�?14 一覽表 PDF 已�?位�?ceec file_pool，發�?2026-02-24�?025-02-23）�?
+  111 工�??��?＋說?��?檔可定�?�?12�?13 ?�模式�?定�???
+  WebFetch ?��?二進制?�—直?��?結�??��??��??��?�?PDF??
+- ?��?表�?115�?14�?13 三�?交�???12�?11 ?��?一?��?見報?�逐�?表�?�?
+  定義??8／�?75／�?50／�?25／�?12（�??�缺?��?�?15 不�??�填他年??
+- 尺度�?5 級�??��?輸入 0??5 一?��??��?轉�?�?0 級�??�永不混?��?
 
-### B/C. 模型與映射（研究檔，未執行）
+### B/C. 模�??��?射�??�究檔�??�執行�?
 
-- `five-standards-formal-model.md`：沿用鍵＋值欄，`source_id`＋`verified`，
-  文件識別／SHA／時間／parser／核驗依據欄位語意，legacy 恆不可信，
-  單位級分、60 制另表。
-- `expectedInterviewCount` 草案既有；`sequence-parse` 全庫實測 92.6%，
-  接入條件（量測＋抽查＋migration 另案），現僅研究用。
-- 語義隔離：科目倍率／序列／超額註記／預計人數／二階配分／實際成績六分；
-  缺值恆 NULL。
+- `five-standards-formal-model.md`：沿?�鍵＋值�?，`source_id`＋`verified`�?
+  ?�件識別／SHA／�??��?parser／核驗�??��?位�??��?legacy ?��??�信�?
+  ?��?級�???0 ?�另表�?
+- `expectedInterviewCount` ?��??��?；`sequence-parse` ?�庫實測 92.6%�?
+  ?�入條件（�?測�??�查＋migration ?��?）�??��??�究?��?
+- 語義?�離：�??�倍�?／�??��?超�?註�?／�?計人?��?二�??��?／實?��?績六?��?
+  缺值�? NULL??
 
-### D. 交付與驗證（P0-D，2026-10-16）
+### D. 交�??��?證�?P0-D�?026-10-16�?
 
-- 測試 `tests/five-standards-verified.test.ts` 3 項（115／114 逐科＋種子污染鎖定）。
-- 完整 `npm test` 70 檔 854 測試全過；`typecheck` 0；`lint` 零警告。
-- 零 DB 寫入；TEST 未動；零 migration／push／deploy；無機率宣稱；僅加法修改。
-- 後續依賴：操作者 PDF 三件→凍結→比對→草案審核→帶 source 寫入（另案）；
-  第一段／二段／最終結果取數各自獨立（見模型文件 E）。
+- 測試 `tests/five-standards-verified.test.ts` 3 ?��?115�?14 ?��?＋種子污?��?定�???
+- 完整 `npm test` 70 �?854 測試?��?；`typecheck` 0；`lint` ?�警?��?
+- ??DB 寫入；TEST ?��?；零 migration／push／deploy；無機�?�?��；�??��?修改??
+- 後�?依賴：�?作�?PDF 三件?��?結�?比�??��?案審?��?�?source 寫入（另案�?�?
+  第�?段�?二段／�?終�??��??��??�獨立�?見模?��?�?E）�?
 
-## 操作者 PDF 核對單（2026-10-16，未提交；三件皆未下載）
+## ?��???PDF ?��??��?2026-10-16，未?�交；�?件�??��?載�?
 
-- 清單檔 `data/research/p5r/operator-pdf-check-115-114-111.md`：
-  每件含完整檔名、年度、官方 URL、發布日期、取得狀態（皆未下載），
-  六科×五標候選值欄＋空白 PDF 核對欄，共 90 格待填。
-- 文件一 115 一覽表（2026-02-24）、文件二 114 一覽表（2025-02-23）、
-  文件三 111 工作報告 p85（2022-07-15）；112／113 不在本批，不拼接 URL。
-- 候選值皆標示為抽取＋交叉（未經 PDF 原文確認）；SHA／凍結／入庫全待辦。
-- 零 DB／migration／push／deploy；既有未提交修改全保留。
+- 清單�?`data/research/p5r/operator-pdf-check-115-114-111.md`�?
+  每件?��??��??�、年度、�???URL?�發布日?�、�?得�??��??�未下�?）�?
+  ?��??五�??�選?��?＋空??PDF ?��?欄�???90 ?��?填�?
+- ?�件一 115 一覽表�?026-02-24）、�?件�? 114 一覽表�?025-02-23）�?
+  ?�件�?111 工�??��? p85�?022-07-15）�?112�?13 不在?�批，�??�接 URL??
+- ?�選?��?標示?�抽?��?交�?（未�?PDF ?��?確�?）�?SHA／�?結�??�庫?��?辦�?
+- ??DB／migration／push／deploy；既?�未?�交修改?��??��?
 
-## P0-E 五標正式化（2026-10-16，未提交；未寫 DB）
+## P0-E 五�?�???��?2026-10-16，未?�交；未�?DB�?
 
-### 接入狀態
+### ?�入?�??
 
-- 操作者已人工核對三份 PDF 全 90 格（候選值全正確）；PDF 檔不在工作目錄，
-  無 SHA（未虛構），文件證據待辦。
-- 數值進入 `src/domain/eligibility/verified-standards.ts`
- （111／114／115，metadata 含 URL／發布日／定義／sha256:null／fileEvidence:pending；
-  112／113 回 null；值域守衛 0–15）。
-- `fit-check` route：核驗年度走代碼表＋official-verified trust（含 PDF 證據待辦註記）；
-  其餘年度走 DB＋unverified；DB TEST 列對核驗年度實質停用。
-- 線上驗證（免重啟）：115／001032 全分→meets-thresholds；缺數學B→undecidable
-  （非 fail）；probability 維持 unavailable。
+- ?��??�已人工?��?三份 PDF ??90 ?��??�選?�全�?��）�?PDF 檔�??�工作目?��?
+  ??SHA（未?��?）�??�件證�?待辦??
+- ?�值進入 `src/domain/eligibility/verified-standards.ts`
+ �?11�?14�?15，metadata ??URL／發布日／�?義�?sha256:null／fileEvidence:pending�?
+  112�?13 ??null；值�?守�? 0??5）�?
+- `fit-check` route：核驗年度走�?��表�?official-verified trust（含 PDF 證�?待辦註�?）�?
+  ?��?年度�?DB＋unverified；DB TEST ?��??��?年度實質?�用??
+- 線�?驗�?（�??��?）�?115�?01032 ?��??�meets-thresholds；缺?�學B?�undecidable
+  （�? fail）�?probability 維�? unavailable??
 
-### 隔離結果
+### ?�離結�?
 
-- TEST／合成資料永不攜 official-verified（顯式 unverified／缺 provider 皆降級，
-  測試鎖定）；112／113 無表即 undecidable；112／113 不得用 115 回填。
-- 正式查詢誤讀 TEST：admissions 主查詢已隔離（P0-A）；五標核驗年度不讀 DB 表。
+- TEST／�??��??�永不�? official-verified（顯�?unverified／缺 provider ?��?級�?
+  測試?��?）�?112�?13 ?�表??undecidable�?12�?13 不�???115 ?�填??
+- �???�詢誤�? TEST：admissions 主查詢已?�離（P0-A）�?五�??��?年度不�? DB 表�?
 
-### 本輪驗證（P0-E，2026-10-16）
+### ?�輪驗�?（P0-E�?026-10-16�?
 
-- 新增 `tests/verified-standards.test.ts` 6 項（三表正確性／可信路徑／隔離）。
-- 完整 `npm test` 71 檔 860 測試全過；`typecheck` 0；`lint` 零警告。
-- 零 DB 寫入；TEST 未動；零 migration／push／deploy；無機率模型驗證宣稱。
-- 未完成：PDF 三件 SHA 凍結；schema 草案執行審核；帶 source DB 寫入（另案）；
-  第一段／二段／最終結果取數（各自獨立）。
+- ?��? `tests/verified-standards.test.ts` 6 ?��?三表�?��?��??�信路�?／�??��???
+- 完整 `npm test` 71 �?860 測試?��?；`typecheck` 0；`lint` ?�警?��?
+- ??DB 寫入；TEST ?��?；零 migration／push／deploy；無機�?模�?驗�?�?��??
+- ?��??��?PDF 三件 SHA ?��?；schema ?��??��?審核；帶 source DB 寫入（另案�?�?
+  第�?段�?二段／�?終�??��??��??�自?��?）�?
 
-## P0-F Schema 審核與遷移草案（2026-10-16，未提交；未執行）
+## P0-F Schema 審核?�遷移�?案�?2026-10-16，未?�交；未?��?�?
 
-### 任務一：現況盤點（即時 DB 已查）
+### 任�?一：現況盤點�??��? DB 已查�?
 
-- `score_statistics`：year／exam／subject＋五值，無 provenance 欄（與遷移檔一致）；
-  30 列 TEST，庫內不可分。`score_distributions`：空，有唯一鍵。
-  `historical_results`：1 TEST 列，有 `source_id`（可辨識）。
-- `verified-standards.ts` vs DB：代碼常量＋metadata，無庫連結；現 schema 存不下
-  文件／SHA／核驗／尺度。
+- `score_statistics`：year／exam／subject＋�??��???provenance 欄�??�遷移�?一?��?�?
+  30 ??TEST，庫?��??��??�`score_distributions`：空，�??��??��?
+  `historical_results`�? TEST ?��???`source_id`（可辨�?）�?
+- `verified-standards.ts` vs DB：代碼常?��?metadata，無庫�??；現 schema 存�?�?
+  ?�件／SHA／核驗�?尺度??
 
-### 任務二＋三：新表＋草案（`verified-score-standards.draft.sql`）
+### 任�?二�?三�??�表＋�?案�?`verified-score-standards.draft.sql`�?
 
-- 新表 `verified_score_standards`（不動舊表，防 TEST 混入）：
-  年／考種／科目＋五值（0–15 CHECK）＋scale 恆 gsat-15＋文件／URL／SHA／
-  時間／parser／版本＋verified_by／at／method＋evidence_level 三值＋唯一鍵。
-- 90 格由代碼模組匯入（CONFLICT DO NOTHING，禁覆寫）；回滾 DROP TABLE；
-  匯入前後驗證（90 筆／逐格比對／metadata 齊全／舊表仍 30 TEST）＋檢查清單同檔。
+- ?�表 `verified_score_standards`（�??��?表�???TEST 混入）�?
+  年�??�種／�??��?五值�?0??5 CHECK）�?scale ??gsat-15＋�?件�?URL／SHA�?
+  ?��?／parser／�??��?verified_by／at／method＋evidence_level 三值�??��??��?
+- 90 ?�由�?��模�??�入（CONFLICT DO NOTHING，�?覆寫）�??�滾 DROP TABLE�?
+  ?�入?��?驗�?�?0 筆�??�格比�?／metadata 齊全／�?表�? 30 TEST）�?檢查清單?��???
 
-### 任務四：三態信任（相容擴充）
+### 任�??��?三�?信任（相容擴?��?
 
-- `StandardsTrustInfo.evidence?{values,file,imported}`：引擎門檻只看 status
-  （最小改動，文件化）；三態以 flags 區分，不混為一旗。
-  代碼路徑回 `{true,false,false}`；測試鎖定攜帶＋門檻行為。
-- 後續收緊門檻（未達 file 即降級）需另案審核，未自行擴大。
+- `StandardsTrustInfo.evidence?{values,file,imported}`：�??��?檻只??status
+  （�?小改?��??�件?��?；�??�以 flags ?�?��?不混?��??��?
+  �?��路�???`{true,false,false}`；測試�?定�?帶�??�檻�??��?
+- 後�??��??�檻�??��? file ?��?級�??�?��?審核，未?��??�大??
 
-### 本輪驗證（P0-F，2026-10-16）
+### ?�輪驗�?（P0-F�?026-10-16�?
 
-- 新增 verified-standards 測試 2 項；完整 `npm test` 71 檔 862 測試全過；
-  `typecheck` 0；`lint` 零警告。
-- 零 DB 寫入（僅 information_schema＋SELECT）；TEST 未動；
-  零 migration／push／deploy。
-- 待人工決策：草案審核＋排程；PDF 凍結先後順序；DB 讀路徑切換時機（另案）。
+- ?��? verified-standards 測試 2 ?��?完整 `npm test` 71 �?862 測試?��?�?
+  `typecheck` 0；`lint` ?�警?��?
+- ??DB 寫入（�? information_schema＋SELECT）�?TEST ?��?�?
+  ??migration／push／deploy??
+- 待人工決策�??��?審核＋�?程�?PDF ?��??��??��?；DB 讀路�??��??��?（另案�???
 
-## P0-G 信任邊界審查（2026-10-16，未提交；未執行）
+## P0-G 信任?��?審查�?026-10-16，未?�交；未?��?�?
 
-### 任務一：信任入口盤點
+### 任�?一：信任入??���?
 
-| 入口 | 五標來源 | 信任判定 | 失敗行為 |
+| ?�口 | 五�?來�? | 信任?��? | 失�?行為 |
 |---|---|---|---|
-| POST fit-check | 代碼核驗表（111／114／115）或 DB | route 實算 trust | 非可信→undecidable＋警告 |
-| handleFitCheck | `standardsTrust?`，缺省 fail-closed | service 透傳 | 同上 |
-| evaluateBatch／Eligibility | 呼叫方傳入（預設 unverified） | 集中門 `isJudgmentTrusted` | 同上 |
-| tests／fixtures | 合成值＋显式測試信任 | 機制測試 | 不適用 |
-| review／backtest／其他 | 不讀五標 | 無 | 無 |
-
-- 可授 official-verified 者：`verifiedStandards()`（evidence 實附）、測試顯式信任、
-  手工物件（殘餘風險：同函數參數的代碼信任邊界，見下）。
-- 繞過方式：省略 trust 已封（P0-A.2）；手工 `{status}` 無 evidence 現**拒絕**
- （見任務二）；`evidence` 與實際的對應由構造點負責，route 側已查與現實一致。
-- TEST 誤讀：fit-check 已隔離；其餘正式路徑不讀五標表。
+| POST fit-check | �?��?��?表�?111�?14�?15）�? DB | route 實�? trust | ?�可信�?undecidable＋警??|
+| handleFitCheck | `standardsTrust?`，缺??fail-closed | service ?�傳 | ?��? |
+| evaluateBatch／Eligibility | ?�叫?�傳?��??�設 unverified�?| ?�中?� `isJudgmentTrusted` | ?��? |
+| tests／fixtures | ?��??��??��?測試信任 | 機制測試 | 不適??|
+| review／backtest／其�?| 不�?五�? | ??| ??|
+
+- ?��? official-verified ?��?`verifiedStandards()`（evidence 實�?）、測試顯式信任�?
+  ?�工?�件（�?餘風?��??�函?��??��?�?��信任?��?，�?下�???
+- 繞�??��?：�???trust 已�?（P0-A.2）�??�工 `{status}` ??evidence ??*?��?**
+ （�?任�?二�?；`evidence` ?�實?��?對�??��??��?負責，route ?�已?��??�實一?��?
+- TEST 誤�?：fit-check 已�??��??��?�??路�?不�?五�?表�?
 
-### 任務二：集中判定（最小相容修正）
-
-- 新增 `isJudgmentTrusted(t)`（domain 唯一判定點）：
-  `status==official-verified AND evidence?.values==true`。
-  engine＋service 警告改走此門；舊裸 status 物件不再放行。
-- `source_type` 僅隔離分類，永不作驗證證據（五標信任獨立判定）。
-- 新增門檻測試 3 項（裸 status／values:false 拒絕／values:true 放行）。
-
-### 任務三：草案審查（修正版同檔，未執行）
-
-- 唯一鍵粒度正確；CHECK 合理（gsat 範圍保守保留）；90 格來源以
-  `allVerifiedCells()` 為準（草案不內嵌資料）；DO NOTHING 單用會掩蓋——
-  已改為先 `findCellConflicts()` 比對、差異即中止；回滾 DROP 無級聯故安全；
-  provenance 可表 pending（SHA／時間可空、evidence 預設 values）。
-
-### 任務四：匯入驗收（離線）
-
-- `tests/import-acceptance.test.ts` 5 項：18 鍵×5 值＝90 格、衝突檢出、
-  未知鍵即新增、草案結構（鍵／CHECK／無破壞語句／回滾／待辦）。
-- 完整 `npm test` 72 檔 870 測試全過；`typecheck` 0；`lint` 零警告。
-- 零 DB 寫入；TEST 未動；零 migration／push／deploy。
-- 待人工決策：草案審核；PDF 凍結→匯入→讀路徑切換順序；門檻進一步收緊另案。
-
-## P0-H 官方 PDF 證據封存（2026-10-16，未提交；**未取得、未封存**）
-
-### 阻礙（已依指示停止）
-
-- 本環境無瀏覽器自動化工具（agent-browser 未裝；Chrome 未啟動可接 CDP 分頁）。
-- 專案政策對 ceec 為「人工下載」（`docs/data-sources/official-115-application.md:13-17`：
-  robots 404→無明確允許，保守人工下載）；指示禁止未授權直接 HTTP 抓取。
-- 故三份 PDF 皆**未下載**：無實際檔案、無 SHA-256、無封存；未製作替代 PDF。
-
-### 證據狀態（三種分離）
-
-- 使用者人工確認數值：✅（90 格）。
-- 官方文件證據已取得並封存：❌（0/3）。
-- 正式資料庫匯入已驗證：❌（未執行）。
-- 影響：`verified-standards.ts` 維持 `sha256:null`／`fileEvidence:pending`，
-  信任判定與數值邏輯未動；SQL 草案維持未執行。
-
-### 交付
-
-- 指引檔 `data/research/p5r/operator-download-instructions.md`
-  （目標路徑、三份 URL／存檔名、逐份回報欄位、差異即停、禁止事項）。
-- 零 DB／migration／push／deploy；既有未提交修改全保留；本輪無程式變更。
-- 下一步：操作者完成三份下載回報後，才計算 SHA、更新 provenance、比對 90 格。
-
-## P0-H.1 PDF 封存與 90 格核驗（2026-10-17，未提交；未寫 DB）
-
-- 三份 PDF 位於 `data/research/official-standards/`：
-  115（47,581 B，SHA `cb2740cb…d886`）、114（184,244 B，SHA `83d8453f…71bc`）、
-  111（16,443,385 B，SHA `784898a1…dbf1`）；取得時間未知（不冒充 mtime）。
-- 文件識別：115／114 標題＝各科成績標準一覽表、CreationDate 對應；111 為完整工作報告。
-- 90 格：115／114 由 PDF 原文（ToUnicode CMap＋內嵌字碼）逐格解出，**60 格與候選完全一致**；
-  111 報告（ObjStm 壓縮、176 CMap）文字層無法可靠解碼，30 格標 `frozen-not-cell-verified`。
-- provenance：`verified-standards.ts` 更新 SHA／bytes／`fileEvidence`（115／114 frozen、
-  111 frozen-not-cell-verified）；`evidence={values:true,file:true,imported:false}`；數值未動。
-- 三態分離維持：數值✅／文件✅（111 附註）／DB 匯入❌。
-- 測試：SHA／bytes／evidence 鎖定；完整 `npm test` 72 檔 870 測試全過；
-  `typecheck` 0；`lint` 零警告。
-- 零 DB／migration／push／deploy；既有未提交修改全保留。
-- 剩餘：111 逐格獨立重解（需 PDF 工具）；DB 帶 source 匯入（另案）。
-
-## P0-H.2＋P0-I 審核（2026-10-17，未提交；未執行）
-
-### 任務一：111 年 30 格獨立核驗（受阻，維持未核驗）
-
-- 環境 PDF 工具：無（fitz／pdfplumber／pypdf／pdfminer 皆未裝；PIL 有）；
-  Chrome headless 對 `#page=85` 截圖得全黑（PDF viewer 未渲染）。
-- 111 報告為 ObjStm（819）／176 CMap／113 subset 字型；ToUnicode 與內容串流
-  無法可靠配對（解出皆為亂碼），未猜測字碼。
-- 故 111 維持 `frozen-not-cell-verified`：檔案已封存（SHA 已算），
-  但 30 格**未**由 PDF 逐格獨立確認；不改為已核驗。
-
-### 任務二：證據狀態（三態分離維持）
-
-- 數值已人工確認：✅（90 格）。
-- 官方 PDF 已封存＋逐格核驗：115／114 ✅（60 格原文重解一致）；111 ❌（封存✅／逐格❌）。
-- 正式 DB 匯入並驗證：❌（未執行）。
-
-### 任務三：SQL 草案審核（`verified-score-standards.draft.sql`，未執行）
-
-- 90 格來源＝`allVerifiedCells()`（18 鍵×5 值；測試比對）；無 112／113 回填。
-- 衝突：草案已含 `findCellConflicts()` 預檢＋差異即 ABORT（禁靜默略過）。
-- 匯入後逐格比對（非只比總數）＋90 筆計數＋metadata 齊全。
-- provenance 記來源／URL／SHA／核驗／版本；誠實標 0/3 阻塞。
-- 舊 `score_statistics` 未 ALTER；回滾 DROP 無級聯；讀路徑切換另案且可回滾。
-- 測試：`tests/p0i-import-review.test.ts` 6 項鎖定以上要求。
-
-### 本輪驗證（P0-H.2＋P0-I，2026-10-17）
-
-- 完整 `npm test` 73 檔 876 測試全過；`typecheck` 0；`lint` 零警告。
-- 零 DB／migration／讀路徑切換／push／deploy；數值未動；既有未提交修改全保留。
-- 下一步決策：111 逐格核驗方式（人工視覺截圖或裝 PDF 工具）；DB 匯入排程（另案授權）。
-
-## P0-I.1 匯入最終預備＋招生結果盤點（2026-10-17 起草；2026-10-18 實測覆核；未提交；未執行寫入）
-
-### A. 五標匯入兩階段（唯讀預檢已跑，正式寫入不存在）
-
-- 階段一（唯讀，`BEGIN READ ONLY`＋ROLLBACK）：`scripts/p0i-preflight-standards.ts`
-  輸出存 `data/research/p5r/p0i-preflight-20261018.json`——預期新增 18 鍵／**90 格**、
-  既有鍵 0、相同鍵 0、額外鍵 0、衝突 0、`verified_score_standards` 不存在、
-  `score_statistics` 仍 30 TEST、回滾僅影響新表 90 列；證據逐年列出
-  （115／114 frozen、111 `frozen-not-cell-verified`）。
-- 階段二（正式寫入）：**repo 內不存在**（grep `INSERT INTO verified_score_standards`
-  零命中）——需另案授權＋migration 排程；兩階段可獨立執行。
-- 阻塞條件（寫入預檢輸出 `blockingConditions`，fail-closed）：
-  1. 111 的 30 格未逐格核驗 → 若正式表信任政策要求 90 格**全部**完成文件逐格核驗，
-     **不得放行正式寫入**（未自行放寬）。
-  2. 階段二需另行授權的 migration 排程；本腳本永不寫入。
-  3. 同鍵內容差異（本次 0）非 0 即 ABORT，禁靜默略過。
-
-### B. 招生結果盤點（`admission-results-inventory.md`；可重現唯讀稽核）
-
-- 新工具 `scripts/p0i-results-inventory.ts`（SELECT only＋ROLLBACK）輸出
-  `data/research/p5r/p0i-results-inventory-20261018.json`。
-- 第一階段結果：真實 **0**（`historical_results` 1 筆＝114 TEST，
-  source `research_only: p1-test-seed`；本地 canonical-records.json 同 1 筆）。
-- 第二階段結果：0（僅規則 second_stage_items 4178／subject_rules 5965；
-  出席／成績／加權總分全無來源）。
-- 最終錄取：0（`final_quota` 全空；正備取／遞補無來源）。
-- 名額／倍率／規則：115 官方 2206 列（source_type=official、quota 全非空）；
-  114 僅 1 TEST 列；簡章／預估門檻≠實際結果；TEST 不得當標籤。
-- 三類皆無官方結果標籤 → **無法建立可回測樣本**（backtest 門檻 ≥30，現有 0）。
-
-### C. 下一階段計畫（真實招生結果資料集）
-
-1. 定來源與合法取得（CEEC 統計／甄選會放榜／分發會榜單；CAC 需人工開頁）。
-2. 穩定校系鍵＋年度對應（year\|school\|code\|program；代編守衛沿用）。
-3. 分階段標籤：一階通過／二階／最終錄取（各自獨立，禁互相代替）。
-4. 來源追溯＋品質檢查（來源／年度／SHA／parser／retrieved_at；TEST 隔離）。
-5. 按年度切分回測（test 全晚於 train，無未來洩漏）。
-6. 指標：Brier／log loss／校準；**標籤不足即不宣稱準確率**。
-
-### 本輪驗證（P0-I.1，2026-10-18）
-
-- 唯讀預檢＋結果盤點兩腳本實測輸出如上；新增 5 項守衛測試
-  （`tests/p0i-import-review.test.ts` 11/11：兩腳本唯讀掃描、
-  預檢必備輸出欄、階段二腳本不存在、111 恆 `frozen-not-cell-verified`）。
-- 完整 `npm test` 73 檔 **881** 測試全過；`typecheck` 0；`lint` 零警告。
-- 零 DB 寫入（read-only＋ROLLBACK）；零 migration／讀路徑切換／push／deploy；
-  數值未動；既有未提交修改全保留。
-- 阻塞：111 逐格核驗；結果資料來源定位；DB 匯入排程授權。
-
-## P0-J 官方招生結果來源研究與蒐集方案（2026-10-18 起草；未提交；未寫 DB）
-
-### A. 任務一：官方來源研究（唯讀開頁，未下載任何檔案）
-
-- 取得方式：操作者可見瀏覽器**逐頁唯讀**開啟（非批次列舉、未下載、未登入、
-  未送出表單）；CAC 僅開公開頁、不進入任何考生查詢流程。
-  逐筆紀錄 `data/research/p5j/source-probe-evidence.json`（23 筆探測）。
-- CEEC（`ceec.edu.tw`）：學測統計資料頁逐年 106–115，各 17 項 `.xls`
-  （報名／缺考／級分分布／**各科成績標準一覽表**／答對率鑑別度等）。
-  **母體層級、無校系維度、無招生結果**；不公開任何考生個人成績。
-- CAC（`cac.edu.tw`）：實測唯一官方結果數字為**年度彙總**
-  （`stat_2.php`、`cacportal/apply_his_report/{YY}/{YY}_member_statistics.php`）：
-  115 報名 78,280 人／439,247 校系數、**通過篩選 65,914 人／190,120 校系數**、
-  正取 50,140、備取 69,642、獲分發 42,628、放棄 2,471（統計至 115/6/14），
-  **無校系拆分**。第一階段篩選通過名單為考生層級、需登入、現「已停止查詢」。
-  `list.php` 本輪未取得校系榜單連結（未驗證）。`download_4.php` 115／116 皆無資料。
-- UAC（`uac.edu.tw`）：下載專區 **106–115 每年 15 項**；關鍵為
-  **「各系組最低錄取分數及錄取人數一覽表」**（`{YY}data/{YY}_04.pdf`；115 為
-  `115_result_school_data.pdf`）與「校系條件與招生名額錄取人數一覽表」。
-  招生訊息 `www2.uac.edu.tw/uac{YY}_note/` **108–115 檔名完全一致**
-  （`uac4129.html`／`accu.txt|xls`／`count.xlsx`／`4121.pdf`／`uacres.pdf`）。
-  `campus5.ncku.edu.tw/uac/rsco/`（複查結果）**403 Forbidden**，不可依賴。
-- robots 前提沿用 `docs/data-sources/official-115-application.md`（2026-10-04 記載，
-  **本輪未重驗**）：CAC 全站 Disallow → 禁自動抓取；CEEC 404 → 保守人工下載。
-- 詳 `data/research/p5j/official-sources-matrix.md`。
-
-### B. 任務二：來源與標籤矩陣
-
-- 三類標籤**分開列、不互相代替**；最低登記標準 ≠ 最低錄取標準 ≠ 第一階段篩選門檻，
-  命名必須完全不相似。
-- 第一階段篩選：僅年度彙總 → 校系級不足。第二階段：無中央來源（各校自行公告，
-  含 PII）→ 不可。最終錄取：**分發入學系組級可行（UAC）**；申請入學僅年度彙總。
-- 排除項明列：招生簡章、預計甄試人數、最低登記標準、各校自製歷年門檻頁、
-  TEST 種子（`score_statistics` 30／`historical_results` 1／114 規則 1）。
-- **個人錄取機率建模：官方公開資料不可行**（無考生×特徵配對）。
-- 詳 `data/research/p5j/label-matrix.md`。
-
-### C. 任務三：分階段蒐集方案（最小可行）
-
-1. 第一個年度選 **114**（檔名規則一致、已定稿、既有 114 rekey 紀錄可借力）；
-   目標 7 份 UAC 文件，清單見 `collection-plan-and-backtest-gates.md` 階段 0。
-2. 人工下載 → raw 唯讀封存 → `*.meta.json`（source_url/sha256/retrieved_at/bytes）。
-3. 獨立檢查器（不與 parser 共用路徑）：來源、筆數（±2%）、重複、缺漏（`-----`→null
-   且禁 0）、健全性、跨年 rekey、TEST 隔離七項，fail-closed。
-4. 三層鍵分離：`dept_group_code`(UAC 4 碼)／`application_code`(CAC 6 碼)／
-   `canonical_dept_key`（人工確認，禁止模糊自動比對）；年度不寫死於邏輯。
-5. 標籤定義先於資料：`T1_final_admitted_count`、`T2_min_admitted_score`；
-   `T3_admission_rate`（分母未公開，**不建立**）、`T4`/`T5`（無來源，**不建立**）。
-6. 可行性：校系級約 2 萬～2.5 萬系組年度列（10 年）**可行**；考生級**不可行**；
-   申請入學校系級**不建議**（64 校異質、無中央稽核）。
-
-### D. 任務四：回測前置條件（明確門檻，不採「30 筆」通則）
-
-- G0 來源（provenance 完整、raw 可重現、禁 `research_only` 混入）。
-- G1 標籤品質：每年 ≥500 列、≥30 所校、單校占比 <15%、≥4 年度（其中 3 年達標）、
-  `T1` 缺漏 ≤5%、`T2` 缺漏 ≤20%（術科分組另計）、0 重複鍵。
-- G2 切分：嚴格按年度，test 全晚於 train；特徵白名單（放榜前已公開）；
-  當年度最低錄取／登記標準列入黑名單；必測三種基線。
-- G3 指標：計數型只報 MAE／Poisson deviance（**禁** Brier/log loss）；
-  二元型 Brier＋log loss，每 test 年正負樣本各 ≥50；校準需 ≥5 分位箱且每箱 ≥20。
-- G4 宣告「尚不可回測」條件（任一成立即停）：來源未核驗、rekey 未建立或人工確認
-  <90%、可用年度 <3、規則面混入標籤、系統性缺漏未查明、為達門檻而放寬規則。
-- 禁止用語：系組層級結果不得稱為「錄取機率／準確率」，報告須標 `grain=dept-group-year`。
-
-### E. 本輪驗證（P0-J，2026-10-18）
-
-- 零 DB 寫入、零 migration、零下載、零 sha 計算、零 push／deploy；
-  未修改已核驗五標數值；既有未提交修改全保留；本輪**未改動任何程式碼**。
-- 產出（皆為 research 文件）：`data/research/p5j/official-sources-matrix.md`、
-  `label-matrix.md`、`collection-plan-and-backtest-gates.md`、
-  `source-probe-evidence.json`。
-- 結論：**校系（系組）年度層級結果分析可回測；個人錄取機率不可回測。**
-- 阻塞（待核准）：① 授權人工下載 UAC 114 年度 7 份文件；
-  ② 是否接受「先分發、後申請」路線；③ 接受個人機率「官方公開資料不可行」之結論；
-  ④ 取得檔案後方可進行唯讀解析＋檢查器（須另開任務附測試）。
-
-## P0-J.1 COM.tw 交叉查榜來源評估與架構整合（2026-10-18 起草；未提交；未寫 DB）
-
-> 目的：把 `https://www.com.tw/cross/` 納入來源矩陣與模型目標評估。
-> 狀態：**`candidate_unverified`**（不得標為官方來源）；政策層級仍為 RESEARCH ONLY。
-
-### A. COM 實證調查（逐頁唯讀；未下載／未送表單／未破驗證碼／零個資複製）
-
-- **申請入學（交叉查榜）**：URL 規則 `university_list{YY}.html` /
-  `university_{校碼}_{YY}.html` / `check_{6碼系碼}_NO_1_{YY}_0_3.html`；年度 102–115。
-  放榜狀態：一般大學 115 **100%（2,224/2,224）**、114 **99%（2,162/2,186，24 系未放榜）**；
-  科大四技 115 **74%（443/602）**，逐校顯示「全部放榜」或放榜日期。
-- **分發入學**：`/exam/university_{YY}.html` 系欄位＝4 碼系碼、系名、
-  **錄取分數(平均)**、採計科目；系頁含共計錄取人數、採計及加權、一般生錄取分數、
-  同分參酌、各類生錄取分數（`---`）、考區縣市分佈統計；「招收名額／預定甄試人數／
-  實際甄試人數」**呈現空白 → 必須視為 null**。
-- **申請系頁結果表示**：表頭＝統計分析／學測應試號碼／姓　名／校系名稱／二階甄試；
-  每位考生一區塊，含報考系組清單與**錄取標記**；**全頁無「正取／備取／未錄取」文字**
-  （115、114 皆 0 次）；錄取標記為 **inline base64 PNG**（115 頁 467 張、114 頁 642 張，
-  22×18～90×20）→ **語意 unknown**（桌面截圖不可用，未能視覺確認）。
-- **規則面非 COM 資產**：「校系分則查詢」「第一階篩選標準」直接連 CAC 官方頁
-  （`cac.edu.tw/apply115/…/115_001022.htm`）；另有第三方主機
-  `jctv.ntut.edu.tw/downloads/115/caac/115_repot_##.pdf` 連結。
-- **形成機制、母體定義、代表性：unknown**（站方僅免責「網站榜單若有誤，以錄取學校公告榜單為準」，
-  多頁頁尾皆見）。
-- **五個「校系數」必須分開**：官方 CAC 115＝2,206；COM 宇宙＝2,224（差 18，**未解釋**）；
-  COM 自述已放榜＝2,224；實際有結果校系數＝unknown；可解析筆數＝unknown。
-- **個資**：系頁可見學測應試號碼＋考生高中（考區）；姓名欄存在但未見明文姓名。
-  本輪**僅觀察欄位結構與彙總**，未複製任何考生列、未建個人名單。
-- **存取限制**：`robots.txt` 僅 `Mediapartners-Google Disallow:/`，**無 `*` 群組、無明示允許**
-  → 依保守原則僅人工逐頁；准考證／姓名查榜**皆需驗證碼 → blocked**（未嘗試）。
-  首頁、`/p.html`、查榜頁**均未見服務條款／隱私政策／著作權／授權 → unknown**。
-
-### B. 來源矩陣（UAC／CAC／CEEC／COM 並列）
-
-- 四來源總表與互補關係、欄位語意陷阱（平均≠最低、登記標準≠錄取標準、報考≠錄取）
-  已寫入 `data/research/p5j/source-matrix.md`；`official-sources-matrix.md` 改為
-  CEEC／CAC／UAC 實測細節來源並加註交叉引用（避免重複）。
-- COM 落點：規則面 ✗（CAC 已有）；申請結果 △（值錢但未驗證）；分發系組 △（可與 UAC 交叉驗證，
-  但同受條款 unknown 限制）；正式資料流 ✗。
-
-### C. 模型目標分離（五個目標，管道不混）
-
-1. 申請一階篩選結果（母體未確認、官方無系組級檔 → 不可建模）
-2. 申請二階正取／備取／未錄取（備取序位另立欄位；**未出現在榜單 ≠ 未錄取**）
-3. 最終分發／實際就讀（**三件事分開**：校方正取、統一分發、報到就讀）
-4. 分發系組年度錄取人數與最低錄取分數（★唯一可回測）
-5. 適性推薦與學習歷程分析（無錄取結果標籤，獨立驗證）
-
-### D. 架構建議（**不執行 migration**）
-
-- 重用既有：`data_sources`（COM 登為 `third_party`，**不得** `official`）、
-  `schools`、`departments`、`admission_programs`（`program_type` 已可表達管道分離）、
-  `department_admissions`、`historical_results`、`data_import_runs`。
-- 缺口與建議新增三表（草案）：`source_documents`（檔案層級 sha256／取得方式／授權狀態／
-  人工核驗）、`program_identifier_mappings`（cac／uac／com 原始碼＋年度＋對應依據＋
-  審核狀態＋信心；`manual` 必須有審核者與日期，`unresolved` 不得進 join）、
-  `admission_outcome_observations`（觀測層 provenance＋`observation_status`：
-  `released / not_released / no_result / missing_unknown / not_applicable`＋`missing_reason`）。
-- 個資隔離**僅設計**：獨立 DB/schema、`candidate_ref_digest = HMAC-SHA256(secret, 應試號碼)`、
-  secret 不進 repo、API/UI 不得輸出、准入四條件（授權＋PIPIA＋隔離環境＋留存政策）；
-  COM 條款 unknown → 現階段第①項即不成立，**COM 個資全面 blocked**。
-- 缺漏五態強制分離：真實 0 / 未錄取（`-----`）/ 尚未放榜 / 放榜但查無 / 缺漏未知。
-
-### E. 驗收閘門（COM 專屬 C-Gate 現況）
-
-- 通過：C6（四態分離已落實於模型設計）、C7（申請與分發分開）、C9（禁止個人機率宣稱）。
-- **未過**：C1 政策未確認、C2 筆數不可重現、C3 形成方式無證據、C4 重複／跨年未檢查、
-  C5 標籤語意（圖像）未確認、C8 資料量不足。
-→ **COM 不得進入回測流程，不得新增正式招生結果資料。**
-
-### F. 本輪驗證（P0-J.1，2026-10-18）
-
-- 零 Neon 寫入、零 migration、零下載、零 SHA、零表單送出、零驗證碼繞過、
-  零個資複製；未修改任何程式碼、schema 或他人未提交修改；既有未提交修改全保留。
-- 產出：`data/research/p5j/com-source-assessment.md`、`source-matrix.md`、
-  `model-targets-and-data-architecture.md`、`com-probe-evidence.json`；
-  更新 `official-sources-matrix.md`（交叉引用）與本節。
-- 測試狀態：**無程式碼變更 → 未新增測試**；`npm run typecheck` 0 error、
-  `npm run lint` 零警告（本階段無需重跑完整 `npm test`，待下一階段有程式碼變更時執行）。
-- 阻塞／待核准：① 是否向 COM 發函確認條款與授權（決定一切）；② 是否核准 UAC 114 人工下載
-  （P0-J 遺留）；③ 是否核准個資法 PIPIA 評估專案；④ 核准後方可進行 COM 條款前的人工
-  逐頁核驗（母體定義、圖像語意、2,224 vs 2,206 差額）。
-
-## P0-K UAC 114 官方招生結果前置檢查（2026-10-18 起草；未提交；未下載；未寫 DB）
-
-### A. 存取政策（本輪重驗 robots.txt）
-
-- `https://www.uac.edu.tw/robots.txt`（1,248 bytes）**僅為 content-signals 前言**，
-  定義 `search`／`ai-input`／`ai-train` 並載明「未提供 signal 者既未授予亦未限制」；
-  **全檔無任何 User-agent／Disallow／Allow 指令，亦無任何 signal 值**。
-- 結論：既未禁止亦未授予 → 維持 `docs/data-sources/official-115-application.md` 之
-  **人工下載**政策；`ai-train` 權利**不得推定**（維持「僅內部統計分析」限制）。
-- 本輪僅逐頁唯讀開啟（downloads.htm／首頁／uac114_note／uac4129.html／robots.txt），
-  **未下載、未存檔、未解析檔案內容**。
-
-### B. 七檔需求修正為「最小必要集」（P0-J 遺留清理）
-
-- 官方 `downloads.htm` 114 區塊共 **15 項**（逐項核實標題／href／大小），
-  首頁另有 14 個 114 專屬連結，`uac114_note/` 6 檔。
-- **P0-J 七檔之修正**：`uac4129.html`（最低登記標準＝規則）、`accu.txt`（母體統計）、
-  `114_result_presentation.pdf`（放榜統計，且與 `114_15.pdf` 同型）
-  → **降級為非必要／次要**。
-- **最小必要下載集（5 檔，待核准）**：
-  `114_04.pdf`（T1 錄取人數／T2 最低錄取分數）、`114_05.pdf`（名額＋錄取人數交叉）、
-  `114_12.pdf`（**分母候選，粒度未驗證**）、`count.xlsx`（各系組招生名額／系組宇宙）、
-  `114_dept_upd.pdf`（跨年代碼變動佐證）。
-- **疑似重複來源（未取檔，內容是否同一＝unknown）**：
-  `114_04.pdf` vs `114_result_school_data.pdf`；`114_15.pdf` vs `114_result_presentation.pdf`；
-  `114recruit.pdf` vs `114recruit_s.pdf`。
-- **不列入下載**：`uac4129.html` 之 **322 個下鑽 PDF**（161 × `uac4135_N.pdf` 系組資訊、
-  161 × `uac4131_N.pdf` 組合成績人數累計），僅記錄存在。
-
-### C. 分類邊界（規則 ≠ 結果）
-
-- 官方結果（系組層級）：#4 `114_04.pdf`、#5 `114_05.pdf`、#12 `114_12.pdf`。
-- 招生名額（非結果）：`count.xlsx`、`114_05.pdf` 名額欄、`uac4129.html` 名額欄。
-- 母體統計（非結果）：#6/#8/#9/#10/#13/#15、`accu.txt|xls`、`uacres.pdf`、`uac4131_N.pdf`。
-- **規則與門檻（絕不可寫入 `admitted`／`minimum_score`）**：簡章、最低登記標準、
-  校系檢定及採計科目、單機版、`114_basic/skill/EL/uacnote`。
-- `-----`／空白／未知／真實 0 四態分離規則寫入唯讀檢查器規格（V8）。
-
-### D. 人工下載與唯讀驗收規格（尚未執行）
-
-- 目標目錄 `data/raw/official/114/distribution/`；逐檔附 `<file>.meta.json`
-  （source_url／link_source_page／retrieved_at UTC／sha256／byte_size／
-  human_verified）；**禁止**填入未實際計算之 SHA 或虛構時間。
-- 唯讀檢查器 `scripts/p0k-verify-uac114.ts` 規格：V1 存在與大小、V2 magic bytes、
-  V3 SHA-256 重算、V4 metadata 完整性＋網域白名單、V5 頁數／工作表、V6 每檔抽 10 列
-  人工欄位核對、V7 筆數與缺漏（差異 >2% FAIL）、V8 四態分離、V9 重複與跨年鍵、
-  **V10 TEST 種子隔離**、**V11 不得含 DB client／SQL 關鍵字**。
-- 輸出僅寫 `data/research/p0k/*.json`，不經 `data_import_runs`。
-
-### E. 明確停止條件
-
-下載被拒／403／需驗證碼；檔案標題非 114；SHA 不一致；欄位與預期不符（不自行修正）；
-`-----` 被要求轉為 0；`114_12.pdf` 經查為年度層級（則「分母不可得」，不得以代理指標
-冒充錄取率）；需改程式或 migration 才能完成；出現自動化／批次下載要求（與 robots 衝突）。
-
-### F. 本輪驗證（P0-K，2026-10-18）
-
-- 零下載、零 SHA 計算、零 Neon 寫入、零 migration、未動正式程式與模型、未 push/deploy；
-  既有未提交修改全保留（git 狀態 168 筆未提交項目，本輪僅新增 `data/research/p0k/`）。
-- 產出：`data/research/p0k/uac-114-file-inventory.md`、
-  `uac-114-download-and-verification-runbook.md`、`uac-114-source-evidence.json`。
-- 測試狀態：**無程式碼變更 → 未新增測試**；`typecheck` 0 error、`lint` 零警告。
-- **blocked／unknown**：各檔實際 bytes／SHA／頁數／工作表／欄位（刻意未取得）；
-  三組疑似重複檔之同一性；`114_12.pdf` 粒度（決定能否取得分母）；
-  UAC 明示服務條款／授權頁。
-- **待核准**：① 下載最小必要 5 檔；② 疑似重複檔是否兩份都取；③ `114_12.pdf` 若為年度層級
-  之處置；④ 是否納入 `114_dept_upd.pdf`；⑤ 維持「僅內部統計分析、不供外部模型訓練」限制。
-- **停止等待人工下載與下一階段核准。**
-
-## P0-K.1 UAC 114 人工取得後唯讀驗收（2026-10-18；**BLOCKED：檔案不存在，未執行驗收**）
-
-### A. 存在性檢查（本輪唯一實際執行者）
-
-- `data/raw/official/114/distribution/`：**目錄不存在**（P0-K runbook 指定路徑）。
-- 工作區遞迴搜尋 `114_04.pdf`／`114_05.pdf`／`114_12.pdf`／`count.xlsx`／`114_dept_upd.pdf`：
-  **命中 0 筆**。
-- `%USERPROFILE%/Downloads`（僅列檔，未複製未移動）：無任何 114／uac／分發／錄取 相關檔。
-- `data/raw` 現況：114 僅有 `apply-sieve` 產物（PNG／OCR／groundtruth），
-  115 有校方 PDF；**任何年度皆無 `distribution/` 目錄**。
-- 缺件：五份核准檔案**全缺**，各檔 `.meta.json`（retrieved_at／sha256／byte_size）**全缺**。
-
-### B. 驗收狀態
-
-- 通過：**僅 V11**（本階段無 DB client、無 SQL、無網路請求，輸出只寫 `data/research/p0k/`）。
-- 失敗：**V1**（檔案不存在）。
-- 未執行：V2 magic bytes、V3 SHA 重算、V4 metadata、V5 頁數／工作表、V6 抽 10 列核欄、
-  V7 筆數與缺漏、V9 重複與跨年鍵、V10 TEST 隔離。
-- **未填任何 bytes／SHA／頁數／工作表／欄位值／筆數**——無檔可量測，未偽造。
-
-### C. 停止條件與不變結論
-
-- 依執行前提「檔案不存在即停止並回報缺件」停止；**未自動下載、未猜測路徑**。
-- `114_12.pdf` 粒度仍 **unknown** → **不得建立錄取率標籤**。
-- 校系鍵跨年對照仍待審 → 不得自動合併。
-- 維持「最低登記標準／倍率／預計甄試人數 ≠ 錄取結果」與 `ai-train` 未授權之限制。
-- 可支援／不可支援之分析目標**結論不變**：目標 4（分發系組年度）待資料；
-  目標 1／2／3 與個人錄取機率**仍不可行**。
-
-### D. 下一步所需核准
-
-1. 使用者依 runbook 人工下載五檔至 `data/raw/official/114/distribution/` 並附真實
-   `.meta.json`（UTC `retrieved_at`、真實 SHA-256、`byte_size`、`source_url`）。
-2. 下載後再授權執行唯讀檢查器 V1–V11。
-3. 若欲由本代理**代為執行檢查**（讀檔、算 SHA、解析 PDF／XLSX、抽樣比對），
-   需一併明示授權（現況僅授權「驗收」不含「取得」）。
-4. 補取（`114_result_school_data.pdf`／`114_result_presentation.pdf`／`114_15.pdf`）
-   **延後**，僅在主檔取得且差異會影響結論時才提。
-
-### E. 本輪驗證（P0-K.1，2026-10-18）
-
-- 零下載、零網路請求、零 Neon、零 SQL、零 migration、未改正式程式與模型、
-  未 push／deploy；既有未提交修改全保留。
-- 產出：`data/research/p0k/uac-114-acceptance-report.md`、`uac-114-acceptance-evidence.json`。
-- 測試：無程式碼變更 → 未新增測試（檢查器尚未獲准實作）。
-- **停止等待檔案與授權。**
-
-## P0-L 歷屆個人申請結果資料專項盤點（2026-10-18；research_only；未寫 DB）
-
-> 專案核心重新定義為「**歷屆個人申請資料庫**」。當年度規則與分科／分發資料
-> **不得**取代個人申請資料。本節為盤點、來源研究與計畫更新。
-
-### A. 任務一：現有歷屆資料盤點（結論：結果筆數全為 0）
-
-- **關鍵發現**：現有號稱「歷屆」的 5 份研究資料集
-  （`cac-111/112/113-sieve-results`、`university-tw-114-results`、`university-tw-115-full`）
-  來源為**第三方** `gsat.fingertipsuniverse.com`，manifest 自標
-  `"tier": "third_party (never official; promotion forbidden)"`。
-- 程式化欄位檢查結果：欄位僅 `check_*`（檢定）、`rate_*`（倍率）、`filter_1..6`（門檻如「社=11」）、
-  `enrollment`（名額，僅 115 全填）→ **五年皆無任何 `admit`／`waitlist`／`pass`／`score`／`rank` 類欄位**。
-  這些是**篩選規則**，不是結果。
-- 列數／唯一系數：111＝2,356／2,115；112＝2,455／2,203；113＝2,428／2,186；
-  114＝2,674／2,673；115＝2,072／2,072。
-- DB 唯讀稽核（沿用 2026-10-18 P0-I.1）：`historical_results` 全庫 **1** 列且為
-  `research_only: p1-test-seed` 的 **TEST 種子**；115 官方規則 2,206 列；
-  `second_stage_items` 4,178、`screening_subject_rules` 5,965 為**規則**；
-  `final_quota` 0 列非空；`score_statistics` 30 列 TEST。
-- **逐年結果筆數：111／112／113／114／115 全部 = 0**；考生條件×結果配對 = 0。
-- 官方申請入學校系數（CAC 年度統計，本輪實測）：
-  112＝2,229、113＝2,208、114＝2,168、115＝2,206；111／116＝unknown（不推估）。
-- 詳 `data/research/p0l/application-history-inventory.md`。
-
-### B. 任務二：個人申請結果來源實測（逐頁唯讀；未下載／未登入／未破驗證碼）
-
-| 來源 | 層級 | 粒度 | 年度 | 正/備/未錄取可區分 | 狀態 |
+### 任�?二�??�中?��?（�?小相容修�??
+
+- ?��? `isJudgmentTrusted(t)`（domain ?��??��?點�?�?
+  `status==official-verified AND evidence?.values==true`??
+  engine＋service 警�??�走此�?；�?�?status ?�件不�??��???
+- `source_type` ?��??��?類�?永�?作�?證�??��?五�?信任?��??��?）�?
+- ?��??�檻測�?3 ?��?�?status／values:false ?��?／values:true ?��?）�?
+
+### 任�?三�??��?審查（修�???��?，未?��?�?
+
+- ?��??��?度正確�?CHECK ?��?（gsat 範�?保�?保�?）�?90 ?��?源以
+  `allVerifiedCells()` ?��?（�?案�??��?資�?）�?DO NOTHING ?�用?�掩?�—�?
+  已改?��? `findCellConflicts()` 比�??�差?�即中止；�?�?DROP ?��??��?安全�?
+  provenance ?�表 pending（SHA／�??�可空、evidence ?�設 values）�?
+
+### 任�??��??�入驗收（離線�?
+
+- `tests/import-acceptance.test.ts` 5 ?��?18 ?��? ?��?90 ?�、�?突檢?��?
+  ?�知?�即?��??��?案�?構�??��?CHECK／無?��?語句／�?滾�?待辦）�?
+- 完整 `npm test` 72 �?870 測試?��?；`typecheck` 0；`lint` ?�警?��?
+- ??DB 寫入；TEST ?��?；零 migration／push／deploy??
+- 待人工決策�??��?審核；PDF ?��??�匯?��?讀路�??��??��?；�?檻進�?步收緊另案�?
+
+## P0-H 官方 PDF 證�?封�?�?026-10-16，未?�交�?*?��?得、未封�?**�?
+
+### ?��?（已依�?示�?止�?
+
+- ?�環境無?�覽?�自?��?工具（agent-browser ?��?；Chrome ?��??�可??CDP ?��?）�?
+- 專�??��?�?ceec ?�「人工�?載」�?`docs/data-sources/official-115-application.md:13-17`�?
+  robots 404?�無?�確?�許，�?守人工�?載�?；�?示�?止未?��??�接 HTTP ?��???
+- ?��?�?PDF ??*?��?�?*：無實�?檔�??�無 SHA-256?�無封�?；未製�??�代 PDF??
+
+### 證�??�?��?三種?�離�?
+
+- 使用?�人工確認數?��??��?90 ?��???
+- 官方?�件證�?已�?得並封�?：�?�?/3）�?
+- �??資�?庫匯?�已驗�?：�?（未?��?）�?
+- 影響：`verified-standards.ts` 維�? `sha256:null`／`fileEvidence:pending`�?
+  信任?��??�數?��?輯未?��?SQL ?��?維�??�執行�?
+
+### 交�?
+
+- ?��?�?`data/research/p5r/operator-download-instructions.md`
+  （目標路徑、�?�?URL／�?檔�??�逐份?�報欄�??�差?�即?�、�?止�??��???
+- ??DB／migration／push／deploy；既?�未?�交修改?��??��??�輪?��?式�??��?
+- 下�?步�??��??��??��?份�?載�??��?，�?計�? SHA?�更??provenance?��?�?90 ?��?
+
+## P0-H.1 PDF 封�???90 ?�核驗�?2026-10-17，未?�交；未�?DB�?
+
+- 三份 PDF 位於 `data/research/official-standards/`�?
+  115�?7,581 B，SHA `cb2740cb?�d886`）�?14�?84,244 B，SHA `83d8453f??1bc`）�?
+  111�?6,443,385 B，SHA `784898a1?�dbf1`）�??��??��??�知（�??��? mtime）�?
+- ?�件識別�?15�?14 標�?＝�?科�?績�?準�?覽表?�CreationDate 對�?�?11 ?��??�工作報?��?
+- 90 ?��?115�?14 ??PDF ?��?（ToUnicode CMap＋內嵌�?碼�??�格�?���?*60 ?��??�選完全一??*�?
+  111 ?��?（ObjStm 壓縮??76 CMap）�?字層?��??��?�?���?0 ?��? `frozen-not-cell-verified`??
+- provenance：`verified-standards.ts` ?�新 SHA／bytes／`fileEvidence`�?15�?14 frozen??
+  111 frozen-not-cell-verified）�?`evidence={values:true,file:true,imported:false}`；數?�未?��?
+- 三�??�離維�?：數?��?／�?件�?�?11 ?�註）�?DB ?�入?��?
+- 測試：SHA／bytes／evidence ?��?；�???`npm test` 72 �?870 測試?��?�?
+  `typecheck` 0；`lint` ?�警?��?
+- ??DB／migration／push／deploy；既?�未?�交修改?��??��?
+- ?��?�?11 ?�格?��??�解（�? PDF 工具）�?DB �?source ?�入（另案�???
+
+## P0-H.2＋P0-I 審核�?026-10-17，未?�交；未?��?�?
+
+### 任�?一�?11 �?30 ?�獨立核驗�??�阻，維?�未?��?�?
+
+- ?��? PDF 工具：無（fitz／pdfplumber／pypdf／pdfminer ?�未裝�?PIL ?��?�?
+  Chrome headless �?`#page=85` ?��?得全黑�?PDF viewer ?�渲?��???
+- 111 ?��???ObjStm�?19）�?176 CMap�?13 subset 字�?；ToUnicode ?�內容串�?
+  ?��??��??��?（解?��??��?碼�?，未?�測字碼??
+- ??111 維�? `frozen-not-cell-verified`：�?案已封�?（SHA 已�?）�?
+  �?30 ??*??*??PDF ?�格?��?確�?；�??�為已核驗�?
+
+### 任�?二�?證�??�?��?三�??�離維�?�?
+
+- ?�值已人工確�?：�?�?0 ?��???
+- 官方 PDF 已�?存�??�格?��?�?15�?14 ?��?60 ?��??��?�???��?�?11 ?��?封�??��??�格?��???
+- �?? DB ?�入並�?證�??��??�執行�???
+
+### 任�?三�?SQL ?��?審核（`verified-score-standards.draft.sql`，未?��?�?
+
+- 90 ?��?源�?`allVerifiedCells()`�?8 ?��? ?��?測試比�?）�???112�?13 ?�填??
+- 衝�?：�?案已??`findCellConflicts()` ?�檢＋差?�即 ABORT（�??��??��?）�?
+- ?�入後逐格比�?（�??��?總數）�?90 筆�??��?metadata 齊全??
+- provenance 記�?源�?URL／SHA／核驗�??�本；�?實�? 0/3 ?��???
+- ??`score_statistics` ??ALTER；�?�?DROP ?��??��?讀路�??��??��?且可?�滾??
+- 測試：`tests/p0i-import-review.test.ts` 6 ?��?定以上�?求�?
+
+### ?�輪驗�?（P0-H.2＋P0-I�?026-10-17�?
+
+- 完整 `npm test` 73 �?876 測試?��?；`typecheck` 0；`lint` ?�警?��?
+- ??DB／migration／�?路�??��?／push／deploy；數?�未?��??��??��?交修?�全保�???
+- 下�?步決策�?111 ?�格?��??��?（人工�?覺截?��?�?PDF 工具）�?DB ?�入?��?（另案�?權�???
+
+## P0-I.1 ?�入?�終�??��??��?結�??��?�?026-10-17 起�?�?026-10-18 實測覆核；未?�交；未?��?寫入�?
+
+### A. 五�??�入?��?段�??��??�檢已�?，正式寫?��?存在�?
+
+- ?�段一（唯讀，`BEGIN READ ONLY`＋ROLLBACK）�?`scripts/p0i-preflight-standards.ts`
+  輸出�?`data/research/p5r/p0i-preflight-20261018.json`?�—�??�新�?18 ?��?**90 ??*??
+  ?��???0?�相?�鍵 0?��?外鍵 0?��?�?0?�`verified_score_standards` 不�??��?
+  `score_statistics` �?30 TEST?��?滾�?影響?�表 90 ?��?證�??�年?�出
+  �?15�?14 frozen??11 `frozen-not-cell-verified`）�?
+- ?�段二�?�??寫入）�?**repo ?��?存在**（grep `INSERT INTO verified_score_standards`
+  ?�命中�??�—�??��??��?＋migration ?��?；兩?�段?�獨立執行�?
+- ?��?條件（寫?��?檢輸??`blockingConditions`，fail-closed）�?
+  1. 111 ??30 ?�未?�格?��? ???�正式表信任?��?要�? 90 ??*?�部**完�??�件?�格?��?�?
+     **不�??��?�??寫入**（未?��??�寬）�?
+  2. ?�段二�??��??��???migration ?��?；本?�本永�?寫入??
+  3. ?�鍵?�容差異（本�?0）�? 0 ??ABORT，�??��??��???
+
+### B. ?��?結�??��?（`admission-results-inventory.md`；可?�現?��?稽核�?
+
+- ?�工??`scripts/p0i-results-inventory.ts`（SELECT only＋ROLLBACK）輸??
+  `data/research/p5r/p0i-results-inventory-20261018.json`??
+- 第�??�段結�?：�?�?**0**（`historical_results` 1 筆�?114 TEST�?
+  source `research_only: p1-test-seed`；本??canonical-records.json ??1 筆�???
+- 第�??�段結�?�?（�?規�? second_stage_items 4178／subject_rules 5965�?
+  ?�席／�?績�??��?總�??�無來�?）�?
+- ?�終�??��?0（`final_quota` ?�空；正?��?／�?補無來�?）�?
+- ?��?／倍�?／�??��?115 官方 2206 ?��?source_type=official?�quota ?��?空�?�?
+  114 ??1 TEST ?��?簡�?／�?估�?檻�?實�?結�?；TEST 不�??��?籤�?
+- 三�??�無官方結�?標籤 ??**?��?建�??��?測樣??*（backtest ?��???0，現??0）�?
+
+### C. 下�??�段計畫（�?實�??��??��??��?�?
+
+1. 定�?源�??��??��?（CEEC 統�?／�??��??��?／�??��?榜單；CAC ?�人工?��?）�?
+2. 穩�??�系?��?年度對�?（year\|school\|code\|program；代編�?衛沿?��???
+3. ?��?段�?籤�?一?�通�?／�??��??�終�??��??�自?��?，�?互相�?��）�?
+4. 來�?追溯＋�?質檢?��?來�?／年度�?SHA／parser／retrieved_at；TEST ?�離）�?
+5. ?�年度�??��?測�?test ?��???train，無?��?洩�?）�?
+6. ?��?：Brier／log loss／校準�?**標籤不足?��?�?��準確??*??
+
+### ?�輪驗�?（P0-I.1�?026-10-18�?
+
+- ?��??�檢＋�??�盤點兩?�本實測輸出如�?；新�?5 ?��?衛測�?
+  （`tests/p0i-import-review.test.ts` 11/11：兩?�本?��??��???
+  ?�檢必�?輸出欄、�?段�??�本不�??��?11 ??`frozen-not-cell-verified`）�?
+- 完整 `npm test` 73 �?**881** 測試?��?；`typecheck` 0；`lint` ?�警?��?
+- ??DB 寫入（read-only＋ROLLBACK）�???migration／�?路�??��?／push／deploy�?
+  ?�值未?��??��??��?交修?�全保�???
+- ?��?�?11 ?�格?��?；�??��??��?源�?位�?DB ?�入?��??��???
+
+## P0-J 官方?��?結�?來�??�究?��??�方案�?2026-10-18 起�?；未?�交；未�?DB�?
+
+### A. 任�?一：�??��?源�?究�??��??��?，未下�?任�?檔�?�?
+
+- ?��??��?：�?作者可見瀏覽??*?��??��?**?��?（�??�次?��??�未下�??�未?�入??
+  ?�送出表單）�?CAC ?��??��??�、�??�入任�??��??�詢流�???
+  ?��?紀??`data/research/p5j/source-probe-evidence.json`�?3 筆探測�???
+- CEEC（`ceec.edu.tw`）�?學測統�?資�??�逐年 106??15，�? 17 ??`.xls`
+  （報?��?缺考�?級�??��?�?*?��??�績標�?一覽表**／�?對�??�別度�?）�?
+  **母�?層�??�無?�系維度?�無?��?結�?**；�??��?任�??��??�人?�績??
+- CAC（`cac.edu.tw`）�?實測?��?官方結�??��???*年度彙總**
+  （`stat_2.php`?�`cacportal/apply_his_report/{YY}/{YY}_member_statistics.php`）�?
+  115 ?��? 78,280 人�?439,247 ?�系?��?*?��?篩選 65,914 人�?190,120 ?�系??*??
+  �?? 50,140?��???69,642?�獲?�發 42,628?�放�?2,471（統計至 115/6/14）�?
+  **?�校系�???*?�第一?�段篩選?��??�單?�考�?層�??��??�入?�現?�已?�止?�詢?��?
+  `list.php` ?�輪?��?得校系�??��??（未驗�?）。`download_4.php` 115�?16 ?�無資�???
+- UAC（`uac.edu.tw`）�?下�?專�? **106??15 每年 15 ??*；�??�為
+  **?��?系�??�低�??��??��??��?人數一覽表??*（`{YY}data/{YY}_04.pdf`�?15 ??
+  `115_result_school_data.pdf`）�??�校系�?件�??��??��??��?人數一覽表?��?
+  ?��?訊息 `www2.uac.edu.tw/uac{YY}_note/` **108??15 檔�?完全一??*
+  （`uac4129.html`／`accu.txt|xls`／`count.xlsx`／`4121.pdf`／`uacres.pdf`）�?
+  `campus5.ncku.edu.tw/uac/rsco/`（�??��??��?**403 Forbidden**，�??��?賴�?
+- robots ?��?沿用 `docs/data-sources/official-115-application.md`�?026-10-04 記�?�?
+  **?�輪?��?�?*）�?CAC ?��? Disallow ??禁自?��??��?CEEC 404 ??保�?人工下�???
+- �?`data/research/p5j/official-sources-matrix.md`??
+
+### B. 任�?二�?來�??��?籤矩??
+
+- 三�?標籤**?��??�、�?互相�?��**；�?低登記�?�????�低�??��?�???第�??�段篩選?�檻�?
+  ?��?必�?完全不相似�?
+- 第�??�段篩選：�?年度彙總 ???�系級�?足。第二�?段�??�中央�?源�??�校?��??��?�?
+  ??PII）�? 不可?��?終�??��?**?�發?�學系�?級可行�?UAC�?*；申請入學�?年度彙總??
+- ?�除?��??��??��?簡�??��?計�?試人?�、�?低登記�?準、�??�自製歷年�?檻�???
+  TEST 種�?（`score_statistics` 30／`historical_results` 1�?14 規�? 1）�?
+- **?�人?��?機�?建模：�??�公?��??��??��?**（無?��???�徵?��?）�?
+- �?`data/research/p5j/label-matrix.md`??
+
+### C. 任�?三�??��?段�??�方案�??�小可行�?
+
+1. 第�??�年度選 **114**（�??��??��??�、已定稿?�既??114 rekey 紀?�可?��?）�?
+   ?��? 7 �?UAC ?�件，�??��? `collection-plan-and-backtest-gates.md` ?�段 0??
+2. 人工下�? ??raw ?��?封�? ??`*.meta.json`（source_url/sha256/retrieved_at/bytes）�?
+3. ?��?檢查?��?不�? parser ?�用路�?）�?來�??��??��?±2%）、�?複、缺漏�?`-----`?�null
+   且�? 0）、健?�性、跨�?rekey?�TEST ?�離七�?，fail-closed??
+4. 三層?��??��?`dept_group_code`(UAC 4 �?／`application_code`(CAC 6 �?�?
+   `canonical_dept_key`（人工確認�?禁止模�??��?比�?）�?年度不寫死於?�輯??
+5. 標籤定義?�於資�?：`T1_final_admitted_count`?�`T2_min_admitted_score`�?
+   `T3_admission_rate`（�?母未?��?�?*不建�?*）、`T4`/`T5`（無來�?�?*不建�?*）�?
+6. ?��??��??�系級�? 2 ?��?2.5 ?�系組年度�?�?0 年�?**?��?**；考�?�?*不可�?*�?
+   ?��??�學?�系�?*不建�?*�?4 ?�異質、無中央稽核）�?
+
+### D. 任�??��??�測?�置條件（�?確�?檻�?不採??0 筆」通�?�?
+
+- G0 來�?（provenance 完整?�raw ?��??�、�? `research_only` 混入）�?
+- G1 標籤?�質：�?�???00 ?�、≥30 ?�?�、單?��?�?<15%?�≥4 年度（其�?3 年�?標�???
+  `T1` 缺�? ??%?�`T2` 缺�? ??0%（�?科�?組另計�??? ?��??��?
+- G2 ?��?：嚴?��?年度，test ?��???train；特徵白?�單（放榜�?已公?��?�?
+  ?�年度�?低�??��??��?標�??�入黑�??��?必測三種?��???
+- G3 ?��?：�??��??�報 MAE／Poisson deviance�?*�?* Brier/log loss）�?
+  二�???Brier＋log loss，�? test 年正負樣?��? ??0；校準�? ?? ?��?箱�?每箱 ??0??
+- G4 �???��?不可?�測?��?件�?任�??��??��?）�?來�??�核驗、rekey ?�建立�?人工確�?
+  <90%?�可?�年�?<3?��??�面混入標籤?�系統性缺漏未?��??�為?��?檻而放寬�??��?
+- 禁止?��?：系組層級�??��?得稱?�「�??��??��?準確?�」�??��??��? `grain=dept-group-year`??
+
+### E. ?�輪驗�?（P0-J�?026-10-18�?
+
+- ??DB 寫入?�零 migration?�零下�??�零 sha 計�??�零 push／deploy�?
+  ?�修?�已?��?五�??�值�??��??��?交修?�全保�?；本�?*?�改?�任何�?式碼**??
+- ?�出（�???research ?�件）�?`data/research/p5j/official-sources-matrix.md`??
+  `label-matrix.md`?�`collection-plan-and-backtest-gates.md`??
+  `source-probe-evidence.json`??
+- 結�?�?*?�系（系組�?年度層�?結�??��??��?測�??�人?��?機�?不可?�測??*
+- ?��?（�??��?）�????��?人工下�? UAC 114 年度 7 份�?件�?
+  ???�否?��??��??�發?��??��??�路線�????��??�人機�??��??�公?��??��??��??��?結�?�?
+  ???��?檔�?後方?�進�??��?�??＋檢?�器（�??��?任�??�測試�???
+
+## P0-J.1 COM.tw 交�??��?來�?評估?�架構整?��?2026-10-18 起�?；未?�交；未�?DB�?
+
+> ?��?：�? `https://www.com.tw/cross/` 納入來�??�陣?�模?�目標�?估�?
+> ?�?��?**`candidate_unverified`**（�?得�??��??��?源�?；政策層級�???RESEARCH ONLY??
+
+### A. COM 實�?調查（逐�??��?；未下�?／未?�表?��??�破驗�?碼�??�個�?複製�?
+
+- **?��??�學（交?�查榜�?**：URL 規�? `university_list{YY}.html` /
+  `university_{?�碼}_{YY}.html` / `check_{6碼系碼}_NO_1_{YY}_0_3.html`；年�?102??15??
+  ?��??�?��?一?�大�?115 **100%�?,224/2,224�?*??14 **99%�?,162/2,186�?4 系未?��?�?*�?
+  科大?��? 115 **74%�?43/602�?*，逐校顯示?�全?�放榜」�??��??��???
+- **?�發?�學**：`/exam/university_{YY}.html` 系�?位�?4 碼系碼、系?��?
+  **?��??�數(平�?)**?�採計�??��?系�??�共計�??�人?�、採計�??��??��??��??��??�數??
+  ?��??��??��?類�??��??�數（`---`）、考�?�???��?統�?；「�??��?額�??��??�試人數�?
+  實�??�試人數??*?�現空白 ??必�?視為 null**??
+- **?��?系�?結�?表示**：表?��?統�??��?／學測�?試�?碼�?姓　?��??�系?�稱／�??��?試�?
+  每�??��?一?�塊�??�報?�系組�??��?**?��?標�?**�?*?��??�「正?��??��?／未?��??��?�?*
+  �?15??14 ??0 次�?；�??��?記為 **inline base64 PNG**�?15 ??467 張�?14 ??642 張�?
+  22?18�?0?20）�? **語�? unknown**（�??�截?��??�用，未?��?覺確認�???
+- **規�??��? COM 資產**：「校系�??�查詢」「第一?�篩?��?準」直?��?CAC 官方??
+  （`cac.edu.tw/apply115/??115_001022.htm`）�??��?第�??�主�?
+  `jctv.ntut.edu.tw/downloads/115/caac/115_repot_##.pdf` ?????
+- **形�?機制?��?體�?義、代表性�?unknown**（�??��??�責?�網站�??�若?�誤，以?��?學校?��?榜單?��??��?
+  多�??�尾?��?）�?
+- **五個「校系數?��??��???*：�???CAC 115�?,206；COM 宇�?�?,224（差 18�?*?�解??*）�?
+  COM ?�述已放榜�?2,224；實?��?結�??�系?��?unknown；可�??筆數＝unknown??
+- **?��?**：系?�可見學測�?試�?碼�??��?高中（考�?）�?姓�?欄�??��??��??��?姓�???
+  ?�輪**?��?察�?位�?構�?彙總**，未複製任�??��??�、未建個人?�單??
+- **存�??�制**：`robots.txt` ??`Mediapartners-Google Disallow:/`�?*??`*` 群�??�無?�示?�許**
+  ??依�?守�??��?人工?��?；�??��?／�??�查�?*?��?驗�?�???blocked**（未?�試）�?
+  首�??�`/p.html`?�查榜�?**?�未見�??��?款�??��??��?／�?作�?／�?�???unknown**??
+
+### B. 來�??�陣（UAC／CAC／CEEC／COM 並�?�?
+
+- ?��?源總表�?互�??��??��?位�??�陷?��?平�??��?低、登記�?準�??��?標�??�報?��??��?�?
+  已寫??`data/research/p5j/source-matrix.md`；`official-sources-matrix.md` ?�為
+  CEEC／CAC／UAC 實測細�?來�?並�?註交?��??��??��??��?）�?
+- COM ?��?：�??�面 ?��?CAC 已�?）�??��?結�? ?��??�錢但未驗�?）�??�發系�? ?��??��? UAC 交�?驗�?�?
+  但�??��?�?unknown ?�制）�?�??資�?�??��?
+
+### C. 模�??��??�離（�??�目標�?管�?不混�?
+
+1. ?��?一?�篩?��??��?母�??�確認、�??�無系�?級�? ??不可建模�?
+2. ?��?二�?�??／�??��??��??��??��?序�??��?欄�?�?*?�出?�在榜單 ???��???*�?
+3. ?�終�??��?實�?就�?�?*三件事�???*：校?�正?�、統一?�發?�報?�就讀�?
+4. ?�發系�?年度?��?人數?��?低�??��??��??�唯一?��?測�?
+5. ?�性推?��?學�?歷�??��?（無?��?結�?標籤，獨立�?證�?
+
+### D. ?��?建議�?*不執�?migration**�?
+
+- ?�用?��?：`data_sources`（COM ?�為 `third_party`�?*不�?** `official`）�?
+  `schools`?�`departments`?�`admission_programs`（`program_type` 已可表�?管�??�離）�?
+  `department_admissions`?�`historical_results`?�`data_import_runs`??
+- 缺口?�建議新增�?表�??��?）�?`source_documents`（�?案層�?sha256／�?得方式�??��??�?��?
+  人工?��?）、`program_identifier_mappings`（cac／uac／com ?��?碼�?年度＋�??��??��?
+  審核?�?��?信�?；`manual` 必�??�審?�者�??��?，`unresolved` 不�???join）�?
+  `admission_outcome_observations`（�?測層 provenance＋`observation_status`�?
+  `released / not_released / no_result / missing_unknown / not_applicable`＋`missing_reason`）�?
+- ?��??�離**?�設�?*：獨�?DB/schema?�`candidate_ref_digest = HMAC-SHA256(secret, ?�試?�碼)`??
+  secret 不�?repo?�API/UI 不�?輸出?��??��?條件（�?權�?PIPIA＋�??�環境�??��??��?）�?
+  COM 條款 unknown ???��?段第?��??��??��?�?*COM ?��??�面 blocked**??
+- 缺�?五�?強制?�離：�?�?0 / ?��??��?`-----`�? 尚未?��? / ?��?但查??/ 缺�??�知??
+
+### E. 驗收?��?（COM 專屬 C-Gate ?��?�?
+
+- ?��?：C6（�??��??�已?�實?�模?�設計�??�C7（申請�??�發?��?）、C9（�?止個人機�?�?��）�?
+- **?��?**：C1 ?��??�確認、C2 筆數不可?�現?�C3 形�??��??��??�、C4 ?��?／跨年未檢查??
+  C5 標籤語�?（�??��??�確認、C8 資�??��?足�?
+??**COM 不�??�入?�測流�?，�?得新增正式�??��??��??��?*
+
+### F. ?�輪驗�?（P0-J.1�?026-10-18�?
+
+- ??Neon 寫入?�零 migration?�零下�??�零 SHA?�零表單?�出?�零驗�?碼�??��?
+  ?�個�?複製；未修改任�?程�?碼、schema ?��?人未?�交修改；既?�未?�交修改?��??��?
+- ?�出：`data/research/p5j/com-source-assessment.md`?�`source-matrix.md`??
+  `model-targets-and-data-architecture.md`?�`com-probe-evidence.json`�?
+  ?�新 `official-sources-matrix.md`（交?��??��??�本節??
+- 測試?�?��?**?��?式碼變更 ???�新增測�?*；`npm run typecheck` 0 error??
+  `npm run lint` ?�警?��??��?段無?�?��?完整 `npm test`，�?下�??�段?��?式碼變更?�執行�???
+- ?��?／�??��?：�? ?�否??COM ?�函確�?條款?��?權�?決�?一?��?；② ?�否?��? UAC 114 人工下�?
+  （P0-J ?��?）�????�否?��??��?�?PIPIA 評估專�?；④ ?��?後方?�進�? COM 條款?��?人工
+  ?��??��?（�?體�?義、�??��??��?,224 vs 2,206 差�?）�?
+
+## P0-K UAC 114 官方?��?結�??�置檢查�?026-10-18 起�?；未?�交；未下�?；未�?DB�?
+
+### A. 存�??��?（本輪�?�?robots.txt�?
+
+- `https://www.uac.edu.tw/robots.txt`�?,248 bytes�?*?�為 content-signals ?��?**�?
+  定義 `search`／`ai-input`／`ai-train` 並�??�「未?��? signal ?�既?��?予亦?��??�」�?
+  **?��??�任�?User-agent／Disallow／Allow ?�令，亦?�任�?signal ??*??
+- 結�?：既?��?止亦?��?�???維�? `docs/data-sources/official-115-application.md` �?
+  **人工下�?**?��?；`ai-train` 權利**不�??��?**（維?�「�??�部統�??��??��??��???
+- ?�輪?�逐�??��??��?（downloads.htm／�??��?uac114_note／uac4129.html／robots.txt）�?
+  **?��?載、未存�??�未�??檔�??�容**??
+
+### B. 七�??�求修�?��?��?小�?要�??��?P0-J ?��?清�?�?
+
+- 官方 `downloads.htm` 114 ?�塊共 **15 ??*（逐�??�實標�?／href／大小�?�?
+  首�??��? 14 ??114 專屬???，`uac114_note/` 6 檔�?
+- **P0-J 七�?之修�?*：`uac4129.html`（�?低登記�?準�?規�?）、`accu.txt`（�?體統計�???
+  `114_result_presentation.pdf`（放榜統計�?且�? `114_15.pdf` ?��?�?
+  ??**?��??��?必�?／次�?*??
+- **?�小�?要�?載�?�? 檔�?待核?��?**�?
+  `114_04.pdf`（T1 ?��?人數／T2 ?�低�??��??��??�`114_05.pdf`（�?額�??��?人數交�?）�?
+  `114_12.pdf`�?*?��??�選，�?度未驗�?**）、`count.xlsx`（�?系�??��??��?／系組�?宙�???
+  `114_dept_upd.pdf`（跨年代碼�??��?證�???
+- **?�似?��?來�?（未?��?，內容是?��?一＝unknown�?*�?
+  `114_04.pdf` vs `114_result_school_data.pdf`；`114_15.pdf` vs `114_result_presentation.pdf`�?
+  `114recruit.pdf` vs `114recruit_s.pdf`??
+- **不�??��?�?*：`uac4129.html` �?**322 ?��???PDF**�?61 ? `uac4135_N.pdf` 系�?資�???
+  161 ? `uac4131_N.pdf` 組�??�績人數累�?）�??��??��??��?
+
+### C. ?��??��?（�?????結�?�?
+
+- 官方結�?（系組層級�?�?4 `114_04.pdf`??5 `114_05.pdf`??12 `114_12.pdf`??
+- ?��??��?（�?結�?）�?`count.xlsx`?�`114_05.pdf` ?��?欄、`uac4129.html` ?��?欄�?
+- 母�?統�?（�?結�?）�?#6/#8/#9/#10/#13/#15?�`accu.txt|xls`?�`uacres.pdf`?�`uac4131_N.pdf`??
+- **規�??��?檻�?絕�??�寫??`admitted`／`minimum_score`�?*：簡章、�?低登記�?準�?
+  ?�系檢�??�採計�??�、單機�??�`114_basic/skill/EL/uacnote`??
+- `-----`／空?��??�知／�?�?0 ?��??�離規�?寫入?��?檢查?��??��?V8）�?
+
+### D. 人工下�??�唯讀驗收規格（�??�執行�?
+
+- ?��??��? `data/raw/official/114/distribution/`；逐�???`<file>.meta.json`
+  （source_url／link_source_page／retrieved_at UTC／sha256／byte_size�?
+  human_verified）�?**禁止**填入?�實?��?算�? SHA ?��?構�??��?
+- ?��?檢查??`scripts/p0k-verify-uac114.ts` 規格：V1 存在?�大小、V2 magic bytes??
+  V3 SHA-256 ?��??�V4 metadata 完整?��?網�??��??�、V5 ?�數／工作表?�V6 每�???10 ??
+  人工欄�??��??�V7 筆數?�缺漏�?差異 >2% FAIL）、V8 ?��??�離?�V9 ?��??�跨年鍵??
+  **V10 TEST 種�??�離**??*V11 不�???DB client／SQL ?�鍵�?*??
+- 輸出?�寫 `data/research/p0k/*.json`，�?�?`data_import_runs`??
+
+### E. ?�確?�止條件
+
+下�?被�?�?03／�?驗�?碼�?檔�?標�???114；SHA 不�??��?欄�??��??��?符�?不自行修�??�?
+`-----` 被�?求�???0；`114_12.pdf` 經查?�年度層級�??�「�?母�??��??��?不�?以代?��?�?
+?��??��??��?；�??��?式�? migration ?�能完�?；出?�自?��?／批次�?載�?求�???robots 衝�?）�?
+
+### F. ?�輪驗�?（P0-K�?026-10-18�?
+
+- ?��?載、零 SHA 計�??�零 Neon 寫入?�零 migration?�未?�正式�?式�?模�??�未 push/deploy�?
+  ?��??��?交修?�全保�?（git ?�??168 筆未?�交?�目，本輪�??��? `data/research/p0k/`）�?
+- ?�出：`data/research/p0k/uac-114-file-inventory.md`??
+  `uac-114-download-and-verification-runbook.md`?�`uac-114-source-evidence.json`??
+- 測試?�?��?**?��?式碼變更 ???�新增測�?*；`typecheck` 0 error?�`lint` ?�警?��?
+- **blocked／unknown**：�?檔實??bytes／SHA／�??��?工�?表�?欄�?（刻?�未?��?）�?
+  三�??�似?��?檔�??��??��?`114_12.pdf` 粒度（決定能?��?得�?母�?�?
+  UAC ?�示?��?條款／�?權�???
+- **待核??*：�? 下�??�小�?�?5 檔�????�似?��?檔是?�兩份都?��???`114_12.pdf` ?�為年度層�?
+  之�?置�????�否納入 `114_dept_upd.pdf`；⑤ 維�??��??�部統�??��??��?供�??�模?��?練」�??��?
+- **?�止等�?人工下�??��?一?�段?��???*
+
+## P0-K.1 UAC 114 人工?��?後唯讀驗收�?026-10-18�?*BLOCKED：�?案�?存在，未?��?驗收**�?
+
+### A. 存在?�檢?��??�輪?��?實�??��??��?
+
+- `data/raw/official/114/distribution/`�?*?��?不�???*（P0-K runbook ?��?路�?）�?
+- 工�??�?�迴?��? `114_04.pdf`／`114_05.pdf`／`114_12.pdf`／`count.xlsx`／`114_dept_upd.pdf`�?
+  **?�中 0 �?*??
+- `%USERPROFILE%/Downloads`（�??��?，未複製?�移?��?：無任�? 114／uac／�??��??��? ?��?檔�?
+- `data/raw` ?��?�?14 ?��? `apply-sieve` ?�物（PNG／OCR／groundtruth）�?
+  115 ?�校??PDF�?*任�?年度?�無 `distribution/` ?��?**??
+- 缺件：�?份核?��?�?*?�缺**，�?�?`.meta.json`（retrieved_at／sha256／byte_size�?*?�缺**??
+
+### B. 驗收?�??
+
+- ?��?�?*??V11**（本?�段??DB client?�無 SQL?�無網路請�?，輸?�只�?`data/research/p0k/`）�?
+- 失�?�?*V1**（�?案�?存在）�?
+- ?�執行�?V2 magic bytes?�V3 SHA ?��??�V4 metadata?�V5 ?�數／工作表?�V6 ??10 ?�核欄�?
+  V7 筆數?�缺漏、V9 ?��??�跨年鍵?�V10 TEST ?�離??
+- **?�填任�? bytes／SHA／�??��?工�?表�?欄�??��?筆數**?�—無檔可?�測，未?�造�?
+
+### C. ?�止條件?��?變�?�?
+
+- 依執行�??�「�?案�?存在?��?止並?�報缺件?��?止�?**?�自?��?載、未?�測路�?**??
+- `114_12.pdf` 粒度�?**unknown** ??**不�?建�??��??��?�?*??
+- ?�系?�跨年�??��?待審 ??不�??��??�併??
+- 維�??��?低登記�?準�??��?／�?計�?試人?????��?結�??��? `ai-train` ?��?權�??�制??
+- ?�支?��?不可?�援之�??�目�?*結�?不�?**：目�?4（�??�系組年度�?待�??��?
+  ?��? 1�?�? ?�個人?��?機�?**仍�??��?**??
+
+### D. 下�?步�??�?��?
+
+1. 使用?��? runbook 人工下�?五�???`data/raw/official/114/distribution/` 並�??�實
+   `.meta.json`（UTC `retrieved_at`?��?�?SHA-256?�`byte_size`?�`source_url`）�?
+2. 下�?後�??��??��??��?檢查??V1?�V11??
+3. ?�欲?�本�??**�?��?��?檢查**（�?檔、�? SHA?�解??PDF／XLSX?�抽�??對�?�?
+   ?�一併�?示�?權�??��??��?權「�??�」�??�「�?得」�???
+4. 補�?（`114_result_school_data.pdf`／`114_result_presentation.pdf`／`114_15.pdf`�?
+   **延�?**，�??�主檔�?得�?差異?�影?��?論�??��???
+
+### E. ?�輪驗�?（P0-K.1�?026-10-18�?
+
+- ?��?載、零網路請�??�零 Neon?�零 SQL?�零 migration?�未?�正式�?式�?模�???
+  ??push／deploy；既?�未?�交修改?��??��?
+- ?�出：`data/research/p0k/uac-114-acceptance-report.md`?�`uac-114-acceptance-evidence.json`??
+- 測試：無程�?碼�??????�新增測試�?檢查?��??�獲?�實作�???
+- **?�止等�?檔�??��?權�?*
+
+## P0-L 歷�??�人?��?結�?資�?專�??��?�?026-10-18；research_only；未�?DB�?
+
+> 專�??��??�新定義?��?*歷�??�人?��?資�?�?*?�。當年度規�??��?科�??�發資�?
+> **不�?**?�代?�人?��?資�??�本節?�盤點、�?源�?究�?計畫?�新??
+
+### A. 任�?一：現?�歷屆�??�盤點�?結�?：�??��??�全??0�?
+
+- **?�鍵?�現**：現?��?稱「歷屆」�? 5 份�?究�??��?
+  （`cac-111/112/113-sieve-results`?�`university-tw-114-results`?�`university-tw-115-full`�?
+  來�???*第�???* `gsat.fingertipsuniverse.com`，manifest ?��?
+  `"tier": "third_party (never official; promotion forbidden)"`??
+- 程�??��?位檢?��??��?欄�???`check_*`（檢定�??�`rate_*`（倍�?）、`filter_1..6`（�?檻�??�社=11?��???
+  `enrollment`（�?額�???115 ?�填）�? **五年?�無任�? `admit`／`waitlist`／`pass`／`score`／`rank` 類�?�?*??
+  ?��???*篩選規�?**，�??��??��?
+- ?�數／唯一系數�?11�?,356�?,115�?12�?,455�?,203�?13�?,428�?,186�?
+  114�?,674�?,673�?15�?,072�?,072??
+- DB ?��?稽核（沿??2026-10-18 P0-I.1）�?`historical_results` ?�庫 **1** ?��???
+  `research_only: p1-test-seed` ??**TEST 種�?**�?15 官方規�? 2,206 ?��?
+  `second_stage_items` 4,178?�`screening_subject_rules` 5,965 ??*規�?**�?
+  `final_quota` 0 ?��?空�?`score_statistics` 30 ??TEST??
+- **?�年結�?筆數�?11�?12�?13�?14�?15 ?�部 = 0**；考�?條件?結�??��? = 0??
+- 官方?��??�學?�系?��?CAC 年度統�?，本輪實測�?�?
+  112�?,229??13�?,208??14�?,168??15�?,206�?11�?16＝unknown（�??�估）�?
+- �?`data/research/p0l/application-history-inventory.md`??
+
+### B. 任�?二�??�人?��?結�?來�?實測（逐�??��?；未下�?／未?�入／未?��?證碼�?
+
+| 來�? | 層�? | 粒度 | 年度 | �????��??�可?�??| ?�??|
 |---|---|---|---|---|---|
-| CAC 篩選通過名單／放榜查詢 | official | 考生級 | 僅作業期 | 是 | **blocked**（需考生登入、已停止） |
-| CAC `apply{YY}/list.php` 榜單連結 | official | — | — | — | **blocked**（無校系連結） |
-| CAC 年度統計 | official | **全體年度** | 102–115 | 否 | verified（僅總量錨點） |
-| **中興大學 `S4-B{106–115}.xlsx`** | **university** | 校系級（**待驗證**） | **10 年** | 否 | **最可行候選**（未下載） |
-| 清大 114／115 錄取名單 PDF | university | 考生級＋序位 | 114、115 在線 | **是**（正取依應試號碼、備取依名次） | 可取得但 **PII 高**、授權 unknown |
-| 中正大學 篩選人數一覽表／考生名單／錄取名單 | university | 校系級＋考生級 | 曾有，現已下架 | — | **blocked**（`system_closed.html`） |
-| COM.tw 申請榜單 | third_party | 考生級 | 102–115 | 結果為圖像、語意 unknown | **blocked**（驗證碼＋條款 unknown） |
-| 高中「甄選實錄」 | 第三方彙整 | 考生級 | 逐年 | 未知 | 不採用（PII 最高、不可稽核） |
+| CAC 篩選?��??�單／放榜查�?| official | ?��?�?| ?��?業�? | ??| **blocked**（�??��??�入?�已?�止�?|
+| CAC `apply{YY}/list.php` 榜單??? | official | ??| ??| ??| **blocked**（無?�系???�?|
+| CAC 年度統�? | official | **?��?年度** | 102??15 | ??| verified（�?總�??��?�?|
+| **中�?大學 `S4-B{106??15}.xlsx`** | **university** | ?�系級�?**待�?�?*�?| **10 �?* | ??| **?�?��??�選**（未下�?�?|
+| 清大 114�?15 ?��??�單 PDF | university | ?��?級�?序�? | 114??15 ?��? | **??*（正?��??�試?�碼?��??��??�次�?| ?��?得�? **PII �?*?��?�?unknown |
+| 中正大學 篩選人數一覽表／考�??�單／�??��???| university | ?�系級�??��?�?| ?��?，現已�???| ??| **blocked**（`system_closed.html`�?|
+| COM.tw ?��?榜單 | third_party | ?��?�?| 102??15 | 結�??��??�、�???unknown | **blocked**（�?證碼＋�?�?unknown�?|
+| 高中?��??�實?��?| 第�??��???| ?��?�?| ?�年 | ?�知 | 不採?��?PII ?�高、�??�稽?��? |
 
-- **關鍵反例**：中正大學曾公開「通過篩選人數一覽表／考生名單」（第一階段實際結果），
-  現全部指向 `system_closed.html` → **歷史第一階段結果在公開網路不可回溯取得**。
-- 詳 `data/research/p0l/application-result-sources.md`。
+- **?�鍵?��?**：中�?��學曾?��??�通�?篩選人數一覽表／考�??�單?��?第�??�段實�?結�?）�?
+  ?�全?��???`system_closed.html` ??**歷史第�??�段結�??�公?�網路�??��?溯�?�?*??
+- �?`data/research/p0l/application-result-sources.md`??
 
-### C. 任務三：可行性矩陣（誠實版）
+### C. 任�?三�??��??�矩???誠實?��?
 
-- 有第一階段／二階／正備取實際結果的校系數：**111–115 全部 0（缺漏率 100%）**。
-- 可用於**校系年度研究**的資料筆數：**0**；可用於**個人錄取機率**的資料筆數：**0**。
-- **判定：不得宣稱可建立個人級監督式錄取機率模型。**
-  原因是**公開可得性**而非資料量：官方不公開考生個人五標，無 join 鍵，
-  即使取得榜單也只有「無特徵的標籤」。
-- **可替代的誠實目標**：
-  A 校系年度「名額 vs 錄取人數」校準（需校方統計檔）；B 篩選門檻 × 實際錄取線關聯；
-  **C 個人條件 × 校系門檻之規則式符合度引擎（現況即可做，非 ML、不得輸出機率）**；
-  D 跨年校系重組分析；E 個人級監督式模型＝**不可行**。
-- 詳 `data/research/p0l/application-data-feasibility-matrix.md`。
+- ?�第一?�段／�??��?�???�實?��??��??�系?��?**111??15 ?�部 0（缺漏�? 100%�?*??
+- ?�用??*?�系年度?�究**?��??��??��?**0**；可?�於**?�人?��?機�?**?��??��??��?**0**??
+- **?��?：�?得宣稱可建�??�人級監????��?機�?模�???*
+  ?��???*?��??��???*?��?資�??��?官方不公?�考�??�人五�?，無 join ?��?
+  ?�使?��?榜單也只?�「無?�徵?��?籤」�?
+- **?�替�??誠實?��?**�?
+  A ?�系年度?��?�?vs ?��?人數?�校準�??�?�方統�?檔�?；B 篩選?��?? 實�??��?線�??��?
+  **C ?�人條件 ? ?�系?�檻�?規�?式符?�度引�?（現況即?��?，�? ML?��?得輸?��??��?**�?
+  D 跨年?�系?��??��?；E ?�人級監???模�?�?*不可�?*??
+- �?`data/research/p0l/application-data-feasibility-matrix.md`??
 
-### D. 任務四：下一階段計畫（優先歷屆個人申請結果）
+### D. 任�??��?下�??�段計畫（優?�歷屆個人?��?結�?�?
 
-- **P1（最值得先做）**：中興大學教務處 `S4-B{106..115}學年度大學甄選入學資料統計`
-  XLSX × 10 檔（約 44 KB／檔，無登入無驗證碼，官方校方）。
-  成本極低、風險可控；**關鍵驗證＝檔內是否含系組級報名／錄取人數**。
-- **P2（暫緩）**：清大 114／115 榜單 PDF — PII 高、授權 unknown，且無特徵可 join。
-- **P3（主要長期路線）**：向各校招生組**來函申請**歷年系組級報名／篩選通過／正備取統計，
-  同時解決欄位不明與授權不明。
-- **P4（blocked）**：COM、中正舊頁、CAC 篩選名單、高中彙整。
-- MVP＝1 校 × 10 年校系級結果（約 600–1,300 列，**條件式推估**）；
-  驗收 A1–A8（檔案/SHA/metadata、欄位判定、**結果欄位斷言 V12**、跨年 rekey、
-  四態分離、TEST 隔離、無 DB 寫入、四要素可回溯）。
-- 詳 `data/research/p0l/application-history-plan.md`。
+- **P1（�??��??��?�?*：中?�大學�??��? `S4-B{106..115}學年度大學�??�入學�??�統計`
+  XLSX ? 10 檔�?�?44 KB／�?，無?�入?��?證碼，�??�校?��???
+  ?�本極�??�風?�可?��?**?�鍵驗�?＝�??�是?�含系�?級報?��??��?人數**??
+- **P2（暫緩�?**：�?�?114�?15 榜單 PDF ??PII 高、�?�?unknown，�??�特徵可 join??
+- **P3（主要長?�路線�?**：�??�校?��?�?*來函?��?**歷年系�?級報?��?篩選?��?／正?��?統�?�?
+  ?��?�?��欄�?不�??��?權�??��?
+- **P4（blocked�?*：COM?�中�???�、CAC 篩選?�單?��?中�??��?
+- MVP�? ??? 10 年校系�?結�?（�? 600??,300 ?��?**條件式推�?*）�?
+  驗收 A1?�A8（�?�?SHA/metadata?��?位判定�?*結�?欄�??��? V12**?�跨�?rekey??
+  ?��??�離?�TEST ?�離?�無 DB 寫入?��?要�??��?溯�???
+- �?`data/research/p0l/application-history-plan.md`??
 
-### E. 本輪驗證（P0-L，2026-10-18）
+### E. ?�輪驗�?（P0-L�?026-10-18�?
 
-- 零下載、零 Neon 寫入、零 SQL、零 migration、未改正式程式與模型、未 push/deploy；
-  未複製任何考生個資；既有未提交修改全保留。
-- 產出：`data/research/p0l/` 四份研究文件＋
-  `application-source-probe-evidence.json`（證據）。
-- 測試：無程式碼變更 → 未新增測試；`typecheck` 0 error、`lint` 零警告。
-- **待核准**：① 讀 `oaa.nchu.edu.tw/robots.txt` 並人工下載**單檔**（115）做欄位判定；
-  ② 通過後是否下載其餘 9 檔；③ 是否啟動 P3 多校來函；④ 是否核准考生級資料之
-  授權＋PIPIA（未核准前不碰榜單）。
-- **停止等待審核。**
+- ?��?載、零 Neon 寫入?�零 SQL?�零 migration?�未?�正式�?式�?模�??�未 push/deploy�?
+  ?��?製任何考�??��?；既?�未?�交修改?��??��?
+- ?�出：`data/research/p0l/` ?�份?�究?�件�?
+  `application-source-probe-evidence.json`（�??��???
+- 測試：無程�?碼�??????�新增測試�?`typecheck` 0 error?�`lint` ?�警?��?
+- **待核??*：�? 讀 `oaa.nchu.edu.tw/robots.txt` 並人工�?�?*?��?**�?15）�?欄�??��?�?
+  ???��?後是?��?載其�?9 檔�????�否?��? P3 多校來函；④ ?�否?��??��?級�??��?
+  ?��?＋PIPIA（未?��??��?碰�??��???
+- **?�止等�?審核??*
 
-## P1–P4 歷屆個人申請資料建置 第一批（2026-10-18；已實際取得並解析資料；未寫 DB）
+## P1?�P4 歷�??�人?��?資�?建置 第�??��?2026-10-18；已實�??��?並解?��??��??�寫 DB�?
 
-> 本輪**不是只有研究報告**：新增原始檔 12 份、staging 資料集 5 類、解析器 5 支、
-> 測試 38 項。零 Neon 寫入、零 SQL、零 migration、未 push/deploy。
+> ?�輪**不是?��??�究?��?**：新增�?始�? 12 份、staging 資�???5 類、解?�器 5 ?��?
+> 測試 38 ?�。零 Neon 寫入?�零 SQL?�零 migration?�未 push/deploy??
 
-### A. P1 五標（官方 CEEC，補齊 112／113，連帶取得 108–111、90）
+### A. P1 五�?（�???CEEC，�?�?112�?13，�?��?��? 108??11??0�?
 
-- 新增 `data/raw/official/ceec/{112,113}/score_standards_<year>.xls`
-  （46,080 B／44,544 B，各附 `.meta.json` 真實 SHA-256）。
-- `scripts/p1-parse-ceec-standards.py` ＋ `scripts/p1-verify-standards.py`
-  → `data/processed/ceec/standards-by-year/standards-<year>.json`：
-  年度 **90、108、109、110、111、112、113**，每檔 35 格（7 科 × 5 標，含百分比）。
-- **跨官方檔交叉驗證**：109–112 同時存在於兩份官方檔 → 35/35 格一致、**0 衝突**。
-- **`-----`／空白 → null＋missing_reason；真實 0 保留 0**。
-- **重大差異**：官方檔 111 英文五標 = **[13,12,8,5,4]**，
-  舊文件（媒體交叉讀取）記載 [12,8,5,4,3] → **5 格全錯且整體位移一階**；
-  112／113 與舊記載完全一致。已以測試鎖定，**本輪未改動該文件與程式常數**。
-- 114／115 官方 PDF 未重抓，evidence_level 維持原狀。
+- ?��? `data/raw/official/ceec/{112,113}/score_standards_<year>.xls`
+  �?6,080 B�?4,544 B，�???`.meta.json` ?�實 SHA-256）�?
+- `scripts/p1-parse-ceec-standards.py` �?`scripts/p1-verify-standards.py`
+  ??`data/processed/ceec/standards-by-year/standards-<year>.json`�?
+  年度 **90??08??09??10??11??12??13**，�?�?35 ?��?7 �?? 5 標�??�百?��?）�?
+- **跨�??��?交�?驗�?**�?09??12 ?��?存在?�兩份�??��? ??35/35 ?��??��?*0 衝�?**??
+- **`-----`／空????null＋missing_reason；�?�?0 保�? 0**??
+- **?�大差異**：�??��? 111 ?��?五�? = **[13,12,8,5,4]**�?
+  ?��?件�?媒�?交�?讀?��?記�? [12,8,5,4,3] ??**5 ?�全?��??��?位移一??*�?
+  112�?13 ?��?記�?完全一?�。已以測試�?定�?**?�輪?�改?�該?�件?��?式常??*??
+- 114�?15 官方 PDF ?��??��?evidence_level 維�??��???
 
-### B. P2 篩選與超額篩選規則（111–115，12,701 列）
+### B. P2 篩選?��?額篩?��??��?111??15�?2,701 ?��?
 
-- `scripts/p2-export-rules.ts`（115 官方取自 Neon `BEGIN READ ONLY`＋`ROLLBACK`）
-  → `data/processed/rules/application-rules-<year>.json`。
-- 115 官方 2,206 系組：檢定 99.7%、倍率 80.5%、名額 100%、超額篩選 100%、
-  同分參酌 96.6%、二階項目 100%；111–114 為 third_party（manifest 明令禁止升格）。
-- **規則與結果嚴格分離**：公告規則／推導門檻／實際超篩／實際通過 分屬不同
-  `data_type` 與檔案；測試禁止結果欄位出現在規則檔。
+- `scripts/p2-export-rules.ts`�?15 官方?�自 Neon `BEGIN READ ONLY`＋`ROLLBACK`�?
+  ??`data/processed/rules/application-rules-<year>.json`??
+- 115 官方 2,206 系�?：檢�?99.7%?�倍�? 80.5%?��?�?100%?��?額篩??100%??
+  ?��??��? 96.6%?��??��???100%�?11??14 ??third_party（manifest ?�令禁止?�格）�?
+- **規�??��??�嚴?��???*：公?��??��??��??�檻�?實�?超篩／實?�通�? ?�屬不�?
+  `data_type` ?��?案�?測試禁止結�?欄�??�現?��??��???
 
-### C. P3 第一階段實際結果 ★（本專案第一批真實個人申請結果）
+### C. P3 第�??�段實�?結�? ?��??��?案第一?��?實個人?��?結�?�?
 
-- 新來源：**國立中興大學教務處「S4-B{年度}學年度大學甄選入學資料統計」**
-  （官方校方公開頁，robots 無指令，無登入／驗證碼），取得 **106–115 共 10 檔**
-  ＋10 份 `.meta.json`。
-- `scripts/p3-parse-nchu-stats.py` → `data/processed/results/nchu-selection-<year>.json`。
-- **一階實際結果 473 列**（每年 39–51 校系）：招生名額、**第一階段報名人數（分母）**、
-  **通過第一階段篩選人數**、原住民／離島外加通過人數、小計、官方通過率；
-  通過人數覆蓋率 **100%**，狀態全為 `verified_result`。
-- 另取得 **`stage1_cut_score` 223 列**：第一階段**實際採用的總級分門檻**（含跨年對照）。
-- 111 另含 `stage1_and_stage2_result` 48 列（**二階實際報名人數**）。
+- ?��?源�?**?��?中�?大學?��??�「S4-B{年度}學年度大學�??�入學�??�統計�?*
+  （�??�校?�公?��?，robots ?��?令�??�登?��?驗�?碼�?，�?�?**106??15 ??10 �?*
+  �?0 �?`.meta.json`??
+- `scripts/p3-parse-nchu-stats.py` ??`data/processed/results/nchu-selection-<year>.json`??
+- **一?�實?��???473 ??*（�?�?39??1 ?�系）�??��??��???*第�??�段?��?人數（�?母�?**??
+  **?��?第�??�段篩選人數**?��?住�?／離島�??�通�?人數?��?計、�??�通�??��?
+  ?��?人數覆�???**100%**，�??�全??`verified_result`??
+- ?��?�?**`stage1_cut_score` 223 ??*：第一?�段**實�??�用?�總級�??��?*（含跨年對照）�?
+- 111 ?�含 `stage1_and_stage2_result` 48 ?��?**二�?實�??��?人數**）�?
 
-### D. P4 二階與最終錄取結果
+### D. P4 二�??��?終�??��???
 
-- **481 列**申請入學校系年度結果：報名人數、招生名額、**正取人數＋正取最低錄取標準**、
-  **備取人數＋備取最低錄取標準**；正取人數覆蓋率 **100%**。
-- 繁星管道獨立存放（`stars_result`／`channel=stars`，含缺額、放棄、實際報到），
-  **不與申請入學混用**；學校年度合計另存 `year_total`（非校系）。
-- **缺漏（如實）**：校方未公布二階各項成績／加權總分（`not_public`）；
-  無任何考生個資；申請口徑之統一分發／報到未取得（`source_unresolved`）。
+- **481 ??*?��??�學?�系年度結�?：報?�人?�、�??��?額�?*�??人數＋正?��?低�??��?�?*??
+  **?��?人數＋�??��?低�??��?�?*；正?�人?��??��? **100%**??
+- 繁�?管�??��?存放（`stars_result`／`channel=stars`，含缺�??�放棄、實?�報?��?�?
+  **不�??��??�學混用**；學?�年度�?計另�?`year_total`（�??�系）�?
+- **缺�?（�?實�?**：校?�未?��?二�??��??�績／�?權總?��?`not_public`）�?
+  ?�任何考�??��?；申請口徑�?統�??�發／報?�未?��?（`source_unresolved`）�?
 
-### E. P5 對齊與演算法可用性（初評）
+### E. P5 對�??��?算�??�用?��??��?�?
 
-- NCHU 6 碼系號 106–115 穩定；無系碼者留 `null` 且不自動合併。
-- 校系年度層級資料量：一階 473＋最終 481 列（10 年）→ 可支援**單校系年度**模型，
-  **不足以支撐全台 2,200 系組**。
-- **個人級監督式模型仍不成立**（無考生特徵×結果配對）→ 維持 blocked。
+- NCHU 6 碼系??106??15 穩�?；無系碼?��? `null` 且�??��??�併??
+- ?�系年度層�?資�??��?一??473＋�?�?481 ?��?10 年�????�支??*?�校系年�?*模�?�?
+  **不足以支?�全??2,200 系�?**??
+- **?�人級監???模�?仍�??��?**（無?��??�徵?結�??��?）�? 維�? blocked??
 
-### F. 測試與驗證
+### F. 測試?��?�?
 
-- 新增測試 38 項：`tests/p1-score-standards.test.ts`(20)、
-  `tests/p2-screening-rules.test.ts`(9)、`tests/p3-stage1-results.test.ts`(9)
-  → 涵蓋缺漏／`--`／0／錯誤格式／重複系／跨年變動／非預期欄位／TEST 隔離／個資斷言。
-- 全量 `npm test`：**76 檔／919 測試全過**；`typecheck` 0 error；`lint` 零警告。
-- Git：僅新增，未 commit／push；既有未提交修改全保留。
-- 詳 `data/research/p1/batch1-acceptance-report.md`。
+- ?��?測試 38 ?��?`tests/p1-score-standards.test.ts`(20)??
+  `tests/p2-screening-rules.test.ts`(9)?�`tests/p3-stage1-results.test.ts`(9)
+  ??涵�?缺�?／`--`�?／錯誤格式�??��?系�?跨年變�?／�??��?欄�?／TEST ?�離／個�??��???
+- ?��? `npm test`�?*76 檔�?919 測試?��?**；`typecheck` 0 error；`lint` ?�警?��?
+- Git：�??��?，未 commit／push；既?�未?�交修改?��??��?
+- �?`data/research/p1/batch1-acceptance-report.md`??
 
-### G. 下一批
+### G. 下�???
 
-1. 同模式擴張至其他大學（逐校確認 robots／授權）。
-2. 補 114／115 官方五標檔（evidence_level → file）。
-3. 建立 106–115 NCHU 系號 rekey 表。
-4. 個人級建模維持 blocked，需 PIPIA 授權專案。
+1. ?�模式擴張至?��?大學（逐校確�? robots／�?權�???
+2. �?114�?15 官方五�?檔�?evidence_level ??file）�?
+3. 建�? 106??15 NCHU 系�? rekey 表�?
+4. ?�人級建模維??blocked，�? PIPIA ?��?專�???
 
 
 ---
 
-## Batch 2（2026-10-18）—擴大「有實際招生結果的官方校系年度資料」
+## Batch 2�?026-10-18）—擴大「�?實�??��?結�??��??�校系年度�??��?
 
-> 目標：把覆蓋率集中在**真實結果**，不以規則列數灌水。
-> 零 Neon 寫入、零 migration、未切換正式模型、未 push/deploy、未蒐集考生個資。
+> ?��?：�?覆�??��?中在**?�實結�?**，�?以�??��??��?水�?
+> ??Neon 寫入?�零 migration?�未?��?�??模�??�未 push/deploy?�未?��??��??��???
 
-### A. 補齊 114／115 官方五標原始檔＋111 英文差異之正式決策
+### A. 補�? 114�?15 官方五�??��?檔�?111 ?��?差異之正式決�?
 
-- 新增 `data/raw/official/ceec/114/score_standards_114.xls`（44,032 B）與
-  `data/raw/official/ceec/115/score_standards_115.xls`（38,400 B），各附 `.meta.json`
-  （含真實 SHA-256、來源頁、retrieved_at 基準）。
-- `scripts/p1-parse-ceec-standards.py` 擴充為 112–115 檔；`p1-verify-standards.py`
-  擴充為 4 檔交叉比對，並新增 **`cross_code`**：直接比對正式程式
-  `src/domain/eligibility/verified-standards.ts`。
-- 結果：111／114／115 的 `cross_code = match`（**0 不符**）；109–112 出現在 4 份官方檔，
-  `cross_file_agree = 35`、`cross_file_conflict = 0`。
-- **ADR-001**：111 英文官方值 = **[13,12,8,5,4]**，由 4 份獨立官方檔（sheet `26`、
-  row 8–12）逐格一致證實。舊研究筆記 §B 的 [12,8,5,4,3] 判定為**轉錄錯誤**，
-  **保留原文並加註**，不靜默覆寫；正式程式本來就正確，**未修改**。
-  決策書：`data/research/p1/decision-111-english-five-standards.md`。
+- ?��? `data/raw/official/ceec/114/score_standards_114.xls`�?4,032 B）�?
+  `data/raw/official/ceec/115/score_standards_115.xls`�?8,400 B）�??��? `.meta.json`
+  （含?�實 SHA-256?��?源�??�retrieved_at ?��?）�?
+- `scripts/p1-parse-ceec-standards.py` ?��???112??15 檔�?`p1-verify-standards.py`
+  ?��???4 檔交?��?對�?並新�?**`cross_code`**：直?��?對正式�?�?
+  `src/domain/eligibility/verified-standards.ts`??
+- 結�?�?11�?14�?15 ??`cross_code = match`�?*0 不符**）�?109??12 ?�現??4 份�??��?�?
+  `cross_file_agree = 35`?�`cross_file_conflict = 0`??
+- **ADR-001**�?11 ?��?官方??= **[13,12,8,5,4]**，由 4 份獨立�??��?（sheet `26`??
+  row 8??2）逐格一?��?實。�??�究筆�? §B ??[12,8,5,4,3] ?��???*轉�??�誤**�?
+  **保�??��?並�?�?*，�??��?覆寫；正式�?式本來就�?���?*?�修??*??
+  決�??��?`data/research/p1/decision-111-english-five-standards.md`??
 
-### B. 中興大學 106–115 identity / rekey 對照表
+### B. 中�?大學 106??15 identity / rekey 對照�?
 
-- `scripts/p4-build-rekey.py` → `data/processed/mapping/nchu-dept-rekey-106-115.json(.csv)`
-- **關鍵發現（已鎖測試）**：NCHU 同一組 6 碼代號在不同年度對應**不同學系**
-  （`003032` 在 106 是外國語文學系、107 起是中國文學系）
-  → **僅以代碼做跨年 join 會靜默錯配**，故拒絕「相同代碼即同一系」的作法。
-- 規則：`identical_code_and_name` 才可自動接受；代碼重用＝衝突不合併；
-  名稱相同但校方重編代碼 → `review_required`（confidence 0.9）；合併／拆分／改名一律不猜。
-- 數量：149 個（代碼,系名）觀測（148 為代碼重用衝突）、名稱中心對照 **46 系名 × 10 年**、
-  自動接受 9、需人審 37、無碼列 829（保留原名不合併）。
+- `scripts/p4-build-rekey.py` ??`data/processed/mapping/nchu-dept-rekey-106-115.json(.csv)`
+- **?�鍵?�現（已?�測試�?**：NCHU ?��?�?6 碼代?�在不�?年度對�?**不�?學系**
+  （`003032` ??106 ?��??��??�學系�?07 起是中�??�學系�?
+  ??**?�以�?��?�跨�?join ?��?默錯??*，�??��??�相?�代碼即?��?系」�?作�???
+- 規�?：`identical_code_and_name` ?�可?��??��?；代碼�??��?衝�?不�?併�?
+  ?�稱?��?但校?��?編代�???`review_required`（confidence 0.9）�??�併／�??��??��?一律�??��?
+- ?��?�?49 ?��?�?��,系�?）�?測�?148 ?�代碼�??��?突�??��?稱中心�???**46 系�? ? 10 �?*??
+  ?��??��? 9?��?人審 37?�無碼�? 829（�??��??��??�併）�?
 
-### C. 政治大學（第二個「校系級實際結果」來源）
+### C. ?�治大學（第二個「校系�?實�?結�??��?源�?
 
-- 來源：教務處「歷年招生情況統計表」
-  `https://aca.nccu.edu.tw/exam/<年>/stat/06_<年>…pdf`
-- 取得 **10 檔**：105、106、107、108、110、111、112、113、114、115
-  → **109 官方未公開（`not_public`），不補值**。
-- **欄位語意不靠表頭猜測**：以恆等式 `錄取率 = 正取 / 招生名額` 反推欄位索引，
-  一致率 105／108／111／113／114／115 = **1.0**，110–112 = 0.87–0.97。
-- 產出：**307 校系年度列**（295 列欄位驗證通過、12 列因版面差異標 `partial_result`
-  並**清空**型別欄位＋記原因）；113–115 有重複區塊，去重 95 列並保留
-  `duplicate_rows_dropped` 紀錄（不靜默合併）。
-- 測試 `tests/p5-nccu-admission-stats.test.ts`（9 項）：provenance 完整、
-  `admit_rate == primary/quota` 逐列成立、正取 ≤ 名額、年內不重複、
-  **0 筆個資**、typed 比例 > 90%。
-- 測試 `tests/p5-nchu-rekey.test.ts`（8 項）：鎖定代碼重用發現、
-  禁止自動接受重用代碼、禁止自動合併重編代碼、保留原始代碼與原名。
+- 來�?：�??��??�歷年�??��?況統計表??
+  `https://aca.nccu.edu.tw/exam/<�?/stat/06_<�??�pdf`
+- ?��? **10 �?*�?05??06??07??08??10??11??12??13??14??15
+  ??**109 官方?�公?��?`not_public`）�?不�???*??
+- **欄�?語�?不�?表頭?�測**：以?��?�?`?��???= �?? / ?��??��?` ?�推欄�?索�?�?
+  一?��? 105�?08�?11�?13�?14�?15 = **1.0**�?10??12 = 0.87??.97??
+- ?�出�?*307 ?�系年度??*�?95 ?��?位�?證通�???2 ?��??�面差異�?`partial_result`
+  �?*清空**?�別欄�?＋�??��?）�?113??15 ?��?複�?塊�??��? 95 ?�並保�?
+  `duplicate_rows_dropped` 紀?��?不�?默�?併�???
+- 測試 `tests/p5-nccu-admission-stats.test.ts`�? ?��?：provenance 完整??
+  `admit_rate == primary/quota` ?��??��??�正?????��??�年?��??��???
+  **0 筆個�?**?�typed 比�? > 90%??
+- 測試 `tests/p5-nchu-rekey.test.ts`�? ?��?：�?定代碼�??�發?��?
+  禁止?��??��??�用�?��?��?止自?��?併�?編代碼、�??��?始代碼�??��???
 
-### D. 其他學校調查（記錄放棄原因）
+### D. ?��?學校調查（�??�放棄�??��?
 
-| 學校 | 結果 |
+| 學校 | 結�? |
 |---|---|
-| 清大 | 官方僅放榜**考生榜單 PDF**（PII）→ **放棄**（禁止考生個資） |
-| 成大 | 公開統計集中於**研究所**，無學士申請入學校系級表 → 管道不符 |
-| 政大 | 命中並完成 9 年擴充 |
+| 清大 | 官方?�放�?*?��?榜單 PDF**（PII）�? **?��?**（�?止考�??��?�?|
+| ?�大 | ?��?統�??�中??*?�究?�**，無學士?��??�學?�系級表 ??管�?不符 |
+| ?�大 | ?�中並�???9 年擴??|
 
-### E. Batch 2 驗收數字
+### E. Batch 2 驗收?��?
 
-| 項目 | 新增 |
+| ?�目 | ?��? |
 |---|---|
-| 原始檔 | 2（CEEC 114／115）＋10（NCCU PDF）＝ **12** |
+| ?��?�?| 2（CEEC 114�?15）�?10（NCCU PDF）�? **12** |
 | provenance sidecar | **12** |
-| 解析／建置腳本 | `p4-build-rekey.py`、`p5-parse-nccu-stats.py`、`p5-write-nccu-meta.py`（+ p1 兩支擴充） |
-| **新增真實結果列** | **NCCU 307 列**（295 已驗證、12 partial）＋ 五標 2 檔（114／115 年度表 70 格） |
-| 測試 | **17 項**（NCCU 9＋rekey 8） |
-| 全量驗證 | `npm test` **78 檔／935 測試全過**、`typecheck` 0 error、`lint` 零警告 |
+| �??／建置腳??| `p4-build-rekey.py`?�`p5-parse-nccu-stats.py`?�`p5-write-nccu-meta.py`�? p1 ?�支?��?�?|
+| **?��??�實結�???* | **NCCU 307 ??*�?95 已�?證�?2 partial）�? 五�? 2 檔�?114�?15 年度�?70 ?��? |
+| 測試 | **17 ??*（NCCU 9＋rekey 8�?|
+| ?��?驗�? | `npm test` **78 檔�?935 測試?��?**?�`typecheck` 0 error?�`lint` ?�警??|
 
-累計校系年度實際結果：NCHU 473（一階）＋481（最終）＋NCCU 307 = **1,261 列**。
+累�??�系年度實�?結�?：NCHU 473（�??��?�?81（�?終�?＋NCCU 307 = **1,261 ??*??
 
-### F. Batch 2 缺漏（如實記錄）
+### F. Batch 2 缺�?（�?實�??��?
 
-- 政大 **109**：官方未公開該表 → `not_public`。
-- 政大 **12 列**：版面與主表不同（公費生／APCS 組等）→ `partial_result`，欄位清空。
-- 政大 **繁星表**：PDF 文字抽取不成列 → `channel=stars` 目前 0 列（已記錄，未偽造）。
-- CEEC 114／115 **原始 PDF** 仍為 values-only 來源，本批只補 `.xls`。
-- 各校**二階各項成績／加權總分**：校方未公布 → `not_public`。
-- **個人級建模維持 blocked**（無公開的「考生條件 × 結果」配對來源，需 PIPIA／授權）。
+- ?�大 **109**：�??�未?��?該表 ??`not_public`??
+- ?�大 **12 ??*：�??��?主表不�?（公費�?／APCS 組�?）�? `partial_result`，�?位�?空�?
+- ?�大 **繁�?�?*：PDF ?��??��?不�?????`channel=stars` ?��? 0 ?��?已�??��??�偽?��???
+- CEEC 114�?15 **?��? PDF** 仍為 values-only 來�?，本?�只�?`.xls`??
+- ?�校**二�??��??�績／�?權總??*：校?�未?��? ??`not_public`??
+- **?�人級建模維??blocked**（無?��??�「考�?條件 ? 結�??��?對�?源�??� PIPIA／�?權�???
 
-### G. 下一步（Batch 3 候選）
+### G. 下�?步�?Batch 3 ?�選�?
 
-1. 擴張同模式至更多校（重點仍為校系級申請結果）。
-2. 政大繁星表版面處理，補 `channel=stars`。
-3. NCHU rekey 37 筆重編人審簽核後才可作為跨年鍵。
-4. 補 114／115 官方五標 PDF 凍結，取代 values-only 證據。
+1. ?�張?�模式至?��??��??��?仍為?�系級申請�??��???
+2. ?�大繁�?表�??��??��?�?`channel=stars`??
+3. NCHU rekey 37 筆�?編人審簽?��??�可作為跨年?��?
+4. �?114�?15 官方五�? PDF ?��?，�?�?values-only 證�???
 
 
 ---
 
-## Batch 3（2026-10-18）— 獨立驗證既有成果 + 跨校統一模型
+## Batch 3�?026-10-18）�??��?驗�??��??��? + 跨校統�?模�?
 
-> 零 Neon 寫入、零 migration、未切換正式模型、未 push/deploy、未蒐集考生個資。
+> ??Neon 寫入?�零 migration?�未?��?�??模�??�未 push/deploy?�未?��??��??��???
 
-### A. 政大欄位語意獨立重驗（ADR-002）
+### A. ?�大欄�?語�??��??��?（ADR-002�?
 
-- 發現 Batch 2 以**單一恆等式** `錄取率 = B/A` 判定欄位，屬循環論證：
-  實際上 v1 的 `quota` 是**報名人數 (A)**（115 中國文學系 35 → 實為 197），
-  且整欄遺漏「通過第一階段篩選數、第二階段甄試數、備取、遞補、放棄、報到率」。
-- 新解析器 `scripts/p5-parse-nccu-layout.py`（v2.2.0）改用**三個彼此獨立的訊號**：
-  1. pdfplumber 逐字座標（並還原 `/Rotate 90` 頁面為同一座標系）；
-  2. **官方表頭標記** `(A)(B)(B/A)(C)(D)(E)(C+D-E)/B` 給出每個具名欄位的絕對 x；
-  3. **雙恆等式** `錄取率=B/A` 與 `報到率=(C+D-E)/B` 必須同時成立。
-- 產出 v2 資料集，**保留 v1 不刪除**，以 `supersedes` 標示取代關係。
-- 決策書：`data/research/p1/decision-nccu-column-semantics-adr002.md`。
+- ?�現 Batch 2 �?*?��??��?�?* `?��???= B/A` ?��?欄�?，屬循環論�?�?
+  實�?�?v1 ??`quota` ??*?��?人數 (A)**�?15 中�??�學�?35 ??實為 197）�?
+  且整欄遺漏「通�?第�??�段篩選?�、第二�?段�?試數?��??�、�?補、放棄、報?��??��?
+- ?�解?�器 `scripts/p5-parse-nccu-layout.py`（v2.2.0）改??*三個彼此獨立�?訊�?**�?
+  1. pdfplumber ?��?座�?（並?��? `/Rotate 90` ?�面?��?一座�?系�?�?
+  2. **官方表頭標�?** `(A)(B)(B/A)(C)(D)(E)(C+D-E)/B` 給出每個具?��?位�?絕�? x�?
+  3. **?��?等�?** `?��???B/A` ??`?�到??(C+D-E)/B` 必�??��??��???
+- ?�出 v2 資�??��?**保�? v1 不刪??*，以 `supersedes` 標示?�代?��???
+- 決�??��?`data/research/p1/decision-nccu-column-semantics-adr002.md`??
 
-### B. 本批修正的真實錯誤（6 項）
+### B. ?�批修正?��?實錯誤�?6 ?��?
 
-1. 政大 `quota` 語意錯誤（實為報名人數）→ v2 更正。
-2. 中興 `stage2_applicants` 取到最後一欄（二階報名率 0.75）→ 改以表頭名稱取欄。
-3. 中興 `admission_outcome.applicants` 與 `stage1_applicants` 同名不同義
-   （63 vs 204）→ 改名 `stage2_applicants` 並加 `applicants_scope=second_stage_only`；
-   **以另一張工作表交叉比對 40/40 系一致**。
-4. 政大 105–111 繁星列無欄位綁定卻被標為已驗證（247 列假驗證）→ **fail closed**。
-5. 政大跨頁身分未繼承導致同系重複（113–115 各 47 列）→ 身分沿用 + 去重紀錄。
-6. Batch 2 的 12 列 `partial_result` → v2 重解析後僅剩 **4 列**版面變體。
+1. ?�大 `quota` 語�??�誤（實?�報?�人?��???v2 ?�正??
+2. 中�? `stage2_applicants` ?�到?�後�?欄�?二�??��???0.75）�? ?�以表頭?�稱?��???
+3. 中�? `admission_outcome.applicants` ??`stage1_applicants` ?��?不�?�?
+   �?3 vs 204）�? ?��? `stage2_applicants` 並�? `applicants_scope=second_stage_only`�?
+   **以另一張工作表交�?比�? 40/40 系�???*??
+4. ?�大 105??11 繁�??�無欄�?綁�??�被標為已�?證�?247 ?��?驗�?）�? **fail closed**??
+5. ?�大跨�?身�??�繼?��??��?系�?複�?113??15 ??47 ?��???身�?沿用 + ?��?紀?��?
+6. Batch 2 ??12 ??`partial_result` ??v2 ?�解?��??�剩 **4 ??*?�面變�???
 
-### C. 管道分離的重大發現
+### C. 管�??�離?��?大發??
 
-- 政大**繁星推薦是不同表格，且使用 5 位代碼**（`00601`），
-  個人申請為 **6 位代碼**（`006012`）→ **禁止以代碼跨管道 join**。
-- 繁星表頭逐年不同（105/106 為 5 欄、110 用 (A)(B) 標記、112–115 為 8 欄）；
-  無法綁定的頁面一律 `parse_failed`，不產生貌似合理的數值。
+- ?�大**繁�??�薦?��??�表?��?且使??5 位代�?*（`00601`）�?
+  ?�人?��???**6 位代�?*（`006012`）�? **禁止以代碼跨管�? join**??
+- 繁�?表頭?�年不�?�?05/106 ??5 欄�?10 ??(A)(B) 標�???12??15 ??8 欄�?�?
+  ?��?綁�??��??��?�?`parse_failed`，�??��?貌似?��??�數?��?
 
-### D. 跨校統一模型（P6）
+### D. 跨校統�?模�?（P6�?
 
-- `scripts/p6-build-unified-view.py` → `data/processed/unified/admission-results-unified.json`
-- **1,846 列**（申請 1,011＋繁星 835），欄位嚴格分開保存：
-  招生名額／第一階段報名人數／第一階段通過人數／第一階段最低級分（超篩界線）／
-  第二階段報名人數／正取人數與正取最低標準／備取人數與備取最低標準／
-  實際報到數／放棄數／報到率／錄取率／繁星專屬欄。
-- **null 詞彙分離**：`value`／`not_published_by_school`／`not_in_source_scope`／
-  `parse_failed`／`cell_blank_in_source`／`unknown`；**無任何 null 被補 0**。
-- 空白 `報到後放棄數(E)` **僅在官方報到率恆等式可證明為 0 時**才記 0，
-  並於 `derived_fields` 附公式與說明。
+- `scripts/p6-build-unified-view.py` ??`data/processed/unified/admission-results-unified.json`
+- **1,846 ??*（申�?1,011＋�???835）�?欄�??�格?��?保�?�?
+  ?��??��?／第一?�段?��?人數／第一?�段?��?人數／第一?�段?�低�??��?超篩?��?）�?
+  第�??�段?��?人數／正?�人?��?�???�低�?準�??��?人數?��??��?低�?準�?
+  實�??�到?��??��??��??�到?��??��??��?繁�?專屬欄�?
+- **null 詞�??�離**：`value`／`not_published_by_school`／`not_in_source_scope`�?
+  `parse_failed`／`cell_blank_in_source`／`unknown`�?*?�任�?null 被�? 0**??
+- 空白 `?�到後放棄數(E)` **?�在官方?�到?��?等�??��??�為 0 ??*?��? 0�?
+  並於 `derived_fields` ?�公式�?說�???
 
-### E. 第三／第四所大學：外部限制，已如實記錄
+### E. 第�?／第?��?大學：�??��??��?已�?實�???
 
-- **教育部統計處開放資料**：學校 × 管道 × 性別層級（非校系級），且**僅 97 學年度**，
-  與 106–115 無重疊 → 無法用於交叉驗證。已下載 `106_25.csv` 並附 SHA-256。
-- **台師大**：逐年頁面存在，但附件端點對程式化請求回傳 HTML（非 PDF），
-  且內容僅為「第二階段通過資格審查合格考生人數」→ 記錄失敗原因。
-- **台大**：僅考生榜單（含個資）與新聞稿 → 排除。
-- **成大**：公開統計集中於研究所 → 管道不符。
-- **中正大學**：官方頁已關閉（Batch 2 已記錄）。
-- → 本批**未取得第三、第四個校系級實際結果來源**；未以規則檔、名額檔或考生榜單冒充。
+- **?�育?�統計�??�放資�?**：學??? 管�? ? ?�別層�?（�??�系級�?，�?**??97 學年�?*�?
+  ??106??15 ?��??????��??�於交�?驗�??�已下�? `106_25.csv` 並�? SHA-256??
+- **?�師�?*：逐年?�面存在，�??�件端�?對�?式�?請�??�傳 HTML（�? PDF）�?
+  且內容�??�「第二�?段通�?資格審查?�格?��?人數?��? 記�?失�??��???
+- **?�大**：�??��?榜單（含?��?）�??��?�????�除??
+- **?�大**：公?�統計�?中於?�究?� ??管�?不符??
+- **中正大學**：�??��?已�??��?Batch 2 已�??��???
+- ???�批**?��?得第三、第?�個校系�?實�?結�?來�?**；未以�??��??��?額�??�考�?榜單?��???
 
-### F. Batch 3 數字
+### F. Batch 3 ?��?
 
-| 項目 | 數值 |
+| ?�目 | ?��?|
 |---|---|
-| 新增官方原始檔 | 1（MOE 開放資料）+ 10 檔政大重解析為 v2 |
-| 政大結果列 | 307 → **865**（申請 438＋繁星 427） |
-| 已驗證列 | 614（申請 **434/438 = 99.1%**、繁星 180/427） |
-| 統一檢視列 | **1,846** |
-| 測試 | 新增 **20 項** |
-| 全量驗證 | `npm test` **79 檔／955 測試全過**、`typecheck` 0 error、`lint` 零警告 |
+| ?��?官方?��?�?| 1（MOE ?�放資�?�? 10 檔政大�?�????v2 |
+| ?�大結�???| 307 ??**865**（申�?438＋�???427�?|
+| 已�?證�? | 614（申�?**434/438 = 99.1%**?��???180/427�?|
+| 統�?檢�???| **1,846** |
+| 測試 | ?��? **20 ??* |
+| ?��?驗�? | `npm test` **79 檔�?955 測試?��?**?�`typecheck` 0 error?�`lint` ?�警??|
 
-### G. 下一批
+### G. 下�???
 
-1. 政大 105–111 繁星表頭逐欄綁定（附 regression test），解鎖 247 列。
-2. 中興 `stage1_cut_score` 跨年度對照區塊取值，補「實際超篩界線」。
-3. 第三所大學改以「逐年人工確認可程式化取得」為前提再查。
-4. NCHU 37 組重編對照人審簽核。
+1. ?�大 105??11 繁�?表頭?��?綁�?（�? regression test）�?�?? 247 ?��?
+2. 中�? `stage1_cut_score` 跨年度�??��?塊�??��?補「實?��?篩�?線」�?
+3. 第�??�大學?�以?�逐年人工確�??��?式�??��??�為?��??�查??
+4. NCHU 37 組�?編�??�人審簽?��?
 
 
 ---
 
-## Batch 4（2026-10-18 起）— 資料品質修復、全台來源矩陣、模型資料評估
+## Batch 4�?026-10-18 起�???資�??�質修復?�全?��?源矩??��模?��??��?�?
 
-> 啟動前狀態：branch `main`、HEAD `4e77dea`、工作區 189 筆未提交變更（既有使用者工作，
-> 全數保留，不 reset / 不還原 / 不刪除）。
-> 界線：不寫 Neon、不 migration、不切換正式模型、不 commit/push/deploy、不蒐集考生個資。
+> ?��??��??��?branch `main`?�HEAD `4e77dea`?�工作�? 189 筆未?�交變更（既?�使?�者工作�?
+> ?�數保�?，�? reset / 不�???/ 不刪?��???
+> ?��?：�?�?Neon?��? migration?��??��?�??模�??��? commit/push/deploy?��??��??��??��???
 
-### 執行順序與驗收條件
+### ?��??��??��??��?�?
 
-| 階段 | 工作 | 驗收條件 |
+| ?�段 | 工�? | 驗收條件 |
 |---|---|---|
-| P1 | 中興 `stage1_cut_score` 欄位語意釐清與修復 | 單一年度值與跨年度比較值分離；不可辨識者 `parse_failed`；附跨年／跨系／缺值／重複測試 |
-| P2 | 政大 4 列 `partial` + 247 列繁星 `parse_failed` | 先分類失敗原因，再修可證實版型；不可確定者維持失敗狀態 |
-| P3 | 中興 37 組 rekey 分級 | `confirmed`／`probable`／`unresolved`；無證據不合併 |
-| P4 | 全台官方來源矩陣（主要擴充任務） | 以學校為單位的完整矩陣，含下載／解析／驗證狀態；非校系級者明確標示不可納入模型 |
-| P5 | 統一格式完善 + regression tests | 六種 null 語義保留；每筆可追溯至來源檔／年度／管道／原始位置 |
-| P6 | 模型資料可用性評估 | 逐類說明標籤性質、可支援層級、偏差與缺口；個人層級明確標示 blocked |
-| P7 | 交付文件與驗收 | 既有測試／typecheck／lint 全過；報告區分搜尋過／已下載／已解析／已驗證／可納入模型 |
+| P1 | 中�? `stage1_cut_score` 欄�?語�??��??�修�?| ?��?年度?��?跨年度�?較值�??��?不可辨�???`parse_failed`；�?跨年／跨系�?缺值�??��?測試 |
+| P2 | ?�大 4 ??`partial` + 247 ?��???`parse_failed` | ?��?類失?��??��??�修?��?實�??��?不可確�??�維?�失?��???|
+| P3 | 中�? 37 �?rekey ?��? | `confirmed`／`probable`／`unresolved`；無證�?不�?�?|
+| P4 | ?�台官方來�??�陣（主要擴?�任?��? | 以學?�為?��??��??�矩????��?載�?�??／�?證�??��??�校系�??��?確�?示�??��??�模??|
+| P5 | 統�??��?完�? + regression tests | ?�種 null 語義保�?；�?筆可追溯?��?源�?／年度�?管�?／�?始�?�?|
+| P6 | 模�?資�??�用?��?�?| ?��?說�?標籤?�質?�可?�援層�??��?差�?缺口；個人層�??�確標示 blocked |
+| P7 | 交�??�件?��???| ?��?測試／typecheck／lint ?��?；報?��??��?尋�?／已下�?／已�??／已驗�?／可納入模�? |
 
-### 主要風險
+### 主�?風險
 
-1. 其他學校多僅公開考生個資榜單或僅有「規則」檔 → 不得冒充結果資料。
-2. PDF 版面跨年變動（政大繁星已證實 5 欄／(A)(B) 標記／8 欄三種）→ 須逐版型驗證。
-3. 校系代號跨年重用（中興已證實）→ 不得以代碼單獨作為跨年鍵。
-4. 個資來源 → 一律排除並記錄。
+1. ?��?學校多�??��??��??��?榜單?��??�「�??�」�? ??不�??��?結�?資�???
+2. PDF ?�面跨年變�?（政大�??�已證實 5 欄�?(A)(B) 標�?�? 欄�?種�????�逐�??��?證�?
+3. ?�系�??跨年?�用（中?�已證實）�? 不�?以代碼單?��??�跨年鍵??
+4. ?��?來�? ??一律�??�並記�???
 
 
-### Batch 4 執行結果（2026-10-18 完成）
+### Batch 4 ?��?結�?�?026-10-18 完�?�?
 
-| 階段 | 狀態 | 成果 |
+| ?�段 | ?�??| ?��? |
 |---|---|---|
-| P1 中興 `stage1_cut_score` | ✅ | 釐清為**跨年度比較表**（3 種版型）；分離當年度值與他年重述；**265 列**型別化（原 0）；跨檔比對 >50 組一致 |
-| P2 政大品質修復 | ✅ | 4 列 `partial` 確認為真實版面變體→隔離；繁星 `parse_failed` 247 列**分類後修復**；已驗證 180→**314**；假驗證列 **247→0** |
-| P3 中興 rekey 分級 | ✅ | 分名稱／代碼兩腿：**名稱 38 confirmed、代碼 9 confirmed、整體 46 unresolved**；發現同年度同代碼可能對應兩系名 |
-| P4 全台來源矩陣 | ✅ | 12+ 校調查，`data/research/p4/source-registry.json` 9 筆來源登錄；新增教育部開放資料（已下載，非校系級）；校系級結果來源仍為 2 校（如實記錄） |
-| P5 統一格式 | ✅ | `admission-results-unified.json` **1,843 列**（申請 1,008／繁星 835）；六種 null 語義保留；新增 `stage1_cut_score` 265 列 |
-| P6 模型資料評估 | ✅ | `data/research/p4/model-data-availability-evaluation.md`：可支援校系年度描述統計與分位預測；**個人層級維持 blocked** |
-| P7 交付與驗收 | ✅ | 測試 **80 檔／968 全過**；typecheck 0 error；lint 零警告 |
+| P1 中�? `stage1_cut_score` | ??| ?��???*跨年度�?較表**�? 種�??��?；�??�當年度?��?他年?�述�?*265 ??*?�別?��???0）�?跨�?比�? >50 組�???|
+| P2 ?�大?�質修復 | ??| 4 ??`partial` 確�??��?實�??��?體�??�離；�???`parse_failed` 247 ??*?��?後修�?*；已驗�? 180??*314**；�?驗�???**247??** |
+| P3 中�? rekey ?��? | ??| ?��?稱�?�?��?�腿�?*?�稱 38 confirmed?�代�?9 confirmed?�整�?46 unresolved**；發?��?年度?�代碼可?��??�兩系�? |
+| P4 ?�台來�??�陣 | ??| 12+ ?�調?��?`data/research/p4/source-registry.json` 9 筆�?源登?��??��??�育?��??��??��?已�?載�??�校系�?）�??�系級�??��?源�???2 ?��?如實記�?�?|
+| P5 統�??��? | ??| `admission-results-unified.json` **1,843 ??*（申�?1,008／�???835）�??�種 null 語義保�?；新�?`stage1_cut_score` 265 ??|
+| P6 模�?資�?評估 | ??| `data/research/p4/model-data-availability-evaluation.md`：可?�援?�系年度?�述統�??��?位�?測�?**?�人層�?維�? blocked** |
+| P7 交�??��???| ??| 測試 **80 檔�?968 ?��?**；typecheck 0 error；lint ?�警??|
 
-**Batch 4 修正的真實錯誤（6 項）**
+**Batch 4 修正?��?實錯誤�?6 ?��?**
 
-1. `stage1_cut_score` 跨年比較表被當單年表，全部未型別化。
-2. 政大繁星 247 列**假驗證**（無欄位綁定卻標 verified）。
-3. PDF 以 **CJK 相容字元**（U+F900 區塊）編碼，導致表頭比對靜默失敗（損失 157 列）。
-4. 繁星表頭片段跨行換行未被處理。
-5. `binding_ok` 以欄位名比對座標鍵，語意錯誤。
-6. 缺頁面級恆等式守門，110/111 可能綁錯欄位（新增守門後攔截）。
+1. `stage1_cut_score` 跨年比�?表被?�單年表，全?�未?�別?��?
+2. ?�大繁�? 247 ??*?��?�?*（無欄�?綁�??��? verified）�?
+3. PDF �?**CJK ?�容字�?**（U+F900 ?�塊�?編碼，�??�表?��?對�?默失?��??�失 157 ?��???
+4. 繁�?表頭?�段跨�??��??�被?��???
+5. `binding_ok` 以�?位�?比�?座�??��?語�??�誤??
+6. 缺�??��??��?式�??��?10/111 ?�能綁錯欄�?（新增�??�後�??��???
 
-**關鍵資料結論**
+**?�鍵資�?結�?**
 
-- 系名是中興的穩定識別項；**6 位代碼不是**（每年全體重編，且同年可能重覆）。
-- 政大繁星用 **5 位代碼**、申請用 6 位 → 禁止跨管道以代碼 join。
-- 個人層級配對資料在公開官方渠道**不存在**，本批未改變此結論。
+- 系�??�中?��?穩�?識別?��?**6 位代碼�???*（�?年全體�?編�?且�?年可?��?覆�???
+- ?�大繁�???**5 位代�?*?�申請用 6 �???禁止跨管?�以�?�� join??
+- ?�人層�??��?資�??�公?��??��???*不�???*，本?�未?��?此�?論�?
 
-**下一批最高優先級**
+**下�??��?高優?��?**
 
-1. 個人層級配對資料（PIPIA／授權評估）
-2. 政大 110/111 繁星版型人工確認（解鎖 90 列）
-3. 中興 112–115 超篩界線（校方已停發）
-4. 第三、四校來源（以可程式化取得為前提）
-5. 中興 rekey 38 筆名稱 confirmed 之人審簽核
+1. ?�人層�??��?資�?（PIPIA／�?權�?估�?
+2. ?�大 110/111 繁�??��?人工確�?（解??90 ?��?
+3. 中�? 112??15 超篩?��?（校?�已?�發�?
+4. 第�??��??��?源�?以可程�??��?得為?��?�?
+5. 中�? rekey 38 筆�?�?confirmed 之人審簽??
 
 
-### Batch 5 執行結果（2026-10-18 完成）
+### Batch 5 ?��?結�?�?026-10-18 完�?�?
 
-| 階段 | 狀態 | 結果 |
+| ?�段 | ?�??| 結�? |
 |---|---|---|
-| P0 全台來源擴大 | ⚠️ 部分 | 14 校納入登錄（含 `searched`／`blocked`／`downloaded` 分級）；**未取得新的校系級結果來源** |
-| P1 政大缺口 | ✅ | 110/111 繁星 90 列、105/106 續頁 23 列、申請 4 列：全部完成根因分析並改用**具體原因**記錄，證據不足者維持失敗狀態 |
-| P2 中興 112–115 超篩界線 | ✅ | **確認未公開**，5 個來源查證證據入檔，不以他年／他校／推估替代 |
-| P3 校系年度 baseline | ✅ | 實驗完成：優於兩個樸素基準，但解釋力有限（r² 0.07–0.33），**不得對外宣稱準確率** |
-| P4 個人資料合法性 | ✅ | 合法取得途徑（PIPIA/IRB/校方協議）與三條替代產品線；未抓取任何個資 |
-| P5 品質稽核 | ✅ | 11 項檢查全過；修正 1 個高影響代碼 bug 與 2 個稽核規則錯誤 |
+| P0 ?�台來�??�大 | ?��? ?��? | 14 ?��??�登?��???`searched`／`blocked`／`downloaded` ?��?）�?**?��?得新?�校系�?結�?來�?** |
+| P1 ?�大缺口 | ??| 110/111 繁�? 90 ?��?05/106 續�? 23 ?�、申�?4 ?��??�部完�??��??��?並改??*?��??��?**記�?，�??��?足者維?�失?��???|
+| P2 中�? 112??15 超篩?��? | ??| **確�??�公??*�? ?��?源查證�??�入檔�?不以他年／�??��??�估?�代 |
+| P3 ?�系年度 baseline | ??| 實�?完�?：優?�兩?�樸素基準�?但解?��??��?（r² 0.07??.33）�?**不�?對�?�?��準確??* |
+| P4 ?�人資�??��???| ??| ?��??��??��?（PIPIA/IRB/?�方?�議）�?三�??�代?��?線�??��??�任何個�? |
+| P5 ?�質稽核 | ??| 11 ?�檢?�全?��?修正 1 ?��?影響�?�� bug ??2 ?�稽?��??�錯�?|
 
-**本批修正的真實錯誤（3 項）**
+**?�批修正?��?實錯誤�?3 ?��?**
 
-1. **代碼欄位 bug（高影響）**：中興工作表有兩個校系代碼欄，解析器取短碼 `3032` 補零成
-   `003032`——那是**歷史學系**的官方代碼，造成同年同代碼指向兩系名共 **34 組衝突**。
-   修復後衝突為 **0**。
-2. 統一模型出現第 7 種 null 狀態 `stars_record_present_separately` → 改為六種之一。
-3. 跨管道代碼衝突檢查未分學校處理 → 改為「代碼體系不同時才算風險」。
+1. **�?��欄�? bug（�?影響�?*：中?�工作表?�兩?�校系代碼�?，解?�器?�短�?`3032` 補零??
+   `003032`?�—那??*歷史學系**?��??�代碼�??��??�年?�代碼�??�兩系�???**34 組�?�?*??
+   修復後�?突為 **0**??
+2. 統�?模�??�現�?7 �?null ?�??`stars_record_present_separately` ???�為?�種之�???
+3. 跨管?�代碼�?突檢?�未?�學?��??????�為?�代碼�?系�??��??��?風險?��?
 
-另修正實驗腳本 OLS 截距轉換錯誤（正規化後未平移回原始座標，RMSE 曾為 33）。
+?�修�?��驗腳??OLS ?��?轉�??�誤（正規�?後未平移?��?始座標�?RMSE ?�為 33）�?
 
-**關鍵數字**
+**?�鍵?��?**
 
-- 同年代碼衝突：34 → **0**
-- 統一模型列數：1,843 → **1,795**（減少的是誤重複列，非資料遺失）
-- 測試：**81 檔／980 全過**；typecheck 0 error；lint 零警告
+- ?�年�?��衝�?�?4 ??**0**
+- 統�?模�??�數�?,843 ??**1,795**（�?少�??�誤?��??��??��??�遺失�?
+- 測試�?*81 檔�?980 ?��?**；typecheck 0 error；lint ?�警??
 
-**baseline 實驗數據（僅供研究，非產品準確率）**
+**baseline 實�??��?（�?供�?究�??�產?��?確�?�?*
 
-| 群組 | 模型 RMSE | 去年值基準 | 訓練平均基準 | 強度 |
+| 群�? | 模�? RMSE | ?�年?�基�?| 訓練平�??��? | 強度 |
 |---|---|---|---|---|
-| 中興 | 0.0769 | 0.0872 | 0.0942 | weak |
-| 政大 | 0.1035 | 0.1170 | 0.1159 | marginal |
-| 合併 | 0.0810 | 0.0945 | 0.0978 | weak |
+| 中�? | 0.0769 | 0.0872 | 0.0942 | weak |
+| ?�大 | 0.1035 | 0.1170 | 0.1159 | marginal |
+| ?�併 | 0.0810 | 0.0945 | 0.0978 | weak |
 
-**下一批最值得投入**
+**下�??��??��??�入**
 
-1. 續查陽明交通大學教務處「統計資訊」資料夾（唯一確認存在但未取得檔案的入口）。
-2. 重試中央大學、高科大教務處（本批載入失敗，不可當作無資料）。
-3. 政大 110/111 繁星：取得表格語意說明後再綁定（解鎖 90 列）。
-4. 中興 112–115 超篩界線：正式公文管道向教務處申請。
-5. 個人層級資料若要推進需先完成 PIPIA＋校方協議；否則資源應投入校系年度與成績條件分析。
-
----
-
-## Batch 6（2026-10-18）：官方結果來源突破 + baseline 重新驗證
-
-完整報告見 `data/research/p6/batch6-acceptance-report.md`。
-
-### 階段
-
-| 項目 | 狀態 | 結果 |
-|---|---|---|
-| P0 官方結果來源 | ✅ 達成 | 新增**國立臺灣大學**教務處註冊組來源 |
-| P1 baseline 重新驗證 | ✅ 完成 | 找出 v1 的 **2 個真實缺陷**，重寫為 v2 |
-| P2 兩項資料缺口 | ❌ **未完成** | 政大 110/111 繁星、中興 112–115 皆維持原狀 |
-| P3 資料集稽核 | ✅ 完成 | 推翻 B5 的 1,843→1,795 解釋，修正 1 個真實錯誤 |
-| P4 校系難度規格 | ✅ 完成 | 規格已定，未實作 |
-| P5 交付 | ✅ 完成 | 測試 82 檔／995 項全過 |
-
-### P0：新增台大來源（本批唯一新增且完整驗證的來源）
-
-`學士班多元化招生錄取註冊統計表`，下載 9 份 PDF，解析出 **686 筆**校系年度紀錄，
-涵蓋 **107–115 共 9 個學年度**，每筆均通過文件自身印出的 `註冊/錄取 = 註冊率` 驗證
-（**686/686**），結構衝突 0 筆。
-
-這是**校系級實際結果**：錄取人數與實際註冊人數。
-**不是**一階篩選／二階參與／備取——台大該文件沒有這些欄位，一律存 null 並註明原因。
-
-四個關鍵陷阱（皆有測試鎖住）：
-
-1. `115學年度...pdf` **內含 114 與 115 兩份文件**（各 15 頁），管道組合還不同。
-2. **學年度要讀文件標題（「一一四學年度」），不是 `資料日期`。**
-   107 檔的截止日是 108 年 3 月 7 日（學期中臨時統計）。
-   一開始用日期當學年度，導致 64/75 筆與真正的 108 檔衝突。改讀標題後衝突歸零。
-3. 表頭標籤數 ≠ 欄位群組數時**整頁跳過**。同一份 PDF 第 6–15 頁是
-   學士後／轉學考／其他管道，管道不同，整份排除。
-4. 只留 `個人申請` 欄；`總計`、`考試分發`、`學士後醫學`、`轉學考` 全部不入資料集。
-
-陽明交通／中央／高科大本批仍 `blocked`（載入失敗或檔案清單未輸出）。
-
-### P1：baseline v1 的兩個真實缺陷
-
-1. **合併模型跨年鍵只有「系名」。** 中興與政大都有化學工程學系，
-   於是合併模型把兩個不同學校的系當成同一條序列訓練。已改為 `(school, department)`。
-2. **缺失特徵被補成 0**（`prev["quota"] or 0`），把「沒印」變成「是 0」。
-   已改為排除該列並計數。
-
-**結果（研究用途，非準確率）**
-
-只用 Y−1 落後值時：合併 RMSE 0.0889、r² 0.275，比「去年值」基準好 13.1%。
-但逐年看，中興 6 個測試年有 **3 年輸給「直接用去年值」**，其中 111 年 r² = −0.55。
-合併數字掩蓋了這些失敗。
-
-**加入新特徵反而變差**：F2（加篩選人數／率）r² 從 0.275 掉到 0.157；
-F3（加一階篩選標準）r² = −0.259，不如基準，判定 `blocked`。
-固定 155 列的消融顯示，拿掉去年錄取率反而最好（r² 0.184）。
-
-**結論：不應再堆模型。** 缺的是新資料來源，不是新欄位組合。
-
-### P3：1,843 → 1,795 的原解釋是錯的
-
-B5 稱減少的是「同一系因錯誤代碼被算兩次」。以 `scripts/p6-dedup-ledger.py`
-從來源紀錄重算：**同年度同一系帶兩個代碼的情形 = 0**。
-且方向相反——代碼 bug 修正後那些列應該分開而非合併，列數會變多。
-
-**48 列的減少原因無法從現存檔案重建**（`data/processed/*` 被 gitignore，
-前一版統一檔已被覆蓋）。記為未解缺口，不補故事。
-「列數減少 = 品質提升」不成立。
-
-**另修正一個真實錯誤**：`identity_status` 在三處被寫死成 `code_and_name_present`，
-只要有代碼就算通過。實際有 **154 列**（政大 110/111/112 申請為主）
-有代碼但無系名，缺名稱即無法跨年 join，卻被標成「齊全」。已修正。
-
-### 下一批優先順序
-
-1. **台大 90–106 共 17 個學年度**（來源已確認存在，只差下載解析）——成本最低產出最高。
-2. 政大 110/111 繁星欄位語義（解鎖 90 列）。
-3. 各校投報人數定義說明（跨校比較唯一障礙）。
-4. 中興 112–115 超篩界線（正式公文申請）。
-5. Baseline：不要再加特徵，已證實會變差。
+1. 續查?��?交通大學�??��??�統計�?訊」�??�夾（唯一確�?存在但未?��?檔�??�入?????
+2. ?�試中央大學?��?科大?��??��??�批載入失�?，�??�當作無資�?）�?
+3. ?�大 110/111 繁�?：�?得表?��??�說?��??��?定�?�?? 90 ?��???
+4. 中�? 112??15 超篩?��?：正式公?�管?��??��??�申請�?
+5. ?�人層�?資�??��??�進�??��???PIPIA＋校?��?議�??��?資�??��??�校系年度�??�績條件?��???
 
 ---
 
-## Batch 7（2026-10-19）：臺大歷史擴充、跨校標準、溯源修復
+## Batch 6�?026-10-18）�?官方結�?來�?突破 + baseline ?�新驗�?
 
-完整報告見 `data/research/p7/batch7-acceptance-report.md`。
+完整?��?�?`data/research/p6/batch6-acceptance-report.md`??
 
-### 階段
+### ?�段
 
-| 項目 | 狀態 | 結果 |
+| ?�目 | ?�??| 結�? |
 |---|---|---|
-| P0 臺大歷史擴充 | ✅ 部分達成 | 新增 99–106（576 筆）；90–98 為純掃描檔，無法解析 |
-| P1 跨校指標標準 | ✅ 完成 | 12 個概念 + 可比性矩陣；臺大納入統一模型 |
-| P2 筆數差異與識別 | ✅ 完成 | 差異確認無法重建；154 筆待覆核清單已建立 |
-| P3 既有缺口 | ⚠️ 有新證據未解 | 政大維持 `parse_failed`；中興找到新來源但不含超篩分數 |
-| P4 baseline 重新評估 | ✅ 完成 | 結論是**不做實驗**：臺大缺分母 |
-| P5 交付 | ✅ 完成 | 測試 83 檔／1,026 項全過 |
+| P0 官方結�?來�? | ???��? | ?��?**?��??�灣大學**?��??�註?��?來�? |
+| P1 baseline ?�新驗�? | ??完�? | ?�出 v1 ??**2 ?��?實缺??*，�?寫為 v2 |
+| P2 ?��?資�?缺口 | ??**?��???* | ?�大 110/111 繁�??�中??112??15 ?�維?��??� |
+| P3 資�??�稽??| ??完�? | ?�翻 B5 ??1,843??,795 �??，修�?1 ?��?實錯�?|
+| P4 ?�系??��規格 | ??完�? | 規格已�?，未實�? |
+| P5 交�? | ??完�? | 測試 82 檔�?995 ?�全??|
 
-### P0：臺大 99–106 新增 576 筆
+### P0：新增台大�?源�??�批?��??��?且�??��?證�?來�?�?
 
-26 個檔案（90–115）全部下載並記錄 SHA-256。
-**新增 99–106 共 8 個學年度、576 筆，累計 1,262 筆、17 個學年度，
-通過 `註冊/錄取=註冊率` 驗證 1,262/1,262。**
+`學士?��??��??��??��?註�?統�?表`，�?�?9 �?PDF，解?�出 **686 �?*?�系年度紀?��?
+涵�? **107??15 ??9 ?�學年度**，�?筆�??��??�件?�身?�出??`註�?/?��? = 註�??�` 驗�?
+�?*686/686**）�?結�?衝�? 0 筆�?
 
-**90–98（9 年）明確為缺口**：每頁 1 張內嵌圖、0 個可擷取文字、
-0 條線框；原生掃描僅 72–88 DPI。OCR 探測顯示**執行器本身在本環境不可用**
-（對已知可讀的圖片也回傳 0 行），與臺大檔案無關。已記錄於
-`ntu-coverage.json` 的 `ocr_availability`。**不以鄰近年份推估。**
+?�是**?�系級實?��???*：�??�人?��?實�?註�?人數??
+**不是**一?�篩?��?二�??��?／�??�——台大該?�件沒�??��?欄�?，�?律�? null 並註?��??��?
 
-另修解析器一個 bug：檔名正則寫死 3 位數，`multiadmit_99.pdf` 直接拋例外。
+?�個�??�陷?��??��?測試?��?）�?
 
-### P1：跨校指標標準
+1. `115學年�?..pdf` **?�含 114 ??115 ?�份?�件**（�? 15 ?��?，管?��??��?不�???
+2. **學年度�?讀?�件標�?（「�?一?�學年度?��?，�???`資�??��?`??*
+   107 檔�??�止?�是 108 �?3 ??7 ?��?學�?中臨?�統計�???
+   一?��??�日?�當學年度�?導致 64/75 筆�??�正??108 檔�?突。改讀標�?後�?突歸?��?
+3. 表頭標籤????欄�?群�??��?**?��?跳�?**?��?一�?PDF �?6??5 ?�是
+   學士後�?轉學?��??��?管�?，管?��??��??�份?�除??
+4. ?��? `?�人?��?` 欄�?`總�?`?�`?�試?�發`?�`學士後醫學`?�`轉學?�` ?�部不入資�??��?
 
-統一模型 **3,057 列**（臺大 1,262／中興 930／政大 865），年度 99–115。
+?��?交通�?中央／�?科大?�批�?`blocked`（�??�失?��?檔�?清單?�輸?��???
 
-可比性矩陣：**完全可比 0 組**、`comparable_with_caveat` 12 組、
-`not_comparable` 23 組、`unknown` 1 組。
+### P1：baseline v1 ?�兩?��?實缺??
 
-明確禁止「報名人數」自動對應第一階段人數：中興結果表的報名人數是**第二階段**
-人數，政大的是**全管道**總投報，母體不同。名額／篩選標準／錄取／備取／遞補／
-註冊是六個不同概念，分開存放。
+1. **?�併模�?跨年?�只?�「系?�」�?* 中�??�政大都?��?學工程學系�?
+   ?�是?�併模�??�兩?��??�學?��?系當?��?一條�??��?練。已?�為 `(school, department)`??
+2. **缺失?�徵被�???0**（`prev["quota"] or 0`）�??�「�??�」�??�「是 0?��?
+   已改?��??�該?�並計數??
 
-### P2：1,843 → 1,795 確認無法重建
+**結�?（�?究用?��??��?確�?�?*
 
-證據：`data/processed/` **從未被提交**（git 只有 `.gitkeep`）；
-產生腳本 `p6-build-unified-view.py` **未被追蹤**；數字只存在於三份敘述文件。
-維持 `unresolved_provenance_gap`，「列數減少＝品質提升」不再被使用。
+?�用 Y?? ?��??��?：�?�?RMSE 0.0889?�r² 0.275，�??�去年值」基準好 13.1%??
+但逐年?��?中�? 6 ?�測試年??**3 年輸給「直?�用?�年?��?*，其�?111 �?r² = ??.55??
+?�併?��??��?了這�?失�???
 
-新增 `data-lineage-manifest-v1.json`，每個資料集記錄
-來源／解析／去重／最終列數，防止重演。
+**?�入?�特徵�??��?�?*：F2（�?篩選人數／�?）r² �?0.275 ?�到 0.157�?
+F3（�?一?�篩?��?準�?r² = ??.259，�?如基準�??��? `blocked`??
+?��? 155 ?��?消�?顯示，拿?�去年�??��??�而�?好�?r² 0.184）�?
 
-154 筆無名稱列全部進入待覆核清單，`identity_status` 修正已套用至四個分支，
-禁止僅憑代碼建立跨年關聯。
+**結�?：�??��??�模?��?* 缺�??�新資�?來�?，�??�新欄�?組�???
 
-### P3：兩項缺口的最新狀態
+### P3�?,843 ??1,795 ?��?�???�錯??
 
-- **政大 110/111 繁星**：本批做了獨立驗證探測，5 個候選列 **0 列**滿足
-  `印出錄取率 == B/A`。表頭標籤在多個 x 位置重疊，無法判定歸屬。
-  **B3 的 fail-closed 成立，維持 `parse_failed`。**
-- **中興 112–115 超篩界線**：找到 B5 從未檢查的官方來源
+B5 稱�?少�??�「�?一系�??�誤�?��被�??�次?�。以 `scripts/p6-dedup-ledger.py`
+從�?源�??��?算�?**?�年度�?一系帶?�個代碼�??�形 = 0**??
+且方?�相?�——代�?bug 修正後那些�??�該?��??��??�併，�??��?變�???
+
+**48 ?��?減�??��??��?從現存�?案�?�?*（`data/processed/*` �?gitignore�?
+?��??�統一檔已被�??��??��??�未�?��???不�??��???
+?��??��?�?= ?�質?��??��??��???
+
+**?�修�???��?實錯�?*：`identity_status` ?��??�被寫死??`code_and_name_present`�?
+?��??�代碼就算通�??�實?��? **154 ??*（政�?110/111/112 ?��??�主�?
+?�代碼�??�系?��?缺�?稱即?��?跨年 join，卻被�??�「�??�」。已修正??
+
+### 下�??�優?��?�?
+
+1. **?�大 90??06 ??17 ?�學年度**（�?源已確�?存在，只差�?載解?��??�—�??��?低產?��?高�?
+2. ?�大 110/111 繁�?欄�?語義（解??90 ?��???
+3. ?�校?�報人數定義說�?（跨?��?較唯一?��?）�?
+4. 中�? 112??15 超篩?��?（正式公?�申請�???
+5. Baseline：�?要�??�特徵�?已�?實�?變差??
+
+---
+
+## Batch 7�?026-10-19）�??�大歷史?��??�跨?��?準、溯源修�?
+
+完整?��?�?`data/research/p7/batch7-acceptance-report.md`??
+
+### ?�段
+
+| ?�目 | ?�??| 結�? |
+|---|---|---|
+| P0 ?�大歷史?��? | ???��??��? | ?��? 99??06�?76 筆�?�?0??8 ?��??��?檔�??��?�?? |
+| P1 跨校?��?標�? | ??完�? | 12 ?��?�?+ ?��??�矩????�大納入統�?模�? |
+| P2 筆數差異?��???| ??完�? | 差異確�??��??�建�?54 筆�?覆核清單已建�?|
+| P3 ?��?缺口 | ?��? ?�新證�??�解 | ?�大維�? `parse_failed`；中?�找?�新來�?但�??��?篩�???|
+| P4 baseline ?�新評估 | ??完�? | 結�???*不�?實�?**：臺大缺?��? |
+| P5 交�? | ??完�? | 測試 83 檔�?1,026 ?�全??|
+
+### P0：臺�?99??06 ?��? 576 �?
+
+26 ?��?案�?90??15）全?��?載並記�? SHA-256??
+**?��? 99??06 ??8 ?�學年度??76 筆�?累�? 1,262 筆�?7 ?�學年度�?
+?��? `註�?/?��?=註�??�` 驗�? 1,262/1,262??*
+
+**90??8�? 年�??�確?�缺??*：�???1 張內嵌�??? ?�可?��??��???
+0 條�?框�??��??��???72??8 DPI?�OCR ?�測顯示**?��??�本身在?�環境�??�用**
+（�?已知?��??��??��??�傳 0 行�?，�??�大檔�??��??�已記�???
+`ntu-coverage.json` ??`ocr_availability`??*不以?��?年份?�估??*
+
+?�修�???��???bug：�??�正?�寫�?3 位數，`multiadmit_99.pdf` ?�接?��?外�?
+
+### P1：跨?��?標�?�?
+
+統�?模�? **3,057 ??*（臺�?1,262／中??930／政�?865）�?年度 99??15??
+
+?��??�矩???**完全?��? 0 �?*?�`comparable_with_caveat` 12 組�?
+`not_comparable` 23 組、`unknown` 1 組�?
+
+?�確禁止?�報?�人?�」自?��??�第一?�段人數：中?��??�表?�報?�人?�是**第�??�段**
+人數，政大�???*?�管??*總�??��?母�?不�??��?額�?篩選標�?／�??��??��?／�?補�?
+註�??�六?��??��?念�??��?存放??
+
+### P2�?,843 ??1,795 確�??��??�建
+
+證�?：`data/processed/` **從未被�?�?*（git ?��? `.gitkeep`）�?
+?��??�本 `p6-build-unified-view.py` **?�被追蹤**；數字只存在?��?份�?述�?件�?
+維�? `unresolved_provenance_gap`，「�??��?少�??�質?��??��??�被使用??
+
+?��? `data-lineage-manifest-v1.json`，�??��??��?記�?
+來�?／解?��??��?／�?終�??��??�止?��???
+
+154 筆無?�稱?�全?�進入待�??��??��?`identity_status` 修正已�??�至?�個�??��?
+禁止?��?�?��建�?跨年?�聯??
+
+### P3：兩?�缺????�?��???
+
+- **?�大 110/111 繁�?**：本?��?了獨立�?證探測�?5 ?�候選??**0 ??*滿足
+  `?�出?��???== B/A`?�表?��?籤在多�?x 位置?��?，無法判定歸屬�?
+  **B3 ??fail-closed ?��?，維??`parse_failed`??*
+- **中�? 112??15 超篩?��?**：找??B5 從未檢查?��??��?�?
   `recruit.nchu.edu.tw/college-exam/CAAC/{年}/{年}APP_S1PassData.pdf`
-  （111–115 皆可下載，已取得 112–115）。
-  **但結構探測顯示這些 PDF 只有人數、沒有超篯分數**，因此不能解鎖此缺口。
-  維持 `not_public`；此來源列為下一批可補篩選計數的路線。
+  �?11??15 ?�可下�?，已?��? 112??15）�?
+  **但�?構探測顯示這�? PDF ?��?人數?��??��?篯�???*，�?此�??�解?�此缺口??
+  維�? `not_public`；此來�??�為下�??�可補篩?��??��?路�???
 
-### P4：baseline 結論是「不做實驗」
+### P4：baseline 結�??�「�??�實驗�?
 
-臺大**沒有投報人數欄**，baseline 標籤 `primary_admitted / stage1_applicants`
-在全部 1,262 列上都無定義 → **未訓練任何含臺大的模型**。
+?�大**沒�??�報人數�?*，baseline 標籤 `primary_admitted / stage1_applicants`
+?�全??1,262 ?��??�無定義 ??**?��?練任何含?�大?�模??*??
 
-重跑中興／政大結果與 B6 完全一致（合併 RMSE 0.0889、r² 0.275）。
-臺大列被排除並計數（`stage1_applicants_missing` 44 → 1,306），未補 0。
+?��?中�?／政大�??��? B6 完全一?��??�併 RMSE 0.0889?�r² 0.275）�?
+?�大?�被?�除並�??��?`stage1_applicants_missing` 44 ??1,306）�??��? 0??
 
-實質改善只有年度覆蓋：**臺大獨有 99–104 共 6 個學年度**，
-但因缺分母尚未轉化為可比較的評估條件。
+實質?��??��?年度覆�?�?*?�大?��? 99??04 ??6 ?�學年度**�?
+但�?缺�?母�??��??�為?��?較�?評估條件??
 
-### 下一批優先順序
+### 下�??�優?��?�?
 
-1. 整合中興 `S1PassData`（112–115），逐欄驗證語義後再進資料集。
-2. 臺大逐校系申請入學報名人數（補分母，讓 1,262 筆可評估）。
-3. 臺大 90–98 掃描檔：待 OCR 環境可用，並先評估 72–88 DPI 的品質上限。
-4. 政大 110/111 繁星：需官方表格說明文件。
-5. 中興超篯界線：`S1PassData` 不含分數，維持 `not_public`。
-
----
-
-## Batch 8（2026-10-19）：中興 S1PassData 整合與可重現性
-
-完整報告見 `data/research/p8/batch8-acceptance-report.md`。
-
-### 階段
-
-| 項目 | 狀態 | 結果 |
-|---|---|---|
-| P0 調查與驗證 | ✅ 完成 | 語義經表頭證實，並與 S4-B 交叉核對 |
-| P1 整合 | ✅ 完成（**零新增**） | 統一資料集維持 3,057 列，僅新增獨立佐證 |
-| P2 可重現性 | ⚠️ **只提出方案** | commit 被禁止，未執行任何 git 變更 |
-| P3 缺口狀態 | ✅ 維持明確 | 四項缺口狀態未變，證據增強一項 |
-| P4 測試與驗收 | ✅ 完成 | 84 檔／1,044 項全過 |
-
-### P0/P1：中興 S1PassData —— 最重要的結論是「它沒有新增資料」
-
-來源：招生暨資訊網《大學申請入學第一階段通過篩選人數統計表》，112–115 全部解析成功，
-共 **201 筆**，學年度取自文件標題。
-
-**四個欄位全是計數，沒有任何分數欄：**
-報名人數、通過第一階段篩選人數、通過原住民外加名額篩選人數、通過閾値外加名額篩選人數。
-
-**與 S4-B 交叉核對（依系名）：篩選通過 201/201 一致、報名人數 151/151 一致，一致率 100%。**
-兩個系統分屬教務處與招生暨資訊組，因此是真正的獨立佐證。
-
-**結論：統一資料集 0 新增列、0 新增值。**
-lineage manifest 明確記錄 `new_rows: 0`，不製造第二個真相來源。
-
-後兩欄（新資訊）**保留在來源專屬層**，不硬塞進統一 schema：
-閾値是分數規則而非僑生國籍，**絕不可**對應 `stage1_passed_offshore`。
-
-### 解析過程中修掉的五個真實坑
-
-1. 標題橫跨與數值欄相同 x 範圍且含相同字詞 → 污染欄位比對
-2. ±45px 視窗讓相鄰欄標籤互相滲漏 → 改為最近欄一對一歸屬
-3. 115 大量校系的數字列與系名列垂直錯開 → 以垂直鄰近合併
-4. **來源用 U+96E2 関／U+5CF6 値，而非 U+95BE 閾／U+503C 值** → 以碼位比對
-5. 標題「第 1 階段」的孤立數字會誤判資料列起點 → 改以校系代碼判定
-
-### 超篩界線：證據增強，狀態不變
-
-S4-B 的 112–115 **沒有** `stage1_cut_score` 工作表；
-本批 S1PassData **也沒有**任何分數欄。
-**兩個獨立官方系統一致確認未公布**，`not_public` 維持不變，不重新分類。
-
-### P2：可重現性 —— 最大的單一風險
-
-| 事實 | 值 |
-|---|---|
-| git 追蹤的 Python 解析器 | **0** |
-| 磁碟上的研究解析器 | **68，全部未追蹤** |
-| 重跑解析器輸出是否位元相同 | ✅ identical（2/2） |
-
-**流程是確定性的，但程式碼沒有被保存——乾淨 clone 無法重建任何衍生資料集。**
-已提出四步方案（追蹤解析器／追蹤小型證據檔／新增重建入口／大型產出維持不入 git）。
-**本批未執行任何 git 變更**，因 commit 被明令禁止。
-
-### P3：四項缺口狀態未變
-
-臺大 90–98 `unparseable`、政大 110/111 繁星 `parse_failed`、
-中興 112–115 超篯界線 `not_public`（證據增強）、
-1,843 → 1,795 `unresolved_provenance_gap`。
-
-### 下一批優先順序
-
-1. **執行可重現性方案**（需允許 commit）：目前最大風險。
-2. 臺大逐校系申請入學報名人數：讓 1,262 筆有分母。
-3. 中興超篯界線：兩系統確認未公布，僅剩公文申請路線。
-4. 政大 110/111 繁星：需官方表格說明文件。
-5. 臺大 90–98：等待可用 OCR 環境。
+1. ?��?中�? `S1PassData`�?12??15）�??��?驗�?語義後�??��??��???
+2. ?�大?�校系申請入學報?�人?��?補�?母�?�?1,262 筆可評估）�?
+3. ?�大 90??8 ?��?檔�?�?OCR ?��??�用，並?��?�?72??8 DPI ?��?質�??��?
+4. ?�大 110/111 繁�?：�?官方表格說�??�件??
+5. 中�?超篯?��?：`S1PassData` 不含?�數，維??`not_public`??
 
 ---
 
-## Batch 9（2026-10-19）：研究流程可重現性
+## Batch 8�?026-10-19）�?中�? S1PassData ?��??�可?�現??
 
-完整報告見 `data/research/p9/research-pipeline.md`。
+完整?��?�?`data/research/p8/batch8-acceptance-report.md`??
 
-### 階段
+### ?�段
 
-| 項目 | 狀態 | 結果 |
+| ?�目 | ?�??| 結�? |
 |---|---|---|
-| P0 盤點與保護 | ✅ 完成 | 68 個解析器完成分類與依賴圖 |
-| P1 最小保存策略 | ✅ 完成 | 明確允許清單，忽略政策維持不變 |
-| P2 單一重建入口 | ✅ 完成 | `scripts/p9-rebuild-research-data.py` |
-| P3 重建驗證 | ✅ 完成 | 完整重建雜湊全對；無來源時**大聲失敗** |
-| P4 Git 提交 | ✅ 完成（未 push） | 僅 stage 核准清單，逐檔點名 |
+| P0 調查?��?�?| ??完�? | 語義經表?��?實�?並�? S4-B 交�??��? |
+| P1 ?��? | ??完�?�?*?�新�?*�?| 統�?資�??�維??3,057 ?��??�新增獨立�?�?|
+| P2 ?��??��?| ?��? **?��??�方�?* | commit 被�?止�??�執行任�?git 變更 |
+| P3 缺口?�??| ??維�??�確 | ?��?缺口?�?�未變�?證�?增強一??|
+| P4 測試?��???| ??完�? | 84 檔�?1,044 ?�全??|
 
-### P0：68 個解析器分類
+### P0/P1：中??S1PassData ?��??�?��??��?論是?��?沒�??��?資�???
 
-| 類別 | 數量 | 說明 |
-|---|---|---|
-| 正式重建管線（Tier A） | 24 | 進入 `p9-rebuild-research-data.py` 的 STEPS |
-| 產出已驗證證據的批次工具（Tier B） | 2 | OCR winrt（ps1/cs），供掃描年度說明引用 |
-| 一次性調查腳本（Tier C） | 29 | `p5d`–`p5o` 影像／篩選比對，產物已在 git 的 `data/research/p5r` |
-| **絕不可提交** | 1 | `scripts/__pycache__/`（產生位元碼） |
+來�?：�??�暨資�?網《大學申請入學第一?�段?��?篩選人數統�?表》�?112??15 ?�部�???��?�?
+??**201 �?*，學年度?�自?�件標�???
 
-**關鍵安全發現：68 個腳本全部離線，沒有任何一個引用資料庫驅動或網路呼叫。**
-因此重建流程在結構上不可能寫入 Neon——這已成為 preflight 的硬性檢查。
+**?�個�?位全?��??��?沒�?任�??�數欄�?**
+?��?人數?�通�?第�??�段篩選人數?�通�??��?民�??��?額篩?�人?�、通�??�値�??��?額篩?�人?��?
 
-**依賴圖**：無任何腳本互相 import，因此沒有共用函式庫，也沒有匯入路徑風險。
-鏈條為：raw → 來源解析器 → mapping → 統一資料集 → 品質稽核 → 證據／字典／manifest。
+**??S4-B 交�??��?（�?系�?）�?篩選?��? 201/201 一?�、報?�人??151/151 一?��?一?��? 100%??*
+?�個系統�?屬�??��??��??�暨資�?組�??�此?��?�???��?佐�???
 
-### P2/P3：重建入口與驗證
+**結�?：統一資�???0 ?��??��? ?��??��?*
+lineage manifest ?�確記�? `new_rows: 0`，�?製造第二個�??��?源�?
 
-| 驗收項 | 結果 |
+後兩欄�??��?訊�?**保�??��?源�?屬層**，�?硬�??�統一 schema�?
+?�値是?�數規�??��??��??��?�?*絕�???*對�? `stage1_passed_offshore`??
+
+### �???��?中修?��?五個�?實�?
+
+1. 標�?橫跨?�數?��??��? x 範�?且含?��?字�? ??污�?欄�?比�?
+2. ±45px 視�?讓相?��?標籤互相滲�? ???�為?�近�?一對�?歸屬
+3. 115 大�??�系?�數字�??�系?��??�直?��? ??以�??�鄰近�?�?
+4. **來�???U+96E2 ?��?U+5CF6 ?��??��? U+95BE ?��?U+503C ??* ??以碼位�?�?
+5. 標�??�第 1 ?�段?��?孤�??��??�誤?��??��?起�? ???�以?�系�?��?��?
+
+### 超篩?��?：�??��?強�??�?��?�?
+
+S4-B ??112??15 **沒�?** `stage1_cut_score` 工�?表�?
+?�批 S1PassData **也�???*任�??�數欄�?
+**?�個獨立�??�系統�??�確認未?��?**，`not_public` 維�?不�?，�??�新?��???
+
+### P2：可?�現???��??�大�??��?風險
+
+| 事實 | ??|
 |---|---|
-| preflight（Python、4 個套件、DB／網路禁令） | ✅ 通過 |
-| 完整重建 | ✅ 19 步全過 |
-| 輸出雜湊比對 | ✅ **57/57 相符** |
-| 乾淨目錄 + 原始來源 | ✅ **56/57 相符** |
-| 乾淨目錄 + **無**原始來源 | ✅ **exit 5，且未產生統一資料集** |
+| git 追蹤??Python �????| **0** |
+| 磁�?上�??�究�????| **68，全?�未追蹤** |
+| ?��?�???�輸?�是?��??�相??| ??identical�?/2�?|
 
-唯一差異是 `reproducibility-assessment-v1.json`：該產物刻意記錄 git 狀態，
-隔離目錄沒有 git，因此**環境相依是設計使然**，非內容不一致。
+**流�??�確定性�?，�?程�?碼�??�被保�??�—乾�?clone ?��??�建任�?衍�?資�??��?*
+已�??��?步方案�?追蹤�???��?追蹤小�?證�?檔�??��??�建?�口／大?�產?�維?��???git）�?
+**?�批?�執行任�?git 變更**，�? commit 被�?令�?止�?
 
-#### 一個必須誠實處理的發現
+### P3：�??�缺????�未�?
 
-最初位元級比對有 **16 處不相符**。逐一追查後確認：
+?�大 90??8 `unparseable`?�政�?110/111 繁�? `parse_failed`??
+中�? 112??15 超篯?��? `not_public`（�??��?強�???
+1,843 ??1,795 `unresolved_provenance_gap`??
 
-- **15 處是 `generated_at` 等時間戳造成的假警報。**
-  因此改用 `stable_digest()`（移除易變欄位後再雜湊）。
-- **1 處（`source-registry.json`）是我自己比對邏輯的 bug**：
-  該檔由兩個步驟寫入，我比對的是**第一個寫入者留下的中間狀態**。
-  修正為「同檔取最後寫入者」後歸零。
+### 下�??�優?��?�?
 
-**沒有任何一處是靠更新基準值掩蓋的**，兩種原因都先查清才動手。
+1. **?��??��??�性方�?*（�??�許 commit）�??��??�大風?��?
+2. ?�大?�校系申請入學報?�人?��?�?1,262 筆�??��???
+3. 中�?超篯?��?：兩系統確�??�公布�??�剩?��??��?路�???
+4. ?�大 110/111 繁�?：�?官方表格說�??�件??
+5. ?�大 90??8：�?待可??OCR ?��???
 
-### 安全性掃描
+---
 
-掃描 162 個文字檔，未發現真實憑證。
-唯一的 credential 樣命中在使用者自己的 `scripts/gemini-ocr.test.mjs`
-（`[HIDDEN]`、`AIzaSyABCDEF1234567890_xyz` 等明顯假值），該檔不在核准清單內。
+## Batch 9�?026-10-19）�??�究流�??��??��?
 
-### P4：提交
+完整?��?�?`data/research/p9/research-pipeline.md`??
 
-- **未使用 `git add -A` 或 `git add .`**；逐檔點名 stage，並在 stage 後
-  斷言實際 staged 集合與核准清單完全相同，否則中止。
-- git 會把未追蹤目錄折叠成單一條目，因此腳本**逐檔列舉**研究目錄內容，
-  並拒絕其中的二進位／原始檔，確保沒有 wildcard 行為。
-- 使用者自己的產品工作（`src/`、`docs/`、`package*.json`、`.env.example`、
-  app 測試、`gemini-*`）**全部保持未提交、未被更動**。
-- `data/raw/*`、`data/processed/*` 的忽略政策**維持不變**。
+### ?�段
 
-### 下一批優先順序
+| ?�目 | ?�??| 結�? |
+|---|---|---|
+| P0 ?��??��?�?| ??完�? | 68 ?�解?�器完�??��??��?賴�? |
+| P1 ?�小�?存�???| ??完�? | ?�確?�許清單，忽?�政策維?��?�?|
+| P2 ?��??�建?�口 | ??完�? | `scripts/p9-rebuild-research-data.py` |
+| P3 ?�建驗�? | ??完�? | 完整?�建?��??��?；無來�???*大聲失�?** |
+| P4 Git ?�交 | ??完�?（未 push�?| ??stage ?��?清單，逐�?點�? |
 
-1. `scripts/__pycache__/` 加入 `.gitignore`（防止日後誤提交）。
-2. 臺大逐校系申請入學報名人數：讓 1,262 筆有分母。
-3. 評估是否將小型證據型產出（`data/processed/eval/*.json`）納入 git——
-   需先逐檔確認不含考生個資。
-4. 來源消失風險：官方檔案非長期保證，需為每個來源準備替代取得路線。
+### P0�?8 ?�解?�器?��?
 
-## P5.6 品質稽核（2026-10-23，唯讀）
+| 類別 | ?��? | 說�? |
+|---|---|---|
+| �???�建管�?（Tier A�?| 24 | ?�入 `p9-rebuild-research-data.py` ??STEPS |
+| ?�出已�?證�??��??�次工具（Tier B�?| 2 | OCR winrt（ps1/cs）�?供�??�年度說?��???|
+| 一次性調?�腳?��?Tier C�?| 29 | `p5d`?�`p5o` 影�?／篩?��?對�??�物已在 git ??`data/research/p5r` |
+| **絕�??��?�?* | 1 | `scripts/__pycache__/`（產?��??�碼�?|
 
-- DB：67 schools / 2211 departments / 2207 department_admissions（114:1 TEST, 115:2206）；孤兒 0。
-- 一階：檢定 text 儲存、NULL 未補 0；screening_ratio/screening_score 全 NULL；first_stage_weight 7 NULL；source_url 1 NULL。
-- 二階：second_stage_items 4178；item_type 全 NULL；second_stage_weight 2207 全 NULL；1 admission 無 SSI；7 admissions 無 SSR。
-- tech：65 groups/170 items；2142 admissions 無 tech；65 items multiplier NULL。
-- data_sources：5 筆，4 筆 official 缺 retrieved_at/parser_version。
-- 測試：1067 passed / 86 files；typecheck 0；lint 0。
-- 詳見 docs/data-quality-audit.md 與 PROJECT_STATUS.md。
+**?�鍵安全?�現�?8 ?�腳?�全?�離線�?沒�?任�?一?��??��??�庫驅�??�網路呼?��?*
+?�此?�建流�??��?構�?不可?�寫??Neon?�—這已?�為 preflight ?�硬?�檢?��?
 
-## P5.7 核心招生資料解析／入庫修復調查（2026-10-23，唯讀根因）
+**依賴??*：無任�??�本互相 import，�?此�??�共?�函式庫，�?沒�??�入路�?風險??
+?��??��?raw ??來�?�??????mapping ??統�?資�??????�質稽核 ??證�?／�??��?manifest??
 
-- second_stage_weight 全 NULL：fromDetail.ts 設 secondStage.overallWeight = null 固定；來源無整體二階佔比，個別項目 weight 已存 second_stage_items.weight。語意 NULL 正確，非缺陷。
-- screening_ratio_1..3 / screening_score_* 全 NULL：detail normalizer 故意留 null（明細頁為每科倍率，非 aggregate ratio）。語意 NULL 正確。
-- item_type 全 NULL：fromDetail.ts 設 itemType: null 固定；DB 欄位存在且 loader 寫入，但來源未提供分類。分類需人工/規則，尚未實作（待 P5.8）。
-- multiplier NULL（65 tech items）：parser toRatio 回 null，代表來源缺值/不適用；需逐筆確認。
-- source_url NULL（1 筆）：TEST-CS 測試種子，research_only，非正式缺漏。
-- data_sources official 4 筆缺 retrieved_at/parser_version/source_url：需人工補追溯，不可虛構。
-- tech 2142 admissions 無 tech：多數為非術科系，屬不適用；需建立適用性分類。
+### P2/P3：�?建入???驗�?
 
-結論：P5.6 多數 NULL 為語意正確的缺漏，非解析缺陷。未修改正式資料。詳見 docs/data-quality-audit.md。
+| 驗收??| 結�? |
+|---|---|
+| preflight（Python?? ?��?件、DB／網路�?令�? | ???��? |
+| 完整?�建 | ??19 步全??|
+| 輸出?��?比�? | ??**57/57 ?�符** |
+| 乾淨?��? + ?��?來�? | ??**56/57 ?�符** |
+| 乾淨?��? + **??*?��?來�? | ??**exit 5，�??�產?�統一資�???* |
 
-## P5.8 甄試項目分類與術科適用性（2026-10-23，程式+測試）
+?��?差異??`reproducibility-assessment-v1.json`：該?�物?��?記�? git ?�?��?
+?�離?��?沒�? git，�?�?*?��??��??�設計使??*，�??�容不�??��?
 
-- 新增 src/data/importers/official/application115/detail/item-type-classifier.ts：ITEM_TYPE_RULES（IT-01..05）+ classifyItemType + classifyTechApplicability。
-- 新增 tests/item-type-classifier.test.ts（10 passed）。
-- 全量測試 1077 passed / 87 files；typecheck 0；lint 0。
-- 正式資料未變更；item_type 回填仍待 dry-run/驗證（P5.9）。
+#### 一?��??��?實�??��??�現
 
-## P5.9 Dry-run 分類（2026-10-23，唯讀）
+?�?��??��?比�???**16 ?��??�符**?�逐�?追查後確認�?
 
-- 新增 scripts/p59-classify-dryrun.ts：唯讀 DB 分類，輸出 data/research/p5r/p59-dryrun.json。
-- item_type：總 4178；interview 1741、review 2208、written 133、practical 13、portfolio 1、other 82、unknown 0；可回填 4096。
-- tech：applicable 65、unknown 2142、not_applicable 0、needs_review 0；異常 0。
-- 正式資料未變更。
+- **15 ?�是 `generated_at` 等�??�戳?��??��?警報??*
+  ?�此?�用 `stable_digest()`（移?��?變�?位�??��?湊�???
+- **1 ?��?`source-registry.json`）是?�自己�?對�?輯�? bug**�?
+  該�??�兩?�步驟寫?��??��?對�???*第�??�寫?�者�?下�?中�??�??*??
+  修正?�「�?檔�??�後寫?�者」�?歸零??
 
-## P5.10 分類抽查與回填安全準備（2026-10-23，唯讀）
+**沒�?任�?一?�是?�更?�基準值掩?��?**，兩種�??�都?�查清�??��???
 
-- 產生 docs/other-review-list.md（82 筆 other 複核清單）。
-- source_text 全部 4178 筆非 null；name 全部非 null。
-- 候選 4096 筆具 source_text 證據；82 筆 other 待人工複核。
-- 正式資料未變更。
+### 安全?��???
 
-## P5.11 跨年度驗證（2026-10-23，唯讀）
+?��? 162 ?��?字�?，未?�現?�實?��???
+?��???credential �?��中在使用?�自己�? `scripts/gemini-ocr.test.mjs`
+（`[HIDDEN]`?�`AIzaSyABCDEF1234567890_xyz` 等�?顯�??��?，該檔�??�核?��??�內??
 
-- second_stage_items 僅 115 年 4178 筆；P5.9 dry-run 全部來自 115 年。
-- 114 僅 TEST 種子；111-113 未入庫；無跨年度映射表。
-- 分類規則僅在 115 年驗證；正式回填不具准入條件。
-- 詳見 docs/cross-year-audit.md。
+### P4：�?�?
 
-## P5.12 歷年來源盤點與回填安全準備（2026-10-23，唯讀）
+- **?�使??`git add -A` ??`git add .`**；逐�?點�? stage，並??stage �?
+  ?��?實�? staged ?��??�核?��??��??�相?��??��?中止??
+- git ?��??�追蹤目?��??��??��?條目，�?此腳??*?��??��?**?�究?��??�容�?
+  並�?絕其中�?二進�?／�?始�?，確保�???wildcard 行為??
+- 使用?�自己�??��?工�?（`src/`?�`docs/`?�`package*.json`?�`.env.example`??
+  app 測試?�`gemini-*`�?*?�部保�??��?交、未被更??*??
+- `data/raw/*`?�`data/processed/*` ?�忽?�政�?*維�?不�?**??
 
-- 111-113：僅第三方斷言/TSV 鏡像，本地無官方原始檔，未入庫。
-- 114：僅 TEST 1 筆；UTW-114 TSV 結構已驗證但未入庫。
-- 82 筆 other：均有 source_text，待人工複核（docs/other-review-list.md）。
-- 回填機制：尚未實作交易/冪等；正式回填不具准入條件。
-- 正式資料未變更。
+### 下�??�優?��?�?
 
-## P5.13 回填安全機制（2026-10-23，程式+測試）
+1. `scripts/__pycache__/` ?�入 `.gitignore`（防止日後誤?�交）�?
+2. ?�大?�校系申請入學報?�人?��?�?1,262 筆�??��???
+3. 評估?�否將�??��??��??�出（`data/processed/eval/*.json`）�???git?��?
+   ?�?�逐�?確�?不含?��??��???
+4. 來�?消失風險：�??��?案�??��?保�?，�??��??��?源�??�替�??得路線�?
 
-- 新增 src/data/backfill/itemTypeBackfill.ts（buildBackfillPlan 安全准入）。
-- 新增 tests/item-type-backfill.test.ts（5 passed）。
-- 正式資料未變更；UTW-114 dry-run 與 111-113 來源登錄仍待後續。
-- 全量測試 1082 passed / 88 files；typecheck 0。
+## P5.6 ?�質稽核�?026-10-23，唯讀�?
+- DB�?7 schools / 2211 departments / 2207 department_admissions�?14:1 TEST, 115:2206）�?孤�? 0??- 一?��?檢�? text ?��??�NULL ?��? 0；screening_ratio/screening_score ??NULL；first_stage_weight 7 NULL；source_url 1 NULL??- 二�?：second_stage_items 4178；item_type ??NULL；second_stage_weight 2207 ??NULL�? admission ??SSI�? admissions ??SSR??- tech�?5 groups/170 items�?142 admissions ??tech�?5 items multiplier NULL??- data_sources�? 筆�?4 �?official �?retrieved_at/parser_version??- 測試�?067 passed / 86 files；typecheck 0；lint 0??- 詳�? docs/data-quality-audit.md ??PROJECT_STATUS.md??
 
-## P5.14 item_type 回填整合驗證與 UTW-114 dry-run（2026-10-23，程式+測試）
+## P5.7 ?��??��?資�?�??／入庫修復調?��?2026-10-23，唯讀?��?�?
+- second_stage_weight ??NULL：fromDetail.ts �?secondStage.overallWeight = null ?��?；�?源無?��?二�?佔�?，個別?�目 weight 已�? second_stage_items.weight?��???NULL �?��，�?缺陷??- screening_ratio_1..3 / screening_score_* ??NULL：detail normalizer ?��???null（�?細�??��?科倍�?，�? aggregate ratio）。�???NULL �?��??- item_type ??NULL：fromDetail.ts �?itemType: null ?��?；DB 欄�?存在�?loader 寫入，�?來�??��?供�?類。�?類�?人工/規�?，�??�實作�?�?P5.8）�?- multiplier NULL�?5 tech items）�?parser toRatio ??null，代表�?源缺??不適?��??�?��?確�???- source_url NULL�? 筆�?：TEST-CS 測試種�?，research_only，�?�??缺�???- data_sources official 4 筆缺 retrieved_at/parser_version/source_url：�?人工補追溯�?不可?��???- tech 2142 admissions ??tech：�??�為?��?科系，屬不適?��??�建�??�用?��?類�?
+結�?：P5.6 多數 NULL ?��??�正確�?缺�?，�?�??缺陷?�未修改�??資�??�詳�?docs/data-quality-audit.md??
 
-- 新增 src/data/backfill/itemTypeBackfillExecutor.ts：交易式回填執行層，預設 dryRead-only，正式執行需 auth 驗證，WHERE item_type IS NULL 條件更新，回滾保護。
-- 新增 scripts/p514-backfill-dryrun.ts：唯讀回填 dry-run（DB 查詢 + 分類器），4178 筆 item，0 符合自動回填（4096 缺 evidenceVerified、82 無 ruleId/other）。
-- 新增 scripts/p514-utw114-dryrun.ts：UTW-114 TSV dry-run，2674 筆皆為 new（DB 114 年僅 1 TEST 筆），source tier third_party。
-- 新增 tests/item-type-backfill-executor.test.ts（13 passed）：dryRun 不寫入、重複執行無額外變更、失敗回滾、既有值不覆蓋、未驗證列拒絕、筆數不一致中止。
-- 新增 data/research/p5r/migration-009-backfill-audit-draft.sql（草案，非正式 migration）。
-- 正式資料未變更；全量測試 1095 passed / 89 files；typecheck 0；lint 0。
-- 尚未完成：111-113 來源登錄、82 筆 other 人工複核、正式回填執行（缺准入條件）。
+## P5.8 ?�試?�目?��??��?科適?�性�?2026-10-23，�?�?測試�?
+- ?��? src/data/importers/official/application115/detail/item-type-classifier.ts：ITEM_TYPE_RULES（IT-01..05�? classifyItemType + classifyTechApplicability??- ?��? tests/item-type-classifier.test.ts�?0 passed）�?- ?��?測試 1077 passed / 87 files；typecheck 0；lint 0??- �??資�??��??��?item_type ?�填仍�? dry-run/驗�?（P5.9）�?
 
-## P5.15 證據鏈、歷史來源整合與安全回填工作流（2026-10-23，程式+測試）
+## P5.9 Dry-run ?��?�?026-10-23，唯讀�?
+- ?��? scripts/p59-classify-dryrun.ts：唯讀 DB ?��?，輸??data/research/p5r/p59-dryrun.json??- item_type：總 4178；interview 1741?�review 2208?�written 133?�practical 13?�portfolio 1?�other 82?�unknown 0；可?�填 4096??- tech：applicable 65?�unknown 2142?�not_applicable 0?�needs_review 0；異�?0??- �??資�??��??��?
 
-- 新增 src/data/evidence/source-registry.ts：來源分級（official/official_mirror/third_party/unverified）與狀態（source_exists→source_acquired→content_parsed→rows_mapped→evidence_verified），isImportEligible 守門。
-- 新增 src/data/evidence/classification-evidence.ts：分類與證據分離，evidence_verified 僅能透過 verifyEvidence() 明確設定，不可自動推導。
-- 新增 src/data/evidence/other-review.ts：82 筆 other 複核工作流（pending/in_review/classified/unclassifiable/rejected）。
-- 新增 src/data/evidence/historical-source-registry.ts：111-114 年來源登錄與匯入資格檢查，全年度皆不符合正式匯入條件。
-- 新增 scripts/p515-evidence-report.ts：115 年證據報告（4200 筆，4108 rule_matched，92 source_present，0 evidence_verified，0 可回填）。
-- 新增 scripts/p515-source-registry.ts：歷年來源登錄報告，0 年度符合匯入資格。
-- 新增 scripts/p515-other-review-stats.ts：82 筆 other 全為 pending，0 人工分類。
-- 新增 tests/evidence/（source-registry, classification-evidence, other-review, historical-source-registry, item-type-backfill-integration）：5 個測試檔，整合測試使用真實 PostgreSQL 交易並回滾。
-- 正式資料未變更；全量測試 1124 passed / 94 files；typecheck 0；lint 0。
+## P5.10 ?��??�查?��?填�??��??��?2026-10-23，唯讀�?
+- ?��? docs/other-review-list.md�?2 �?other 複核清單）�?- source_text ?�部 4178 筆�? null；name ?�部??null??- ?�選 4096 筆具 source_text 證�?�?2 �?other 待人工�??��?- �??資�??��??��?
 
-## P5.16 證據鏈端到端驗收、資料差異調查與分類品質提升（2026-10-23，程式+測試）
+## P5.11 跨年度�?證�?2026-10-23，唯讀�?
+- second_stage_items ??115 �?4178 筆�?P5.9 dry-run ?�部來自 115 年�?- 114 ??TEST 種�?�?11-113 ?�入庫�??�跨年度?��?表�?- ?��?規�??�在 115 年�?證�?�???�填不具?�入條件??- 詳�? docs/cross-year-audit.md??
 
-- 資料差異：P5.14 4178 筆 vs P5.15 4200 筆，差異 22 筆（21 筆非 NULL item_type 測試資料 + 1 筆 NULL 新增）。未刪除任何資料，詳見 data/research/p5r/p516-data-diff-report.json。
-- 分類品質評估：4200 筆，129 個不同名稱；review 2208、interview 1753、written 133、practical 13、portfolio 1、other 92；sourcePresent 4200/0；alreadyTyped 21；consistent 11/inconsistent 10（測試資料已類型但分類器判 other）；backfillEligible 0。詳見 data/research/p5r/p516-classification-quality.json。
-- 證據鏈端到端：evidenceVerified 0，backfillEligible 0，typeMismatches 10，exclusionReasons: evidence_not_verified 4097/no_rule_match 82/already_typed 21。詳見 data/research/p5r/p516-evidence-chain.json。
-- UTW-114 語義驗證：2674 筆皆 new（DB 114 年僅 1 TEST 筆），欄位 schoolKey/depKey/depName 全滿，enrollment 204 筆缺漏，third_party 標記，未升格為官方。詳見 data/research/p5r/p516-utw114-semantics.json。
-- 82 筆 other 匯出：92 筆（含 10 筆測試資料），全 pending，docs/other-review-export.md + data/research/p5r/p516-other-review-export.json。
-- 正式資料未變更；全量測試 1124 passed / 94 files；typecheck 0；lint 0。
-- 新增 scripts/p516-data-diff-report.ts、scripts/p516-classification-quality.ts、scripts/p516-evidence-chain.ts、scripts/p516-utw114-semantics.ts、scripts/p516-other-review-export.ts。
+## P5.12 歷年來�??��??��?填�??��??��?2026-10-23，唯讀�?
+- 111-113：�?第�??�斷言/TSV ?��?，本?�無官方?��?檔�??�入庫�?- 114：�? TEST 1 筆�?UTW-114 TSV 結�?已�?證�??�入庫�?- 82 �?other：�???source_text，�?人工複核（docs/other-review-list.md）�?- ?�填機制：�??�實作交???��?；正式�?填�??��??��?件�?- �??資�??��??��?
 
-## P6.0 招生資料自動化總體計畫與現況盤點（2026-10-23）
+## P5.13 ?�填安全機制�?026-10-23，�?�?測試�?
+- ?��? src/data/backfill/itemTypeBackfill.ts（buildBackfillPlan 安全?�入）�?- ?��? tests/item-type-backfill.test.ts�? passed）�?- �??資�??��??��?UTW-114 dry-run ??111-113 來�??��?仍�?後�???- ?��?測試 1082 passed / 88 files；typecheck 0??
 
-### P6.0-A 現況盤點
+## P5.14 item_type ?�填?��?驗�???UTW-114 dry-run�?026-10-23，�?�?測試�?
+- ?��? src/data/backfill/itemTypeBackfillExecutor.ts：交?��??�填?��?層�??�設 dryRead-only，正式執行�? auth 驗�?，WHERE item_type IS NULL 條件?�新，�?滾�?護�?- ?��? scripts/p514-backfill-dryrun.ts：唯讀?�填 dry-run（DB ?�詢 + ?��??��?�?178 �?item�? 符�??��??�填�?096 �?evidenceVerified??2 ??ruleId/other）�?- ?��? scripts/p514-utw114-dryrun.ts：UTW-114 TSV dry-run�?674 筆�???new（DB 114 年�? 1 TEST 筆�?，source tier third_party??- ?��? tests/item-type-backfill-executor.test.ts�?3 passed）�?dryRun 不寫?�、�?複執行無額�?變更?�失?��?滾、既?�值�?覆�??�未驗�??��?絕、�??��?一?�中止�?- ?��? data/research/p5r/migration-009-backfill-audit-draft.sql（�?案�??�正�?migration）�?- �??資�??��??��??��?測試 1095 passed / 89 files；typecheck 0；lint 0??- 尚未完�?�?11-113 來�??��???2 �?other 人工複核?�正式�?填執行�?缺�??��?件�???
 
-#### 資料庫正式資料（Neon production，唯讀查詢確認）
+## P5.15 證�??�、歷?��?源整?��?安全?�填工�?流�?2026-10-23，�?�?測試�?
+- ?��? src/data/evidence/source-registry.ts：�?源�?級�?official/official_mirror/third_party/unverified）�??�?��?source_exists?�source_acquired?�content_parsed?�rows_mapped?�evidence_verified）�?isImportEligible 守�???- ?��? src/data/evidence/classification-evidence.ts：�?類�?證�??�離，evidence_verified ?�能?��? verifyEvidence() ?�確設�?，�??�自?�推導�?- ?��? src/data/evidence/other-review.ts�?2 �?other 複核工�?流�?pending/in_review/classified/unclassifiable/rejected）�?- ?��? src/data/evidence/historical-source-registry.ts�?11-114 年�?源登?��??�入資格檢查，全年度?��?符�?�???�入條件??- ?��? scripts/p515-evidence-report.ts�?15 年�??�報?��?4200 筆�?4108 rule_matched�?2 source_present�? evidence_verified�? ?��?填�???- ?��? scripts/p515-source-registry.ts：歷年�?源登?�報?��?0 年度符�??�入資格??- ?��? scripts/p515-other-review-stats.ts�?2 �?other ?�為 pending�? 人工?��???- ?��? tests/evidence/（source-registry, classification-evidence, other-review, historical-source-registry, item-type-backfill-integration）�?5 ?�測試�?，整?�測試使?��?�?PostgreSQL 交�?並�?滾�?- �??資�??��??��??��?測試 1124 passed / 94 files；typecheck 0；lint 0??
+
+## P5.16 證�??�端?�端驗收?��??�差?�調?��??��??�質?��?�?026-10-23，�?�?測試�?
+- 資�?差異：P5.14 4178 �?vs P5.15 4200 筆�?差異 22 筆�?21 筆�? NULL item_type 測試資�? + 1 �?NULL ?��?）。未?�除任�?資�?，詳�?data/research/p5r/p516-data-diff-report.json??- ?��??�質評估�?200 筆�?129 ?��??��?稱�?review 2208?�interview 1753?�written 133?�practical 13?�portfolio 1?�other 92；sourcePresent 4200/0；alreadyTyped 21；consistent 11/inconsistent 10（測試�??�已類�?但�?類器??other）�?backfillEligible 0?�詳�?data/research/p5r/p516-classification-quality.json??- 證�??�端?�端：evidenceVerified 0，backfillEligible 0，typeMismatches 10，exclusionReasons: evidence_not_verified 4097/no_rule_match 82/already_typed 21?�詳�?data/research/p5r/p516-evidence-chain.json??- UTW-114 語義驗�?�?674 筆�? new（DB 114 年�? 1 TEST 筆�?，�?�?schoolKey/depKey/depName ?�滿，enrollment 204 筆缺漏�?third_party 標�?，未?�格?��??�。詳�?data/research/p5r/p516-utw114-semantics.json??- 82 �?other ?�出�?2 筆�???10 筆測試�??��?，全 pending，docs/other-review-export.md + data/research/p5r/p516-other-review-export.json??- �??資�??��??��??��?測試 1124 passed / 94 files；typecheck 0；lint 0??- ?��? scripts/p516-data-diff-report.ts?�scripts/p516-classification-quality.ts?�scripts/p516-evidence-chain.ts?�scripts/p516-utw114-semantics.ts?�scripts/p516-other-review-export.ts??
+
+## P6.0 ?��?資�??��??�總體�??��??��??��?�?026-10-23�?
+
+### P6.0-A ?��??��?
+
+#### 資�?庫正式�??��?Neon production，唯讀?�詢確�?�?
 
 | 年度 | department_admissions | second_stage_items | screening_subject_rules | tech_screening_groups | historical_results |
 |------|----------------------|-------------------|------------------------|----------------------|-------------------|
 | 114 | 1 (TEST) | 0 | 0 | 0 | 1 (TEST) |
 | 115 | 2206 | 4200 | 5965 | 65 | 0 |
 
-- schools: 67（含 TEST 種子）
-- departments: 2211（2206 + 5 TEST）
-- data_sources: 5（僅 1 筆有 retrieved_at/parser_version；4 筆 official 來源缺追溯欄位）
-- data_import_runs: 4（115 兩次 run records_inserted=0，skip-if-identical reconcile）
+- schools: 67（含 TEST 種�?�?
+- departments: 2211�?206 + 5 TEST�?
+- data_sources: 5（�? 1 筆�? retrieved_at/parser_version�? �?official 來�?缺追溯�?位�?
+- data_import_runs: 4�?15 ?�次 run records_inserted=0，skip-if-identical reconcile�?
 
-#### 一階資料現況（115 年）
+#### 一?��??�現況�?115 年�?
 
-- 檢定欄位：text 儲存，NULL = 缺漏，未補 0（符合原則）
+- 檢�?欄�?：text ?��?，NULL = 缺�?，未�?0（符?��??��?
   - chinese_requirement NULL: 1198；english: 1109；math_a: 1453；math_b: 1880；social: 1850；science: 1621
-- screening_ratio_1/2/3：全部 NULL（2206/2207/2207）→ 明細頁為每科倍率，非 aggregate ratio，語意正確
-- screening_score_1/2/3：全部 NULL（2207）→ 語意正確
-- first_stage_weight：7 NULL；second_stage_weight：2207 全 NULL（來源無整體二階佔比，個別 weight 在子表）
+- screening_ratio_1/2/3：全??NULL�?206/2207/2207）�? ?�細?�為每�??��?，�? aggregate ratio，�??�正�?
+- screening_score_1/2/3：全??NULL�?207）�? 語�?�?��
+- first_stage_weight�? NULL；second_stage_weight�?207 ??NULL（�?源無?��?二�?佔�?，個別 weight ?��?表�?
 
-#### 二階資料現況（115 年，4200 筆 second_stage_items）
+#### 二�?資�??��?�?15 年�?4200 �?second_stage_items�?
 
-- item_type：4178 NULL（99.5%），21 已填（測試資料，source_text="測試"）
-- weight：全為 text 百分比（如 "25%"），requirement 部分 NULL
-- 1 筆 admission 無任何 SSI；7 筆無 SSR
-- 分類器規則 IT-01..05 已實作：interview 1753、review 2208、written 133、practical 13、portfolio 1、other 92
-- 82 筆 `other` 待人工複核（docs/other-review-export.md）
+- item_type�?178 NULL�?9.5%）�?21 已填（測試�??��?source_text="測試"�?
+- weight：全??text ?��?比�?�?"25%"）�?requirement ?��? NULL
+- 1 �?admission ?�任�?SSI�? 筆無 SSR
+- ?��??��???IT-01..05 已實作�?interview 1753?�review 2208?�written 133?�practical 13?�portfolio 1?�other 92
+- 82 �?`other` 待人工�??��?docs/other-review-export.md�?
 
-#### 原始檔案盤點
+#### ?��?檔�??��?
 
-| 年度 | 檔案類型 | 數量 | 格式 | 來源 | 狀態 |
+| 年度 | 檔�?類�? | ?��? | ?��? | 來�? | ?�??|
 |------|---------|------|------|------|------|
-| 115 | 官方簡章 htm | 2206 | HTML | CAC 官方 | 已解析，未入庫 detail JSON 僅 4 筆試點 |
-| 115 | 官方簡章 meta | 2206 | JSON | CAC 官方 | 與 htm 1:1 |
-| 115 | 官方簡章 PDF | 65 | PDF | CAC 官方 | 未解析 |
-| 114 | 篩選報表 PNG | 3 | PNG | CAC 官方 | 已下載，SHA 驗證，origin_verified=false |
-| 114 | OCR 產物 | 3 | JSON | CAC 官方 | 已產出 |
-| 114 | 候選 | 2 | JSON | CAC 官方 | 002/008 有，001 無 |
-| 111–113 | 圖片 | 0 | — | — | 本地零檔，僅第三方斷言 |
-| 111–113 | TSV 鏡像 | 3 | TSV | FingerTips third_party | 斷言存在，未下載，SHA 未驗證 |
-| 114 | UTW-114 TSV | 1 | TSV | university-tw third_party | SHA 已驗證（416361 B），2674 列 |
-| 114 | UTW-115 TSV | 1 | TSV | university-tw third_party | 斷言存在，未下載 |
-| 112–113 | CEEC 五標 XLSX | 2 | XLSX | CEEC 官方 | 已下載，SHA 驗證 |
-| 114–115 | CEEC 五標 PDF | 0 | PDF | CEEC 官方 | 未下載，robots 保守政策 |
-| 106–115 | NCHU S4-B PDF | 10 | PDF | 國立中興大學官方 | 已下載，SHA 驗證 |
-| 105–115 | NCCU 統計 PDF | 10 | PDF | 國立政治大學官方 | 已下載（109 未公開） |
-| 107–115 | NTU 註冊統計 PDF | 9 | PDF | 國立臺灣大學官方 | 已下載，SHA 驗證 |
-| 97 | MOE 開放資料 CSV | 1 | CSV | 教育部統計處 | 已下載，僅 97 學年度，無重疊 |
+| 115 | 官方簡�? htm | 2206 | HTML | CAC 官方 | 已解?��??�入�?detail JSON ??4 筆試�?|
+| 115 | 官方簡�? meta | 2206 | JSON | CAC 官方 | ??htm 1:1 |
+| 115 | 官方簡�? PDF | 65 | PDF | CAC 官方 | ?�解??|
+| 114 | 篩選?�表 PNG | 3 | PNG | CAC 官方 | 已�?載�?SHA 驗�?，origin_verified=false |
+| 114 | OCR ?�物 | 3 | JSON | CAC 官方 | 已產??|
+| 114 | ?�選 | 2 | JSON | CAC 官方 | 002/008 ?��?001 ??|
+| 111??13 | ?��? | 0 | ??| ??| ?�地?��?，�?第�??�斷言 |
+| 111??13 | TSV ?��? | 3 | TSV | FingerTips third_party | ?��?存在，未下�?，SHA ?��?�?|
+| 114 | UTW-114 TSV | 1 | TSV | university-tw third_party | SHA 已�?證�?416361 B）�?2674 ??|
+| 114 | UTW-115 TSV | 1 | TSV | university-tw third_party | ?��?存在，未下�? |
+| 112??13 | CEEC 五�? XLSX | 2 | XLSX | CEEC 官方 | 已�?載�?SHA 驗�? |
+| 114??15 | CEEC 五�? PDF | 0 | PDF | CEEC 官方 | ?��?載�?robots 保�??��? |
+| 106??15 | NCHU S4-B PDF | 10 | PDF | ?��?中�?大學官方 | 已�?載�?SHA 驗�? |
+| 105??15 | NCCU 統�? PDF | 10 | PDF | ?��??�治大學官方 | 已�?載�?109 ?�公?��? |
+| 107??15 | NTU 註�?統�? PDF | 9 | PDF | ?��??�灣大學官方 | 已�?載�?SHA 驗�? |
+| 97 | MOE ?�放資�? CSV | 1 | CSV | ?�育?�統計�? | 已�?載�???97 學年度�??��???|
 
-#### 來源可信度分級
+#### 來�??�信度�?�?
 
-| 層級 | 數量 | 說明 |
+| 層�? | ?��? | 說�? |
 |------|------|------|
-| official | 1 data_sources 記錄 | 115 年官方明細頁（parser_version 有） |
-| official | 4 data_sources 記錄 | 缺 retrieved_at/parser_version |
-| third_party | UTW-114 TSV、FingerTips 鏡像 | 明確標記，禁止升格為 official |
-| unverified | 111–113 圖片、CAC 官方頁面 | 斷言存在，未取得 |
+| official | 1 data_sources 記�? | 115 年�??��?細�?（parser_version ?��? |
+| official | 4 data_sources 記�? | �?retrieved_at/parser_version |
+| third_party | UTW-114 TSV?�FingerTips ?��? | ?�確標�?，�?止�??�為 official |
+| unverified | 111??13 ?��??�CAC 官方?�面 | ?��?存在，未?��? |
 
-#### 已知技術債與待辦
+#### 已知?�術債?��?�?
 
-| ID | 問題 | 嚴重度 | 範圍 | 數量 |
+| ID | ?��? | ?��?�?| 範�? | ?��? |
 |----|------|--------|------|------|
-| P0-1 | item_type 全 NULL | P0 | 115 | 4178 |
-| P0-2 | second_stage_weight 全 NULL | P0 | 115 | 2207 |
-| P0-3 | screening_ratio/score 全 NULL（語意正確） | P0 | 115 | 2206/2207 |
-| P0-4 | source_url 1 筆 NULL | P0 | 114 TEST | 1 |
-| P0-5 | data_sources 4 筆缺追溯欄位 | P0 | — | 4 |
-| P1-1 | 1 admission 無 SSI | P1 | 115 | 1 |
-| P1-2 | 7 admissions 無 SSR | P1 | 115 | 7 |
-| P1-3 | 2142 admissions 無 tech | P1 | 115 | 2142（多數不適用） |
+| P0-1 | item_type ??NULL | P0 | 115 | 4178 |
+| P0-2 | second_stage_weight ??NULL | P0 | 115 | 2207 |
+| P0-3 | screening_ratio/score ??NULL（�??�正確�? | P0 | 115 | 2206/2207 |
+| P0-4 | source_url 1 �?NULL | P0 | 114 TEST | 1 |
+| P0-5 | data_sources 4 筆缺追溯欄�? | P0 | ??| 4 |
+| P1-1 | 1 admission ??SSI | P1 | 115 | 1 |
+| P1-2 | 7 admissions ??SSR | P1 | 115 | 7 |
+| P1-3 | 2142 admissions ??tech | P1 | 115 | 2142（�??��??�用�?|
 | P1-4 | 65 tech items multiplier NULL | P1 | 115 | 65 |
-| P1-5 | Big5 mojibake in departments.name | P1 | 115 | 全域 |
-| P1-6 | README 範圍描述過時 | P2 | docs | — |
-| P2-1 | special_requirements 可能為 placeholder 全填 | P2 | 115 | 2206 |
-| P2-2 | 114 僅 TEST 1 筆，無正式歷史 | P2 | 114 | — |
-| P2-3 | 跨年度映射僅研究層 | P2 | — | — |
+| P1-5 | Big5 mojibake in departments.name | P1 | 115 | ?��? |
+| P1-6 | README 範�??�述?��? | P2 | docs | ??|
+| P2-1 | special_requirements ?�能??placeholder ?�填 | P2 | 115 | 2206 |
+| P2-2 | 114 ??TEST 1 筆�??�正式歷??| P2 | 114 | ??|
+| P2-3 | 跨年度�?射�??�究�?| P2 | ??| ??|
 
-#### 最大技術瓶頸
+#### ?�大�?術瓶??
 
-1. **CAC robots.txt 全站禁自動抓取**：114 及更早年度的官方圖片無法自動化取得，僅能人工開頁＋CDP readback。
-2. **母體未知**：無 collegeList，無法計算覆蓋率，不得報完成率。
-3. **個人級配對資料不存在**：公開官方渠道無考生個資，個人錄取機率模型不可行。
-4. **跨年度代碼重編**：同一 6 位代碼在不同年度可能對應不同系名，禁止以代碼單獨作為跨年鍵。
-5. **Big5 編碼損傷**：Neon departments.name 含 mojibake，與 htm→utf8 管線一致。
+1. **CAC robots.txt ?��?禁自?��???*�?14 ?�更?�年度�?官方?��??��??��??��?得�??�能人工?��?＋CDP readback??
+2. **母�??�知**：無 collegeList，無法�?算�??��?，�?得報完�??��?
+3. **?�人級�?對�??��?存在**：公?��??��??�無?��??��?，個人?��?機�?模�?不可行�?
+4. **跨年度代碼�?�?*：�?一 6 位代碼在不�?年度?�能對�?不�?系�?，�?止以�?��?�獨作為跨年?��?
+5. **Big5 編碼?�傷**：Neon departments.name ??mojibake，�? htm?�utf8 管�?一?��?
 
-#### 可全自動化 vs 受限工作
+#### ?�全?��???vs ?��?工�?
 
-| 工作 | 可全自動化 | 受限原因 |
+| 工�? | ?�全?��???| ?��??��? |
 |------|-----------|---------|
-| 115 年官方明細頁解析 | ✅ | 已完成 2206/2206 |
-| second_stage_items 分類器規則匹配 | ✅ | IT-01..05 已實作，4108/4200 命中 |
-| item_type 回填 | ❌ | 需 evidenceVerified 獨立驗證步驟，尚無人工確認 |
-| 111–113 歷史資料入庫 | ❌ | 本地零檔，第三方斷言未驗證，robots 禁止 |
-| UTW-114 TSV 入庫 | ❌ | third_party，無官方交叉驗證 |
-| 五標 CEEC 數值入庫 | ❌ | 114/115 PDF 未下載，草案未執行 |
-| 跨年度校系映射 | ❌ | 無正式映射表，rekey 僅研究層 provisional |
+| 115 年�??��?細�?�?? | ??| 已�???2206/2206 |
+| second_stage_items ?��??��??�匹??| ??| IT-01..05 已實作�?4108/4200 ?�中 |
+| item_type ?�填 | ??| ?� evidenceVerified ?��?驗�?步�?，�??�人工確�?|
+| 111??13 歷史資�??�庫 | ??| ?�地?��?，第三方?��??��?證�?robots 禁止 |
+| UTW-114 TSV ?�庫 | ??| third_party，無官方交�?驗�? |
+| 五�? CEEC ?�值入�?| ??| 114/115 PDF ?��?載�??��??�執�?|
+| 跨年度校系�?�?| ??| ?�正式�?射表，rekey ?��?究層 provisional |
 
-### P6.0-B 自動化總體架構目標
+### P6.0-B ?��??�總體架構目�?
 
 ```
-官方來源 → 原始檔案（SHA-256 + meta） → 解析器 → 正規化 → 來源追溯（source_records/row_source_links）
-                                          ↓
-                                    分類器（item-type-classifier）→ 證據驗證（classification_evidence）
-                                          ↓
-                                    人工複核（other_review_decisions，pending/in_review/classified）
-                                          ↓
-                                    回填准入（buildBackfillPlan + isEvidenceEligibleForBackfill）
-                                          ↓
-                                    交易式回填（WHERE item_type IS NULL，回滾保護，auth 閘門）
+官方來�? ???��?檔�?（SHA-256 + meta�???�??????�??????來�?追溯（source_records/row_source_links�?
+                                          ??
+                                    ?��??��?item-type-classifier）�? 證�?驗�?（classification_evidence�?
+                                          ??
+                                    人工複核（other_review_decisions，pending/in_review/classified�?
+                                          ??
+                                    ?�填?�入（buildBackfillPlan + isEvidenceEligibleForBackfill�?
+                                          ??
+                                    交�?式�?填�?WHERE item_type IS NULL，�?滾�?護�?auth ?��?�?
 ```
 
-核心原則：
-- 離線優先：所有解析器離線執行，無直接 HTTP 爬蟲
-- 失敗即停：驗證失敗不繞過、不硬塞、不放寬規則
-- null = 缺漏，永不補 0
-- 測試資料標 research_only，絕不混充官方資料
-- 正式資料在完整驗證與授權前不修改
+?��??��?�?
+- ?��??��?：�??�解?�器?��??��?，無?�接 HTTP ?�蟲
+- 失�??��?：�?證失?��?繞�??��?硬�??��??�寬規�?
+- null = 缺�?，永不�? 0
+- 測試資�?�?research_only，�?不混?��??��???
+- �??資�??��??��?證�??��??��?修改
 
-### P6.0-C 下一階段計畫（P6.1–P6.4）
+### P6.0-C 下�??�段計畫（P6.1?�P6.4�?
 
-| 階段 | 目標 | 前置條件 | 預期產物 |
+| ?�段 | ?��? | ?�置條件 | ?��??�物 |
 |------|------|---------|---------|
-| P6.1 | 來源自動化與重試機制 | source_records 表已建立（migration 008） | source-registry 服務、重試隊列、失敗報表 |
-| P6.2 | 分類證據完成與回填授權 | classification_evidence 表已建立 | evidenceVerified 流程、82 筆 other 裁決、回填執行計畫 |
-| P6.3 | 歷史資料整合（111–114） | historical_source_registry 已建立 | 111–113 來源登錄、UTW-114 第三方對比、跨年映射提案 |
-| P6.4 | 跨校統一模型與 backtest | 1,843+ 統一資料集列 | model-data-availability 報告、backtest 門檻評估 |
+| P6.1 | 來�??��??��??�試機制 | source_records 表已建�?（migration 008�?| source-registry ?��??��?試�??�、失?�報�?|
+| P6.2 | ?��?證�?完�??��?填�?�?| classification_evidence 表已建�? | evidenceVerified 流�???2 �?other 裁決?��?填執行�???|
+| P6.3 | 歷史資�??��?�?11??14�?| historical_source_registry 已建�?| 111??13 來�??��??�UTW-114 第�??��?比、跨年�?射�?�?|
+| P6.4 | 跨校統�?模�???backtest | 1,843+ 統�?資�??��? | model-data-availability ?��??�backtest ?�檻�?�?|
 
-### P6.0-D 成功標準（本階段）
+### P6.0-D ?��?標�?（本?�段�?
 
-## P7.5 115 年參照資料與 111–114 年歷史招生資料交叉稽核（已完成，2026-10-29；唯讀，research_only）
+## P7.5 115 年�??��??��? 111??14 年歷?��??��??�交?�稽?��?已�??��?2026-10-29；唯讀，research_only�?
 
-### 目標
-以 115 年各校系篩選標準、倍率、篩選順序及可用篩選結果為最新年度參照，將 111–114 年歷史資料進行跨年度比對，找出 OCR 錯誤、欄位錯位、倍率異常、科目錯誤、缺漏及識別碼配對問題，並區分真正資料品質問題與合理的招生制度變動。不寫入正式招生資料，不覆寫 115 倍率/科目/門檻到歷史年度，不以規則差異訓練錄取機率模型。
+### ?��?
+�?115 年�??�系篩選標�??�倍�??�篩?��?序�??�用篩選結�??��??�年度�??��?�?111??14 年歷?��??�進�?跨年度�?對�??�出 OCR ?�誤?��?位錯位、倍�??�常?��??�錯誤、缺漏�?識別碼�?對�?題�?並�??��?�???��?質�?題�??��??��??�制度�??�。�?寫入�???��?資�?，�?覆寫 115 ?��?/科目/?�檻到歷史年度，�?以�??�差?��?練�??��??�模?��?
 
-### 既有成果重用
-- `src/data/historical/cross-year-mapping.ts`（P6.3）：跨年度校系配對（名稱＋名額），偵測代碼重編。
-- `src/data/historical/department-mapping.ts`（P6.4）：代碼重編偵測與證據追蹤。
-- `src/data/historical/data-audit.ts`（P6.5）：NULL／""／"--"／0／"*"／未知 六態語義分離、品質分級。
-- `src/data/validation/source-cross-validation/compare.ts`（P3.6）：官方 vs 第三方欄位比對。
-- `src/data/historical/coverage-matrix.ts`（P6.3）：年度×學校×系所×管道×data_type 覆蓋率。
-- 資料：`data/processed/rules/application-rules-111..115.json`（P2 匯出，115 official 2206 筆，114 third_party 2674 筆具檢定/倍率，111–113 多為 parse_failed 且結構化欄位幾乎全空）。
+### ?��??��??�用
+- `src/data/historical/cross-year-mapping.ts`（P6.3）�?跨年度校系�?對�??�稱＋�?額�?，偵測代碼�?編�?
+- `src/data/historical/department-mapping.ts`（P6.4）�?�?��?�編?�測?��??�追蹤�?
+- `src/data/historical/data-audit.ts`（P6.5）�?NULL�?"�?--"�?�?*"／未???��?語義?�離?��?質�?級�?
+- `src/data/validation/source-cross-validation/compare.ts`（P3.6）�?官方 vs 第�??��?位�?對�?
+- `src/data/historical/coverage-matrix.ts`（P6.3）�?年度?學校?系�??管�??data_type 覆�??��?
+- 資�?：`data/processed/rules/application-rules-111..115.json`（P2 ?�出�?15 official 2206 筆�?114 third_party 2674 筆具檢�?/?��?�?11??13 多為 parse_failed 且�?構�?欄�?幾�??�空）�?
 
-### 本次新增
-- `src/data/historical/cross-year-rule-diff.ts`：跨年度規則差異分析器（純函數核心 `runAnalysis` ＋ 檔案載入器 `analyzeCrossYearRuleDiff`），比較 quota、檢定科目、倍率、超額篩選順序、同分參酌順序、二階計分方式；分類為 source_mismatch／ocr_suspected_error／field_mapping_error／missing_or_invalid_value／cross_year_rule_change／identity_mapping_issue／internal_consistency_issue／insufficient_evidence 八類，並標示優先級與驗證狀態。
-- `scripts/p75-cross-year-rule-diff.ts`：CLI 進入點，參數 `--years`／`--reference`／`--out`，唯讀，輸出 JSON（摘要＋高優先級＋樣本）與獨立的全異常清單 `p75-anomalies-<runId>.json` 及 Markdown 報告。
-- `tests/p75-cross-year-rule-diff.test.ts`：17 項測試（六態語義、科目正規化、正常配對、代碼重編、倍率調整非錯誤、OCR 誤辨、欄位錯位、115 內部品質、無配對、決定性重跑、報告一致性、非錄取標籤守衛）。
-- 報告：`data/research/p75/p75-cross-year-rule-diff-<runId>.md` 與 `.json`（異常清單另存 `p75-anomalies-<runId>.json`）。
+### ?�次?��?
+- `src/data/historical/cross-year-rule-diff.ts`：跨年度規�?差異?��??��?純函?�核�?`runAnalysis` �?檔�?載入??`analyzeCrossYearRuleDiff`）�?比�? quota?�檢定�??�、倍�??��?額篩?��?序、�??��??��?序、�??��??�方式�??��???source_mismatch／ocr_suspected_error／field_mapping_error／missing_or_invalid_value／cross_year_rule_change／identity_mapping_issue／internal_consistency_issue／insufficient_evidence ?��?，並標示?��?級�?驗�??�?��?
+- `scripts/p75-cross-year-rule-diff.ts`：CLI ?�入點�??�數 `--years`／`--reference`／`--out`，唯讀，輸??JSON（�?要�?高優?��?＋樣?��??�獨立�??�異常�???`p75-anomalies-<runId>.json` ??Markdown ?��???
+- `tests/p75-cross-year-rule-diff.test.ts`�?7 ?�測試�??��?語義?��??�正規�??�正常�?對、代碼�?編、倍�?調整?�錯誤、OCR 誤辨?��?位錯位�?15 ?�部?�質?�無?��??�決定性�?跑、報?��??�性、�??��?標籤守�?）�?
+- ?��?：`data/research/p75/p75-cross-year-rule-diff-<runId>.md` ??`.json`（異常�??�另�?`p75-anomalies-<runId>.json`）�?
 
-### 主要發現（實際執行結果）
-- 歷史總筆數 9,913（111:2,356／112:2,455／113:2,428／114:2,674），115 參照 2,206 筆。
-- 確定配對 83 筆，找不到對應 804 筆，識別碼衝突（代碼重編）2,123 筆。
-- 異常總計 81,404 筆：insufficient_evidence 71,819（111–113 third_party 結構化欄位幾乎全空，屬來源結構限制而非錯誤）、ocr_suspected_error 5,569（filter vs ocr_filter 不一致）、cross_year_rule_change 663（合理年度變動，非錯誤）、identity_mapping_issue 2,927（高優先 2,123 為代碼重編，需人工確認）、internal_consistency_issue 51、missing_or_invalid_value 375。
-- 115 年參照自身：internal_consistency_issue 51、missing_or_invalid_value 375（倍率超出合理區間、零被誤為缺漏等）、source_mismatch 0。
+### 主�??�現（實?�執行�??��?
+- 歷史總�???9,913�?11:2,356�?12:2,455�?13:2,428�?14:2,674）�?115 ?�照 2,206 筆�?
+- 確�??��? 83 筆�??��??��???804 筆�?識別碼�?突�?�?��?�編�?,123 筆�?
+- ?�常總�? 81,404 筆�?insufficient_evidence 71,819�?11??13 third_party 結�??��?位幾乎全空�?屬�?源�?構�??�而�??�誤）、ocr_suspected_error 5,569（filter vs ocr_filter 不�??��??�cross_year_rule_change 663（�??�年度�??��??�錯誤�??�identity_mapping_issue 2,927（�??��? 2,123 ?�代碼�?編�??�人工確�?）、internal_consistency_issue 51?�missing_or_invalid_value 375??
+- 115 年�??�自身�?internal_consistency_issue 51?�missing_or_invalid_value 375（倍�?超出?��??�?�、零被誤?�缺漏�?）、source_mismatch 0??
 
-### 限制
-- 111–113 幾乎無結構化篩選規則，跨年度規則比較僅能在 114↔115 的檢定/倍率重疊部分進行；其餘標示 insufficient_evidence，不判為錯誤。
-- 114 年具備檢定/倍率，但無名額、超額篩選、同分參酌、二階項目，無法與 115 逐項比較。
-- 代碼重編（同 6 碼代碼不同年度對應不同系名）需人工確認後才可作為跨年鍵，不自動合併。
-- 本次僅產出稽核報告與本地研究資料，未修改正式招生資料，未建立錄取機率模型。
+### ?�制
+- 111??13 幾�??��?構�?篩選規�?，跨年度規�?比�??�能??114??15 ?�檢�??��??��??��??��?；其餘�?�?insufficient_evidence，�??�為?�誤??
+- 114 年具?�檢�??��?，�??��?額、�?額篩?�、�??��??�、�??��??��??��???115 ?��?比�???
+- �?��?�編（�? 6 碼代碼�??�年度�??��??�系?��??�人工確�?後�??��??�跨年鍵，�??��??�併??
+- ?�次?�產?�稽?�報?��??�地?�究資�?，未修改�???��?資�?，未建�??��?機�?模�???
 
-- [ ] plan.md 更新 P6.0–P6.4 完整計畫
-- [ ] docs/data-sources/source-matrix.md：來源可信度與取得狀態矩陣
-- [ ] docs/data-quality-field-coverage.md：欄位覆蓋率報告
-- [ ] docs/data-quality-open-issues.md：待解決事項清單
-- [ ] 全量測試、typecheck、lint 全過
-- [ ] 正式資料未變更
+- [ ] plan.md ?�新 P6.0?�P6.4 完整計畫
+- [ ] docs/data-sources/source-matrix.md：�?源可信度?��?得�??�矩??
+- [ ] docs/data-quality-field-coverage.md：�?位�??��??��?
+- [ ] docs/data-quality-open-issues.md：�?�?��事�?清單
+- [ ] ?��?測試?�typecheck?�lint ?��?
+- [ ] �??資�??��???
 
  
- # #   P 6 . 1   ��� ? ��q�? ��>W? ��? ����? �&�? ? ��? }�@hQ  ( 2 0 2 6 - 1 0 - 2 4 )  
+ # #   P 6 . 1   ���?? ��q�? ��>W? ��? ����? �?�? ? ��? }�@hQ  ( 2 0 2 6 - 1 0 - 2 4 )  
   
- -   ? cU?   s r c / d a t a / s i e v e / p h o t o - p a r s e . t s �V��? ��? ? �Q? ��? ? ? ? ( P a t h   A   ����t�d�U? u�? ? ���nd��u�V��a t h   B   u�? ? ��? ? ��  �d��? )  
- -   ? cU?   s r c / d a t a / s i e v e / p h o t o - v e r i f y . t s �V��? ��? %vB�? ? ��? ]�? ( i n d e p e n d e n t l y _ v e r i f i e d   /   p a r s e r _ a g r e e m e n t _ o n l y   /   p a r s e r _ c o n f l i c t   /   i n s u f f i c i e n t _ s o u r c e   /   m a p p i n g _ u n c e r t a i n )  
+ -   ? cU?   s r c / d a t a / s i e v e / p h o t o - p a r s e . t s �V��? ��? ? �Q? ��? ? ? ? ( P a t h   A   ����t�d�U? u�? ? ���nd��u�V��a t h   B   u�? ? ��? ? ��  �d��? )  
+ -   ? cU?   s r c / d a t a / s i e v e / p h o t o - v e r i f y . t s �V��? ��? %vB�? ? ��? ]�? ( i n d e p e n d e n t l y _ v e r i f i e d   /   p a r s e r _ a g r e e m e n t _ o n l y   /   p a r s e r _ c o n f l i c t   /   i n s u f f i c i e n t _ s o u r c e   /   m a p p i n g _ u n c e r t a i n )  
  -   ? cU?   s c r i p t s / p 6 1 - p h o t o - v e r i f y . t s �Vp�L I   �d�N��V���d? ? J S O N   +   M a r k d o w n   ? �R?  
- -   ? cU?   t e s t s / p h o t o - p a r s e . t e s t . t s �V��k���@�? �ad��? ��? �ah�? �? -   ? TnG�  p l a n . m d ? ��o c s / d a t a - q u a l i t y - a u d i t . m d ? ��o c s / d a t a - q u a l i t y - f i e l d - c o v e r a g e . m d ? ��o c s / d a t a - q u a l i t y - o p e n - i s s u e s . m d  
- -   1 1 4   �d? 3   �d? C A C   P N G   ( 0 0 1 / 0 0 2 / 0 0 8 )   �d0�>W? ��? 4 1 7 8   ? ��V�V? 2 0 0   ? \�? ? ��? ? ? -   i t e m _ t y p e   ? ? N U L L   ( 4 1 7 8 / 4 2 0 0 ) �V��? ? P�? ? ? +   �$�? �d�? ze��? ? �? �a? -   u? ? ����? ? ��? ? [n? ? 8R? �vHy�\  1 1 3 4   p a s s e d �V��y p e c h e c k   0 �V��i n t   0  
+ -   ? cU?   t e s t s / p h o t o - p a r s e . t e s t . t s �V��k���@�? �ad�?�? ��? �ah�? �? -   ? TnG�? p l a n . m d ? ��o c s / d a t a - q u a l i t y - a u d i t . m d ? ��o c s / d a t a - q u a l i t y - f i e l d - c o v e r a g e . m d ? ��o c s / d a t a - q u a l i t y - o p e n - i s s u e s . m d  
+ -   1 1 4   �d? 3   �d? C A C   P N G   ( 0 0 1 / 0 0 2 / 0 0 8 )   �d0�?W? ��? 4 1 7 8   ? ��V�V? 2 0 0   ? \�? ? ��? ? ? -   i t e m _ t y p e   ? ? N U L L   ( 4 1 7 8 / 4 2 0 0 ) �V��? ? P�? ? ? +   �?�? �d�? ze��? ? �? �a? -   u? ? ����? ? ��? ? [n? ? 8R? �vHy�\  1 1 3 4   p a s s e d �V��y p e c h e c k   0 �V��i n t   0  
  
-## P6.2 分類證據獨立驗證與安全回填準備（2026-10-24，程式+測試+報告）
+## P6.2 ?��?證�??��?驗�??��??��?填�??��?2026-10-24，�?�?測試+?��?�?
+### P6.2-A ?��?證�?驗�?流�?
 
-### P6.2-A 獨立證據驗證流程
+- ?��? src/data/evidence/evidence-service.ts P6.2 ?�次評估：inventoryEvidenceCandidates?�generateEvidenceVerificationReport?�writeEvidenceVerificationReport
+- ?��? scripts/p62-evidence-verification.ts CLI：盤點候選?�批次�??�檢?�、產??JSON/Markdown ?��??��?�?dry-run
+- 五層來�??��?source_exists ??source_acquired ??content_parsed ??rows_mapped ??evidence_verified
+- 驗�??��?：�?類�??�命中本身�??�獨立�??��?第�??��?得自?��?級�?P6.1 ?��? origin_verified=false 不�?�??證�?；�??��?字�?來�?不�?保�??��?證�?不可?��? verifier/source hash/URL/?��?
 
-- 新增 src/data/evidence/evidence-service.ts P6.2 批次評估：inventoryEvidenceCandidates、generateEvidenceVerificationReport、writeEvidenceVerificationReport
-- 新增 scripts/p62-evidence-verification.ts CLI：盤點候選、批次證據檢查、產出 JSON/Markdown 報告、預設 dry-run
-- 五層來源鏈：source_exists → source_acquired → content_parsed → rows_mapped → evidence_verified
-- 驗證政策：分類規則命中本身不是獨立證據；第三方不得自動升級；P6.1 照片 origin_verified=false 不作正式證據；受損文字或來源不明保留未驗證；不可虛構 verifier/source hash/URL/方法
-
-### P6.2-B 盤點結果（115 年，dry-run，唯讀）
-
-| 指標 | 數量 |
+### P6.2-B ?��?結�?�?15 年�?dry-run，唯讀�?
+| ?��? | ?��? |
 |------|------|
-| 候選項目總數 | 4,231 |
-| 已有獨立證據 (evidence_verified) | 0 |
-| 可安全回填候選 | 0 |
-| 已填 item_type（測試資料等） | 46 |
-| 測試資料 | 27 |
-| 原始文字受損 | 0 |
-| 校系／管道映射不確定 | 0 |
-| 分類器 rule_matched | 4,133 |
-| 分類器 other（無規則命中） | 98 |
+| ?�選?�目總數 | 4,231 |
+| 已�??��?證�? (evidence_verified) | 0 |
+| ?��??��?填候選 | 0 |
+| 已填 item_type（測試�??��?�?| 46 |
+| 測試資�? | 27 |
+| ?��??��??��? | 0 |
+| ?�系／管?��?射�?確�? | 0 |
+| ?��???rule_matched | 4,133 |
+| ?��???other（無規�??�中�?| 98 |
 
-排除原因：evidence not independently verified 4,231 / no rule match 98 / already typed 46 / test data 27
+?�除?��?：evidence not independently verified 4,231 / no rule match 98 / already typed 46 / test data 27
 
-### P6.2-C 回填候選評估
+### P6.2-C ?�填?�選評估
 
-- 可安全回填候選：0 筆（所有項目均未通過獨立證據驗證）
-- 排除候選：4,231 筆
-- 預設不執行正式回填；正式資料未變更
-
+- ?��??��?填候選�? 筆�??�?��??��??�通�??��?證�?驗�?�?- ?�除?�選�?,231 �?- ?�設不執行正式�?填�?�??資�??��???
 ### P6.2-D 測試
 
-- 新增 	ests/evidence/p62-evidence-verification.test.ts（36 項單元測試）：拒絕無獨立證據、第三方不升級、source hash/verifier/method 缺失拒絕、映射不確定不回填、item_type 非 NULL 不覆寫、測試資料不進候選、重複執行不重複、排除原因可追溯
-- 新增 	ests/evidence/p62-evidence-verification-integration.test.ts（整合測試，需 DB，交易回滾）
-- 全量 
-pm test：1,171 passed / 98 files；	ypecheck exit 0；lint 零警告
+- ?��? 	ests/evidence/p62-evidence-verification.test.ts�?6 ?�單?�測試�?：�?絕無?��?證�??�第三方不�?級、source hash/verifier/method 缺失?��??��?射�?確�?不�?填、item_type ??NULL 不�?寫、測試�??��??�候選?��?複執行�??��??��??��??�可追溯
+- ?��? 	ests/evidence/p62-evidence-verification-integration.test.ts（整?�測試�??� DB，交?��?滾�?
+- ?��? 
+pm test�?,171 passed / 98 files�?ypecheck exit 0；lint ?�警??
+### P6.2-E 交�???
+- scripts/p62-evidence-verification.ts（CLI�?- data/research/p62/evidence-verification-*.json（JSON ?��?�?- data/research/p62/evidence-verification-*.md（Markdown ?��?�?- plan.md（本節�?- �??資�?：零變更（dry-run，ROLLBACK�?
+### ?�解決�?資�??��??��??�缺??
+- classification_evidence 表未?�庫（migration 008 尚未?�用）�??�?��??��??�為 unverified
+- 0 evidence_verified ??0 ?��?填�??�人工?��?驗�?後�??��?�?- 98 �?classifier 'other' ?�人工複核（docs/other-review-list.md�?- 46 筆已�?item_type（含 27 筆測試�??��?，�??�自?��?�?
 
-### P6.2-E 交付物
+## P6.3 111�?14 年歷?��??��??�自?��?得�?一?��??�整?��?2026-10-24，�?�?測試+?��?�?
+### P6.3-A 來�??�現模�?
 
-- scripts/p62-evidence-verification.ts（CLI）
-- data/research/p62/evidence-verification-*.json（JSON 報告）
-- data/research/p62/evidence-verification-*.md（Markdown 報告）
-- plan.md（本節）
-- 正式資料：零變更（dry-run，ROLLBACK）
+- ?��? src/data/historical/source-discovery.ts：發??111??14 年歷?��?源�?檢查?�地檔�??�用?��??�出來�??�現?��?
+- ?��? scripts/p63-discover-sources.ts CLI：唯讀，�??��?網路請�?，�?修改 production schema
+- 來�?層�?：official�?）、third_party�?）、university�?2）�???23 筆�?�?- 已�?得本?��?案�?14 筆�???source_exists�? 筆�??�匯?�正式表�?
+- CAC 官方?�面??robots ?��??��?，fail-closed，�??��??��?
 
-### 未解決的資料取得或證據缺口
+### P6.3-B UTW-114 第�??��?源�?對模�?
+- ?��? src/data/historical/utw114-comparator.ts：�??�數比�??��?�?UTW-114 ?��???大學來�?比�?
+- 比�?桶�?consistent?�inconsistent?�unmatched?�insufficient_evidence
+- ?��? scripts/p63-compare-utw114.ts CLI：�???UTW-114 TSV ?��??��??�大學�?�?JSON，產?��?對報??- 第�??��?源維??third_party 層�?，�??�格?��???
+### P6.3-C 覆�??�陣模�?
 
-- classification_evidence 表未入庫（migration 008 尚未應用），所有證據狀態為 unverified
-- 0 evidence_verified → 0 可回填，需人工獨立驗證後才能回填
-- 98 筆 classifier 'other' 需人工複核（docs/other-review-list.md）
-- 46 筆已填 item_type（含 27 筆測試資料），排除自動回填
-
-
-## P6.3 111～114 年歷史招生資料自動取得與一、二階整合（2026-10-24，程式+測試+報告）
-
-### P6.3-A 來源發現模組
-
-- 新增 src/data/historical/source-discovery.ts：發現 111–114 年歷史來源，檢查本地檔案可用性，產出來源發現報告
-- 新增 scripts/p63-discover-sources.ts CLI：唯讀，不進行網路請求，不修改 production schema
-- 來源層級：official（7）、third_party（4）、university（12），共 23 筆來源
-- 已取得本地檔案：14 筆；僅 source_exists：9 筆；可匯入正式表：0
-- CAC 官方頁面受 robots 政策阻擋，fail-closed，不自動抓取
-
-### P6.3-B UTW-114 第三方來源比對模組
-
-- 新增 src/data/historical/utw114-comparator.ts：純函數比對器，將 UTW-114 與官方/大學來源比對
-- 比對桶：consistent、inconsistent、unmatched、insufficient_evidence
-- 新增 scripts/p63-compare-utw114.ts CLI：讀取 UTW-114 TSV 與處理後的大學來源 JSON，產出比對報告
-- 第三方來源維持 third_party 層級，不升格為官方
-
-### P6.3-C 覆蓋矩陣模組
-
-- 新增 src/data/historical/coverage-matrix.ts：年度 × 學校 × 系組 × 管道 × 資料類型覆蓋矩陣
-- 統計各取得階段（source_exists→source_acquired→content_parsed→rows_mapped→evidence_verified）
-- 新增 scripts/p63-coverage-matrix.ts CLI：產出 JSON/Markdown 覆蓋矩陣報告
-- 母體未知時不虛構完成率
-
-### P6.3-D 跨年度映射模組
-
-- 新增 src/data/historical/cross-year-mapping.ts：處理代碼重編（同一 6 碼不同年度對應不同系所）
-- 以名稱＋名額匹配提出映射提案，模糊情況標記需人工複核
-- 新增 scripts/p63-cross-year-mapping.ts CLI：從已處理的大學來源 JSON 建立映射
-- 偵測到 8 組代碼重編案例（學校 003 等）
+- ?��? src/data/historical/coverage-matrix.ts：年�?? 學校 ? 系�? ? 管�? ? 資�?類�?覆�??�陣
+- 統�??��?得�?段�?source_exists?�source_acquired?�content_parsed?�rows_mapped?�evidence_verified�?- ?��? scripts/p63-coverage-matrix.ts CLI：產??JSON/Markdown 覆�??�陣?��?
+- 母�??�知?��??��?完�???
+### P6.3-D 跨年度�?射模�?
+- ?��? src/data/historical/cross-year-mapping.ts：�??�代碼�?編�??��? 6 碼�??�年度�??��??�系?��?- 以�?稱�??��??��??�出?��??��?，模糊�?況�?記�?人工複核
+- ?��? scripts/p63-cross-year-mapping.ts CLI：�?已�??��?大學來�? JSON 建�??��?
+- ?�測??8 組代碼�?編�?例�?學校 003 等�?
 
 ### P6.3-E 測試
 
-- 	ests/historical/p63-source-discovery.test.ts：來源發現單元測試
-- 	ests/historical/p63-utw114-comparator.test.ts：UTW-114 比對單元測試
-- 	ests/historical/p63-coverage-matrix.test.ts：覆蓋矩陣單元測試
-- 	ests/historical/p63-cross-year-mapping.test.ts：跨年度映射單元測試
-- 全量 
-pm test：1,209 passed / 102 files；	ypecheck exit 0；lint 零警告
-
-### P6.3-F 交付物
-
-- scripts/p63-discover-sources.ts（CLI）
-- scripts/p63-compare-utw114.ts（CLI）
-- scripts/p63-coverage-matrix.ts（CLI）
-- scripts/p63-cross-year-mapping.ts（CLI）
-- src/data/historical/source-discovery.ts
+- 	ests/historical/p63-source-discovery.test.ts：�?源發?�單?�測�?- 	ests/historical/p63-utw114-comparator.test.ts：UTW-114 比�??��?測試
+- 	ests/historical/p63-coverage-matrix.test.ts：�??�矩??��?�測�?- 	ests/historical/p63-cross-year-mapping.test.ts：跨年度?��??��?測試
+- ?��? 
+pm test�?,209 passed / 102 files�?ypecheck exit 0；lint ?�警??
+### P6.3-F 交�???
+- scripts/p63-discover-sources.ts（CLI�?- scripts/p63-compare-utw114.ts（CLI�?- scripts/p63-coverage-matrix.ts（CLI�?- scripts/p63-cross-year-mapping.ts（CLI�?- src/data/historical/source-discovery.ts
 - src/data/historical/utw114-comparator.ts
 - src/data/historical/coverage-matrix.ts
 - src/data/historical/cross-year-mapping.ts
-- data/research/p63/（JSON + Markdown 報告）
-- 正式資料：零變更（read-only）
+- data/research/p63/（JSON + Markdown ?��?�?- �??資�?：零變更（read-only�?
+### ?�解決�?資�??��??��??�缺??
+- 111??13 �?CAC 官方?�面：未?��?（robots Disallow:/，fail-closed�?- 114 �?CAC 官方?�面：未?��?（robots Disallow:/，fail-closed�?- UTW-114 TSV：本?�未?�到�? ?��?，�?人工?��??��??��?�?- ?�?�歷?�年度�?0 evidence_verified�? ?�匯?�正式表
+- 111 年�?unknown 母�?，無?�地檔�?
+- migration 008 尚未套用??production，此模�??�使?��??��?中登??
 
-### 未解決的資料取得或證據缺口
+## P6.4 111�?14 年歷?��??��??�實?��?得、�?源�?齊�??�用資�??�建立�?2026-10-24，�?�?測試+?��?�?
+### P6.4-A 模�???CLI
 
-- 111–113 年 CAC 官方頁面：未取得（robots Disallow:/，fail-closed）
-- 114 年 CAC 官方頁面：未取得（robots Disallow:/，fail-closed）
-- UTW-114 TSV：本地未找到（0 列），需人工提供或重新下載
-- 所有歷史年度：0 evidence_verified，0 可匯入正式表
-- 111 年：unknown 母體，無本地檔案
-- migration 008 尚未套用至 production，此模組僅使用記憶體中登錄
+- ?��? src/data/historical/source-acquisition.ts：�??��?�?JSON 結�?載入並�?裝為 ParsedSourceRecord，含 SHA-256 驗�??�解?��??��?類�?parsed/unparseable/damaged）、錯誤�?警�?記�?
+- ?��? src/data/historical/department-mapping.ts：跨年度系�??��?，以�?��＋�?稱�??��?三�?對照，�?類為 confirmed/probable/code_reuse_suspected/unresolved，偵測代碼�?編�?�?- ?��? src/data/historical/utw114-crosscheck.ts：UTW-114 第�???vs 官方來�?交�?比�?，�?類為 consistent/inconsistent/unmatched/insufficient_evidence
+- ?��? src/data/historical/dryrun-import.ts：dry-run ?�入?��?，�?類為 eligible/excluded_test_data/excluded_not_official/excluded_not_verified/excluded_mapping_uncertain/excluded_duplicate/excluded_conflict
+- ?��? scripts/p64-process-historical.ts：端?�端 CLI，執行�?源發?��?�???��?射�?比�??�dry-run ?�入?��?，無 DB 寫入
 
+### P6.4-B 實�??��?結�?�?11??14 年�?
 
-## P6.4 111～114 年歷史招生資料實際取得、來源補齊與可用資料集建立（2026-10-24，程式+測試+報告）
-
-### P6.4-A 模組與 CLI
-
-- 新增 src/data/historical/source-acquisition.ts：從處理後 JSON 結果載入並封裝為 ParsedSourceRecord，含 SHA-256 驗證、解析狀態分類（parsed/unparseable/damaged）、錯誤與警告記錄
-- 新增 src/data/historical/department-mapping.ts：跨年度系所映射，以代碼＋名稱＋名額三重對照，分類為 confirmed/probable/code_reuse_suspected/unresolved，偵測代碼重編案例
-- 新增 src/data/historical/utw114-crosscheck.ts：UTW-114 第三方 vs 官方來源交叉比對，分類為 consistent/inconsistent/unmatched/insufficient_evidence
-- 新增 src/data/historical/dryrun-import.ts：dry-run 匯入報告，分類為 eligible/excluded_test_data/excluded_not_official/excluded_not_verified/excluded_mapping_uncertain/excluded_duplicate/excluded_conflict
-- 新增 scripts/p64-process-historical.ts：端到端 CLI，執行來源發現→解析→映射→比對→dry-run 匯入報告，無 DB 寫入
-
-### P6.4-B 實際取得結果（111–114 年）
-
-| 指標 | 數量 |
+| ?��? | ?��? |
 |------|------|
-| 來源總數 | 23 |
-| 已取得本地檔案 | 14 |
-| 僅 source_exists（未取得） | 9 |
-| 來源解析成功 | 4 |
-| 來源解析失敗（unparseable） | 2 |
-| 來源受損（damaged） | 8 |
-| 總記錄數 | 1,025 |
-| 記錄之年份分布 | 111:287, 112:242, 113:246, 114:250 |
-| 記錄之資料類型 | screening_rule:355, stage1_screening_result:202, admission_outcome:198, stars_result:168, stage1_cut_score:49, stage1_and_stage2_result:49, year_total:4 |
-| 來源 SHA-256 不符 | 8（processed JSON 與 raw 檔案為不同檔，預期） |
+| 來�?總數 | 23 |
+| 已�?得本?��?�?| 14 |
+| ??source_exists（未?��?�?| 9 |
+| 來�?�???��? | 4 |
+| 來�?�??失�?（unparseable�?| 2 |
+| 來�??��?（damaged�?| 8 |
+| 總�??�數 | 1,025 |
+| 記�?之年份�?�?| 111:287, 112:242, 113:246, 114:250 |
+| 記�?之�??��???| screening_rule:355, stage1_screening_result:202, admission_outcome:198, stars_result:168, stage1_cut_score:49, stage1_and_stage2_result:49, year_total:4 |
+| 來�? SHA-256 不符 | 8（processed JSON ??raw 檔�??��??��?，�??��? |
 
-### P6.4-C 跨年度系所映射結果
+### P6.4-C 跨年度系?�?��?結�?
 
-| 分類 | 數量 |
+| ?��? | ?��? |
 |------|------|
-| 映射提案總數 | 503 |
-| 已確認 (confirmed) | 92 |
-| 代碼重編嫌疑 (code_reuse_suspected) | 384 |
-| 未解決 (unresolved) | 27 |
-| 需人工複核 | 411 |
-| 代碼重編案例 | 85 |
+| ?��??��?總數 | 503 |
+| 已確�?(confirmed) | 92 |
+| �?��?�編嫌�? (code_reuse_suspected) | 384 |
+| ?�解�?(unresolved) | 27 |
+| ?�人工複核 | 411 |
+| �?��?�編案�? | 85 |
 
-### P6.4-D UTW-114 第三方來源比對
+### P6.4-D UTW-114 第�??��?源�?�?
+- UTW-114 TSV ?��?�?**不在?�地**（source_exists only，未下�?�?- ?��??��?交�?比�?，產?��?確阻礙報??- 已�?供可?�接使用?�匯?��??�、�?位�??�、�?證測試�??��??��?
 
-- UTW-114 TSV 原始檔 **不在本地**（source_exists only，未下載）
-- 無法進行交叉比對，產出明確阻礙報告
-- 已提供可直接使用的匯入介面、欄位規格、驗證測試與阻礙報告
+### P6.4-E Dry-run ?�入?��?
 
-### P6.4-E Dry-run 匯入報告
-
-| 分類 | 數量 |
+| ?��? | ?��? |
 |------|------|
-| 候選總數 | 827 |
-| 可匯入 (eligible) | 0 |
-| 排除 - 非官方層級 (excluded_not_official) | 827 |
-| 排除 - 測試資料 | 0 |
-| 排除 - 未驗證 | 0 |
-| 排除 - 映射不確定 | 0 |
-| 排除 - 重複 | 0 |
-| 排除 - 衝突 | 0 |
+| ?�選總數 | 827 |
+| ?�匯??(eligible) | 0 |
+| ?�除 - ?��??�層�?(excluded_not_official) | 827 |
+| ?�除 - 測試資�? | 0 |
+| ?�除 - ?��?�?| 0 |
+| ?�除 - ?��?不確�?| 0 |
+| ?�除 - ?��? | 0 |
+| ?�除 - 衝�? | 0 |
 
-所有候選皆因來源層級為 university（非 official/official_mirror）而排除，符合預期：歷史資料皆為研究_only，不得匯入正式表。
-
+?�?�候選?��?來�?層�???university（�? official/official_mirror）而�??��?符�??��?：歷?��??��??��?究_only，�?得匯?�正式表??
 ### P6.4-F 測試
 
-- 	ests/historical/p64-source-acquisition.test.ts：來源取得與解析測試
-- 	ests/historical/p64-department-mapping.test.ts：跨年度映射測試
-- 	ests/historical/p64-utw114-crosscheck.test.ts：UTW-114 比對測試
-- 	ests/historical/p64-dryrun-import.test.ts：dry-run 匯入測試
-- 全量 
-pm test：1,242 passed / 106 files；	ypecheck exit 0；lint 零警告
-
-### P6.4-G 交付物
-
-- scripts/p64-process-historical.ts（CLI）
-- src/data/historical/source-acquisition.ts
+- 	ests/historical/p64-source-acquisition.test.ts：�?源�?得�?�??測試
+- 	ests/historical/p64-department-mapping.test.ts：跨年度?��?測試
+- 	ests/historical/p64-utw114-crosscheck.test.ts：UTW-114 比�?測試
+- 	ests/historical/p64-dryrun-import.test.ts：dry-run ?�入測試
+- ?��? 
+pm test�?,242 passed / 106 files�?ypecheck exit 0；lint ?�警??
+### P6.4-G 交�???
+- scripts/p64-process-historical.ts（CLI�?- src/data/historical/source-acquisition.ts
 - src/data/historical/department-mapping.ts
 - src/data/historical/utw114-crosscheck.ts
 - src/data/historical/dryrun-import.ts
-- data/research/p64/（JSON + Markdown 報告，8 檔）
-- 正式資料：零變更（read-only，dry-run）
+- data/research/p64/（JSON + Markdown ?��?�? 檔�?
+- �??資�?：零變更（read-only，dry-run�?
+### ?�解決�?資�??��??��??�缺??
+1. UTW-114 TSV ?��?檔�??�在?�地?�到，�?人工?��??��??��?載�???FingerTips/UTW ?��??�制�?2. CAC 官方?�面�?11??14）�???robots.txt Disallow:/ ?��?，fail-closed，無法自?��?�?3. ?�?�歷?�年度�?0 evidence_verified�? ?�匯?�正式表
+4. 111 年�?體未?��??�本?��?�?5. 8 筆�?�?SHA-256 不符（processed JSON ??raw 檔�?不�?，�??��?
+6. migration 008 尚未套用 production，此模�??�使?��??��?中登??
 
-### 未解決的資料取得或證據缺口
+## P6.5 歷史?��?資�??�信度稽?�、�?測單位統一?�模?��??��?準�?�?026-10-24，�?�?測試+?��?�?
 
-1. UTW-114 TSV 原始檔：未在本地找到，需人工提供或重新下載（受 FingerTips/UTW 授權限制）
-2. CAC 官方頁面（111–114）：受 robots.txt Disallow:/ 阻擋，fail-closed，無法自動取得
-3. 所有歷史年度：0 evidence_verified，0 可匯入正式表
-4. 111 年母體未知，無本地檔案
-5. 8 筆來源 SHA-256 不符（processed JSON 與 raw 檔案不同，預期）
-6. migration 008 尚未套用 production，此模組僅使用記憶體中登錄
+### P6.5-A 模�???CLI
 
+- ?��? src/data/historical/data-audit.ts：歷?��??��?質稽?��??��??�NULL 語義?�離?�統計單位�??�、�?究�??��?類�?
+- ?��? src/data/historical/sha-verification.ts：SHA-256 完整?��?證�??�?��?始�?／�??��??�物／�?準�??�容�?
+- ?��? src/data/historical/mapping-audit.ts：跨年度系�??��?證�?稽核（�??�強度、代碼�?編、�?究可?�性�?
+- ?��? src/data/historical/standard-dataset.ts：�?準歷?��??��?建�?（�?究�??��?類�??�述?��?趨勢／�??��?建�?模�??�徵／模?��?練�??�除�?
+- ?��? scripts/p65-audit-historical.ts：端?�端 CLI（�?源發?��?�???�稽?��?SHA 驗�??��?射審計�?標�?資�??��?
 
-## P6.5 歷史招生資料可信度稽核、觀測單位統一與模型資料集準備（2026-10-24，程式+測試+報告）
+### P6.5-B 歷史資�?稽核結�?�?11??14 年�?1,025 筆�?始�??��?
 
-### P6.5-A 模組與 CLI
-
-- 新增 src/data/historical/data-audit.ts：歷史資料品質稽核（去重、NULL 語義分離、統計單位識別、研究資格分類）
-- 新增 src/data/historical/sha-verification.ts：SHA-256 完整性驗證（區分原始檔／處理後產物／標準化內容）
-- 新增 src/data/historical/mapping-audit.ts：跨年度系所映射證據稽核（證據強度、代碼重編、研究可用性）
-- 新增 src/data/historical/standard-dataset.ts：標準歷史資料集建立（研究資格分類：描述性／趨勢／規則重建／模型特徵／模型訓練／排除）
-- 新增 scripts/p65-audit-historical.ts：端到端 CLI（來源發現→解析→稽核→SHA 驗證→映射審計→標準資料集）
-
-### P6.5-B 歷史資料稽核結果（111–114 年，1,025 筆原始記錄）
-
-| 指標 | 數量 |
+| ?��? | ?��? |
 |------|------|
-| 原始記錄總數 | 1,025 |
-| 去重後唯一記錄 | 847 |
-| 重複移除 | 178 |
-| 高品質 | 167 |
-| 中品質 | 185 |
-| 低品質 | 299 |
-| 排除 | 196 |
-| 學校層級統計 | 20 |
-| 系組層級統計 | 0 |
-| 管道層級統計 | 827 |
-| 未知單位 | 0 |
-| SHA 已驗證 | 14 |
-| SHA 無法驗證（無本地檔） | 9 |
-| SHA 未預期不符 | 0 |
+| ?��?記�?總數 | 1,025 |
+| ?��?後唯一記�? | 847 |
+| ?��?移除 | 178 |
+| 高�?�?| 167 |
+| 中�?�?| 185 |
+| 低�?�?| 299 |
+| ?�除 | 196 |
+| 學校層�?統�? | 20 |
+| 系�?層�?統�? | 0 |
+| 管�?層�?統�? | 827 |
+| ?�知?��? | 0 |
+| SHA 已�?�?| 14 |
+| SHA ?��?驗�?（無?�地檔�? | 9 |
+| SHA ?��??��?�?| 0 |
 
-### P6.5-C 研究資格分類
+### P6.5-C ?�究資格?��?
 
-| 用途 | 符合筆數 |
+| ?��?| 符�?筆數 |
 |------|---------|
-| 描述性統計 | 603 |
-| 歷史趨勢比較 | 346 |
-| 招生規則重建 | (包含在 trend/descriptive 中) |
-| 模型特徵候選 | 163 |
-| 模型訓練 | 0 |
+| ?�述?�統�?| 603 |
+| 歷史趨勢比�? | 346 |
+| ?��?規�??�建 | (?�含??trend/descriptive �? |
+| 模�??�徵?�選 | 163 |
+| 模�?訓練 | 0 |
 
-**0 筆符合模型訓練資格**——原因：無官方層級經過 evidence_verified 且具備完整 quota/ admitted 欄位的記錄；所有歷史來源皆為 university-tier（非 official）。
+**0 筆符?�模?��?練�???*?�—�??��??��??�層級�???evidence_verified 且具?��???quota/ admitted 欄�??��??��??�?�歷?��?源�???university-tier（�? official）�?
 
-### P6.5-D 跨年度映射稽核結果
+### P6.5-D 跨年度�?射稽?��???
 
-| 分類 | 數量 |
+| ?��? | ?��? |
 |------|------|
-| mapping 提案總數 | 503 |
-| confirmed_strong | 部分 |
-| confirmed_moderate | 部分 |
-| 研究可用映射 | 92 |
-| 需人工複核 | 411 |
-| 代碼重編候選 | 384 |
+| mapping ?��?總數 | 503 |
+| confirmed_strong | ?��? |
+| confirmed_moderate | ?��? |
+| ?�究?�用?��? | 92 |
+| ?�人工複核 | 411 |
+| �?��?�編?�選 | 384 |
 
-### P6.5-E 交付物
+### P6.5-E 交�???
 
-- scripts/p65-audit-historical.ts（CLI）
+- scripts/p65-audit-historical.ts（CLI�?
 - src/data/historical/data-audit.ts
 - src/data/historical/sha-verification.ts
 - src/data/historical/mapping-audit.ts
 - src/data/historical/standard-dataset.ts
-- data/research/p65/（JSON + Markdown 報告，9 檔）
-- 正式資料：零變更（read-only）
+- data/research/p65/（JSON + Markdown ?��?�? 檔�?
+- �??資�?：零變更（read-only�?
 
-### 未解決缺口
+### ?�解決缺??
 
-1. 0 筆符合模型訓練資格：缺乏官方層級經過獨立驗證的歷史記錄
-2. 0 個系組層級統計：所有記錄皆為管道層級或學校層級，無法進行系組級趨勢分析
-3. 9 個來源無法 SHA 驗證：無本地檔案
-4. 411 個映射需人工複核
-5. 111 年母體未知
+1. 0 筆符?�模?��?練�??��?缺�?官方層�?經�??��?驗�??�歷?��???
+2. 0 ?�系組層級統計�??�?��??��??�管?�層級�?學校層�?，無法進�?系�?級趨?��???
+3. 9 ?��?源無�?SHA 驗�?：無?�地檔�?
+4. 411 ?��?射�?人工複核
+5. 111 年�?體未??
 
-## P6.6 規則型落點基線與機率模型資料分流（2026-10-25）
+## P6.6 規�??�落點基線�?機�?模�?資�??��?�?026-10-25�?
 
-### 交付狀態
+### 交�??�??
 
-- [x] 以 production DB 唯讀重查 115 年招生主檔、規則、篩選序列、二階項目及來源 metadata；正式資料與 schema 零變更。
-- [x] 建立規則型一階評估純函數與資料整合基線；輸出規則／成績依據、各階段狀態、來源及不可判定原因，不輸出最終錄取機率。
-- [x] 建立唯讀 CLI：需明確輸入及精確招生識別鍵，查詢官方年度與管道規則；DB 錯誤不回退 mock。
-- [x] 修正舊適合度計算把篩選倍率當分數權重的錯誤；保留倍率名額參考與 score_method 採計係數之區別。
-- [x] 建立官方 CAC DB 規則快照對照及 `research_only` 合成輸入機制測試；不宣稱模型準確率。
-- [x] 更新資料品質稽核、基線規格、首頁與 metadata 的機率模型界線。
-- [x] 完成完整 test、typecheck、lint；共 112 個 test files、1,286 tests 通過，TypeScript 與 ESLint 皆通過。
-- [x] 完整 test、typecheck、lint 通過；建立僅含本階段程式、測試及文件交付的 commit。
+- [x] �?production DB ?��??�查 115 年�??�主檔、�??�、篩?��??�、�??��??��?來�? metadata；正式�??��? schema ?��??��?
+- [x] 建�?規�??��??��?估�??�數?��??�整?�基線�?輸出規�?／�?績�??�、�??�段?�?�、�?源�?不可?��??��?，�?輸出?�終�??��??��?
+- [x] 建�??��? CLI：�??�確輸入?�精確�??��??�鍵，查詢�??�年度�?管�?規�?；DB ?�誤不�??� mock??
+- [x] 修正?�適?�度計�??�篩?�倍�??��??��??��??�誤；�??�倍�??��??�考�? score_method ?��?係數之�??��?
+- [x] 建�?官方 CAC DB 規�?快照對照??`research_only` ?��?輸入機制測試；�?�?��模�?準確?��?
+- [x] ?�新資�??�質稽核?�基線�??�、�??��? metadata ?��??�模?��?線�?
+- [x] 完�?完整 test?�typecheck?�lint；共 112 ??test files??,286 tests ?��?，TypeScript ??ESLint ?�通�???
+- [x] 完整 test?�typecheck?�lint ?��?；建立�??�本?�段程�??�測試�??�件交�???commit??
 
-規則基線有 16 個專屬測試案例（11 個 evaluator、5 個整合案例），另有 19 個舊 eligibility 路徑 regression tests。專屬案例中，5 個直接驗證已知條件可判定，3 個明確驗證不可判定，6 個明確驗證規則不完整；分類會重疊，因單一案例可同時驗證多種結果。另有年度／管道／格式、mapping、精度及 batch 測試。
+規�??��???16 ?��?屬測試�?例�?11 ??evaluator?? ?�整?��?例�?，另??19 ?��? eligibility 路�? regression tests?��?屬�?例中�? ?�直?��?證已?��?件可?��?�? ?��?確�?證�??�判定�?6 ?��?確�?證�??��?完整；�?類�??��?，�??��?案�??��??��?證�?種�??�。另?�年度�?管�?／格式、mapping?�精度�? batch 測試??
 
-### 115 年資料可用性快照
+### 115 年�??�可?�性快??
 
-115 年 `department_admissions` 有 2,207 筆，2,206 official CAC／application、1 筆非官方測試列。官方列中 `screening_subject_rules` 有 5,965 列／2,200 系，6 系沒有子規則；`screening_sequences` 11,796 列；`second_stage_items` 4,230 列／2,206 系。Over-quota 序列 parser 對照 4,053／4,150（97.66%），tie-break 為 6,873／7,646（89.89%）；無法解析內容保留原始文字並標規則不完整。
+115 �?`department_admissions` ??2,207 筆�?2,206 official CAC／application?? 筆�?官方測試?�。�??��?�?`screening_subject_rules` ??5,965 ?��?2,200 系�?6 系�??��?規�?；`screening_sequences` 11,796 ?��?`second_stage_items` 4,230 ?��?2,206 系。Over-quota 序�? parser 對照 4,053�?,150�?7.66%）�?tie-break ??6,873�?,646�?9.89%）�??��?�???�容保�??��??��?並�?規�?不�??��?
 
-2,206 筆官方列均有逐系 CAC URL，但 `data_sources` registry URL 與 retrieved_at 均缺；2,190 筆缺 parser_version，data_version 均存在。production 尚無 `source_records` 與 `row_source_links` 表，migration 008 未部署。原始 HTML 不在本機，本次未重新抓取。
+2,206 筆�??��??��??�系 CAC URL，�? `data_sources` registry URL ??retrieved_at ?�缺�?,190 筆缺 parser_version，data_version ?��??�。production 尚無 `source_records` ??`row_source_links` 表�?migration 008 ?�部署。�?�?HTML 不在?��?，本次未?�新?��???
 
-完整 null／未知／不適用矩陣、年度與來源證據、規則欄位缺口及歷史資料取得分流，見 [docs/architecture/rule-based-admission-baseline.md](./docs/architecture/rule-based-admission-baseline.md) 與 [docs/data-quality-audit.md](./docs/data-quality-audit.md)。
+完整 null／未?��?不適?�矩??��年度�?來�?證�??��??��?位缺???歷史資�??��??��?，�? [docs/architecture/rule-based-admission-baseline.md](./docs/architecture/rule-based-admission-baseline.md) ??[docs/data-quality-audit.md](./docs/data-quality-audit.md)??
 
-### 模型訓練閘門
+### 模�?訓練?��?
 
-P6.5 現有 847 筆歷史記錄與 163 筆模型特徵候選不等於合格個人申請樣本；目前仍為 0 筆可訓練資料。補齊具有明確校系、年度、管道、可比較考生分數、結果標籤定義與來源證據的統計單位，完成去重與可用時間檢查，並保留年度／招生週期時間外測試集之前，不啟動機率模型訓練。Brier score、log loss 與校準度須以獨立時間外預測及結果標籤計算。
-## P7.6 跨年度規則差異分析器稽核（已完成，2026-10-29；唯讀，research_only）
+P6.5 ?��? 847 筆歷?��??��? 163 筆模?�特徵候選不�??��??�個人?��?�?��；目?��???0 筆可訓練資�??��?齊具?��?確校系、年度、管?�、可比�??��??�數?��??��?籤�?義�?來�?證�??�統計單位�?完�??��??�可?��??�檢?��?並�??�年度�??��??��??��?外測試�?之�?，�??��?機�?模�?訓練?�Brier score?�log loss ?�校準度?�以?��??��?外�?測�?結�?標籤計�???
+## P7.6 跨年度�??�差?��??�器稽核（已完�?�?026-10-29；唯讀，research_only�?
+### ?��?
+稽核 P7.5 跨年度�??�差?��??�器?�統計可信度?��?對�?輯、異常�?類�?證�??�質；修�?��認�?程�??�輯?��?，並?��??�追溯�?調查?��??��?修改�???�系 mapping ?��??��??��?
+### ?�現並修�??程�??��?
+1. anomalyId 碰�?：�? ID ?�以 `year|school|dept|channel|field|category` ?��?，�???diff ?��?導致?��??�系不�?欄�?差異?�用 ID�?,979 組�?複�?6,189 筆幽?��??��??�修�?��?��?湊中納入 diff ??ruleTriggered，唯一 ID 等於?�常筆數（�?下�? 3,690 筆�?複為多�?資�??��??�相?�異常�?屬�??�去?��???2. matching ?��?混用：�? `totalHistoryRecords`（�???9,913）�? `matched/noMatch/identifierConflict`（鍵?��??�總 3,010）混?��?談。現?�離??`totalHistoryRecords` ??`totalHistoryKeys`，並�?`matchedKeys/noMatchKeys/identifierConflictKeys` 等鍵級�??��??�數?�總等於 `totalHistoryKeys`??3. identifier_conflict 誤判：�?�?`normName(null)` 視為不�??�稱，�?歷史系�??�稱??null ??2,117 筆誤?�為�?��?�編（�??��?�?2,123）。修�?��?�以??null ?�稱比�?，�?實�?稱差?��???89 ?��??�人工確�?）�??��??��?稱缺漏註記�?medium）�???115 對照（insufficient_evidence）�?4. OCR 誤正?��???5,569 �?ocr_suspected_error 中�?�?3,065 筆為�???�輸?��?縮寫?�社=11?��??�width符�?）�? OCR ?��?（全?�「社??1?��??�width＋�??�格式差?��???OCR 誤辨?�現將此類�??��?類為 insufficient_evidence（�??��?級�?，�? 2,504 筆為待照?��??��??�實?��???
+### 稽核結�?（修�??，以 72,211 筆異常為準�?
+- 類別：insufficient_evidence 66,495?�ocr_suspected_error 2,504?�cross_year_rule_change 663?�identity_mapping_issue 2,123（其中�??��?�?89）、missing_or_invalid_value 375?�internal_consistency_issue 51?�source_mismatch 0?�field_mapping_error 0??- ?��?級�?high 102�?9 識別碼�?突�?13 ?�部一?�性�??�medium 5,614?�low 66,495??- ?�系?��?：歷?�總?�數 9,913?�唯一識別??3,010，其中確定�?對鍵 2,117?�無 115 對照??804?��?實�??�碼衝�???89??- cross_year_rule_change 663 筆�???114 �?115 年�??��?年度規�?變�?，�??�誤??
+### ?��??�出
+- `data/research/p76/p76-comprehensive-report-<runId>.md`／`.json`：�??�稽?�報?��?- `data/research/p76/p76-identity-conflict-summary-<runId>.md`／`.json`：�??�碼衝�??��?調查?��???- ?�本：`scripts/p76-comprehensive-report.ts`?�`scripts/p76-identity-conflict-summary.ts`；測試已補入 `tests/p75-cross-year-rule-diff.test.ts`（共 21 ?��???
+### ?�制
+- 111??13 third_party 來�?結�??��?位幾乎全空�?跨年度�??��?較�??�在 114??15 ?��?欄�??��?，其餘�?�?insufficient_evidence，�??�為?�誤??- 114 年具?�檢定�??��?，�??��?額、�?額篩?�、�??��??�、�??��??��??��???115 ?��?比�???- �???�系 mapping ?��??��??�?�發?��??�稽?��?索�??�人工複核後方?�採?��?- 仍�??��?訓練?��??��?機�?模�??��?件�??�考�?條件?結�??��?標籤）�?## P7.7 歷史?�系身�?複核?��?源�??��?證�?人工審查工�??��?已�??��?2026-10-29；唯讀，research_only�?
+### ?��?
+�?P7.6 ?�現?�異常�??�為?��?續使?�、具來�?證�??�可追蹤?�?��?人工複核流�??��?修改�???��?資�??�正式校�?mapping ?�歷?��??��??��??�?��??��?論�??��??��?修正建議??
+### 複核工�?流實作�??�用?��??��?�?- ?��?模�?：`src/data/historical/p77-review-store.ts`（file-backed，append-only，無 DB，無 Neon�?- 建置?�本：`scripts/p76-build-review-queue.ts`（�? P7.5 ?�常 JSON 建�?複核佇�?�?- CLI ?�本：`scripts/p77-review.ts`（list / get / submit / stats�?- 決�?檔�?`data/research/p77/review-decisions.json`
+- 佇�?檔�?`data/research/p77/p77-review-queue.json`
+- ?��?：`data/research/p77/p77-review-queue-report.md`
 
-### 目標
-稽核 P7.5 跨年度規則差異分析器的統計可信度、配對邏輯、異常分類與證據品質；修正確認的程式邏輯問題，並產生可追溯的調查報告。不修改正式校系 mapping 或招生資料。
+### 複核?�?��?7 種�?
+`pending` ??`in_review` ??`confirmed_issue` / `confirmed_valid` / `needs_more_evidence` / `unresolvable`；`any ??superseded`???��?：`start_review`?�`confirm_issue`?�`confirm_valid`?�`needs_evidence`?�`mark_superseded`??每�?複核保�?：reviewId?��?題�??�、年度�?學校／�?系�?管�??��?始�??�選識別碼、�?位、�?始值�??�選?�、�?源�?案�?URL／SHA-256?�觸?��??�、推?�、支?��??��??��??�、審?��?論、審?�者、建立�??�新?��??��?置建議、是?��?第�?次審?�、歷?��??��?
+### 第�??��?89 筆校系身?��?突�?identity_conflict，�??��?級�?
+- 來�?：P7.6 identifier_conflict（修�????89 筆為?�實??null ?�稱差異�?,034 筆為歷史?�稱 null ?�誤?�已移除�?- 每�??�含：歷?�系?��?��??15 年候選系�?�?��?��?稱差?�、�?始�?源、SHA-256?�人工確認�???- 結�?�?9 筆�??��?人工確�??�代碼�?編�??��??�選，�?得自?��??�正�?mapping
 
-### 發現並修正的程式問題
-1. anomalyId 碰撞：原 ID 僅以 `year|school|dept|channel|field|category` 雜湊，不含 diff 值，導致同一校系不同欄位差異共用 ID（3,979 組重複、16,189 筆幽靈紀錄）。修正為在雜湊中納入 diff 與 ruleTriggered，唯一 ID 等於異常筆數（餘下的 3,690 筆重複為多列資料產生的相同異常，屬合理去重）。
-2. matching 單位混用：原 `totalHistoryRecords`（列數 9,913）與 `matched/noMatch/identifierConflict`（鍵數，加總 3,010）混為一談。現分離為 `totalHistoryRecords` 與 `totalHistoryKeys`，並以 `matchedKeys/noMatchKeys/identifierConflictKeys` 等鍵級計數，鍵數加總等於 `totalHistoryKeys`。
-3. identifier_conflict 誤判：原以 `normName(null)` 視為不同名稱，把歷史系所名稱為 null 的 2,117 筆誤判為代碼重編（高優先級 2,123）。修正為僅以非 null 名稱比較，真實名稱差異僅剩 89 鍵（需人工確認），其餘為名稱缺漏註記（medium）或無 115 對照（insufficient_evidence）。
-4. OCR 誤正率：原 5,569 筆 ocr_suspected_error 中，約 3,065 筆為解析器輸出（縮寫「社=11」／半width符號）與 OCR 原文（全名「社會11」／全width＋）的格式差異，非 OCR 誤辨。現將此類重新分類為 insufficient_evidence（低優先級），餘 2,504 筆為待照片回查的真實可疑。
+### 第�??��?13 筆年度內?��??�性�?題�?internal_consistency，�??��?級�?
+- 來�?：P7.6 internal_consistency_issue（priority=high�?- 每�??�含：觸?��??�、�??��?位、�?始值�?15 年�??�值、�?源�?案、可?�透�?程�?確�?
 
-### 稽核結果（修正後，以 72,211 筆異常為準）
-- 類別：insufficient_evidence 66,495、ocr_suspected_error 2,504、cross_year_rule_change 663、identity_mapping_issue 2,123（其中高優先級 89）、missing_or_invalid_value 375、internal_consistency_issue 51、source_mismatch 0、field_mapping_error 0。
-- 優先級：high 102（89 識別碼衝突＋13 內部一致性）、medium 5,614、low 66,495。
-- 校系配對：歷史總列數 9,913、唯一識別鍵 3,010，其中確定配對鍵 2,117、無 115 對照鍵 804、真實識別碼衝突鍵 89。
-- cross_year_rule_change 663 筆皆為 114 對 115 年的合理年度規則變動，非錯誤。
+### 第�??��?2,504 �?OCR ?�似?�誤（ocr_suspected_error�?- 來�?：P7.6 經�?�???�差?��??��??��??��?實可?��?�?3,065 筆縮寫�??��?width?��?差異已�??��???insufficient_evidence�?- 每�??�含：OCR ?��??��?構�??�、�?源照??SHA?�照?�可?��??��??�查?��??��?
 
-### 報告產出
-- `data/research/p76/p76-comprehensive-report-<runId>.md`／`.json`：綜合稽核報告。
-- `data/research/p76/p76-identity-conflict-summary-<runId>.md`／`.json`：識別碼衝突原因調查報告。
-- 腳本：`scripts/p76-comprehensive-report.ts`、`scripts/p76-identity-conflict-summary.ts`；測試已補入 `tests/p75-cross-year-rule-diff.test.ts`（共 21 項）。
-
-### 限制
-- 111–113 third_party 來源結構化欄位幾乎全空，跨年度規則比較僅能在 114↔115 重疊欄位進行，其餘標示 insufficient_evidence，不判為錯誤。
-- 114 年具備檢定／倍率，但無名額、超額篩選、同分參酌、二階項目，無法與 115 逐項比較。
-- 正式校系 mapping 未變更；所有發現僅為稽核線索，需人工複核後方可採用。
-- 仍不具備訓練可靠錄取機率模型的條件（無考生條件×結果配對標籤）。
-## P7.7 歷史校系身分複核、來源證據驗證與人工審查工作台（已完成，2026-10-29；唯讀，research_only）
-
-### 目標
-將 P7.6 發現的異常轉化為可持續使用、具來源證據、可追蹤狀態的人工複核流程。不修改正式招生資料、正式校系 mapping 或歷史招生規則；所有複核結論僅為待核准修正建議。
-
-### 複核工作流實作（重用既有架構）
-- 核心模組：`src/data/historical/p77-review-store.ts`（file-backed，append-only，無 DB，無 Neon）
-- 建置腳本：`scripts/p76-build-review-queue.ts`（從 P7.5 異常 JSON 建立複核佇列）
-- CLI 腳本：`scripts/p77-review.ts`（list / get / submit / stats）
-- 決定檔：`data/research/p77/review-decisions.json`
-- 佇列檔：`data/research/p77/p77-review-queue.json`
-- 報告：`data/research/p77/p77-review-queue-report.md`
-
-### 複核狀態（7 種）
-`pending` → `in_review` → `confirmed_issue` / `confirmed_valid` / `needs_more_evidence` / `unresolvable`；`any → superseded`。
-動作：`start_review`、`confirm_issue`、`confirm_valid`、`needs_evidence`、`mark_superseded`。
-每筆複核保留：reviewId、問題類型、年度／學校／科系／管道、原始與候選識別碼、欄位、原始值／候選值、來源檔案／URL／SHA-256、觸發規則、推理、支持／反證、狀態、審查結論、審查者、建立／更新時間、處置建議、是否需第二次審查、歷史紀錄。
-
-### 第一批：89 筆校系身分衝突（identity_conflict，高優先級）
-- 來源：P7.6 identifier_conflict（修正後僅 89 筆為真實非 null 名稱差異；2,034 筆為歷史名稱 null 的誤判已移除）
-- 每筆包含：歷史系所代碼、115 年候選系所代碼、名稱差異、原始來源、SHA-256、人工確認狀態
-- 結果：89 筆皆為待人工確認的代碼重編／更名候選，不得自動加入正式 mapping
-
-### 第二批：13 筆年度內部一致性問題（internal_consistency，高優先級）
-- 來源：P7.6 internal_consistency_issue（priority=high）
-- 每筆包含：觸發規則、涉及欄位、原始值、115 年對照值、來源檔案、可否透過程式確認
-
-### 第三批：2,504 筆 OCR 疑似錯誤（ocr_suspected_error）
-- 來源：P7.6 經過正規化差異剔除後剩餘的真實可疑（約 3,065 筆縮寫／全半width格式差異已重分類為 insufficient_evidence）
-- 每筆包含：OCR 原文、結構化值、來源照片 SHA、照片可用率、需回查原始照片
-
-### 第四批：663 筆跨年度規則差異（cross_year_rule_change）
-- 來源：P7.6 cross_year_rule_change（全部為 114 對 115 年的合理年度規則變動）
-- 每筆保留為待審查差異，不得自動判錯、不得以 115 年值覆寫歷史值
-
-### 統計結果（以 72,211 筆原始異常、68,521 筆唯一 anomalyId 為準）
-| 項目 | 數量 |
+### 第�??��?663 筆跨年度規�?差異（cross_year_rule_change�?- 來�?：P7.6 cross_year_rule_change（全?�為 114 �?115 年�??��?年度規�?變�?�?- 每�?保�??��?審查差異，�?得自?�判?�、�?得以 115 年值�?寫歷?��?
+### 統�?結�?（以 72,211 筆�?始異常�?8,521 筆唯一 anomalyId ?��?�?| ?�目 | ?��? |
 |------|------|
-| 原始異常筆數 | 72,211 |
-| 去重後唯一異常 | 68,521 |
-| 需要人工複核 | 5,300 |
-| 高優先級 | 102（89 識別碼衝突＋13 內部一致性） |
-| 中優先級 | 5,607 |
-| 低優先級 | 62,812 |
-| 來源不足（insufficient_evidence）| 62,812 |
+| ?��??�常筆數 | 72,211 |
+| ?��?後唯一?�常 | 68,521 |
+| ?�要人工�???| 5,300 |
+| 高優?��? | 102�?9 識別碼�?突�?13 ?�部一?�性�? |
+| 中優?��? | 5,607 |
+| 低優?��? | 62,812 |
+| 來�?不足（insufficient_evidence）| 62,812 |
 
-### 限制
-- 111–113 third_party 來源結構化欄位幾乎全空，跨年度規則比較僅能在 114↔115 重疊欄位進行
-- 複核結論不得直接等同於正式資料修改；confirmed_issue 僅產生待核准修正建議
-- 不連接 Neon，不執行資料庫寫入
-- 仍不具備訓練可靠錄取機率模型的條件（無考生條件×結果配對標籤）
-
+### ?�制
+- 111??13 third_party 來�?結�??��?位幾乎全空�?跨年度�??��?較�??�在 114??15 ?��?欄�??��?
+- 複核結�?不�??�接等�??�正式�??�修?��?confirmed_issue ?�產?��??��?修正建議
+- 不�?�� Neon，�??��?資�?庫寫??- 仍�??��?訓練?��??��?機�?模�??��?件�??�考�?條件?結�??��?標籤�?
 ### 測試
-- `tests/p77-review-store.test.ts`：29 項測試（去重、來源分離、多候選、缺名稱語義、OCR 格式差異、跨年度規則不判錯、狀態轉移、歷史保留、處置分離、統計一致性、可重現性、缺失資訊標示）
-- 全量測試：131 檔／1,439 項全過；typecheck 0 error；lint 零警告；build 通過
+- `tests/p77-review-store.test.ts`�?9 ?�測試�??��??��?源�??�、�??�選?�缺?�稱語義?�OCR ?��?差異?�跨年度規�?不判?�、�??��?移、歷?��??�、�?置�??�、統計�??�性、可?�現?�、缺失�?訊�?示�?
+- ?��?測試�?31 檔�?1,439 ?�全?��?typecheck 0 error；lint ?�警?��?build ?��?
 
-## P7.8 人工複核工作流實際驗收、來源可用性驗證與高風險項目審查（research_only）
-
-### 安全界線
-- 僅讀取 P7.5 異常、P7.7 佇列／決策、P7.4 OCR 映射、原始照片及研究規則；不連 Neon、不寫資料庫、不改正式招生資料或正式 mapping。
-- `review-decisions.json` 原始為空（0 筆），已先建立並驗證 SHA-256 備份。4 筆磁碟佇列非 pending 狀態沒有決策檔紀錄支援，列為 queue/store drift；不冒充人工決策、不匯入候選決策。
-- P7.7 佇列重建以獨立暫存輸出實際執行；原始約 47 MB 佇列未覆寫。決策檔是狀態權威來源，無決策紀錄的佇列狀態不可視為已審查。
-- 本輪將相同 `anomalyId` 但證據內容不同的 4 個項目拆成獨立 review ID（保留來源 anomalyId 關聯）；相同證據重複列合併。重新審查時以 source fingerprint 精確配對原始 anomaly，防止不同變體取錯來源。
-
-### 決策持久性與操作方式
-- `npm run p77:build-review-queue -- --anomalies <P7.5 JSON> --out <輸出目錄>`；重建讀取現有決策 store，輸出 queue，不會改寫 append-only 決策檔。已在隔離目錄實際建置 68,525 筆，未覆寫原有 queue。
-- `npm run p77:review -- list --school <校碼> --year <年度> --issue <類型> --status pending` 可分批處理；`get --reviewId <ID>` 顯示精確來源、照片路徑及 OCR 欄位；提交前須先 `start_review`，狀態轉換失敗會明確拒絕。
-- P7.7 決策 store 損壞時明確報錯；寫入採暫存檔、同步與原子替換；決策歷史 append-only。來源內容改變會標示需重審，允許以新 fingerprint 重新開始；`mark_superseded` 必須提供替代 review ID。
-- OCR 結論需有可讀原始照片、檔名年度／學校相符、實際 SHA-256 與 metadata 相符，並明確確認對照待審欄位；僅有來源 SHA 不構成內容正確證據。
-
-### 逐筆來源驗證結果
-| 項目 | 實際驗收結果 |
+## P7.8 人工複核工�?流實?��??�、�?源可?�性�?證�?高風?��??�審?��?research_only�?
+### 安全?��?
+- ?��???P7.5 ?�常?�P7.7 佇�?／決策、P7.4 OCR ?��??��?始照?��??�究規�?；�???Neon?��?寫�??�庫?��??�正式�??��??��?�?? mapping??- `review-decisions.json` ?��??�空�? 筆�?，已?�建立並驗�? SHA-256 ?�份?? 筆�?碟�??��? pending ?�?��??�決策�?紀?�支?��??�為 queue/store drift；�??��?人工決�??��??�入?�選決�???- P7.7 佇�??�建以獨立暫存輸?�實?�執行�??��?�?47 MB 佇�??��?寫。決策�??��??��?威�?源�??�決策�??��?佇�??�?��??��??�已審查??- ?�輪將相??`anomalyId` 但�??�內容�??��? 4 ?��??��??�獨�?review ID（�??��?�?anomalyId ?�聯）�??��?證�??��??��?併。�??�審?��?�?source fingerprint 精確?��??��? anomaly，防止�??��?體�??��?源�?
+### 決�??��??��??��??��?
+- `npm run p77:build-review-queue -- --anomalies <P7.5 JSON> --out <輸出?��?>`；�?建�??�現?�決�?store，輸??queue，�??�改�?append-only 決�?檔。已?��??�目?�實?�建�?68,525 筆�??��?寫�???queue??- `npm run p77:review -- list --school <?�碼> --year <年度> --issue <類�?> --status pending` ?��??��??��?`get --reviewId <ID>` 顯示精確來�??�照?�路徑�? OCR 欄�?；�?交�??��? `start_review`，�??��??�失?��??�確?��???- P7.7 決�? store ?��??��?確報?��?寫入?�暫存�??��?步�??��??��?；決策歷??append-only?��?源內容改變�?標示?�?�審，�?許以??fingerprint ?�新?��?；`mark_superseded` 必�??��??�代 review ID??- OCR 結�??�?�可讀?��??��??��??�年度�?學校?�符?�實??SHA-256 ??metadata ?�符，並?�確確�?對照待審欄�?；�??��?�?SHA 不�??�內容正確�??��?
+### ?��?來�?驗�?結�?
+| ?�目 | 實�?驗收結�? |
 |---|---:|
-| 原始異常列／去重後 review items | 72,211／68,525 |
-| 唯一來源 anomalyId／內容變體拆分 | 68,521／4 |
-| 身分衝突 | 89；原始來源可讀 89、SHA 相符 89、足以確認身分 0、未決 89 |
-| 高優先內部一致性 | 13；來源可讀與 SHA 相符 13、規則觸發重現 13、確認錯誤 0、未決 13 |
-| 其他內部一致性（非高優先） | 38；列於 JSON 明細，不自動排除特殊招生／解析假陽性 |
-| OCR 原始列／去重 review items | 2,504／2,501 |
-| OCR 照片實際存在且可讀／SHA 相符 | 2,501／2,501（照片可用率 100%；SHA 不符 0） |
-| OCR 有精確 P7.4 候選列映射／可直接進入照片、原文、結構值複核 | 339／339 |
-| OCR 有照片但候選列未定位 | 2,162；不得宣稱已完成映射核驗 |
-| 實際人工複核／待核准修正建議 | 0／0 |
+| ?��??�常?��??��?�?review items | 72,211�?8,525 |
+| ?��?來�? anomalyId／內容�?體�???| 68,521�? |
+| 身�?衝�? | 89；�?始�?源可讀 89?�SHA ?�符 89?�足以確認身??0?�未�?89 |
+| 高優?�內?��??��?| 13；�?源可讀??SHA ?�符 13?��??�觸?��???13?�確認錯�?0?�未�?13 |
+| ?��??�部一?�性�??��??��?�?| 38；�???JSON ?�細，�??��??�除?��??��?／解?��??��?|
+| OCR ?��??��??��? review items | 2,504�?,501 |
+| OCR ?��?實�?存在且可讀／SHA ?�符 | 2,501�?,501（照?�可?��? 100%；SHA 不符 0�?|
+| OCR ?�精�?P7.4 ?�選?��?射�??�直?�進入?��??��??�、�?構值�???| 339�?39 |
+| OCR ?�照?��??�選?�未定�? | 2,162；�?得宣稱已完�??��??��? |
+| 實�?人工複核／�??��?修正建議 | 0�? |
 
-- 89 筆歷史規則來源標示 third_party；名稱差異可重現，但證據不足以判定真實更名、代碼重編或校系身分相同，全部維持未決。
-- 13 筆觸發條件可在來源重現；「倍率 > 20」是分析器合理性閾值，不是獨立官方規則，故不判為已確認錯誤。
-- P7.4 精確映射 339 筆仍是 `strong_candidate`，無 `verified` 映射；其他 2,162 筆雖可讀照片並有欄位／值，缺候選列定位。SHA 僅驗證指定檔案完整性，不代表內容正確。
-- 第一批沒有可驗證的人工作業；另存候選決策檔的 4 筆不匯入、不計為人工結論，也不產生正式修正建議。
+- 89 筆歷?��??��?源�?�?third_party；�?稱差?�可?�現，�?證�?不足以判定�?實更?�、代碼�?編�??�系身�??��?，全?�維?�未決�?- 13 筆觸?��?件可?��?源�??��??�倍�? > 20?�是?��??��??�性閾?��?不是?��?官方規�?，�?不判?�已確�??�誤??- P7.4 精確?��? 339 筆�???`strong_candidate`，無 `verified` ?��?；其�?2,162 筆�??��??��?並�?欄�?／值�?缺候選?��?位。SHA ?��?證�?定�?案�??�性�?不代表內容正確�?- 第�??��??�可驗�??�人工�?業�??��??�選決�?檔�? 4 筆�??�入?��?計為人工結�?，�?不產?�正式修�?��議�?
+### ?��?複�??�輸??- `npm run p78:acceptance` ?�新讀?��?源並?��? `data/research/p78/p78-acceptance-report.json` ??`.md`；統計逐�??��?，�??��??�斷言 Markdown ?��??��???JSON ?��???- ?��??�用?��?義為?��?�?review item ?�年度�?學校?��?實�?存在且能讀?��?比�?；SHA ?�符?�以?��? bytes �?metadata／P7.4 mapping ?��??��?定�???OCR ?��?／�?構值�??�性是?��??�可?�性�?件�?- ?�次?��?決�? store 0 筆�?歷史完整?�無實�?決�??��??��?；append-only?��?壞�?護、�?複匯?�、�?源�?體�??�?��??�以?�離測試覆�???- 驗�??�?�碼：`npm run typecheck` 0；`npx vitest run tests/p77-review-store.test.ts` 0�?5 ?��?；`npm test` 0�?31 檔�?1,455 ?��?；`npm run lint` 0；`npm run build` 0；P7.8 範�? `git diff --check` 0??
+## P7.9 歷史資�?稽核缺口?��???OCR 定�??��??��?2026-10-30；research_only，零 DB 寫入�?
+延�? P7.8，�?對�?類�??�解決�??��??��?實�??��?，建立更完整?��??��?位工?��?並�?確�??�已驗�??��?人工審查?�無法確認�?資�???
+### P7.9-A：Queue/Store Drift 修復�? 筆�?
 
-### 可重複驗收輸出
-- `npm run p78:acceptance` 重新讀取來源並產生 `data/research/p78/p78-acceptance-report.json` 與 `.md`；統計逐筆重算，生成時會斷言 Markdown 摘要數字與 JSON 相同。
-- 照片可用率定義為去重後 review item 的年度／學校照片實際存在且能讀取的比例；SHA 相符另以照片 bytes 對 metadata／P7.4 mapping 重算。列定位及 OCR 原文／結構值完整性是另外的可用性條件。
-- 本次報告決策 store 0 筆，歷史完整性無實際決策可供抽驗；append-only、損壞保護、重複匯入、來源變體及狀態轉換以隔離測試覆蓋。
-- 驗證退出碼：`npm run typecheck` 0；`npx vitest run tests/p77-review-store.test.ts` 0（45 項）；`npm test` 0（131 檔／1,455 項）；`npm run lint` 0；`npm run build` 0；P7.8 範圍 `git diff --check` 0。
+- ?�現：`data/research/p77/p77-review-queue.json` 中�? 4 筆�? pending ?�?��?needs_more_evidence ?1?�confirmed_issue ?1?�confirmed_valid ?2）�?�?`review-decisions.json` 決�?檔為 0 筆�?�?4 筆�??��??�無對�???append-only 決�?紀?��??��??�未?�交??`first-batch-decisions.json` ?�選檔�?不可作為?��?人工決�?證�?）�?- ?��?：�??�未?��??��??��??��??��??�人工決策」�??��?�?4 筆�??�為 `pending`；未?�造任何決策�??��?- 機制：新�?`validateQueueStoreConsistency()` ??`deriveQueueStatusesFromStore()`（`src/data/historical/p77-review-store.ts`）�?決�?檔為?�?��?威�?源�?佇�??�派?��??��?- 修復?��?：�?�?4 ??0，�???pending 4，偽?�決�?0??- ?��?：`data/research/p79/p79-queue-drift-report.json` / `.md`??- 迴歸測試：`tests/p79-queue-drift.test.ts`�? ?��???
+### P7.9-B：OCR ?��?定�?�?,501 筆�?
 
-## P7.9 歷史資料稽核缺口收斂與 OCR 定位自動化（2026-10-30；research_only，零 DB 寫入）
+- 輸入�?,504 �?OCR ?��??�常（去?��? 2,501）�??�部?��??��??��? SHA-256 ?�符??- 流�?：以 (年度,學校,系�?,管�?) 主鍵比�? p610 ?�選資�??��???rowLocation 座�?）�??�命中者�?比�? 111??13 年�???JSON；獨立�?證照??SHA ??rowLocation 路�?/座�?；OCR ?��??�候選欄�??��?交�?驗�???- 結�?�?39 筆已定�?（strong_candidate ?339?�exact_match ?0?�ambiguous ?0）�?2,162 筆未定�???- ?��?位�?�???��?p610 ?�選?��?涵�? 244 ??(年度,學校,系�?,管�?) 主鍵??rowLocation 座�?；其餘系?�?��??�於規�? JSON，�??��?座�?，無法�?位至?��??��?資�??��??�照?�缺失�???- ?��? 339 筆�??��?證�??�部 339 筆�??��?位�?strong_candidate）�?0 �?exact_match（符??OCR ?�似?�誤定義）�?- ?��?：`data/research/p79/p79-ocr-locate-report.json` / `.md`??- 迴歸測試：`tests/p79-ocr-locate.test.ts`�? ?��???
+### P7.9-C：校系身?��?突�??�追?��?89 筆�?
 
-延續 P7.8，針對三類尚未解決的問題進行實際處理，建立更完整的證據定位工具，並明確區分已驗證、待人工審查及無法確認的資料。
+- 89 筆�???115 年�?歷史?�稱 historicValue ?�為 null，ref115Value ?��?，�?源�??��??��? SHA-256 ?�符，�?歷史來�??�為 third_party，無官方歷史?�稱?��?比�???- ?��?：全??89 筆維??pending，�?�?official_evidence_insufficient�? 筆已確�??��??? 筆已確�?不�??? 筆更?��? 筆管?��??��?- 缺�??��??��??��?大學官方系�??��??�面／系?��?��歷年資�?／更?�公?��??��?委員?��??��??��?115 年無?��??��???- ?��?：`data/research/p79/p79-identity-evidence-report.json` / `.md`??- 迴歸測試：`tests/p79-identity-evidence.test.ts`�? ?��???
+### ?��??��??��???
+- ?��??��?：`data/research/p79/p79-report.json` / `.md`??- P7.8 acceptance 已擴??`sectionF_p79ExtendedVerification`，�?�?Queue/Store 一?�性、OCR 定�?結�??�身?��?突�??��??��?`npm run p78:acceptance`）�?- 驗�?：`npm test` 134 檔�?1,469 ?�全?��?`npm run typecheck` 0；`npm run lint` 0；`npm run build` 0??- 資�?庫�???migration / INSERT / UPDATE / DELETE / DDL；�???�� Neon；未修改�???��?資�??�人工決策�??��? OCR ?��?資�???
+### 尚未�?��?��?
 
-### P7.9-A：Queue/Store Drift 修復（4 筆）
+- 89 筆身?��?突缺乏�??��??��??�?��?大學官方網�??��?權�?源�??�能確�???- 2,162 �?OCR ?��?位�??�補�?對�?系�???rowLocation 座�?資�?，�??��?官方結�??��??��?- P4.1 術�? `table.tech` 二�??��?�?08432??09432）已??P8.0-D 驗�?：parser ?�正確�??��??�??9 ??tech-layout 迴歸測試?��??�Import Gate 尚�? DB 端�?跑確認�?不�?? Neon，�?供�?工�??��???
+## P8.0 歷史?��?資�?完整?�收?��?�???�入準�?�?026-10-31�?
+### P8.0-A：�??�盤點�?缺口?�陣（已完�?�?
+- ?�本：`scripts/p80-gap-matrix.ts`
+- ?�物：`data/research/p80/gap-matrix-111-115.json` / `.md`
+- 結�?�?  - 111 年�?68 ?��?2,356 ?�系�? 官方�?,356 第�??��??�部 partial（缺系�??�稱?��?額�?
+  - 112 年�?67 ?��?2,455 ?�系�? 官方�?,455 第�??��??�部 partial
+  - 113 年�?66 ?��?2,428 ?�系�? 官方�?,428 第�??��??�部 partial
+  - 114 年�?118 ?��?2,674 ?�系�? 官方�?,674 第�??��?partial（�?系�??�稱，缺?��?�?  - 115 年�?64 ?��?2,206 ?�系�?,206 官方�?,072 第�??��?complete
 
-- 發現：`data/research/p77/p77-review-queue.json` 中有 4 筆非 pending 狀態（needs_more_evidence ×1、confirmed_issue ×1、confirmed_valid ×2），但 `review-decisions.json` 決策檔為 0 筆，該 4 筆狀態變更無對應的 append-only 決策紀錄（僅存在未提交的 `first-batch-decisions.json` 候選檔，不可作為有效人工決策證據）。
-- 處理：依「未能證明狀態變更來自有效人工決策」原則，將 4 筆還原為 `pending`；未偽造任何決策紀錄。
-- 機制：新增 `validateQueueStoreConsistency()` 與 `deriveQueueStatusesFromStore()`（`src/data/historical/p77-review-store.ts`），決策檔為狀態權威來源，佇列為派生視圖。
-- 修復前後：漂移 4 → 0，還原 pending 4，偽造決策 0。
-- 報告：`data/research/p79/p79-queue-drift-report.json` / `.md`。
-- 迴歸測試：`tests/p79-queue-drift.test.ts`（6 項）。
+### P8.0-D：P4.1 術�? Parser 修復（已驗�?�?
+- 008432（中?�大�??�業設�?學系?��?設�?組甲類�?：subjectRequirements=[]，secondStageItems=[審查資�? 40%?�面�?20%]，techScreening={weight 40%, status shared, items=[彩繪?�法�?.00, ?��?表現?1.50]}�? error
+- 009432（東海大�??��?學系演�??��?）�?subjectRequirements=[]，secondStageItems=[審查資�? 10%?�主�?90%]，techScreening={weight null, status attributed_to_stage2, items=[主修?*1.00]}�? error
+- 9 ??tech-layout 迴歸測試?�通�?（tests/official-detail.test.ts�?- ?��?修改 parser 程�?碼�??��? layout-B 已正確�???table.tech ?�面
 
-### P7.9-B：OCR 自動定位（2,501 筆）
+### P8.0-B：�??��?源�?得�??�阻�?
+- 89 筆系?�身�?衝�??�部維�? pending（official_evidence_insufficient�?- CAC robots.txt Disallow:/，�?�?fail-closed，無法自?��?載�??�歷?�簡�?- ?�?��??��??��??��?CDP readback，�?得�?權�??�能補全
 
-- 輸入：2,504 筆 OCR 原始異常（去重後 2,501），全部照片可讀取且 SHA-256 相符。
-- 流程：以 (年度,學校,系所,管道) 主鍵比對 p610 候選資料集（含 rowLocation 座標）；未命中者再比對 111–113 年規則 JSON；獨立驗證照片 SHA 與 rowLocation 路徑/座標；OCR 原文與候選欄位文字交叉驗證。
-- 結果：339 筆已定位（strong_candidate ×339、exact_match ×0、ambiguous ×0），2,162 筆未定位。
-- 未定位真正原因：p610 候選集僅涵蓋 244 個 (年度,學校,系所,管道) 主鍵的 rowLocation 座標；其餘系所雖存在於規則 JSON，但無列座標，無法定位至照片具體資料列（非照片缺失）。
-- 原有 339 筆重新驗證：全部 339 筆仍可定位（strong_candidate），0 筆 exact_match（符合 OCR 疑似錯誤定義）。
-- 報告：`data/research/p79/p79-ocr-locate-report.json` / `.md`。
-- 迴歸測試：`tests/p79-ocr-locate.test.ts`（4 項）。
+### P8.0-C：OCR 引�??��?（�?估�??��??�大?��??��?
 
-### P7.9-C：校系身分衝突證據追查（89 筆）
+- PaddleOCR 3.7.0 / EasyOCR 已�?裝於?��?
+- Tesseract v5.4.0 已�??�全??2,501 �?OCR ?�目
+- 339 strong_candidate�?,162 unmatched（缺 rowLocation 座�?�?- ?�大?��?跑�??�額�??��??��??�模?��?載�?建議下�??�段�?339 已�?位樣?��?證�??�決�?
+### P8.0-E：跨年度標�??��?已�??��?
 
-- 89 筆皆為 115 年，歷史名稱 historicValue 均為 null，ref115Value 全有，來源皆可讀取且 SHA-256 相符，但歷史來源皆為 third_party，無官方歷史名稱可供比對。
-- 判定：全部 89 筆維持 pending，分類 official_evidence_insufficient；0 筆已確認同一、0 筆已確認不同、0 筆更名、0 筆管道變動。
-- 缺少的官方證據：大學官方系所招生頁面／系所代碼歷年資料／更名公告／招生委員會官方資料；115 年無照片目錄。
-- 報告：`data/research/p79/p79-identity-evidence-report.json` / `.md`。
-- 迴歸測試：`tests/p79-identity-evidence.test.ts`（4 項）。
+- ?�本：`scripts/p80-standardize-and-candidates.ts`
+- ?�物：`data/research/p80/cross-year-mapping-p80.json`
+- 2,989 穩�?識別�?11??15）�?confirmed 2,245 / probable 0 / code_reuse 0 / unresolved 744
 
-### 整合報告與驗收
+### P8.0-F：正式匯?�候選資�??��?已�??��?
 
-- 整合報告：`data/research/p79/p79-report.json` / `.md`。
-- P7.8 acceptance 已擴充 `sectionF_p79ExtendedVerification`，驗證 Queue/Store 一致性、OCR 定位結果、身分衝突證據狀態（`npm run p78:acceptance`）。
-- 驗證：`npm test` 134 檔／1,469 項全過；`npm run typecheck` 0；`npm run lint` 0；`npm run build` 0。
-- 資料庫：零 migration / INSERT / UPDATE / DELETE / DDL；不連接 Neon；未修改正式招生資料、人工決策紀錄或 OCR 原始資料。
+- ?�物：`data/research/p80/import-candidate-dataset-p80.json` / `.md`
+- 總�? 12,119 筆候選記�?�?  - ready�?,206�?15 年�???HTML，SHA 已�?證�?
+  - conditional�?,674�?14 年第三方 TSV，�?系�??�稱�?  - blocked�?,239�?11??13 年第三方 TSV，缺系�??�稱?��?額�?identity 不確定�?
+  - research_only�?（blocked 記�?已�?�?researchOnly=true�?- ?��??��?保�? source / sourceUrl / academicYear / sourceSha256 / parserVersion / dataVersion
 
-### 尚未解決問題
-
-- 89 筆身分衝突缺乏官方證據，需取得大學官方網頁或授權來源後方能確認。
-- 2,162 筆 OCR 未定位，需補充對應系所的 rowLocation 座標資料，或取得官方結構化資料。
-- P4.1 術科 `table.tech` 二階提取（008432、009432）已由 P8.0-D 驗證：parser 可正確提取，所有 9 項 tech-layout 迴歸測試通過。Import Gate 尚需 DB 端重跑確認（不連線 Neon，僅供手工驗收）。
-
-## P8.0 歷史招生資料完整性收斂與正式匯入準備（2026-10-31）
-
-### P8.0-A：完整盤點與缺口矩陣（已完成）
-
-- 腳本：`scripts/p80-gap-matrix.ts`
-- 產物：`data/research/p80/gap-matrix-111-115.json` / `.md`
-- 結果：
-  - 111 年：68 校，2,356 校系，0 官方／2,356 第三方，全部 partial（缺系所名稱、名額）
-  - 112 年：67 校，2,455 校系，0 官方／2,455 第三方，全部 partial
-  - 113 年：66 校，2,428 校系，0 官方／2,428 第三方，全部 partial
-  - 114 年：118 校，2,674 校系，0 官方／2,674 第三方，partial（有系所名稱，缺名額）
-  - 115 年：64 校，2,206 校系，2,206 官方／2,072 第三方，complete
-
-### P8.0-D：P4.1 術科 Parser 修復（已驗證）
-
-- 008432（中原大學 商業設計學系產品設計組甲類）：subjectRequirements=[]，secondStageItems=[審查資料 40%、面試 20%]，techScreening={weight 40%, status shared, items=[彩繪技法×5.00, 創意表現×1.50]}，0 error
-- 009432（東海大學 音樂學系演奏唱組）：subjectRequirements=[]，secondStageItems=[審查資料 10%、主修 90%]，techScreening={weight null, status attributed_to_stage2, items=[主修×*1.00]}，0 error
-- 9 項 tech-layout 迴歸測試全通過（tests/official-detail.test.ts）
-- 無需修改 parser 程式碼；現有 layout-B 已正確處理 table.tech 版面
-
-### P8.0-B：官方來源取得（受阻）
-
-- 89 筆系所身分衝突全部維持 pending（official_evidence_insufficient）
-- CAC robots.txt Disallow:/，專案 fail-closed，無法自動下載官方歷史簡章
-- 需操作者手動開頁＋CDP readback，取得授權後方能補全
-
-### P8.0-C：OCR 引擎改善（評估完成，未大批處理）
-
-- PaddleOCR 3.7.0 / EasyOCR 已安裝於本機
-- Tesseract v5.4.0 已處理全部 2,501 筆 OCR 項目
-- 339 strong_candidate，2,162 unmatched（缺 rowLocation 座標）
-- 未大批重跑：需額外運算時間與模型下載，建議下一階段以 339 已定位樣本驗證後再決定
-
-### P8.0-E：跨年度標準化（已完成）
-
-- 腳本：`scripts/p80-standardize-and-candidates.ts`
-- 產物：`data/research/p80/cross-year-mapping-p80.json`
-- 2,989 穩定識別（111–115）：confirmed 2,245 / probable 0 / code_reuse 0 / unresolved 744
-
-### P8.0-F：正式匯入候選資料集（已完成）
-
-- 產物：`data/research/p80/import-candidate-dataset-p80.json` / `.md`
-- 總計 12,119 筆候選記錄：
-  - ready：2,206（115 年官方 HTML，SHA 已驗證）
-  - conditional：2,674（114 年第三方 TSV，有系所名稱）
-  - blocked：7,239（111–113 年第三方 TSV，缺系所名稱與名額，identity 不確定）
-  - research_only：0（blocked 記錄已標記 researchOnly=true）
-- 各記錄均保留 source / sourceUrl / academicYear / sourceSha256 / parserVersion / dataVersion
-
-### P8.0-G：最終驗收（已通過）
-
-- `npm test`：134 檔／1,469 項全過
-- `npm run typecheck`：exit 0
-- `npm run lint`：零警告
-- `npm run build`：編譯成功
-- 資料庫：零 migration / INSERT / UPDATE / DELETE / DDL；不連接 Neon；未修改正式招生資料
+### P8.0-G：�?終�??��?已通�?�?
+- `npm test`�?34 檔�?1,469 ?�全??- `npm run typecheck`：exit 0
+- `npm run lint`：零警�?
+- `npm run build`：編譯�???- 資�?庫�???migration / INSERT / UPDATE / DELETE / DDL；�???�� Neon；未修改�???��?資�?
 
 
-## P8.2 歷史招生資料補全與資料庫現況稽核（2026-11-01）
+## P8.2 歷史?��?資�?補全?��??�庫?��?稽核�?026-11-01�?
+### P8.2-A：歷?��?源盤點�?已�??��?
+- ?�本：`scripts/p82-source-discovery.ts`
+- ?��?：`docs/handoff/p82-source-inventory.md` / `.json`
+- 265 ?��?源�??��?官方 5 / 第�???260�?- 111??13：第三方 TSV，depName+enrollment ??NULL
+- 114：第三方 TSV，depName ?��?enrollment 204 �?NULL
+- CEEC 五�?�?12-115 官方 XLSX，SHA 已�?�?
+### P8.2-B�?14 年�??��?證�?已�??��?
+- ?�本：`scripts/p82-114-verify.ts`
+- ?��?：`docs/handoff/p82-114-verification.md` / `.json`
+- GT 12 ?��?001/002/008）vs TSV 2,674 �?- 完全?��?�? 筆�?0%�?- ?��?不符�? 筆�?篩選條件不符�? �?- 結�?�?14 年第三方 TSV ?��??�接?��?官方資�?
 
-### P8.2-A：歷史來源盤點（已完成）
-- 腳本：`scripts/p82-source-discovery.ts`
-- 報告：`docs/handoff/p82-source-inventory.md` / `.json`
-- 265 個來源項目（官方 5 / 第三方 260）
-- 111–113：第三方 TSV，depName+enrollment 全 NULL
-- 114：第三方 TSV，depName 有，enrollment 204 筆 NULL
-- CEEC 五標：112-115 官方 XLSX，SHA 已驗證
+### P8.2-C：匯?��? Preflight 比�?（已完�?�?- ?�本：`scripts/p82-preflight.ts`
+- ?��?：`docs/handoff/p82-preflight.md` / `.json`
+- ?�地 9,913 筆�??��? 2,470 / ?��? 7,443�?- DB�?11-113=0�?14=1 (TEST)�?15=2,207
+- ?��??��?�?,469；阻塞�?7,443（�?位缺漏�?
 
-### P8.2-B：114 年官方驗證（已完成）
-- 腳本：`scripts/p82-114-verify.ts`
-- 報告：`docs/handoff/p82-114-verification.md` / `.json`
-- GT 12 列（001/002/008）vs TSV 2,674 筆
-- 完全匹配：0 筆（0%）
-- 名額不符：2 筆；篩選條件不符：6 筆
-- 結論：114 年第三方 TSV 無法直接當作官方資料
+### P8.2-D：OCR ?��?評估（已完�?，�??��?
+- ?�環境未安�? Tesseract / PaddleOCR / EasyOCR
+- ??Python 3.11.7 ?�用
+- ?��??��? OCR 引�?比�??�批次�???- ?�安�? OCR 引�?後�??��? 2,162 ??unmatched 資�?
 
-### P8.2-C：匯入前 Preflight 比對（已完成）
-- 腳本：`scripts/p82-preflight.ts`
-- 報告：`docs/handoff/p82-preflight.md` / `.json`
-- 本地 9,913 筆（有效 2,470 / 無效 7,443）
-- DB：111-113=0，114=1 (TEST)，115=2,207
-- 預計新增：2,469；阻塞：7,443（欄位缺漏）
+### P8.2-E：Neon ?��?稽核（已完�?�?- ????��?（唯讀 SELECT�?- 111-113�? 筆�?114�? �?(TEST)�?15�?,207 �?- ?�寫?��??�執�?migration，未輸出機�?
 
-### P8.2-D：OCR 環境評估（已完成，受阻）
-- 本環境未安裝 Tesseract / PaddleOCR / EasyOCR
-- 僅 Python 3.11.7 可用
-- 無法進行 OCR 引擎比較與批次處理
-- 需安裝 OCR 引擎後續處理 2,162 個 unmatched 資料
-
-### P8.2-E：Neon 唯讀稽核（已完成）
-- 連線成功（唯讀 SELECT）
-- 111-113：0 筆；114：1 筆 (TEST)；115：2,207 筆
-- 未寫入，未執行 migration，未輸出機密
-
-### P8.2-F：交付報告（已完成）
-- 報告：`docs/handoff/P8.2-historical-data-recovery.md`
-- 包含各年度完整度、來源可信度、OCR 結果、Neon 狀態、下一階段工作
+### P8.2-F：交付報?��?已�??��?
+- ?��?：`docs/handoff/P8.2-historical-data-recovery.md`
+- ?�含?�年度�??�度?��?源可信度?�OCR 結�??�Neon ?�?�、�?一?�段工�?
 
 ### 驗收
-- `npm test`：134 檔 / 1,469 項全過
-- `npm run typecheck`：exit 0
-- `npm run lint`：零警告
-- `npm run build`：編譯成功
-- 資料庫：零寫入，不連接 Neon 寫入
+- `npm test`�?34 �?/ 1,469 ?�全??- `npm run typecheck`：exit 0
+- `npm run lint`：零警�?
+- `npm run build`：編譯�???- 資�?庫�??�寫?��?不�?�� Neon 寫入
 
 ---
 
 
 
-## P8.3 111-114 年歷史招生資料補全、匯入與整合（2026-10-31）
+## P8.3 111-114 年歷?��??��??��??�、匯?��??��?�?026-10-31�?
+### P8.3-A：匯?��? Preflight（已完�?�?- ?�本：`scripts/p83-preflight.ts`
+- ?��?：`docs/handoff/p83-preflight.md` / `.json`
+- ?�新?��?（�??��?使用 P8.2 ?��?估值�?
+- 總�??�數�?,913�?11:2,356 / 112:2,455 / 113:2,428 / 114:2,674�?- ?��?：A=0 / B=2,470 / C=7,443 / D=0
+  - A（�??��?證�??��?�?（無官方來�?�?  - B（第三方完整身�??�確）�?2,470�?14 年�? depName+enrollment�?  - C（第三方?��??�究?��?�?,443�?11-113 ?�部 + 114 �?204 筆缺 enrollment�?  - D（阻?��?�?（無?��?�?���?- ?�?��?源�???third_party（FingerTips ?��?）�???official_verified 來�?
 
-### P8.3-A：匯入前 Preflight（已完成）
-- 腳本：`scripts/p83-preflight.ts`
-- 報告：`docs/handoff/p83-preflight.md` / `.json`
-- 重新產生（不重複使用 P8.2 舊預估值）
-- 總記錄數：9,913（111:2,356 / 112:2,455 / 113:2,428 / 114:2,674）
-- 分類：A=0 / B=2,470 / C=7,443 / D=0
-  - A（官方驗證完整）：0（無官方來源）
-  - B（第三方完整身分明確）：2,470（114 年有 depName+enrollment）
-  - C（第三方部分研究用）：7,443（111-113 全部 + 114 年 204 筆缺 enrollment）
-  - D（阻擋）：0（無無效代碼）
-- 所有來源皆為 third_party（FingerTips 鏡像），無 official_verified 來源
+### P8.3-B：匯?��???SQL（已完�?�?- ?�本：`scripts/p83-import-plan.ts`
+- ?��?：`docs/handoff/p83-import-plan.md` / SQL �?- ?�匯?��??��?2,470（�? 114 �?B ?��?�?- ?�究資�?記�?�?,443（C ?��?，跳?�正式匯?��?
+- ?��?記�?�?
+- ?��??��?複執行�? upsert SQL，支??transaction ??rollback
+- ?�寫??DB，�??��? SQL ?��?
 
-### P8.3-B：匯入計畫 SQL（已完成）
-- 腳本：`scripts/p83-import-plan.ts`
-- 報告：`docs/handoff/p83-import-plan.md` / SQL 檔
-- 可匯入記錄：2,470（僅 114 年 B 分類）
-- 研究資料記錄：7,443（C 分類，跳過正式匯入）
-- 阻擋記錄：0
-- 產生可重複執行的 upsert SQL，支援 transaction 與 rollback
-- 未寫入 DB，僅產生 SQL 報告
-
-### P8.3-C：跨年度系所識別改善（已完成）
-- 腳本：`scripts/p83-identity-mapping.ts`
-- 報告：`docs/handoff/p83-identity-mapping.md` / `.json`
-- 總建議數：6,504（111-113 獨特系所代碼）
-- 高信心：6,107 / 中信心：397 / 低信心：0
-- 僅供人工審查參考，不自動寫入資料庫
+### P8.3-C：跨年度系�?識別?��?（已完�?�?- ?�本：`scripts/p83-identity-mapping.ts`
+- ?��?：`docs/handoff/p83-identity-mapping.md` / `.json`
+- 總建議數�?,504�?11-113 ?�特系�?�?���?- 高信心�?6,107 / 中信心�?397 / 低信心�?0
+- ?��?人工審查?�考�?不自?�寫?��??�庫
 
 ### 驗收
-- `npm test`：134 檔 / 1,469 項全過
-- `npm run typecheck`：exit 0
-- `npm run lint`：零警告
-- `npm run build`：編譯成功
-- 資料庫：零寫入，不連接 Neon 寫入
+- `npm test`�?34 �?/ 1,469 ?�全??- `npm run typecheck`：exit 0
+- `npm run lint`：零警�?
+- `npm run build`：編譯�???- 資�?庫�??�寫?��?不�?�� Neon 寫入
 
-### 後續工作（需使用者授權）
-- 115 年正式匯入：需取得 Neon 寫入授權
-- 114 年 B 分類（2,470 筆）可進入匯入評估，需官方驗證
-- 111-113 年 C 分類（7,443 筆）存放於研究資料區，需官方來源補全系所名稱與名額
-- 89 筆身分衝突維持 pending，需官方歷史證據
-- OCR 環境未安裝 Tesseract / PaddleOCR / EasyOCR，無法進行 OCR 引擎比較
+### 後�?工�?（�?使用?��?權�?
+- 115 年正式匯?��??�?��? Neon 寫入?��?
+- 114 �?B ?��?�?,470 筆�??�進入?�入評估，�?官方驗�?
+- 111-113 �?C ?��?�?,443 筆�?存放?��?究�??��?，�?官方來�?補全系�??�稱?��?�?- 89 筆身?��?突維??pending，�?官方歷史證�?
+- OCR ?��??��?�?Tesseract / PaddleOCR / EasyOCR，無法進�? OCR 引�?比�?
 
 ---
 
 
 
-## P8.4 歷史招生資料來源取得與正式整合（2026-10-31）
-
-### P8.4-A：歷史來源盤點（已完成）
-- 腳本：scripts/p84-source-discovery.ts
-- 報告：docs/handoff/p84-source-inventory.md / .json
-- 總來源數：73（官方 5 / 第三方 68）
-- 111-113：第三方 TSV，depName+enrollment 全缺漏
-- 114：第三方 TSV，depName 有，enrollment 204 筆缺漏
-- CEEC 五標：112-115 官方 XLSX，SHA 已驗證
-
-### P8.4-B：OCR 環境評估（已完成，受阻）
-- 腳本：scripts/p84-ocr-assessment.ts
-- 報告：docs/handoff/p84-ocr-assessment.md / .json
-- Tesseract：Python 套件已安裝，但二進位檔未安裝
-- PaddleOCR 3.7.0：Python 套件已安裝，但與 PaddlePaddle 3.3.1 不相容
-- 無法執行 OCR 引擎比較與批次處理
-
-### P8.4-C：匯入計畫（P8.3 已完成，未變更）
-- 腳本：scripts/p83-import-plan.ts
-- 報告：docs/handoff/p83-import-plan.md / .sql
-- 可匯入：2,470 筆（114 年 B 分類）
-- 研究資料：7,443 筆（C 分類）
-- 阻擋：0 筆
-- 零 DB 寫入，僅產生 SQL 報告
+## P8.4 歷史?��?資�?來�??��??�正式整?��?2026-10-31�?
+### P8.4-A：歷?��?源盤點�?已�??��?
+- ?�本：scripts/p84-source-discovery.ts
+- ?��?：docs/handoff/p84-source-inventory.md / .json
+- 總�?源數�?3（�???5 / 第�???68�?- 111-113：第三方 TSV，depName+enrollment ?�缺�?- 114：第三方 TSV，depName ?��?enrollment 204 筆缺�?- CEEC 五�?�?12-115 官方 XLSX，SHA 已�?�?
+### P8.4-B：OCR ?��?評估（已完�?，�??��?
+- ?�本：scripts/p84-ocr-assessment.ts
+- ?��?：docs/handoff/p84-ocr-assessment.md / .json
+- Tesseract：Python 套件已�?裝�?但�??��?檔未安�?
+- PaddleOCR 3.7.0：Python 套件已�?裝�?但�? PaddlePaddle 3.3.1 不相�?- ?��??��? OCR 引�?比�??�批次�???
+### P8.4-C：匯?��??��?P8.3 已�??��??��??��?
+- ?�本：scripts/p83-import-plan.ts
+- ?��?：docs/handoff/p83-import-plan.md / .sql
+- ?�匯?��?2,470 筆�?114 �?B ?��?�?- ?�究資�?�?,443 筆�?C ?��?�?- ?��?�? �?- ??DB 寫入，�??��? SQL ?��?
 
 ### 驗收
-- npm test：134 檔 / 1,469 項全過
-- npm run typecheck：exit 0
-- npm run lint：零警告
-- npm run build：編譯成功
-- 資料庫：零寫入，不連接 Neon 寫入
+- npm test�?34 �?/ 1,469 ?�全??- npm run typecheck：exit 0
+- npm run lint：零警�?
+- npm run build：編譯�???- 資�?庫�??�寫?��?不�?�� Neon 寫入
 
-### 後續工作（需使用者核准）
-- 114 年 B 分類（2,470 筆）正式匯入：需 Neon 寫入授權
-- 111-113 年欄位補齊：需官方招生簡章
-- 89 筆身分衝突確認：需官方歷史證據
-- OCR 處理：需安裝相容 OCR 引擎
+### 後�?工�?（�?使用?�核?��?
+- 114 �?B ?��?�?,470 筆�?�???�入：�? Neon 寫入?��?
+- 111-113 年�?位�?齊�??�官方?��?簡�?
+- 89 筆身?��?突確認�??�官方歷史證�?
+- OCR ?��?：�?安�??�容 OCR 引�?
 
 ---
 
 
 
-## P8.5 111~114 年歷史招生資料全面提取、OCR 修復、校系對應與標準資料集完成（2026-11-02）
+## P8.5 111~114 年歷?��??��??�全?��??�、OCR 修復?�校系�??��?標�?資�??��??��?2026-11-02�?
+### P8.5-A：歷?��??��??��?已�??��?
+- ?�本：scripts/p85-build-asset-manifest.ts
+- ?��?：data/research/p85-manifest/historical_asset_manifest-*.json / *.md
+- 總照?�數�?56�?11: 64 / 112: 64 / 113: 64 / 114: 64�?- ?��? PNG�?56�? ?��?�?- ?��? SHA-256�?
+- 已�? OCR JSON�?8�?11: 64 / 112: 11 / 113: 0 / 114: 3�?- ?�??OCR�?78
 
-### P8.5-A：歷史資產清單（已完成）
-- 腳本：scripts/p85-build-asset-manifest.ts
-- 報告：data/research/p85-manifest/historical_asset_manifest-*.json / *.md
-- 總照片數：256（111: 64 / 112: 64 / 113: 64 / 114: 64）
-- 有效 PNG：256（0 損壞）
-- 重複 SHA-256：0
-- 已有 OCR JSON：78（111: 64 / 112: 11 / 113: 0 / 114: 3）
-- 需新 OCR：178
+### P8.5-B：OCR ?�次辨�?（已完�?�?- ?�本：scripts/p85-batch-ocr.ts
+- 引�?：tesseract.js v7.0.0 (chi_tra)
+- 模�?：PSM 3 (?�自?? + PSM 6 (?��??�本�? 交�?驗�?
+- ?�辨識�?178 張�??�部?��?�? 失�?�?- �?OCR 覆�?�?56/256�?00%�?
+### P8.5-C：�?位�??��?已�??��?
+- ?�本：scripts/p85-extract-fields-v4.ts
+- ?��?來�?：Tesseract TSV（�?級�??��??�置信度�?- ?��??��??��?�?79�?11: 47 / 112: 42 / 113: 46 / 114: 44�?- ?��??��??��?�?7�?11: 17 / 112: 22 / 113: 18 / 114: 20�?- 系統?�記�??��?2,474
+- 已�?射系?�?�稱�?,454 (99.2%)
+- ?��??��?�?,411 (97.5%)
 
-### P8.5-B：OCR 批次辨識（已完成）
-- 腳本：scripts/p85-batch-ocr.ts
-- 引擎：tesseract.js v7.0.0 (chi_tra)
-- 模式：PSM 3 (全自動) + PSM 6 (單一文本塊) 交叉驗證
-- 新辨識：178 張（全部成功，0 失敗）
-- 總 OCR 覆蓋：256/256（100%）
-
-### P8.5-C：欄位提取（已完成）
-- 腳本：scripts/p85-extract-fields-v4.ts
-- 數據來源：Tesseract TSV（詞級邊界框和置信度）
-- 提取成功圖片：179（111: 47 / 112: 42 / 113: 46 / 114: 44）
-- 部分提取圖片：77（111: 17 / 112: 22 / 113: 18 / 114: 20）
-- 系統所記錄數：2,474
-- 已映射系所名稱：2,454 (99.2%)
-- 招生名額：2,411 (97.5%)
-
-### P8.5-D：標準化歷史資料集（已完成）
-- 腳本：scripts/p85-build-dataset.ts
-- historical_admissions：2,474 筆
-- historical_screening_rules：2,518 筆
-- historical_second_stage_items：2,474 筆
-- historical_department_identity：2,474 筆
-- historical_source_evidence：256 筆
-- historical_ocr_results：256 筆
-- historical_data_quality：256 筆
-- historical_conflicts：0 筆
-
-### P8.5-E：Neon 匯入差異計畫（已完成，唯讀）
-- 腳本：scripts/p85-import-plan.ts
-- 匯入候選：2,474 筆
-- 可匯入 (A+B)：2,474 筆
-- 零 DB 寫入，僅產生 SQL 報告
+### P8.5-D：�?準�?歷史資�??��?已�??��?
+- ?�本：scripts/p85-build-dataset.ts
+- historical_admissions�?,474 �?- historical_screening_rules�?,518 �?- historical_second_stage_items�?,474 �?- historical_department_identity�?,474 �?- historical_source_evidence�?56 �?- historical_ocr_results�?56 �?- historical_data_quality�?56 �?- historical_conflicts�? �?
+### P8.5-E：Neon ?�入差異計畫（已完�?，唯讀�?- ?�本：scripts/p85-import-plan.ts
+- ?�入?�選�?,474 �?- ?�匯??(A+B)�?,474 �?- ??DB 寫入，�??��? SQL ?��?
 
 ### 驗收
-- npm test：134 檔 / 1,469 項全過
-- npm run lint：零警告
-- 資料庫：零寫入，不連接 Neon 寫入
+- npm test�?34 �?/ 1,469 ?�全??- npm run lint：零警�?
+- 資�?庫�??�寫?��?不�?�� Neon 寫入
 
-### 未完成項目及原因
-1. 學校名稱（256 張全數）：OCR 文本重構後「校名：」模式無法可靠匹配
-2. 第一階段篩選規則（2,468 筆）：OCR 品質不足
-3. 第二階段甄試項目（2,474 筆全數）：OCR 文本無此資訊
-4. 77 張部分提取圖片：Tesseract TSV 品質不足
-5. 需 Neon 寫入授權後方可匯入
+### ?��??��??��??��?
+1. 學校?�稱�?56 張全?��?：OCR ?�本?��?後「校?��??�模式無法可?�匹??2. 第�??�段篩選規�?�?,468 筆�?：OCR ?�質不足
+3. 第�??�段?�試?�目�?,474 筆全?��?：OCR ?�本?�此資�?
+4. 77 張部?��??��??��?Tesseract TSV ?�質不足
+5. ?� Neon 寫入?��?後方?�匯??
 
 
+## P8.6～P9.0 111�?14 年歷?��??��??�全?��??�、�??��?源�?證、�??�庫?��??�正式匯?��??��?2026-11-03�?
+### P8.6：學?��??�系識別?�面補全（已完�?�?- ?�本：scripts/p86-complete-pipeline.ts
+- ?��?：data/research/p86-pipeline-v2/historical_p86-*.json / *.csv
+- 學校?�稱�?/256 ??256/256 (100% 已�???
+- 系統?�總數�?,474（無?��?，無跨年度錯誤�?併�?
+- 已�?射�?稱�?2,454 (99.2%)，未?��?�?0
+- ?��??��?�?,411 (97.5%)，缺失�?63
+- TSV 來�?�?56/256 (100%)
 
-## P8.6～P9.0 111～114 年歷史招生資料全面補全、官方來源驗證、資料庫整合與正式匯入準備（2026-11-03）
+### P8.7：第一?�段篩選規�??�面?�復（已完�?，�??�於 OCR ?�質�?- ?�本：scripts/p86-complete-pipeline.ts（含模�?比�??��?�?- ?��?結�?�? 筆可?��??��?OCR ?��??�於?��?，無法可?�解?�檢定�?準、倍�?�?- ?��??�模式�??��?/?��?/?��? ?�部?��??��?但�?質�?足以作為�??資�?
+- ?�??2,474 筆�??��?記為 screening_rules_unresolved，�?人工審查
 
-### P8.6：學校與校系識別全面補全（已完成）
-- 腳本：scripts/p86-complete-pipeline.ts
-- 報告：data/research/p86-pipeline-v2/historical_p86-*.json / *.csv
-- 學校名稱：0/256 → 256/256 (100% 已補全)
-- 系統所總數：2,474（無重複，無跨年度錯誤合併）
-- 已映射名稱：2,454 (99.2%)，未映射：20
-- 招生名額：2,411 (97.5%)，缺失：63
-- TSV 來源：256/256 (100%)
+### P8.8：第二�?段�?試�??�全?��?得�?已�??��?確�??��??�此資�?�?- ?�本：scripts/p86-complete-pipeline.ts
+- 結�?�? 筆�?256 張照?��??�第二�?段�?試�?訊�?
+- ?�從�??��??��??�簡章另外�?�?- ?��?官方來�?：NCCU stars_stats (111-114)?�NCHU S1Pass (112-114)?�NTNU stage2 (112)?�NTU multiadmit (111-114)?�CEEC score_standards (112-115)
 
-### P8.7：第一階段篩選規則全面恢復（已完成，受限於 OCR 品質）
-- 腳本：scripts/p86-complete-pipeline.ts（含模糊比對提取）
-- 提取結果：0 筆可靠規則（OCR 文字過於雜亂，無法可靠解析檢定標準、倍率）
-- 可識別模式：前標/頂標/均標 可部分識別，但品質不足以作為正式資料
-- 所有 2,474 筆記錄標記為 screening_rules_unresolved，需人工審查
-
-### P8.8：第二階段甄試資料全面取得（已完成，確認照片無此資訊）
-- 腳本：scripts/p86-complete-pipeline.ts
-- 結果：0 筆（256 張照片均無第二階段甄試資訊）
-- 需從各校官方招生簡章另外取得
-- 現有官方來源：NCCU stars_stats (111-114)、NCHU S1Pass (112-114)、NTNU stage2 (112)、NTU multiadmit (111-114)、CEEC score_standards (112-115)
-
-### P8.9：歷史資料標準化及完整性驗收（已完成）
-- 腳本：scripts/p89-build-dataset.ts
-- 報告：data/research/p89-dataset/historical_dataset-*.json (8 張表)
-- historical_admissions：2,474 筆
-- historical_screening_rules：2,474 筆（全部 unresolved）
-- historical_second_stage_items：2,474 筆（全部 unresolved）
-- historical_department_identity：2,474 筆
-- historical_source_evidence：256 筆
-- historical_data_quality：256 筆
-- historical_conflicts：20 筆（未映射身分）
-- historical_manual_review_queue：82 筆
-
-### P9.0：Neon 正式匯入準備（已完成，零寫入）
-- 腳本：scripts/p90-import-plan.ts
-- 報告：data/research/p90-import-plan/neon_import_*-*.json / *.sql
-- 匯入候選：2,474 筆
-- 可匯入 (A+B)：2,392 筆（A: 6 / B: 2,386）
-- 不可匯入 (E)：20 筆（未確認身分）
-- SQL：INSERT + 回滾 DELETE（僅供審查，禁止執行）
-- Neon 寫入：0
+### P8.9：歷?��??��?準�??��??�性�??��?已�??��?
+- ?�本：scripts/p89-build-dataset.ts
+- ?��?：data/research/p89-dataset/historical_dataset-*.json (8 張表)
+- historical_admissions�?,474 �?- historical_screening_rules�?,474 筆�??�部 unresolved�?- historical_second_stage_items�?,474 筆�??�部 unresolved�?- historical_department_identity�?,474 �?- historical_source_evidence�?56 �?- historical_data_quality�?56 �?- historical_conflicts�?0 筆�??��?射身?��?
+- historical_manual_review_queue�?2 �?
+### P9.0：Neon �???�入準�?（已完�?，零寫入�?- ?�本：scripts/p90-import-plan.ts
+- ?��?：data/research/p90-import-plan/neon_import_*-*.json / *.sql
+- ?�入?�選�?,474 �?- ?�匯??(A+B)�?,392 筆�?A: 6 / B: 2,386�?- 不可?�入 (E)�?0 筆�??�確認身?��?
+- SQL：INSERT + ?�滾 DELETE（�?供審?��?禁止?��?�?- Neon 寫入�?
 
 ### 驗收
-- npm test：134 檔 / 1,469 項全過
-- npm run lint：零警告
-- 資料庫：零寫入，不連接 Neon 寫入
-- 115 年隔離：完全未受影響
+- npm test�?34 �?/ 1,469 ?�全??- npm run lint：零警�?
+- 資�?庫�??�寫?��?不�?�� Neon 寫入
+- 115 年�??��?完全?��?影響
 
-### 未完成項目及原因
-1. 第一階段篩選規則（2,468 筆）：OCR 品質不足，無法可靠解析
-2. 第二階段甄試項目（2,474 筆）：照片中不包含此資訊，需官方簡章
-3. 63 筆招生名額：OCR 數字識別失敗
-4. 20 筆系統所代碼：不在 mapping 資料庫中
-5. 需 Neon 寫入授權後方可匯入
-## P9.7：111～114 年原始招生照片重新鑑識、第一階段規則與歷史錄取資料恢復（2026-11-04）
+### ?��??��??��??��?
+1. 第�??�段篩選規�?�?,468 筆�?：OCR ?�質不足，無法可?�解??2. 第�??�段?�試?�目�?,474 筆�?：照?�中不�??�此資�?，�?官方簡�?
+3. 63 筆�??��?額�?OCR ?��?識別失�?
+4. 20 筆系統�?�?��：�???mapping 資�?庫中
+5. ?� Neon 寫入?��?後方?�匯??## P9.7�?11�?14 年�?始�??�照?��??��?識、第一?�段規�??�歷?��??��??�恢復�?2026-11-04�?
+### P9.7-A：�??��?追查（已完�?�?- ?��??�OCR?�TSV/OCR JSON?��?位解?��??�系 mapping?��?準�?資�??�import plan
+- 證�?：scripts/p97/p97-image-inventory.ts?�scripts/p97/p97-improved-parser.ts
+- 結�?：OCR ?��?確實?�含?��?（抽�?24 張中 21 張命令�??�檢定�?準、�?篩�?序�??�去 pipeline 失�??��??�缺�?x 座�?欄�??��???OCR 字形?�傷容錯
 
-### P9.7-A：資料流追查（已完成）
-- 照片→OCR→TSV/OCR JSON→欄位解析→校系 mapping→標準化資料→import plan
-- 證據：scripts/p97/p97-image-inventory.ts、scripts/p97/p97-improved-parser.ts
-- 結果：OCR 文字確實包含倍率（抽樣 24 張中 21 張命令）、檢定標準、超篩順序；過去 pipeline 失敗原因是缺乏 x 座標欄位劃分及 OCR 字形損傷容錯
+### P9.7-B：�?始�??�人工可視�??��?（已完�?�?- 256 張照?�全?�建立索引�?data/research/p97-photo-forensics/image-inventory.json
+- ?�層?�樣 24 張�?每年 6 張�?：data/research/p97-photo-forensics/reports/sample-audit.json
+- ?��?確實?�含：倍�??�檢定�?準、�?篩�?序、�??��?額�?不�??��??��??��?�??/?��?/?��??�數�?
+### P9.7-C：�??�建立表?�解?�器（已完�?�?- 使用 OCR 詞�? bounding box（x,y 座�?）建立�?位�?置�?�?- ?�本：scripts/p97/p97-improved-parser.ts
+- 結�?�?,323 筆系?��??，恢復檢定�?�?1,085 筆、倍�? 917 筆、�?�?eq 393 筆、�?�?s1 56 筆、�??��?�?1,419 �?
+### P9.7-D：�?後�??��??�恢復�?已確認�?
+- ?��?不�??�歷?��??��??��??��?人數?�正?�、�??�、�??��??��?�?- ?��?結�??�從�??��??�簡章另外�?�?
+### P9.7-E：跨年度?�校�?Mapping（已完�?�?- 2,323 筆中 2,278 �?mapped�?1 �?unresolved（�? 20 筆�?少�?
+- ?�本：scripts/p97/p97-mapping-import.ts
+- 結�?：data/research/p97-photo-forensics/reports/department-mapping.json
 
-### P9.7-B：原始圖片人工可視化鑑識（已完成）
-- 256 張照片全部建立索引：data/research/p97-photo-forensics/image-inventory.json
-- 分層抽樣 24 張（每年 6 張）：data/research/p97-photo-forensics/reports/sample-audit.json
-- 照片確實包含：倍率、檢定標準、超篩順序、招生名額；不包含錄取結果（正取/備取/錄取分數）
+### P9.7-F：�? P9.1 官方?�件交�?驗�?（已完�?�?- NCHU XLSX 資�?交�?驗�?�?1 �?NCHU 記�??�交?��?�?- 結�?：data/research/p97-photo-forensics/reports/source-cross-validation.json
 
-### P9.7-C：重新建立表格解析器（已完成）
-- 使用 OCR 詞級 bounding box（x,y 座標）建立欄位位置映射
-- 腳本：scripts/p97/p97-improved-parser.ts
-- 結果：2,323 筆系所解析，恢復檢定標準 1,085 筆、倍率 917 筆、超篩 eq 393 筆、超篩 s1 56 筆、招生名額 1,419 筆
-
-### P9.7-D：最後錄取結果恢復（已確認）
-- 照片不包含歷史錄取結果（報名人數、正取、備取、錄取分數等）
-- 錄取結果需從官方招生簡章另外取得
-
-### P9.7-E：跨年度與校系 Mapping（已完成）
-- 2,323 筆中 2,278 筆 mapped，11 筆 unresolved（從 20 筆減少）
-- 腳本：scripts/p97/p97-mapping-import.ts
-- 結果：data/research/p97-photo-forensics/reports/department-mapping.json
-
-### P9.7-F：與 P9.1 官方文件交叉驗證（已完成）
-- NCHU XLSX 資料交叉驗證：11 筆 NCHU 記錄可交叉比對
-- 結果：data/research/p97-photo-forensics/reports/source-cross-validation.json
-
-### P9.7-G：完整 256 張照片批次恢復（已完成）
+### P9.7-G：�???256 張照?�批次恢復�?已�??��?
 - 輸出：data/research/p97-photo-forensics/output/parsed-improved-results.json
-- 每筆記錄可追溯至 admission_year + school_code + dept_code + image_id + source_file
+- 每�?記�??�追溯至 admission_year + school_code + dept_code + image_id + source_file
 
-### P9.7-H：歷史資料庫候選（已完成，零 Neon 寫入）
-- 產生本機 SQL 候選：data/research/p97-photo-forensics/reports/import-plan.json / import-plan.sql
-- 2,278 筆 import 候選，禁止 Neon 寫入
+### P9.7-H：歷?��??�庫?�選（已完�?，零 Neon 寫入�?- ?��??��? SQL ?�選：data/research/p97-photo-forensics/reports/import-plan.json / import-plan.sql
+- 2,278 �?import ?�選，�?�?Neon 寫入
 
-### P9.7-I：品質驗收（已完成）
-- 品質矩陣：data/research/p97-photo-forensics/reports/quality-matrix.json
-- 數字一致性：256 張照片皆有處理紀錄，2,323 筆系所皆有對應狀態，無跨年度錯誤合併
+### P9.7-I：�?質�??��?已�??��?
+- ?�質?�陣：data/research/p97-photo-forensics/reports/quality-matrix.json
+- ?��?一?�性�?256 張照?��??��??��??��?2,323 筆系?�?��?對�??�?��??�跨年度?�誤?�併
 
-### P9.7-J：測試與交付（已完成）
-- 測試：tests/p97-photo-forensics.test.ts（42 項測試全通過）
-- 全量測試：135 個檔案，1,511 個測試全部通過
-- 報告：P9.7-PHOTO-FORENSICS-REPORT.md
+### P9.7-J：測試�?交�?（已完�?�?- 測試：tests/p97-photo-forensics.test.ts�?2 ?�測試全?��?�?- ?��?測試�?35 ?��?案�?1,511 ?�測試全?�通�?
+- ?��?：P9.7-PHOTO-FORENSICS-REPORT.md
 
 ### 驗收
-- npm test：1,511/1,511 通過（含 P9.7 42 項）
-- npx next lint：零警告
-- npx tsc --noEmit：主應用代碼通過
-- Neon 寫入：0
-- 115 年：完全未受影響
+- npm test�?,511/1,511 ?��?（含 P9.7 42 ?��?
+- npx next lint：零警�?
+- npx tsc --noEmit：主?�用�?��?��?
+- Neon 寫入�?
+- 115 年�?完全?��?影響
 
-### 待辦（下一階段）
-1. 需要人工審查 11 筆 unresolved 校系識別
-2. 需要官方文件補充錄取結果統計
-3. 需要使用者授權後方可寫入 Neon
+### 待辦（�?一?�段�?1. ?�要人工審??11 �?unresolved ?�系識別
+2. ?�要�??��?件�??��??��??�統�?3. ?�要使?�者�?權�??�可寫入 Neon
 
  
- # #   P 1 0 . 0 �wk�S�buǌ�ekMO�[te�^�|q}�[\O�2 0 2 6 - 1 1 - 0 4 ��]�[b	� 
+ # #   P 1 0 . 0 �wk�S�bu?�ekMO�[te�^�|q}�[\O�2 0 2 6 - 1 1 - 0 4 ��]�[b	� 
   
  # # #   8h�_b�g 
- -   �^�zkMO�[te�^�{t�|q}�U�t  P 9 . 7   2 , 3 2 3   F{�|@b���"uu  6 9 , 6 9 0   F{kMO�[te�^ }� 
- -   �[b  P 8 . 5 / P 8 . 6   ( 2 , 4 7 4   F{)   �  P 9 . 7   ( 2 , 3 2 3   F{)   �]puR�g��]pu  1 5 1   F{  ( P 8 . 6   hs	g  4 1 1   F{�P 9 . 7   hs	g  2 6 0   F{)  
+ -   �^�zkMO�[te�^�{t�|q}�U?t  P 9 . 7   2 , 3 2 3   F{�|@b??�"uu  6 9 , 6 9 0   F{kMO�[te�^ }? 
+ -   �[b  P 8 . 5 / P 8 . 6   ( 2 , 4 7 4   F{)   ? P 9 . 7   ( 2 , 3 2 3   F{)   �]puR�g��]pu  1 5 1   F{  ( P 8 . 6   hs	g  4 1 1   F{�P 9 . 7   hs	g  2 6 0   F{)  
  -   �^�z  8   .z�[te�^�rKa�v e r i f i e d / e x t r a c t e d / m i s s i n g _ s o u r c e / n o t _ c o l l e c t e d / o c r _ f a i l e d / m a n u a l _ r e v i e w / n o t _ a p p l i c a b l e / u n k n o w n  
- -   �^�z/SeQMR��RW�6e���j�2�bkNO�T�ǌ�e2�eQ  N e o n  
+ -   �^�z/SeQMR?�RW?e���j�2�bkNO�T??�e2�eQ  N e o n  
  -   "uu  8   �N  M i g r a t i o n   S Q L   ( 0 0 9 - 0 1 6 ) 0r o l l b a c k   S Q L 0i m p o r t - r e a d i n e s s - c h e c k   S Q L  
   
- # # #   Tt^�^�[te�^Xd��  ( P 9 . 7   �S�Yxe�d)  
- |   t^�^  |   =~ }�  |   �]W�I�  |   �]�d�S  |   �O�n:1Y  |   O C R 1YWe  |   �_�N�]�x��  |  
+ # # #   Tt^�^�[te�^Xd?  ( P 9 . 7   �S�Yxe�d)  
+ |   t^�^  |   =~ }? |   �]W�I? |   �]�d�S  |   �O�n:1Y  |   O C R 1YWe  |   �_�N�]�x?  |  
  | - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - - - - | - - - - - - - - - | - - - - - - - - - - - - |  
  |   1 1 1 t^  |   1 1 , 1 0 0   |   0   |   2 7 9   |   9 , 7 9 7   |   0   |   1 , 0 2 4   |  
  |   1 1 2 t^  |   2 0 , 1 6 0   |   0   |   7 6 8   |   1 7 , 4 8 6   |   0   |   1 , 9 0 6   |  
  |   1 1 3 t^  |   2 0 , 9 7 0   |   0   |   9 6 4   |   1 8 , 1 0 4   |   0   |   1 , 9 0 2   |  
  |   1 1 4 t^  |   1 7 , 4 6 0   |   0   |   7 7 7   |   1 5 , 0 3 7   |   0   |   1 , 6 4 6   |  
   
- # # #   �S/SeQǌ<h 
+ # # #   �S/SeQ?<h 
  -   �S�v�c/SeQ�3 1 , 9 4 0   F{kMO 
  -   �ybk/SeQ�6 , 9 6 9   F{kMO 
- -   �_�N�]�x���4 , 5 9 1   F{kMO 
+ -   �_�N�]�x?�4 , 5 9 1   F{kMO 
   
- # # #   �WL��jHh 
- s c r i p t s / p 1 0 /   ( 6   Ps�,g) :   p 1 0 - f i e l d - d e f i n i t i o n s . t s ,   p 1 0 - c o m p l e t e n e s s - e n g i n e . t s ,   p 1 0 - d i f f - a n a l y s i s . t s ,   p 1 0 - c o m p l e t e n e s s - r e p o r t s . t s ,   p 1 0 - m i g r a t i o n - s q l . t s  
+ # # #   �WL?jHh 
+ s c r i p t s / p 1 0 /   ( 6   Ps?g) :   p 1 0 - f i e l d - d e f i n i t i o n s . t s ,   p 1 0 - c o m p l e t e n e s s - e n g i n e . t s ,   p 1 0 - d i f f - a n a l y s i s . t s ,   p 1 0 - c o m p l e t e n e s s - r e p o r t s . t s ,   p 1 0 - m i g r a t i o n - s q l . t s  
  d a t a / r e s e a r c h / p 1 0 - f i e l d - c o m p l e t e n e s s / :   o u t p u t /   ( 3   P  J S O N ) ,   r e p o r t s /   ( 1   P  M a r k d o w n ) ,   s q l /   ( 9   P  S Q L )  
- t e s t s / p 1 0 - f i e l d - c o m p l e t e n e s s . t e s t . t s   ( 3 9   �,nf�)  
+ t e s t s / p 1 0 - f i e l d - c o m p l e t e n e s s . t e s t . t s   ( 3 9   ?nf?  
   
- # # #   W�6e 
- -   n p m   t e s t �1 , 5 5 0 / 1 , 5 5 0   �N�  ( 1 3 6   P,nf��jHh�+T  P 1 0 . 0   3 9   �)  
- -   n p x   n e x t   l i n t ���f�JT 
- -   n p x   t s c   - - n o E m i t �!q  P 1 0 . 0   /��� 
+ # # #   W?e 
+ -   n p m   t e s t �1 , 5 5 0 / 1 , 5 5 0   �N? ( 1 3 6   P,nf?jHh�+T  P 1 0 . 0   3 9   ?  
+ -   n p x   n e x t   l i n t �?f�JT 
+ -   n p x   t s c   - - n o E m i t �!q  P 1 0 . 0   /��? 
  -   N e o n   �[eQ�0  
- -   1 1 5   t^��[hQ*g�Sq_�� 
+ -   1 1 5   t^��[hQ*g�Sq_�? 
   
- # # #   N N���k�^p� 
- 1 .   �[\O  h i s t o r i c a l _ f i e l d _ c o m p l e t e n e s s   h�&N2�L�,g_j,nf� 
- 2 .   �^�z  h i s t o r i c a l _ s o u r c e _ e v i d e n c e   +   l i n k   h� 
- 3 .   �^�z  d e p a r t m e n t _ y e a r _ i d e n t i t y   h��萀�  i d e n t i t y    f\ 
- 4 .   ܈�V�[�e�e�N-N�vwk�S��SP}�g  ( \O�p!j�Wjd|)  
- 5 .   9e�UP�s㉐g��˄�s  ( �vMR  3 9 . 5 % )  
- 6 .   �^�z  O C R   W[b_ f\h� 
- 7 .   ͑�eU�0O!j�W�SL�'` 
+ # # #   N N?�k�^p? 
+ 1 .   �[\O  h i s t o r i c a l _ f i e l d _ c o m p l e t e n e s s   h?N2�L?g_j,nf? 
+ 2 .   �^�z  h i s t o r i c a l _ s o u r c e _ e v i d e n c e   +   l i n k   h? 
+ 3 .   �^�z  d e p a r t m e n t _ y e a r _ i d e n t i t y   h?��?? i d e n t i t y    f\ 
+ 4 .   ?�V�[�e�e�N-N�vwk�S��SP}�g  ( \O�p!j�Wjd|)  
+ 5 .   9e�UP�s?�g??�s  ( �vMR  3 9 . 5 % )  
+ 6 .   �^�z  O C R   W[b_ f\h? 
+ 7 .   ?�eU?O!j�W�SL?` 
  
-## P11.0 111–114 學年度歷史招生資料正式入庫（已完成，2026-11-04）
+## P11.0 111??14 學年度歷?��??��??�正式入庫�?已�??��?2026-11-04�?
+- 官方來�?（可?��??��?且已實�?�??）�??��?中�?大學?��??��??��?
+  ?�S4-B{111,112,113,114}學年度大學�??�入學�??�統計」XLSX?��?�?SHA-256
+  ?�解?��??��?，全?��? `.meta.json` ?�符（`data/research/p10-official/nchu-*.json`）�?  ?�碼 003 ?�目?�唯一?�逐年官方統�??�學?��?CAC ?�選?�全�?robots `Disallow:/`�?  超篩?�表?��?仍�??�自?��?得�?OCR ?��??�究證�???- �???��?`src/data/historical/nchu-official.ts`?��?構�? XLSX �??（�? OCR）�?
+  ?��?位�???sheet + A1 cell + ?��?字串；�??��??�塊�?複表?��?APCS 子表）�?  ?�併?��??��?塊�?題�??? 碼校系代碼�??�、�??��?稱別?��?資�?科學?�工程學�?  ??資�?工�?學系）�?11??14 ??198 筆�?48/49/50/51）�?0 缺碼?? ?�碼??  0 跨表衝�??? ?��??��?稱�?`npm run p11:nchu-parse`）�?- P8.6/P9.7?��?對全?�」根?��?已�?位並修正）�?`scripts/p10/p10-compare-nchu.ts`
+  以「學系�?稱」建 key，卻?�「校系代碼」查 P8.6/P9.7 ??map，�??��?位�?一?��?
+  ?�此 0 ?�中?�改�?年|?�|6 �??��?：P8.6 2474?�P9.7 2323?�共??2063??  P8.6 ?��? 411?�P9.7 ?��? 260?�淨�?151（�?任�??��?一?��???  ?��?且�??��?額�??��?1238 筆中??30 筆�??��?*1208 筆�?�?*
+  （任?��?述�?80?�以任�?一?��??��?位�??��??�現，本?�段�?1208 ?��?）�?- 003 ?��?裁決（以官方 XLSX ?�基準�?：OCR ?��???125/198 筆�??�校系�?
+  125 筆全?��??�於官方?�件�? ?��?）�?�?P8.6 ?��? 0 �?���?24 ?�誤�? 缺�?
+  P9.7 46 �?���?7 ?�誤�?2 缺。�?論�?OCR ?��?不�?寫入�??欄�???- 2734 �?union 已逐�??��?並�??��???cell：`reconciliation-ledger.csv`
+  （quota_conflict 1208／quota_missing_in_ocr 825／only_p86 411�?  only_p97 260／agreed 30）。�? 003 ?�系?�可?��??��?之�??��?源�?維�??��?�?  （�?覆�??��??�除?��?補值�???- Neon ?�庫（idempotent；�???�次 `--apply` ?�表?�數不�?）�?
+  `data_sources` 4?�`department_admissions` 198?�`historical_results` 198??  `historical_admission_results` 198?�`department_year_identity` 198??  `historical_source_evidence` 4395?�`historical_source_evidence_link` 4395??  `historical_field_completeness` 2970?��??�可追溯 source_url + sha256 +
+  sheet!cell；quota ?�兩表交?��??��? `verified`，其�?`extracted`??- 語�??��?（未混用）�?`department_admissions` ?�檢定�?位�???CEEC 標�?
+  （�?標�??��??��?，�?NCHU ?��??�是**?�值�?低�???*，�?不寫?�該?��?�?  ?�值改�?`historical_source_evidence` ??`check_standard_*` /
+  `multiplier_minimum_*`?�篩?�倍�??�個人?��??�終報?�數?�件?�公布�?
+  completeness �?`missing_source`，�?�?0??- 115 ?��?：匯?��?�?fingerprint 完全?��?（`admissionsDigest`
+  8c1b73079333d5fcacd0d05ae92d5b7b；admissions 2207?�rules 5965??  二�? 4231?�tech groups 65?�tech items 170）�?- 驗�?：`tests/p10/nchu-official.test.ts` 12 ?��??��? 137 �?1562 ?�通�?�?  ?��?檔�? tsc/eslint ?�錯（既??`scripts/p97/*` 110 ??tsc ?�誤?��??�遺?��??��?）�?- ?��??��??�制：CAC 歷史超篩??111??13 ?�臺?�系仍無?��??��?來�?�?  ??003 ?�系?��?裁決；個人?��??�終報?�數?�篩?�倍�??��??�入庫�??�本?�段??
+## P11.0b ?�系身份修正：以?�稱對�??�年度代碼�??��?2026-11-04�?
+- 首次?�入�?6 碼校系代碼直?��???catalog，發??111??13 ??126 筆�??��?
+  CAC ?�系�?��?�隨?��?組別?�年?�編（�?�?11 �?`003082` = ?��?學系�?  �?115 catalog ??`003082` = 資�?管�?學系(APCS�?；�?移�? 111 ??+2??  112/113 ??+1??14 ??0）�?- 修正：`department_year_identity` ?�以**?�稱**（含官方?��?�???��?對�?
+  persistent department，並保�?該年度實?�代碼於 `department_code_year`�?  `historical_results` / `department_admissions` ?��??�稱一?��? catalog ?��?  ?�系�?��?�身不改寫、�??�測??- 驗�?�?98 �?`historical_results` ?��?年度 identity ?�稱一?��???2 筆為
+  官方?��?�?11 資�?科學?�工程學�?APCS�? ???��? 資�?工�?學系(APCS�?�?  `identity_notes` 已�??��?�?26 筆註記「代碼逐年?�編?��?`--reset --apply`
+  ?��?後�?表�??��?變�?198�?98�?98�?395�?395�?970）�?- `p1` ?�究種�?（TEST-CS�?14）未??reset 影響�?15 fingerprint 仍為
+  `8c1b73079333d5fcacd0d05ae92d5b7b`（admissions 2207 ?��?變�???
+## P12.0 ?�臺 111??14 ?��??�建：盤點�??�、�?覺抽?��? API 額度?��?�?026-11-04�?
 
-- 官方來源（可合法取得且已實際解析）：國立中興大學教務處招生組
-  「S4-B{111,112,113,114}學年度大學甄選入學資料統計」XLSX。四檔 SHA-256
-  於解析時重算，全部與 `.meta.json` 相符（`data/research/p10-official/nchu-*.json`）。
-  校碼 003 為目前唯一具逐年官方統計的學校；CAC 甄選會全站 robots `Disallow:/`，
-  超篩報表照片仍不可自動取得，OCR 僅作研究證據。
-- 解析器：`src/data/historical/nchu-official.ts`。結構化 XLSX 解析（非 OCR），
-  逐欄位保留 sheet + A1 cell + 原始字串；處理多區塊重複表頭（APCS 子表）、
-  合併儲存格區塊標題、4→6 碼校系代碼還原、官方名稱別名（資訊科學與工程學系
-  ↔ 資訊工程學系）。111–114 共 198 筆（48/49/50/51），0 缺碼、0 重碼、
-  0 跨表衝突、0 未對應名稱（`npm run p11:nchu-parse`）。
-- P8.6/P9.7「比對全零」根因（已定位並修正）：`scripts/p10/p10-compare-nchu.ts`
-  以「學系名稱」建 key，卻用「校系代碼」查 P8.6/P9.7 的 map，識別欄位不一致，
-  因此 0 命中。改以 年|校|6 碼 重比：P8.6 2474、P9.7 2323、共有 2063、
-  P8.6 獨有 411、P9.7 獨有 260、淨差 151（與任務數字一致）。
-  共有且雙方名額皆有值 1238 筆中僅 30 筆一致、**1208 筆衝突**
-  （任務所述「980」以任何一致識別欄位皆無法重現，本階段以 1208 為準）。
-- 003 逐筆裁決（以官方 XLSX 為基準）：OCR 僅覆蓋 125/198 筆官方校系；
-  125 筆全部存在於官方文件（0 偽列），但 P8.6 名額 0 正確／124 錯誤／1 缺；
-  P9.7 46 正確／37 錯誤／42 缺。結論：OCR 名額不得寫入正式欄位。
-- 2734 筆 union 已逐筆分類並保留依據 cell：`reconciliation-ledger.csv`
-  （quota_conflict 1208／quota_missing_in_ocr 825／only_p86 411／
-  only_p97 260／agreed 30）。非 003 校系無可合法取得之官方來源，維持未裁決
-  （不覆蓋、不刪除、不補值）。
-- Neon 入庫（idempotent；連續兩次 `--apply` 各表列數不變）：
-  `data_sources` 4、`department_admissions` 198、`historical_results` 198、
-  `historical_admission_results` 198、`department_year_identity` 198、
-  `historical_source_evidence` 4395、`historical_source_evidence_link` 4395、
-  `historical_field_completeness` 2970。每列可追溯 source_url + sha256 +
-  sheet!cell；quota 因兩表交叉一致記 `verified`，其餘 `extracted`。
-- 語意邊界（未混用）：`department_admissions` 的檢定欄位存放 CEEC 標級
-  （頂標／前標…），而 NCHU 公布的是**數值最低級分**，故不寫入該四欄；
-  數值改存 `historical_source_evidence` 的 `check_standard_*` /
-  `multiplier_minimum_*`。篩選倍率與個人申請最終報到數文件未公布，
-  completeness 記 `missing_source`，不補 0。
-- 115 凍結：匯入前後 fingerprint 完全相同（`admissionsDigest`
-  8c1b73079333d5fcacd0d05ae92d5b7b；admissions 2207、rules 5965、
-  二階 4231、tech groups 65、tech items 170）。
-- 驗證：`tests/p10/nchu-official.test.ts` 12 項；全套 137 檔 1562 項通過；
-  新增檔案 tsc/eslint 無錯（既有 `scripts/p97/*` 110 項 tsc 錯誤為先前遺留，未動）。
-- 未完成／限制：CAC 歷史超篩與 111–113 全臺校系仍無合法自動來源；
-  非 003 校系無法裁決；個人申請最終報到數、篩選倍率、繁星入庫不在本階段。
+- ?��??��?（實測�??�沿?��??��?）�?`data/raw/official/{111,112,113,114}/apply-sieve/report/`
+  ??**256 �?*（�? 64）。逐張?��? SHA-256 ?��?載�? `.meta.json` ?�部?�符�?
+  256 ?�唯一?��??? ?��?；產??`data/research/p12-vision/inventory.{json,csv}`??
+- ?��? OCR 覆�??�被高估：實?�只??78 張�? `.ocr.json`�?11:64??12:11??14:3??13:0）�?
+  ??`p97-photo-forensics/image-inventory.json` 記為 256，屬該報?�錯誤�?
+  且既??OCR ?�容不可?��?例�?111_001 `001012` 中�??�學系被辨�??�「�??�學?��???
+- ?�新�?tesseract 5.4（chi_tra）在?��?�??度�?跑�?111_001 ?��? 36 秒、confidence 45�?
+  欄�?仍被?�散（「捧?�耳�??�學系」�?�?*不足以為資�?來�?**??
+- 視覺模�?（gemini-3.6-flash，JSON 模�??�temperature 0）�? 111_001 ?�出 73 ?��?
+  ?�人工目視逐�??��?一?��?`001012` ?��? 21?�檢�??��?/?��?/--/?��?/?��?�?
+  P8.6 對�??��? 23 ??證�? P8.6/P9.7 ?��?額�?突可?��??��?決�???
+- ?��?（�??��??��?式�?題�?：此 Gemini ?�鑰?��?費層，�?模�?每日上�? **20 �?*�?
+  `gemini-3.6-flash` ?�日額度已用?��?建議 14h48m 後�?試�?，`3.5/3.7/3.8-flash` ??503??
+  ?��??�其他�?覺執行環境�???ollama／torch／lm-studio）。�? 256 張無法於?�日完�???
+- 已建立可續�?管�?：`scripts/p12/inventory.mjs`?�`scripts/p12/vision-prompt.mjs`??
+  `scripts/p12/vision-batch.mjs`（模?�輪?�、�??�退?�、斷點�?跑、SHA 驗�??�逐張 provenance）�?
+  額度?�復後單一?�令?�可續�?：`node scripts/p12/vision-batch.mjs --concurrency 4`??
+- ?��?�?*?�寫??Neon**：除 P11.0 已�?證�? 198 筆中?��??��??��?，�??�新增可驗�?欄�?�?
+  依「未複核 OCR 不�??�正式�?位」�??��?不匯??78 張�? OCR ?�任何�?信�??�值�?
+- 115 學年度未變�?`admissionsDigest` 8c1b73079333d5fcacd0d05ae92d5b7b（admissions 2207）�?
+- P8.6／P9.7 差異?��?已獨立�?算�???P11.0 一?��?2474�?323／共??2063�?
+  only 411�?60／淨�?151／兩?��??��? 1238（�???30?��?�?1208）�?ledger 2734??
 
-## P11.0b 校系身份修正：以名稱對應、年度代碼保留（2026-11-04）
+---
 
-- 首次匯入以 6 碼校系代碼直接對應 catalog，發現 111–113 共 126 筆掛錯：
-  CAC 校系代碼會隨新增組別逐年重編（例：111 年 `003082` = 會計學系，
-  但 115 catalog 的 `003082` = 資訊管理學系(APCS組)；偏移量 111 為 +2、
-  112/113 為 +1、114 為 0）。
-- 修正：`department_year_identity` 改以**名稱**（含官方別名正規化）對應
-  persistent department，並保存該年度實際代碼於 `department_code_year`；
-  `historical_results` / `department_admissions` 改掛名稱一致的 catalog 列。
-  校系代碼本身不改寫、不推測。
-- 驗證：198 筆 `historical_results` 與同年度 identity 名稱一致（僅 2 筆為
-  官方別名：111 資訊科學與工程學系(APCS組) ↔ 現行 資訊工程學系(APCS組)，
-  `identity_notes` 已記錄）；126 筆註記「代碼逐年重編」；`--reset --apply`
-  重跑後各表列數不變（198／198／198／4395／4395／2970）。
-- `p1` 研究種子（TEST-CS，114）未受 reset 影響；115 fingerprint 仍為
-  `8c1b73079333d5fcacd0d05ae92d5b7b`（admissions 2207 列不變）。
+## P2�G116 �Ǧ~�ץ����ըt�ۥͤ��h��ƨ��o�P������禬�]2026-11-08 �_�^
 
-## P12.0 全臺 111–114 圖片重建：盤點完成、視覺抽取受 API 額度阻塞（2026-11-04）
+### ���淧�n
+- �ؼСG64 �ҾǮաB2,240 �Ӯըt�AacademicYear=116
+- �x��ӷ��GCAC cac.edu.tw/apply116/�]��ʪ� Detail URL �w���ҡ^
+- robots.txt �F���GUser-agent: * Disallow: /�]�����T��۰ʧ�q�U���A�w�� 2026-11-08 �T�{�^
+- ����Ҧ��G�H�u�U�� -> ���a�פJ���ҡ]���u�A�s�����^
 
-- 圖片盤點（實測，非沿用舊報告）：`data/raw/official/{111,112,113,114}/apply-sieve/report/`
-  共 **256 張**（各 64）。逐張重算 SHA-256 與下載時 `.meta.json` 全部相符，
-  256 個唯一雜湊、0 重複；產出 `data/research/p12-vision/inventory.{json,csv}`。
-- 既有 OCR 覆蓋率被高估：實際只有 78 張有 `.ocr.json`（111:64、112:11、114:3、113:0），
-  而 `p97-photo-forensics/image-inventory.json` 記為 256，屬該報告錯誤。
-  且既有 OCR 內容不可用（例：111_001 `001012` 中國文學系被辨識為「了國學」）。
-- 重新以 tesseract 5.4（chi_tra）在原生解析度重跑：111_001 耗時 36 秒、confidence 45，
-  欄位仍被打散（「捧。耳國文學系」），**不足以為資料來源**。
-- 視覺模型（gemini-3.6-flash，JSON 模式、temperature 0）對 111_001 抽出 73 列，
-  與人工目視逐列核對一致（`001012` 名額 21、檢定 前標/均標/--/均標/均標；
-  P8.6 對同列記 23 → 證明 P8.6/P9.7 的名額衝突可用原圖裁決）。
-- 阻塞（外部，非程式問題）：此 Gemini 金鑰為免費層，每模型每日上限 **20 次**；
-  `gemini-3.6-flash` 當日額度已用盡（建議 14h48m 後重試），`3.5/3.7/3.8-flash` 回 503。
-  本機無其他視覺執行環境（無 ollama／torch／lm-studio）。故 256 張無法於本日完成。
-- 已建立可續跑管線：`scripts/p12/inventory.mjs`、`scripts/p12/vision-prompt.mjs`、
-  `scripts/p12/vision-batch.mjs`（模型輪替、指數退避、斷點續跑、SHA 驗證、逐張 provenance）。
-  額度恢復後單一指令即可續跑：`node scripts/p12/vision-batch.mjs --concurrency 4`。
-- 本階段**未寫入 Neon**：除 P11.0 已驗證的 198 筆中興官方資料外，沒有新增可驗證欄位；
-  依「未複核 OCR 不得進正式欄位」原則，不匯入 78 張舊 OCR 或任何低信心數值。
-- 115 學年度未變：`admissionsDigest` 8c1b73079333d5fcacd0d05ae92d5b7b（admissions 2207）。
-- P8.6／P9.7 差異數字已獨立重算，與 P11.0 一致：2474／2323／共有 2063／
-  only 411／260／淨差 151／兩邊有名額 1238（一致 30、衝突 1208）／ledger 2734。
+### �w�����]�L�ݾާ@�̡^
+1. �x���`�����w�U���Gdata/raw/official/116/application/universe/total-gsd-show.html�]23,505 bytes�ASHA256 �w�p��^
+2. �`���� metadata�Gtotal-gsd-show.html.meta.json
+3. �Ǯկ��� JSON�Gdata/raw/official/116/application/universe/school-index.json�]64 �ҾǮաA�t�Ҽ��`�M 2,240�^
+4. �H�u�U���M��Gdata/processed/official/116/application/p2-school-download-list.txt�]64 �� ShowSchGsd URL�^
+5. �פJ���Ҥu��Gscripts/p2-import-116-local.ts�]���y departments/�A���� HTML�B�� SHA256�B�g meta.json�A�䴩���_��ǡ^
+6. �Ǯխ����ѪR�u��Gscripts/p2-parse-school-pages.ts�]�q school/ �����ѪR Detail URL�A�ͦ� p2-detail-download-list.txt�^
+7. ���u���Ҥu��Gscripts/p2-verify-116.ts�]�ѪR HTML�A�ˬd academicYear�B�N�X�@�P�ʡB�϶��л\�v�^
+8. �H�u�U���ާ@�����Gdata/processed/official/116/application/P2-116-MANUAL-DOWNLOAD-RUNBOOK.md
+9. Detail �U���M��ҪO�Gdata/processed/official/116/application/p2-download-list.json
+
+### �{���i�ס]116_*.htm trial �ɮסA10 ���^
+- ��m�Gdata/raw/official/116/application/departments/
+- �ըt�G001012, 001242, 001572, 002012, 004012, 004332, 009432, 011352, 013012, 015012
+- ���� HTML�G9 ���]004332 �w���s�U���ABig5 �s�X�A�|�� parser �䴩�N�� table.tech �����^
+- metadata�G10 ���]SHA256 �w���s�p��^
+- �Ƶ��G008432�B009432 ���N�� table.tech �����A115 �~ parser �w���ʤf�A116 �~�P�˦s�b�A���b�����q�j��ѪR
+
+### �ݾާ@�̰���
+1. ��ʤU�� 64 �� ShowSchGsd ������ data/raw/official/116/application/school/116_<3code>.html
+2. ���� npx tsx scripts/p2-parse-school-pages.ts ���� Detail �U���M��
+3. ��ʤU�� 2,240 �� Detail HTML �� data/raw/official/116/application/departments/116_<6code>.htm
+4. ���� npx tsx scripts/p2-import-116-local.ts ���Ҩëإ� metadata
+5. ���� npx tsx scripts/p2-verify-116.ts ���u�ѪR�P������禬
+
+### ���o������
+- ���o�ϥΪ��Ωθ}����q�U���]robots.txt �T��^
+- ���o���� User-Agent ��¶�L�y�q����
+- ���o�N���~���B�ťխ��B�n�J���������� Detail HTML
+- ���o�N�ŭȸɦ� 0�A���o�ۦ�����ۥͳW�h
+- ���o�ק� 115 �~��Ʃ� fingerprint
+
+### ��Ʈw��X���A
+- DATABASE_URL ���]�w�ADB ��X�|���禬�]���u���Ҥw�����A�аO���� DB ��X�^
+- ���o���� DB ��X����
