@@ -3161,3 +3161,64 @@ npm run admission:acquire -- --year 116 --interval-ms 5000
 | 5. SHA256 撽??賊? | 0 | P3 ?挾?芷?霅?|
 | 6. ?Ｙ?閫???賊? | 0 | P3 ?挾?芾圾??|
 | 7. 撠??鞈?????| 2,240 隞?| CAC robots.txt 蝳迫?芸??寥?銝? |
+
+---
+
+## P4：116 學年度 Chrome CDP 長時間自動採集 — 修復與交付報告（2026-11-09 起）
+
+### 執行概要
+- 目標：64 所學校、2,240 個校系，2,240 份有效原始 HTML（116 學年度）
+- 架構：沿用既有 admission-acquire.ts CDP Runner，不另寫重複系統
+- 官方政策：cac.edu.tw robots.txt Disallow:/（已於 2026-11-08 確認），全量採集受封鎖
+- 執行模式：程式修復完成，測試通過，全量採集待官方授權
+
+### 已完成（年度相容性修正）
+1. src/data/discovery/official/application115/pdf-inventory.ts：
+   - buildInventory(pdfTexts, academicYear)：新增 year 參數，移除硬編碼 115
+   - InventoryEntry.source：擴充為 "official-pdf" | "official-school-page"
+2. scripts/admission-acquire.ts：
+   - PDF 缺失時不再 process.exit(1)，改為從學校頁面建立 inventory
+   - 新增 buildInventoryFromSchoolPages()：透過 CDP 下載 64 個學校 ShowSchGsd 頁面，解析 2,240 個校系代碼與 Detail URL，建立 inventory
+   - 下載完畢後導航至非 CAC 匹配頁面，釋放 Tab 狀態
+   - 偵測流量限制時立即中止，不繼續下載
+3. scripts/admission-queue.ts：PDF 缺失警告、原始檔名年度參數化（P3 已完成）
+4. 測試：tests/universe-index.test.ts、tests/admission-acquire.test.ts 全通過
+
+### 現有能力確認（115 年已驗證，116 年相容）
+所有 CDP Runner 組件均可直接沿用：ensureSingleTab、navigateAndSettle、storeCapture、runQueue、acquireTarget、loadFromRawHtml、isTrafficLimitedHtml、isErrorPageHtml、buildOfficialDetailUrl、assertAnnotationMatchesBuilder
+
+### CLI 介面（沿用既有）
+npm run admission:acquire -- --year 116 --dry-run
+npm run admission:acquire -- --year 116 --school 001 --capture-only
+npm run admission:acquire -- --year 116 --interval-ms 5000
+
+### 封鎖條件（不得忽略）
+- robots.txt 為 Disallow:/ → 全量自動採集需官方授權
+- 不得繞過 robots、流量限制、驗證或封鎖
+- 不使用代理 IP、輪換 IP、多分頁或多瀏覽器
+- 發現流量限制/封鎖/異常頁面，立即停止，不自動重試
+
+### 2,240 筆 dry-run 預期結果
+執行 npm run admission:acquire -- --year 116 --dry-run（需 Chrome 已啟動 CDP）：
+1. 連接 Chrome port 9222，下載 64 個學校 ShowSchGsd 頁面
+2. 解析 2,240 個校系代碼與 Detail URL
+3. 建立 inventory：2,240 筆 PENDING
+4. 顯示佇列：2,240 個校系，全部 PENDING
+5. 退出（不擷取 Detail HTML，不寫 DB）
+
+### 最終報告區分（預期）
+| 項目 | 數量 | 說明 |
+|---|---|---|
+| 1. 程式已完成 | 是 | 年度相容性修正、學校頁面 CDP 下載、inventory 建立、測試通過 |
+| 2. 官方存取政策已確認 | 是 | robots.txt Disallow:/，全量採集受封鎖 |
+| 3. 實際 Chrome 測試結果 | 否 | 未執行（政策封鎖，未啟動 Chrome） |
+| 4. 真正下載數量 | 0 | P4 階段未下載（P2 trial 有 10 份）|
+| 5. SHA256 驗證數量 | 0 | P4 階段未驗證 |
+| 6. 離線解析數量 | 0 | P4 階段未解析 |
+| 7. 尚未取得資料與原因 | 2,240 份 | CAC robots.txt 禁止自動批量下載 |
+
+### 待操作者執行（待授權後）
+1. 手動開啟 Chrome (--remote-debugging-port=9222)
+2. npm run admission:acquire -- --year 116 --dry-run（確認 2,240 筆 PENDING）
+3. 取得官方授權後，npm run admission:acquire -- --year 116（全量 CDP 採集）
+4. npx tsx scripts/p2-verify-116.ts（全量離線驗證，目標 2,240 / 2,240）

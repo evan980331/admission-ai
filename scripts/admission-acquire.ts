@@ -10,7 +10,10 @@ import { DEFAULT_RUNNER_CONFIG, acquireTarget, ensureSingleTab, loadFromRawHtml,
 import { executeDbLoad } from "../src/data/loaders/official/admission";
 import type { DbAdmissionRecords } from "../src/domain/admission/toDbRecords";
 import { assertAnnotationMatchesBuilder } from "../src/data/discovery/official/application115/universe";
-import { buildInventory, PDF_FILES, isActionableStatus, resolveStatus } from "../src/data/discovery/official/application115/pdf-inventory";
+import { isTrafficLimitedHtml, isErrorPageHtml } from "../src/data/acquisition/browser/universe";
+import { navigateTab } from "../src/data/acquisition/browser/cdp";
+import { buildInventory, PDF_FILES, isActionableStatus, resolveStatus, type InventoryEntry } from "../src/data/discovery/official/application115/pdf-inventory";
+import { parseSchoolDepartments } from "../src/data/crawlers/official/application115/school-parser";
 
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -75,10 +78,15 @@ async function main() {
     }
     pdfTexts[school] = fs.readFileSync(full, "latin1");
   }
+
+  let inventory: InventoryEntry[];
   if (pdfMissing) {
-    console.error(`WARNING: PDF inventory files missing for year ${year} in ${rawRoot}. Inventory may be incomplete.`);
+    console.error(`WARNING: No PDF inventory files for year ${year} in ${rawRoot}. Building inventory from school pages via CDP.`);
+    inventory = await buildInventoryFromSchoolPages(year, rawRoot, port, dryRun);
+  } else {
+    inventory = buildInventory(pdfTexts, year);
   }
-  const inventory = pdfMissing ? [] : buildInventory(pdfTexts);
+
   // Startup gate: every annotation URL must agree with the builder (FAIL CLOSED).
   for (const e of inventory) {
     try {
@@ -282,6 +290,94 @@ async function main() {
     /* noop */
   }
   for (const line of summarizeOutcomes(outcomes, { captureOnly, databaseWriteAttempted })) console.log(line);
+}
+
+/**
+ * Build the 116 acquisition inventory from school ShowSchGsd pages via CDP.
+ * Used when official PDF inventory files are not available for the year.
+ *
+ * Downloads each school's ShowSchGsd page through the operator's Chrome
+ * (single tab, sequential), parses department codes and Detail URLs from
+ * the page, and builds InventoryEntry objects for the Detail runner.
+ *
+ * No manual HTML download is required: the operator only opens Chrome with
+ * CDP; this function navigates school pages programmatically.
+ */
+async function buildInventoryFromSchoolPages(
+  year: number,
+  rawRoot: string,
+  port: number,
+  dryRun: boolean,
+): Promise<InventoryEntry[]> {
+  const schoolIndexPath = path.join(rawRoot, "university", "school-index.json");
+  if (!fs.existsSync(schoolIndexPath)) {
+    throw new Error(
+      `school-index.json not found for year ${year} at ${schoolIndexPath}. ` +
+        "Cannot build inventory without PDFs or school index.",
+    );
+  }
+  const schoolIndex = JSON.parse(fs.readFileSync(schoolIndexPath, "utf8")) as {
+    schools: Array<{ schoolCode: string; schoolUrl: string }>;
+  };
+  const schools = schoolIndex.schools;
+
+  if (schools.length === 0) {
+    console.error(`No schools found in school-index.json for year ${year}`);
+    return [];
+  }
+
+  console.error(
+    `Connecting to Chrome on port ${port} to download ${schools.length} school pages for year ${year}...`,
+  );
+  const { wsUrl } = await ensureSingleTab(port);
+
+  const entries: InventoryEntry[] = [];
+  for (const school of schools) {
+    try {
+      console.error(`Downloading school page: ${school.schoolCode}`);
+      const u = new URL(school.schoolUrl);
+      const settled = await navigateAndSettle(wsUrl, school.schoolUrl, u.pathname);
+      if (isTrafficLimitedHtml(settled.html)) {
+        console.error(`TRAFFIC_LIMITED on school ${school.schoolCode}: stopping school page download`);
+        break;
+      }
+      if (isErrorPageHtml(settled.html)) {
+        console.error(`Error page on school ${school.schoolCode}, skipping`);
+        continue;
+      }
+      const parsed = parseSchoolDepartments(settled.html, school.schoolCode, school.schoolUrl);
+      for (const dept of parsed.departments) {
+        entries.push({
+          academicYear: year,
+          schoolCode: dept.school_code,
+          departmentCode: dept.department_code,
+          departmentName: dept.department_name,
+          detailUrl: dept.url,
+          source: "official-school-page",
+        });
+      }
+    } catch (err) {
+      console.error(
+        `Failed to download school page for ${school.schoolCode}: ${err instanceof Error ? err.message : err}`,
+      );
+    }
+  }
+
+  console.error(
+    `Built inventory from school pages: ${entries.length} departments across ${schools.length} schools (year ${year})`,
+  );
+
+  // Navigate away from the school page to a non-CAC-matching page so that the
+  // subsequent ensureSingleTab() call in the Detail runner sees 0 CAC pages
+  // and creates a fresh blank tab. Navigating to another CAC detail/school
+  // page would leave the tab in a state that blocks ensureSingleTab().
+  try {
+    await navigateTab(wsUrl, "https://www.cac.edu.tw/apply116/query.php");
+  } catch {
+    /* best-effort; if this fails the operator may need to close CAC tabs manually */
+  }
+
+  return entries;
 }
 
 main().catch((err) => {

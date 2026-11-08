@@ -2191,11 +2191,11 @@ export interface InventoryEntry {
   departmentCode: string;
   departmentName: string | null;
   detailUrl: string;
-  source: "official-pdf";
+  source: "official-pdf" | "official-school-page";
 }
 
 /** Build the 64-school inventory from mechanical PDF link extraction. */
-export function buildInventory(pdfTexts: Record<string, string>): InventoryEntry[] {
+export function buildInventory(pdfTexts: Record<string, string>, academicYear: number = 115): InventoryEntry[] {
   const entries: InventoryEntry[] = [];
   for (const [schoolCode, text] of Object.entries(pdfTexts)) {
     for (const link of extractPdfDetailLinks(text)) {
@@ -2203,7 +2203,7 @@ export function buildInventory(pdfTexts: Record<string, string>): InventoryEntry
         throw new Error(`PDF ${schoolCode}: code ${link.code} does not belong to school ${schoolCode}`);
       }
       entries.push({
-        academicYear: 115,
+        academicYear,
         schoolCode,
         departmentCode: link.code,
         departmentName: PDF_NAMES[link.code] ?? null,
