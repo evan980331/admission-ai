@@ -185,9 +185,10 @@ export function parseDetailHtml(html: string, opts: ParseOptions): DetailParseRe
     err("section", "missing #G_GRD section");
   } else {
     const mainTable = grd.querySelector("table");
-    const trs = mainTable ? mainTable.querySelectorAll(":scope > tr").length > 0
-      ? [...mainTable.querySelectorAll(":scope > tr")]
-      : (mainTable.childNodes.filter((n) => n.nodeType === 1 && (n as HTMLElement).tagName === "TR") as HTMLElement[]) : [];
+    // Layout-A G_GRD may wrap <tr> in <tbody>; query both direct children and tbody children.
+    const trs = mainTable
+      ? [...mainTable.querySelectorAll(":scope > tr, :scope > tbody > tr")]
+      : [];
     for (const tr of trs) {
       const tds = tr.querySelectorAll(":scope > td").length > 0
         ? tr.querySelectorAll(":scope > td")

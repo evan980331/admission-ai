@@ -22,6 +22,21 @@ function flatLabel(s: string): string {
   return s.replace(/\s+/g, "");
 }
 
+/**
+ * 檢查科目欄位是否為已知科目的串聯（如 "國英數B社" = 國文+英文+數學B+社會）。
+ * 此類格子在 Layout-B 中出現為摘要行，個別科目已從其他行擷取，因此不應產生 warning。
+ */
+function isCombinedSubject(subject: string): boolean {
+  if (!subject) return false;
+  let remaining = subject;
+  // 從長到短嘗試移除已知科目，避免「數學A」被「數學」部分匹配
+  const sorted = [...KNOWN_SUBJECTS].sort((a, b) => b.length - a.length);
+  for (const known of sorted) {
+    remaining = remaining.replace(known, "");
+  }
+  return remaining.trim() === "";
+}
+
 function linesOf(cell: HTMLElement): string[] {
   return cellText(cell)
     .split("\n")
@@ -128,6 +143,9 @@ export function parseLayoutB(root: HTMLElement, opts: ParseOptions): DetailParse
       if (!subject) {
         emptyLines++;
       } else if (!KNOWN_SUBJECTS.includes(subject)) {
+        // Combined subject cell (e.g. "國英數B社") — individual subjects already
+        // captured from other rows. Skip without warning.
+        if (isCombinedSubject(subject)) continue;
         // NOT fatal: tech-layout (術科) rows carry `--` here while their
         // second-stage columns still hold real items (processed below,
         // independent of subject validity). Recorded for traceability.
