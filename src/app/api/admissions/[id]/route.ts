@@ -17,11 +17,13 @@ export async function GET(
       id: string;
       year: number;
       program_type: string;
-      quota: number;
+      quota: number | null;
       final_quota: number | null;
       first_stage_weight: string | null;
       second_stage_weight: string | null;
       source_url: string | null;
+      quality_status: string | null;
+      null_reason: string | null;
       school_code: string;
       school_name: string;
       department_code: string;
@@ -33,6 +35,7 @@ export async function GET(
     }>(
       `SELECT a.id, a.year, ap.program_type, a.quota, a.final_quota,
               a.first_stage_weight, a.second_stage_weight, a.source_url,
+              a.quality_status, a.null_reason,
               s.school_code, s.name AS school_name,
               d.department_code, d.name AS department_name, d.group_name,
               ds.source_name, ds.source_type, ds.data_version
@@ -41,7 +44,7 @@ export async function GET(
        JOIN schools s ON s.id = d.school_id
        JOIN admission_programs ap ON ap.id = a.program_id
        LEFT JOIN data_sources ds ON ds.id = a.source_id
-       WHERE a.id = $1`,
+       WHERE a.id = $1 AND (a.quality_status = 'READY' OR a.quality_status IS NULL)`,
       [id],
     );
     if (admission.rows.length === 0) {

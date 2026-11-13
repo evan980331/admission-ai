@@ -44,6 +44,7 @@ export async function GET(req: Request): Promise<Response> {
 
   let where = `
     WHERE a.year = $1 AND ap.program_type = $2
+    AND (a.quality_status = 'READY' OR a.quality_status IS NULL)
   `;
   const filterParams: unknown[] = [year, programType];
   if (departmentCode) {
@@ -64,6 +65,7 @@ export async function GET(req: Request): Promise<Response> {
   const sql = `
     SELECT a.id, a.year, ap.program_type, a.quota, a.final_quota,
            a.first_stage_weight, a.second_stage_weight, a.source_url,
+           a.quality_status, a.null_reason,
            s.school_code, s.name AS school_name,
            d.department_code, d.name AS department_name, d.group_name,
            ds.source_name, ds.source_type, ds.data_version,
@@ -84,11 +86,13 @@ export async function GET(req: Request): Promise<Response> {
       id: string;
       year: number;
       program_type: string;
-      quota: number;
+      quota: number | null;
       final_quota: number | null;
       first_stage_weight: string | null;
       second_stage_weight: string | null;
       source_url: string | null;
+      quality_status: string | null;
+      null_reason: string | null;
       school_code: string;
       school_name: string;
       department_code: string;

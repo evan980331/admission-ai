@@ -12,11 +12,13 @@ interface Admission {
   id: string;
   year: number;
   program_type: string;
-  quota: number;
+  quota: number | null;
   final_quota: number | null;
   first_stage_weight: string | null;
   second_stage_weight: string | null;
   source_url: string | null;
+  quality_status: string | null;
+  null_reason: string | null;
   school_code: string;
   school_name: string;
   department_code: string;
