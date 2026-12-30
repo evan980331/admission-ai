@@ -1,0 +1,310 @@
+[
+ {
+  "code": "009012",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 0
+ },
+ {
+  "code": "009032",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "機",
+    "severity": "warning",
+    "message": "同級分標記非受控值：機"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 1
+ },
+ {
+  "code": "009132",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 2
+ },
+ {
+  "code": "009182",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 3
+ },
+ {
+  "code": "009202",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 4
+ },
+ {
+  "code": "009222",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 5
+ },
+ {
+  "code": "009242",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 6
+ },
+ {
+  "code": "009262",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 7
+ },
+ {
+  "code": "909312",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "909312",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (909) 與學校代碼 (009) 不符"
+   },
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "楷",
+    "severity": "warning",
+    "message": "同級分標記非受控值：楷"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 8
+ },
+ {
+  "code": "009322",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 9
+ },
+ {
+  "code": "909342",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "909342",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (909) 與學校代碼 (009) 不符"
+   },
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 10
+ },
+ {
+  "code": "009412",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "“|",
+    "severity": "warning",
+    "message": "同級分標記非受控值：“|"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 11
+ },
+ {
+  "code": "009422",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "multiplier-positive",
+    "field": "multipliers.英文",
+    "value": "0",
+    "severity": "fail",
+    "message": "篩選倍率 英文 必須為正數：0"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "checkStandards.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有篩選倍率但無檢定標準"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "checkStandards.英文",
+    "value": null,
+    "severity": "warning",
+    "message": "英文 有篩選倍率但無檢定標準"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 12
+ },
+ {
+  "code": "009432",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "checkStandards.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有篩選倍率但無檢定標準"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "checkStandards.英文",
+    "value": null,
+    "severity": "warning",
+    "message": "英文 有篩選倍率但無檢定標準"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 13
+ }
+]

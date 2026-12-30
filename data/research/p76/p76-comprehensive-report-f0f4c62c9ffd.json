@@ -1,0 +1,308 @@
+{
+  "generatedAt": "2026-10-28T17:43:01.452Z",
+  "runId": "5abb3ee5222c",
+  "version": "p76-comprehensive-report-v0.1.0",
+  "researchOnly": true,
+  "purpose": "P7.6 稽核 P7.5 跨年度規則差異分析器的統計可信度、配對邏輯、異常分類與證據品質；不修改正式資料。",
+  "section1_statisticAudit": {
+    "title": "P7.5 異常統計可信度稽核（原始 vs 修正）",
+    "finding": "原始回報 81,404 筆異常，其中 anomalyId 不含 diff 值，導致 3,979 組重複 ID、16,189 筆幽靈紀錄；",
+    "original": {
+      "anomalyRecords": 81404,
+      "uniqueAnomalyIds": 65215,
+      "duplicateIdGroups": 3979,
+      "extraRecordsBeyondUniqueIds": 16189,
+      "matching": {
+        "totalHistoryRecords": 9913,
+        "matched": 83,
+        "noMatch": 804,
+        "identifierConflict": 2123,
+        "keySum": 3010
+      },
+      "summaryByCategory": {
+        "source_mismatch": 0,
+        "ocr_suspected_error": 5569,
+        "field_mapping_error": 0,
+        "missing_or_invalid_value": 375,
+        "cross_year_rule_change": 663,
+        "identity_mapping_issue": 2927,
+        "internal_consistency_issue": 51,
+        "insufficient_evidence": 71819
+      },
+      "summaryByPriority": {
+        "high": 2136,
+        "medium": 7449,
+        "low": 71819
+      }
+    },
+    "corrected": {
+      "anomalyRecords": 72211,
+      "uniqueAnomalyIds": 68521,
+      "duplicateIdGroups": 0,
+      "extraRecordsBeyondUniqueIds": 3690,
+      "matching": {
+        "totalHistoryRecords": 9913,
+        "totalHistoryKeys": 3010,
+        "matchedKeys": 2117,
+        "highConfidenceKeys": 2117,
+        "ambiguousKeys": 0,
+        "noMatchKeys": 804,
+        "identifierConflictKeys": 89,
+        "notComparableKeys": 0
+      },
+      "summaryByCategory": {
+        "source_mismatch": 0,
+        "ocr_suspected_error": 2504,
+        "field_mapping_error": 0,
+        "missing_or_invalid_value": 375,
+        "cross_year_rule_change": 663,
+        "identity_mapping_issue": 2123,
+        "internal_consistency_issue": 51,
+        "insufficient_evidence": 66495
+      },
+      "summaryByPriority": {
+        "high": 102,
+        "medium": 5614,
+        "low": 66495
+      }
+    },
+    "unitIssueFixed": "matching 原將 totalHistoryRecords（列數 9,913）與 matched/noMatch/identifierConflict（鍵數，加總 3,010）混為一談；現已分離為 totalHistoryRecords 與 totalHistoryKeys，鍵數加總等於 totalHistoryKeys（3,010）。"
+  },
+  "section2_ocrAudit": {
+    "title": "OCR 疑似錯誤（ocr_suspected_error）重新稽核",
+    "originalCount": 5569,
+    "correctedCount": 2504,
+    "reclassifiedAsNormalization": 3065,
+    "note": "約 3,065 筆為解析器輸出（縮寫「社=11」／半width符號）與 OCR 原文（全名「社會11」／全width＋）的格式差異，並非 OCR 誤辨；已重新分類為 insufficient_evidence（低優先級），僅保留真實格式歧異的 2,504 筆為 ocr_suspected_error，需回查原始照片。",
+    "ocrByYear": {
+      "111": 801,
+      "112": 863,
+      "113": 840
+    },
+    "topOcrFields": [
+      [
+        "raw_fields.filter_1 vs ocr_filter_1",
+        1148
+      ],
+      [
+        "raw_fields.filter_2 vs ocr_filter_2",
+        900
+      ],
+      [
+        "raw_fields.filter_3 vs ocr_filter_3",
+        390
+      ],
+      [
+        "raw_fields.filter_4 vs ocr_filter_4",
+        59
+      ],
+      [
+        "raw_fields.filter_5 vs ocr_filter_5",
+        7
+      ]
+    ]
+  },
+  "section3_ruleChangeAudit": {
+    "title": "跨年度規則差異（cross_year_rule_change）重新稽核",
+    "count": 663,
+    "byYear": {
+      "114": 663
+    },
+    "finding": "全部 663 筆為 114 年對 115 年參照的差異（檢定科目要求、倍率）。皆為合理的年度招生規則變動，非資料錯誤；分類為 cross_year_rule_change、驗證狀態 needs_human_review、中優先級，並未列為錯誤。",
+    "sample": [
+      {
+        "anomalyId": "p75:77c10033e5f1735d",
+        "year": 114,
+        "schoolCode": "001",
+        "schoolName": "國立臺灣大學",
+        "departmentCode": "001162",
+        "departmentName": "政治學系政治理論組",
+        "admissionChannel": "application",
+        "variantIndex": 1,
+        "field": "screening_subjects",
+        "category": "cross_year_rule_change",
+        "priority": "medium",
+        "matchConfidence": "high",
+        "matchStatus": "matched",
+        "historicValue": 114,
+        "ref115Value": 115,
+        "diff": "subject 數學B: requirement 114=均標 vs 115=前標",
+        "mappingBasis": [
+          "same code 001162 in 115 and history",
+          "matched 114 record to 115 reference (001|001162|application)"
+        ],
+        "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-114.json",
+        "sourceUrl": "https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv",
+        "sourceSha256": "511c15ce2c64c0e53c28931115fc94db4f27b66f2aa13b1c31639e7960fb5cfd",
+        "ocrRaw": null,
+        "structuredValue": null,
+        "ruleTriggered": "requirement (top/high/average/bottom) may vary by year",
+        "supportingEvidence": [
+          "subject 數學B: requirement 114=均標 vs 115=前標"
+        ],
+        "contradictingEvidence": [],
+        "verificationStatus": "needs_human_review",
+        "needsHumanReview": true,
+        "reviewerNotes": null
+      },
+      {
+        "anomalyId": "p75:2b7f3c844b41af19",
+        "year": 114,
+        "schoolCode": "001",
+        "schoolName": "國立臺灣大學",
+        "departmentCode": "001172",
+        "departmentName": "政治學系國際關係組",
+        "admissionChannel": "application",
+        "variantIndex": 1,
+        "field": "screening_subjects",
+        "category": "cross_year_rule_change",
+        "priority": "medium",
+        "matchConfidence": "high",
+        "matchStatus": "matched",
+        "historicValue": 114,
+        "ref115Value": 115,
+        "diff": "subject 數學B: requirement 114=均標 vs 115=前標",
+        "mappingBasis": [
+          "same code 001172 in 115 and history",
+          "matched 114 record to 115 reference (001|001172|application)"
+        ],
+        "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-114.json",
+        "sourceUrl": "https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv",
+        "sourceSha256": "511c15ce2c64c0e53c28931115fc94db4f27b66f2aa13b1c31639e7960fb5cfd",
+        "ocrRaw": null,
+        "structuredValue": null,
+        "ruleTriggered": "requirement (top/high/average/bottom) may vary by year",
+        "supportingEvidence": [
+          "subject 數學B: requirement 114=均標 vs 115=前標"
+        ],
+        "contradictingEvidence": [],
+        "verificationStatus": "needs_human_review",
+        "needsHumanReview": true,
+        "reviewerNotes": null
+      },
+      {
+        "anomalyId": "p75:f534ca0dddba33ce",
+        "year": 114,
+        "schoolCode": "001",
+        "schoolName": "國立臺灣大學",
+        "departmentCode": "001182",
+        "departmentName": "政治學系公共行政組",
+        "admissionChannel": "application",
+        "variantIndex": 1,
+        "field": "screening_subjects",
+        "category": "cross_year_rule_change",
+        "priority": "medium",
+        "matchConfidence": "high",
+        "matchStatus": "matched",
+        "historicValue": 114,
+        "ref115Value": 115,
+        "diff": "subject 數學B: requirement 114=均標 vs 115=前標",
+        "mappingBasis": [
+          "same code 001182 in 115 and history",
+          "matched 114 record to 115 reference (001|001182|application)"
+        ],
+        "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-114.json",
+        "sourceUrl": "https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv",
+        "sourceSha256": "511c15ce2c64c0e53c28931115fc94db4f27b66f2aa13b1c31639e7960fb5cfd",
+        "ocrRaw": null,
+        "structuredValue": null,
+        "ruleTriggered": "requirement (top/high/average/bottom) may vary by year",
+        "supportingEvidence": [
+          "subject 數學B: requirement 114=均標 vs 115=前標"
+        ],
+        "contradictingEvidence": [],
+        "verificationStatus": "needs_human_review",
+        "needsHumanReview": true,
+        "reviewerNotes": null
+      },
+      {
+        "anomalyId": "p75:4f69e577897f117b",
+        "year": 114,
+        "schoolCode": "001",
+        "schoolName": "國立臺灣大學",
+        "departmentCode": "001222",
+        "departmentName": "社會學系",
+        "admissionChannel": "application",
+        "variantIndex": 1,
+        "field": "screening_subjects",
+        "category": "cross_year_rule_change",
+        "priority": "medium",
+        "matchConfidence": "high",
+        "matchStatus": "matched",
+        "historicValue": 114,
+        "ref115Value": 115,
+        "diff": "subject 數學A: requirement 114=null vs 115=均標",
+        "mappingBasis": [
+          "same code 001222 in 115 and history",
+          "matched 114 record to 115 reference (001|001222|application)"
+        ],
+        "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-114.json",
+        "sourceUrl": "https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv",
+        "sourceSha256": "511c15ce2c64c0e53c28931115fc94db4f27b66f2aa13b1c31639e7960fb5cfd",
+        "ocrRaw": null,
+        "structuredValue": null,
+        "ruleTriggered": "requirement (top/high/average/bottom) may vary by year",
+        "supportingEvidence": [
+          "subject 數學A: requirement 114=null vs 115=均標"
+        ],
+        "contradictingEvidence": [],
+        "verificationStatus": "needs_human_review",
+        "needsHumanReview": true,
+        "reviewerNotes": null
+      },
+      {
+        "anomalyId": "p75:aea60b52670215ca",
+        "year": 114,
+        "schoolCode": "001",
+        "schoolName": "國立臺灣大學",
+        "departmentCode": "001242",
+        "departmentName": "醫學系",
+        "admissionChannel": "application",
+        "variantIndex": 1,
+        "field": "screening_subjects",
+        "category": "cross_year_rule_change",
+        "priority": "medium",
+        "matchConfidence": "high",
+        "matchStatus": "matched",
+        "historicValue": 114,
+        "ref115Value": 115,
+        "diff": "subject 社會: requirement 114=null vs 115=頂標",
+        "mappingBasis": [
+          "same code 001242 in 115 and history",
+          "matched 114 record to 115 reference (001|001242|application)"
+        ],
+        "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-114.json",
+        "sourceUrl": "https://gsat.fingertipsuniverse.com/data/university-tw-114-results.tsv",
+        "sourceSha256": "511c15ce2c64c0e53c28931115fc94db4f27b66f2aa13b1c31639e7960fb5cfd",
+        "ocrRaw": null,
+        "structuredValue": null,
+        "ruleTriggered": "requirement (top/high/average/bottom) may vary by year",
+        "supportingEvidence": [
+          "subject 社會: requirement 114=null vs 115=頂標"
+        ],
+        "contradictingEvidence": [],
+        "verificationStatus": "needs_human_review",
+        "needsHumanReview": true,
+        "reviewerNotes": null
+      }
+    ]
+  },
+  "section4_identityConflictAudit": {
+    "title": "識別碼衝突（identifier_conflict）根因調查",
+    "totalIdentityAnomalies": 2123,
+    "genuineConflicts": 89,
+    "finding": "原始 2,123 筆高優先級 identifier_conflict 絕大部分為「歷史年份 system所名稱為 null」的誤判（normName(null)=null 與 115 名稱組成 {null, 名稱}，尺寸為 2）。修正後僅以非 null 名稱比較，真實名稱差異僅剩 89 鍵，皆需人工確認，不得直接標為資料錯誤。",
+    "beforeFixHighPriority": 2123,
+    "afterFixHighPriority": 89,
+    "eliminatedFalsePositives": 2034
+  },
+  "overallConclusion": [
+    "P7.5 統計現已可信：異常筆數、類別／優先級／年度加總皆與 JSON 一致（72,211）。",
+    "anomalyId 已納入 diff，不再發生跨欄位 ID 碰撞；其餘 3,690 筆重複為多筆資料列產生的相同異常（合理去重）。",
+    "OCR 疑似錯誤已將解析／OCR 格式差異（縮寫 vs 全名、半width vs 全width符號）剔除，餘 2,504 筆待照片回查。",
+    "cross_year_rule_change 663 筆皆為合理年度變動，非錯誤。",
+    "identifier_conflict 從 2,123 降為 89 筆真實候選，餘為名稱缺漏註記。",
+    "正式資料未變更；所有發現僅為稽核線索，需人工複核後方可採用。",
+    "本專案仍不具備訓練可靠錄取機率模型的條件（無考生條件×結果配對標籤）。"
+  ]
+}

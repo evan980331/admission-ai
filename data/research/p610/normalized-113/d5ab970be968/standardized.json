@@ -1,0 +1,488 @@
+[
+ {
+  "research_only": true,
+  "academicYear": 113,
+  "schoolCode": "110",
+  "departmentCode": "110052",
+  "departmentName": "|無國際物流與運輸管理學系",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "113|110|110052|application|NULL",
+  "quota": "02",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "二",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:二",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/pict/110.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/110.htm",
+   "capturedAt": "2026-10-26T07:01:14.930Z",
+   "sha256": "bff701bcc684ffc87594b22843dcf320a1d22d510889769b97da610a4bd69e0e",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\113\\apply-sieve\\report\\113_110.png",
+   "y0": 338,
+   "y1": 372,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 24,
+     "x1": 80
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 352
+    },
+    {
+     "semantic": "quota",
+     "x0": 368,
+     "x1": 592
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 880,
+     "x1": 894
+    }
+   ]
+  },
+  "raw": {
+   "code": "110052",
+   "rowId": "anchor-110052",
+   "y0": 338,
+   "y1": 372,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "110052",
+     "kind": "numeric",
+     "tokenOrders": [
+      128
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110052",
+      "stream:code",
+      "tokens:128"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110052",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無國際物流與運輸管理學系",
+     "kind": "text",
+     "tokenOrders": [
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110052",
+      "stream:name",
+      "tokens:129,130,131,132,133,134,135,136,137,138,139"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "02",
+     "kind": "numeric",
+     "tokenOrders": [
+      140
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110052",
+      "stream:quota",
+      "tokens:140"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110052",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110052",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110052",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "二",
+     "kind": "text",
+     "tokenOrders": [
+      145
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110052",
+      "stream:eq",
+      "tokens:145"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上110052|無國際物流與運輸管理學系02二一座機二二"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 113,
+  "schoolCode": "110",
+  "departmentCode": "110132",
+  "departmentName": "|無。隆訊傳播學歷(青年儲著帳戶繹",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "113|110|110132|application|NULL",
+  "quota": "0",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "機",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:機",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/pict/110.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/110.htm",
+   "capturedAt": "2026-10-26T07:01:14.930Z",
+   "sha256": "bff701bcc684ffc87594b22843dcf320a1d22d510889769b97da610a4bd69e0e",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\113\\apply-sieve\\report\\113_110.png",
+   "y0": 514,
+   "y1": 548,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 24,
+     "x1": 78
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 87,
+     "x1": 396
+    },
+    {
+     "semantic": "quota",
+     "x0": 540,
+     "x1": 605
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 815,
+     "x1": 2005
+    }
+   ]
+  },
+  "raw": {
+   "code": "110132",
+   "rowId": "anchor-110132",
+   "y0": 514,
+   "y1": 548,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "110132",
+     "kind": "numeric",
+     "tokenOrders": [
+      248
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110132",
+      "stream:code",
+      "tokens:248"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110132",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無。隆訊傳播學歷(青年儲著帳戶繹",
+     "kind": "composite",
+     "tokenOrders": [
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110132",
+      "stream:name",
+      "tokens:249,250,251,252,253,254,255,256,257,258,259,260,261,262,263"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "0",
+     "kind": "numeric",
+     "tokenOrders": [
+      264
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110132",
+      "stream:quota",
+      "tokens:264"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110132",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110132",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110132",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "機",
+     "kind": "text",
+     "tokenOrders": [
+      266
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:110132",
+      "stream:eq",
+      "tokens:266"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上110132|無。隆訊傳播學歷(青年儲著帳戶繹0說機"
+  }
+ }
+]

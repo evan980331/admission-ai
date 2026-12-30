@@ -1,0 +1,81 @@
+{
+ "research_only": true,
+ "runId": "c7947c2cc403",
+ "school": "001",
+ "academicYear": 114,
+ "imageSha256": "35dcc4d818f0cfb32e677806aaf6a30175ea92903348612f46e0edc20e99b5f4",
+ "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/001.png",
+ "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/001.htm",
+ "capturedAt": "2026-10-11T05:06:03.599Z",
+ "parserVersion": "photo-standardize-v0.1.0",
+ "originVerified": false,
+ "pipeline": {
+  "totalPhotos": 1,
+  "ocrWords": 2869,
+  "pathARows": 123,
+  "pathBRows": 95,
+  "standardizedRows": 74,
+  "validCodeRows": 74,
+  "missingQuota": 15
+ },
+ "verification": {
+  "independentlyVerified": 0,
+  "parserAgreementOnly": 94,
+  "parserConflict": 424,
+  "insufficientSource": 962,
+  "mappingUncertain": 0,
+  "humanReview": 1393
+ },
+ "standardization": {
+  "totalRows": 74,
+  "validCodeRows": 74,
+  "missingQuota": 15,
+  "needsReview": 74,
+  "autoPass": 0,
+  "subjectRulesPresent": 63,
+  "subjectRulesAbsent": 11
+ },
+ "rules": {
+  "total": 74,
+  "pass": 0,
+  "warning": 71,
+  "fail": 3,
+  "insufficient": 0,
+  "autoPass": 71,
+  "needsHumanReview": 3,
+  "violationCounts": {
+   "quota-present": 15,
+   "eq-valid": 74,
+   "check-mult-consistency": 103,
+   "multiplier-positive": 3
+  }
+ },
+ "fieldAccuracy": {
+  "total": 29,
+  "correct": 14,
+  "byField": {
+   "code": {
+    "total": 11,
+    "correct": 11
+   },
+   "quota": {
+    "total": 11,
+    "correct": 3
+   },
+   "eq": {
+    "total": 7,
+    "correct": 0
+   }
+  }
+ },
+ "fiveState": {
+  "nullMissing": 15,
+  "unrecognized": 962,
+  "notApplicable": 0,
+  "validZero": 0,
+  "verificationFailed": 3
+ },
+ "autoPassRate": 0.9594594594594594,
+ "reviewRate": 0.04054054054054054,
+ "generatedAt": "2026-10-26T03:29:26.212Z"
+}

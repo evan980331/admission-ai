@@ -1,0 +1,801 @@
+{
+  "generatedAt": "2026-11-03T14:55:14.801Z",
+  "version": "p9.6-import-plan-v1",
+  "researchOnly": true,
+  "database": {
+    "project": "blue-union-44034956",
+    "branch": "br-misty-tree-b4ymvfil",
+    "database": "neondb",
+    "access": "read_only",
+    "note": "零 Neon 寫入，所有 SQL 僅供審查"
+  },
+  "totals": {
+    "allRecords": 2474,
+    "importReady": 2392,
+    "classA": 6,
+    "classB": 2386,
+    "classC": 62,
+    "classE": 20
+  },
+  "byYear": {
+    "111": {
+      "totalRecords": 322,
+      "withSchoolName": 322,
+      "schoolNameRate": "100.0",
+      "withDeptName": 320,
+      "deptNameRate": "99.4",
+      "withQuota": 312,
+      "quotaRate": "96.9",
+      "withScreeningRules": 29,
+      "screeningRuleRate": "9.0",
+      "withSecondStage": 30,
+      "secondStageRate": "9.3",
+      "importClassA": 1,
+      "importClassB": 308,
+      "importClassC": 11,
+      "importClassE": 2,
+      "verifiedGT": 1,
+      "gtRate": "0.3"
+    },
+    "112": {
+      "totalRecords": 766,
+      "withSchoolName": 766,
+      "schoolNameRate": "100.0",
+      "withDeptName": 760,
+      "deptNameRate": "99.2",
+      "withQuota": 745,
+      "quotaRate": "97.3",
+      "withScreeningRules": 35,
+      "screeningRuleRate": "4.6",
+      "withSecondStage": 0,
+      "secondStageRate": "0.0",
+      "importClassA": 0,
+      "importClassB": 736,
+      "importClassC": 24,
+      "importClassE": 6,
+      "verifiedGT": 0,
+      "gtRate": "0.0"
+    },
+    "113": {
+      "totalRecords": 759,
+      "withSchoolName": 759,
+      "schoolNameRate": "100.0",
+      "withDeptName": 752,
+      "deptNameRate": "99.1",
+      "withQuota": 743,
+      "quotaRate": "97.9",
+      "withScreeningRules": 34,
+      "screeningRuleRate": "4.5",
+      "withSecondStage": 0,
+      "secondStageRate": "0.0",
+      "importClassA": 0,
+      "importClassB": 736,
+      "importClassC": 16,
+      "importClassE": 7,
+      "verifiedGT": 0,
+      "gtRate": "0.0"
+    },
+    "114": {
+      "totalRecords": 627,
+      "withSchoolName": 627,
+      "schoolNameRate": "100.0",
+      "withDeptName": 622,
+      "deptNameRate": "99.2",
+      "withQuota": 618,
+      "quotaRate": "98.6",
+      "withScreeningRules": 36,
+      "screeningRuleRate": "5.7",
+      "withSecondStage": 0,
+      "secondStageRate": "0.0",
+      "importClassA": 5,
+      "importClassB": 606,
+      "importClassC": 11,
+      "importClassE": 5,
+      "verifiedGT": 5,
+      "gtRate": "0.8"
+    }
+  },
+  "credibilityDistribution": {
+    "A": 6,
+    "B": 2386,
+    "C": 62,
+    "D": 0,
+    "E": 20,
+    "F": 0,
+    "G": 0
+  },
+  "unresolvedDepartments": [
+    {
+      "year": 111,
+      "schoolCode": "001",
+      "departmentCode": "001922",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 111,
+      "schoolCode": "001",
+      "departmentCode": "001942",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 112,
+      "schoolCode": "005",
+      "departmentCode": "005422",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 112,
+      "schoolCode": "030",
+      "departmentCode": "030214",
+      "departmentName": null,
+      "similarCodes": [
+        {
+          "code": "030212",
+          "name": "醫務管理學系",
+          "diff": 2
+        },
+        {
+          "code": "030222",
+          "name": "工商管理學系",
+          "diff": 8
+        },
+        {
+          "code": "030202",
+          "name": "人工智慧學系(資安組)",
+          "diff": 12
+        },
+        {
+          "code": "030232",
+          "name": "工商管理學系(雙聯學位組)",
+          "diff": 18
+        },
+        {
+          "code": "030192",
+          "name": "人工智慧學系",
+          "diff": 22
+        }
+      ],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 112,
+      "schoolCode": "046",
+      "departmentCode": "046992",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 112,
+      "schoolCode": "046",
+      "departmentCode": "046972",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 112,
+      "schoolCode": "046",
+      "departmentCode": "046982",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 112,
+      "schoolCode": "099",
+      "departmentCode": "099920",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 113,
+      "schoolCode": "007",
+      "departmentCode": "007214",
+      "departmentName": null,
+      "similarCodes": [
+        {
+          "code": "007212",
+          "name": "生命科學院學士班(英語組)",
+          "diff": 2
+        },
+        {
+          "code": "007222",
+          "name": "心理學系",
+          "diff": 8
+        },
+        {
+          "code": "007202",
+          "name": "生物科技學系",
+          "diff": 12
+        },
+        {
+          "code": "007232",
+          "name": "醫學社會學與社會工作學系",
+          "diff": 18
+        },
+        {
+          "code": "007192",
+          "name": "生物醫學暨環境生物學系",
+          "diff": 22
+        }
+      ],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 113,
+      "schoolCode": "011",
+      "departmentCode": "011920",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 113,
+      "schoolCode": "046",
+      "departmentCode": "046952",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 113,
+      "schoolCode": "046",
+      "departmentCode": "046932",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 113,
+      "schoolCode": "046",
+      "departmentCode": "046972",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 113,
+      "schoolCode": "046",
+      "departmentCode": "046912",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 113,
+      "schoolCode": "099",
+      "departmentCode": "099920",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 114,
+      "schoolCode": "041",
+      "departmentCode": "041720",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 114,
+      "schoolCode": "099",
+      "departmentCode": "099920",
+      "departmentName": null,
+      "similarCodes": [],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 114,
+      "schoolCode": "130",
+      "departmentCode": "130262",
+      "departmentName": null,
+      "similarCodes": [
+        {
+          "code": "130252",
+          "name": "",
+          "diff": 10
+        },
+        {
+          "code": "130242",
+          "name": "",
+          "diff": 20
+        },
+        {
+          "code": "130232",
+          "name": "",
+          "diff": 30
+        },
+        {
+          "code": "130222",
+          "name": "產品與媒體設計學系(視覺媒體設計組)",
+          "diff": 40
+        },
+        {
+          "code": "130212",
+          "name": "產品與媒體設計學系(智慧產品設計組)",
+          "diff": 50
+        }
+      ],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 114,
+      "schoolCode": "130",
+      "departmentCode": "130272",
+      "departmentName": null,
+      "similarCodes": [
+        {
+          "code": "130252",
+          "name": "",
+          "diff": 20
+        },
+        {
+          "code": "130242",
+          "name": "",
+          "diff": 30
+        },
+        {
+          "code": "130232",
+          "name": "",
+          "diff": 40
+        },
+        {
+          "code": "130222",
+          "name": "產品與媒體設計學系(視覺媒體設計組)",
+          "diff": 50
+        }
+      ],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    },
+    {
+      "year": 114,
+      "schoolCode": "130",
+      "departmentCode": "130282",
+      "departmentName": null,
+      "similarCodes": [
+        {
+          "code": "130252",
+          "name": "",
+          "diff": 30
+        },
+        {
+          "code": "130242",
+          "name": "",
+          "diff": 40
+        },
+        {
+          "code": "130232",
+          "name": "",
+          "diff": 50
+        }
+      ],
+      "resolution": "unresolved",
+      "reason": "代碼不在 cross-year mapping 中，無官方文件可交叉確認"
+    }
+  ],
+  "missingQuotaCount": 56,
+  "missingQuotaDetails": [
+    {
+      "year": 111,
+      "schoolCode": "013",
+      "departmentCode": "013092",
+      "departmentName": "",
+      "schoolName": "國立陽明交通大學"
+    },
+    {
+      "year": 111,
+      "schoolCode": "015",
+      "departmentCode": "015522",
+      "departmentName": "人工智慧技術與應用學士學位學程",
+      "schoolName": "逢甲大學"
+    },
+    {
+      "year": 111,
+      "schoolCode": "019",
+      "departmentCode": "019072",
+      "departmentName": "應用外語學系",
+      "schoolName": "國立聯合大學"
+    },
+    {
+      "year": 111,
+      "schoolCode": "034",
+      "departmentCode": "034202",
+      "departmentName": "資訊管理學系人工智慧與大數據組",
+      "schoolName": "國立彰化師範大學"
+    },
+    {
+      "year": 111,
+      "schoolCode": "042",
+      "departmentCode": "042302",
+      "departmentName": "烘焙暨飲料調製學士學位學程",
+      "schoolName": "國立雲林科技大學"
+    },
+    {
+      "year": 111,
+      "schoolCode": "046",
+      "departmentCode": "046632",
+      "departmentName": "",
+      "schoolName": "輔英科技大學"
+    },
+    {
+      "year": 111,
+      "schoolCode": "046",
+      "departmentCode": "046402",
+      "departmentName": "金融科技應用學系(桃園校區)",
+      "schoolName": "輔英科技大學"
+    },
+    {
+      "year": 111,
+      "schoolCode": "046",
+      "departmentCode": "046642",
+      "departmentName": "",
+      "schoolName": "輔英科技大學"
+    },
+    {
+      "year": 111,
+      "schoolCode": "046",
+      "departmentCode": "046692",
+      "departmentName": "",
+      "schoolName": "輔英科技大學"
+    },
+    {
+      "year": 111,
+      "schoolCode": "060",
+      "departmentCode": "060062",
+      "departmentName": "運動資訊與傳播學系",
+      "schoolName": "國立臺灣體育大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "004",
+      "departmentCode": "004542",
+      "departmentName": "工業設計學系",
+      "schoolName": "國立成功大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "004",
+      "departmentCode": "004582",
+      "departmentName": "",
+      "schoolName": "國立成功大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "004",
+      "departmentCode": "004592",
+      "departmentName": "全校不分系學士學位學程",
+      "schoolName": "國立成功大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "004",
+      "departmentCode": "004562",
+      "departmentName": "生物科技與產業科學系",
+      "schoolName": "國立成功大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "005",
+      "departmentCode": "005202",
+      "departmentName": "財務工程與精算數學系",
+      "schoolName": "國立中興大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "012",
+      "departmentCode": "012072",
+      "departmentName": "醫學檢驗生物技術學系",
+      "schoolName": "長庚紀念醫院"
+    },
+    {
+      "year": 112,
+      "schoolCode": "013",
+      "departmentCode": "013532",
+      "departmentName": "生命科學系暨基因體科學研究所(生醫光電與資訊組)",
+      "schoolName": "國立陽明交通大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "013",
+      "departmentCode": "013232",
+      "departmentName": "生物科技學系(乙組)",
+      "schoolName": "國立陽明交通大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "014",
+      "departmentCode": "014592",
+      "departmentName": "",
+      "schoolName": "國立東華大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "014",
+      "departmentCode": "014482",
+      "departmentName": "人工智慧學系",
+      "schoolName": "國立東華大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "046",
+      "departmentCode": "046062",
+      "departmentName": "資訊應用與金融保險學系金融組(臺北校區)",
+      "schoolName": "輔英科技大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "046",
+      "departmentCode": "046102",
+      "departmentName": "人工智慧應用暨管理學士學位學程(臺北校區)",
+      "schoolName": "輔英科技大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "046",
+      "departmentCode": "046622",
+      "departmentName": "",
+      "schoolName": "輔英科技大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "047",
+      "departmentCode": "047112",
+      "departmentName": "資訊管理學系智慧商務暨數據傳播組",
+      "schoolName": "國立臺灣藝術大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "051",
+      "departmentCode": "051582",
+      "departmentName": "",
+      "schoolName": "國立高雄第一科技大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "051",
+      "departmentCode": "051642",
+      "departmentName": "",
+      "schoolName": "國立高雄第一科技大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "051",
+      "departmentCode": "051662",
+      "departmentName": "",
+      "schoolName": "國立高雄第一科技大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "051",
+      "departmentCode": "051532",
+      "departmentName": "數位媒體設計學系互動設計組",
+      "schoolName": "國立高雄第一科技大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "051",
+      "departmentCode": "051682",
+      "departmentName": "",
+      "schoolName": "國立高雄第一科技大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "099",
+      "departmentCode": "099012",
+      "departmentName": "法律學系法學組",
+      "schoolName": "國立台灣大學"
+    },
+    {
+      "year": 112,
+      "schoolCode": "110",
+      "departmentCode": "110032",
+      "departmentName": "國際企業學系",
+      "schoolName": "國立臺北大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "002",
+      "departmentCode": "002412",
+      "departmentName": "光電工程學士學位學程",
+      "schoolName": "國立台灣師範大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "003",
+      "departmentCode": "003182",
+      "departmentName": "應用數學系數據科學與計算組(資安組)",
+      "schoolName": "國立台灣大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "004",
+      "departmentCode": "004542",
+      "departmentName": "工業設計學系",
+      "schoolName": "國立成功大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "004",
+      "departmentCode": "004562",
+      "departmentName": "生物科技與產業科學系",
+      "schoolName": "國立成功大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "004",
+      "departmentCode": "004582",
+      "departmentName": "",
+      "schoolName": "國立成功大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "009",
+      "departmentCode": "009142",
+      "departmentName": "工業工程與經營資訊學系(智慧設計與生產組)",
+      "schoolName": "國立高雄大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "014",
+      "departmentCode": "014432",
+      "departmentName": "電機工程學系(電機通訊組)",
+      "schoolName": "國立東華大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "014",
+      "departmentCode": "014092",
+      "departmentName": "英文學系全英語學士班",
+      "schoolName": "國立東華大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "046",
+      "departmentCode": "046612",
+      "departmentName": "",
+      "schoolName": "輔英科技大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "046",
+      "departmentCode": "046342",
+      "departmentName": "休閒遊憩管理學系(桃園校區)",
+      "schoolName": "輔英科技大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "046",
+      "departmentCode": "046972",
+      "departmentName": null,
+      "schoolName": "輔英科技大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "046",
+      "departmentCode": "046152",
+      "departmentName": "傳播學院全媒體大一不分系學士班(臺北校區)",
+      "schoolName": "輔英科技大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "046",
+      "departmentCode": "046062",
+      "departmentName": "資訊應用與金融保險學系金融組(臺北校區)",
+      "schoolName": "輔英科技大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "060",
+      "departmentCode": "060062",
+      "departmentName": "運動資訊與傳播學系",
+      "schoolName": "國立臺灣體育大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "099",
+      "departmentCode": "099012",
+      "departmentName": "法律學系法學組",
+      "schoolName": "國立台灣大學"
+    },
+    {
+      "year": 113,
+      "schoolCode": "109",
+      "departmentCode": "109192",
+      "departmentName": "展翅C組",
+      "schoolName": "中國醫藥大學"
+    },
+    {
+      "year": 114,
+      "schoolCode": "001",
+      "departmentCode": "001732",
+      "departmentName": "希望組辛組(醫牙)",
+      "schoolName": "國立台灣大學"
+    },
+    {
+      "year": 114,
+      "schoolCode": "001",
+      "departmentCode": "001502",
+      "departmentName": "工商管理學系企業管理組",
+      "schoolName": "國立台灣大學"
+    },
+    {
+      "year": 114,
+      "schoolCode": "009",
+      "departmentCode": "009122",
+      "departmentName": "智慧計算暨應用數學系(B組)",
+      "schoolName": "國立高雄大學"
+    },
+    {
+      "year": 114,
+      "schoolCode": "013",
+      "departmentCode": "013552",
+      "departmentName": "藥學系",
+      "schoolName": "國立陽明交通大學"
+    },
+    {
+      "year": 114,
+      "schoolCode": "017",
+      "departmentCode": "017072",
+      "departmentName": "全球商務學士學位學程",
+      "schoolName": "國立臺北大學"
+    },
+    {
+      "year": 114,
+      "schoolCode": "033",
+      "departmentCode": "033112",
+      "departmentName": "應用數學系",
+      "schoolName": "國立臺中教育大學"
+    },
+    {
+      "year": 114,
+      "schoolCode": "034",
+      "departmentCode": "034162",
+      "departmentName": "理工學院大數據科學國際學士班",
+      "schoolName": "國立彰化師範大學"
+    },
+    {
+      "year": 114,
+      "schoolCode": "100",
+      "departmentCode": "100312",
+      "departmentName": "應用數學系",
+      "schoolName": "國立臺北教育大學"
+    },
+    {
+      "year": 114,
+      "schoolCode": "100",
+      "departmentCode": "100402",
+      "departmentName": "水生生物科學系",
+      "schoolName": "國立臺北教育大學"
+    }
+  ],
+  "screeningRuleCount": 134,
+  "secondStageCount": 30
+}

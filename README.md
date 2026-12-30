@@ -39,17 +39,24 @@
 
 - P1：schema／migration／seed／validation／prediction 介面 — 完成。
 - P2：官方 CSV import pipeline（含 `data_import_runs` bookkeeping）— 完成。
-- P3：115 學年度 10 校共 **496/496 LOADED**（001=73、002=58、003=51、004=65、005=25、006=47、007=32、008=43、009=45、011=57；010 官方不存在），pending=0、failed=0。
+- P3：115 學年度 inventory 64 校共 **2,206 筆 LOADED**（010 官方不存在），另有 1 筆 `TEST-TPU/TEST-CS` 測試列，P13 已標 `QUARANTINE`／`test_fixture_not_official`。
 - P3.5：inventory 擴充（004~009、011）+ regression tests — 完成。
 - P4（001~003，182 筆）：normalization + reconcile import + gate — PASS。
-- P4.1（全庫 496）：dry-run 發現 **2 筆缺口**，gate FAIL（見下），未 import。
+- P13.0（2026-11-29）：115 可追溯性回填（`source_url`／`source_html_sha256`／`parser_version`／`source_captured_at`）、`row_source_links` 2,206 筆、`source_records` 建立；116 補 `review_requirements` 2,162、`tech_screening` 60 組/148 項、`special_requirements` 213、8 筆 `quality_status` 降為 `PARTIAL`。
+- P13.C：115 逐校 gate 重驗 63/64 PASS，品質狀態 2,133 `READY`、73 `PARTIAL`（001）、1 `QUARANTINE`（TEST）。
 
-### 已知缺口（P4.1 dry-run 發現，未修）
+### 已知缺口（P13 重驗後仍未解）
 
-`008432`、`009432`（術科系，`table.tech` 版面）：一階學測格全為 `--`
-（純術科篩選，來源真值），但二階（審查／術科百分比）存在於來源卻未被
-layout-B parser 提取。規則維持嚴格（未放寬），待 parser 支援後再以
-LOAD_REQUIRED 通道針對該 2 筆重載。本階段禁止為通過而改規則或手寫資料。
+- `001012`（001）：DB `second_stage_items` 55 列，原始 HTML 重解析僅 3 列 →
+  重複匯入造成的 drift；該校全部標 `PARTIAL`，未刪列、未改規則，待另案 reconcile。
+- `008432`、`009432`（術科系，`table.tech` 版面）：DB 已有 2 筆二階，但權重
+  不完整（008432：40%+20%；009432：10%+90%），需與來源逐格核對；未放寬規則。
+- 116：索引 2,240 筆中 78 頁未採集、44 頁為 CAC 404、`004332` 頁面無可用內容；
+  其餘 2,162 筆已入庫。`apcs_requirements` 116 未回填——candidate 的 `apcs`
+  區塊內容為甄試時程（第一階段／第二階段／費用），非 APCS 條件，屬 parser 缺陷。
+- 111–114：OCR **256/256 張已完成**（P13.D），但覆蓋仍不完整
+  （source evidence 學校數 111=57、112=41、113=42、114=44；完整度待確認 5,782 筆），
+  且 `multiplier_*`、`same_score_order_*`、`practical_exam_required` 尚未被 parser 提取。
 
 ## 技術架構
 

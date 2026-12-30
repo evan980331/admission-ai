@@ -1,0 +1,100 @@
+{
+ "research_only": true,
+ "pipeline": "A:img2table+PaddleOCR",
+ "image": "data/raw/official/114/apply-sieve/report/114_008.png",
+ "params": {
+  "lang": "ch",
+  "implicit_rows": false,
+  "implicit_columns": false,
+  "borderless_tables": false,
+  "min_confidence": 50,
+  "MKLDNN": "disabled-via-PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT=0"
+ },
+ "versions": {
+  "img2table": "?",
+  "paddleocr": "3.7.0",
+  "paddlepaddle": "3.3.1"
+ },
+ "ocr_init_s": 1.7,
+ "extract_s": 550.5,
+ "num_tables": 4,
+ "tables": [
+  {
+   "index": 0,
+   "rows": 22,
+   "cols": 25,
+   "bbox": [
+    9,
+    185,
+    2007,
+    695
+   ],
+   "cells": 550,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "【一般校系】",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 1,
+   "rows": 22,
+   "cols": 25,
+   "bbox": [
+    9,
+    728,
+    2007,
+    1280
+   ],
+   "cells": 550,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "【一般校系】",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 2,
+   "rows": 3,
+   "cols": 21,
+   "bbox": [
+    9,
+    1313,
+    2007,
+    1405
+   ],
+   "cells": 63,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "【一般校系】",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 3,
+   "rows": 4,
+   "cols": 29,
+   "bbox": [
+    9,
+    1578,
+    2826,
+    1686
+   ],
+   "cells": 116,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "【美術校系】",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  }
+ ],
+ "xlsx_s": 1.0
+}

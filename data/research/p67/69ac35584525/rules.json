@@ -1,0 +1,961 @@
+[
+ {
+  "code": "008012",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 0
+ },
+ {
+  "code": "008022",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "AS",
+    "severity": "warning",
+    "message": "同級分標記非受控值：AS"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 1
+ },
+ {
+  "code": "008032",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "A9",
+    "severity": "warning",
+    "message": "同級分標記非受控值：A9"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 2
+ },
+ {
+  "code": "008042",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "然",
+    "severity": "warning",
+    "message": "同級分標記非受控值：然"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 3
+ },
+ {
+  "code": "008052",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "然",
+    "severity": "warning",
+    "message": "同級分標記非受控值：然"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "checkStandards.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有篩選倍率但無檢定標準"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 4
+ },
+ {
+  "code": "008062",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "A7",
+    "severity": "warning",
+    "message": "同級分標記非受控值：A7"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 5
+ },
+ {
+  "code": "008072",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 6
+ },
+ {
+  "code": "008082",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "亖",
+    "severity": "warning",
+    "message": "同級分標記非受控值：亖"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 7
+ },
+ {
+  "code": "008092",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "Aä29",
+    "severity": "warning",
+    "message": "同級分標記非受控值：Aä29"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 8
+ },
+ {
+  "code": "008102",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "亖",
+    "severity": "warning",
+    "message": "同級分標記非受控值：亖"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 9
+ },
+ {
+  "code": "008112",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": ")",
+    "severity": "warning",
+    "message": "同級分標記非受控值：)"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 10
+ },
+ {
+  "code": "008122",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": ".Aä29",
+    "severity": "warning",
+    "message": "同級分標記非受控值：.Aä29"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 11
+ },
+ {
+  "code": "008132",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "然",
+    "severity": "warning",
+    "message": "同級分標記非受控值：然"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 12
+ },
+ {
+  "code": "008142",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "W28",
+    "severity": "warning",
+    "message": "同級分標記非受控值：W28"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 13
+ },
+ {
+  "code": "008152",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "A10",
+    "severity": "warning",
+    "message": "同級分標記非受控值：A10"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 14
+ },
+ {
+  "code": "008162",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": ")",
+    "severity": "warning",
+    "message": "同級分標記非受控值：)"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 15
+ },
+ {
+  "code": "008172",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": ")",
+    "severity": "warning",
+    "message": "同級分標記非受控值：)"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 16
+ },
+ {
+  "code": "008182",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 17
+ },
+ {
+  "code": "008192",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 18
+ },
+ {
+  "code": "008202",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": ")",
+    "severity": "warning",
+    "message": "同級分標記非受控值：)"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 19
+ },
+ {
+  "code": "008212",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": ")",
+    "severity": "warning",
+    "message": "同級分標記非受控值：)"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 20
+ },
+ {
+  "code": "008222",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": ")",
+    "severity": "warning",
+    "message": "同級分標記非受控值：)"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "checkStandards.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有篩選倍率但無檢定標準"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 21
+ },
+ {
+  "code": "008232",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": ")",
+    "severity": "warning",
+    "message": "同級分標記非受控值：)"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 22
+ },
+ {
+  "code": "008242",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": ")",
+    "severity": "warning",
+    "message": "同級分標記非受控值：)"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 23
+ },
+ {
+  "code": "008252",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": ")",
+    "severity": "warning",
+    "message": "同級分標記非受控值：)"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 24
+ },
+ {
+  "code": "008262",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 25
+ },
+ {
+  "code": "008272",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": ")",
+    "severity": "warning",
+    "message": "同級分標記非受控值：)"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 26
+ },
+ {
+  "code": "008282",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.英文",
+    "value": null,
+    "severity": "warning",
+    "message": "英文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 27
+ },
+ {
+  "code": "008292",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "會",
+    "severity": "warning",
+    "message": "同級分標記非受控值：會"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 28
+ },
+ {
+  "code": "008302",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 29
+ },
+ {
+  "code": "008312",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 30
+ },
+ {
+  "code": "008322",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 31
+ },
+ {
+  "code": "008332",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "A30",
+    "severity": "warning",
+    "message": "同級分標記非受控值：A30"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 32
+ },
+ {
+  "code": "008342",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "社",
+    "severity": "warning",
+    "message": "同級分標記非受控值：社"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 33
+ },
+ {
+  "code": "008352",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "芵",
+    "severity": "warning",
+    "message": "同級分標記非受控值：芵"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 34
+ },
+ {
+  "code": "008362",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 35
+ },
+ {
+  "code": "008372",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 36
+ },
+ {
+  "code": "008382",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 37
+ },
+ {
+  "code": "008392",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 38
+ },
+ {
+  "code": "008402",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 39
+ },
+ {
+  "code": "008412",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：文"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 40
+ },
+ {
+  "code": "008422",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "現",
+    "severity": "warning",
+    "message": "同級分標記非受控值：現"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "checkStandards.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有篩選倍率但無檢定標準"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "checkStandards.英文",
+    "value": null,
+    "severity": "warning",
+    "message": "英文 有篩選倍率但無檢定標準"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 41
+ }
+]

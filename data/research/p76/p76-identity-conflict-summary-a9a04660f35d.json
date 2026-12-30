@@ -1,0 +1,585 @@
+{
+  "generatedAt": "2026-10-28T17:41:43.672Z",
+  "runId": "5abb3ee5222c",
+  "version": "p76-identity-conflict-summary-v0.1.0",
+  "researchOnly": true,
+  "summary": {
+    "totalIdentityMappingIssueAnomalies": 2123,
+    "genuineIdentifierConflictKeys": 89,
+    "missingHistoryNameNotes": 2034,
+    "no115CounterpartKeys": 0,
+    "nullHistoryArtifactCount": 0,
+    "genuineNameDiffCount": 89,
+    "highPriorityConflictsBeforeFix": 2123,
+    "highPriorityConflictsAfterFix": 89,
+    "eliminatedNullArtifactFalsePositives": 2034
+  },
+  "groups": [
+    {
+      "cause": "null_history_name_artifact",
+      "label": "歷史系所名稱為 null（來源缺漏）",
+      "count": 0,
+      "highCount": 0,
+      "description": "115 年有系所名稱，但 111–114 年對應紀錄的 department_name 全為 null。分析器把 normName(null)=null 視為第二個不同名稱，誤判為代碼重編。這是來源缺漏，非代碼重編，亦非資料錯誤。",
+      "evidence": [
+        "115 年官方明細頁的 department_name 皆非空；",
+        "111–114 third_party 來源對應紀錄的 department_name 為 null，",
+        "uniqueNames = {null, 115 名稱} 尺寸為 2 而觸發 identifier_conflict，",
+        "修正後僅以非 null 名稱比較，此類不再列為 identifier_conflict。"
+      ],
+      "sample": [
+        {
+          "anomalyId": "p75:5a2229859160db19",
+          "year": 115,
+          "schoolCode": "030",
+          "schoolName": "長庚大學",
+          "departmentCode": "030232",
+          "departmentName": "工商管理學系(雙聯學位組）",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "high",
+          "matchConfidence": "medium",
+          "matchStatus": "identifier_conflict",
+          "historicValue": null,
+          "ref115Value": "030232",
+          "diff": "code reuse suspected: department code 030232 maps to different non-null names across years (some history names missing); human confirmation required before use as a cross-year key",
+          "mappingBasis": [
+            "same code 030232 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 030232 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        },
+        {
+          "anomalyId": "p75:acb4ddd4e31f3b54",
+          "year": 115,
+          "schoolCode": "031",
+          "schoolName": "國立臺中教育大學",
+          "departmentCode": "031132",
+          "departmentName": "臺灣語文學系（青年儲蓄帳戶組)",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "high",
+          "matchConfidence": "medium",
+          "matchStatus": "identifier_conflict",
+          "historicValue": null,
+          "ref115Value": "031132",
+          "diff": "code reuse suspected: department code 031132 maps to different non-null names across years (some history names missing); human confirmation required before use as a cross-year key",
+          "mappingBasis": [
+            "same code 031132 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 031132 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        },
+        {
+          "anomalyId": "p75:eb7f4e656e0a7fb5",
+          "year": 115,
+          "schoolCode": "031",
+          "schoolName": "國立臺中教育大學",
+          "departmentCode": "031192",
+          "departmentName": "數位內容科技學系（青年儲蓄帳戶組)",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "high",
+          "matchConfidence": "medium",
+          "matchStatus": "identifier_conflict",
+          "historicValue": null,
+          "ref115Value": "031192",
+          "diff": "code reuse suspected: department code 031192 maps to different non-null names across years (some history names missing); human confirmation required before use as a cross-year key",
+          "mappingBasis": [
+            "same code 031192 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 031192 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        },
+        {
+          "anomalyId": "p75:1e60b399dda1b7d4",
+          "year": 115,
+          "schoolCode": "032",
+          "schoolName": "國立臺北教育大學",
+          "departmentCode": "032022",
+          "departmentName": "教育學系（芝山組）",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "high",
+          "matchConfidence": "medium",
+          "matchStatus": "identifier_conflict",
+          "historicValue": null,
+          "ref115Value": "032022",
+          "diff": "code reuse suspected: department code 032022 maps to different non-null names across years (some history names missing); human confirmation required before use as a cross-year key",
+          "mappingBasis": [
+            "same code 032022 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 032022 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        },
+        {
+          "anomalyId": "p75:8a19f20907e7e607",
+          "year": 115,
+          "schoolCode": "032",
+          "schoolName": "國立臺北教育大學",
+          "departmentCode": "032032",
+          "departmentName": "教育學系（公費生）",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "high",
+          "matchConfidence": "medium",
+          "matchStatus": "identifier_conflict",
+          "historicValue": null,
+          "ref115Value": "032032",
+          "diff": "code reuse suspected: department code 032032 maps to different non-null names across years (some history names missing); human confirmation required before use as a cross-year key",
+          "mappingBasis": [
+            "same code 032032 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 032032 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        }
+      ]
+    },
+    {
+      "cause": "genuine_name_difference",
+      "label": "系所名稱真實差異（可能代碼重編／更名）",
+      "count": 89,
+      "highCount": 89,
+      "description": "115 與歷史年份的非 null 系所名稱確實不同。這是可能的代碼重編或系所更名，必須經人工確認後才能作為跨年鍵，不得直接標為資料錯誤。",
+      "evidence": [
+        "兩側皆有非 null 名稱且不相等，需人工核對原始簡章。"
+      ],
+      "sample": [
+        {
+          "anomalyId": "p75:5a2229859160db19",
+          "year": 115,
+          "schoolCode": "030",
+          "schoolName": "長庚大學",
+          "departmentCode": "030232",
+          "departmentName": "工商管理學系(雙聯學位組）",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "high",
+          "matchConfidence": "medium",
+          "matchStatus": "identifier_conflict",
+          "historicValue": null,
+          "ref115Value": "030232",
+          "diff": "code reuse suspected: department code 030232 maps to different non-null names across years (some history names missing); human confirmation required before use as a cross-year key",
+          "mappingBasis": [
+            "same code 030232 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 030232 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        },
+        {
+          "anomalyId": "p75:acb4ddd4e31f3b54",
+          "year": 115,
+          "schoolCode": "031",
+          "schoolName": "國立臺中教育大學",
+          "departmentCode": "031132",
+          "departmentName": "臺灣語文學系（青年儲蓄帳戶組)",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "high",
+          "matchConfidence": "medium",
+          "matchStatus": "identifier_conflict",
+          "historicValue": null,
+          "ref115Value": "031132",
+          "diff": "code reuse suspected: department code 031132 maps to different non-null names across years (some history names missing); human confirmation required before use as a cross-year key",
+          "mappingBasis": [
+            "same code 031132 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 031132 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        },
+        {
+          "anomalyId": "p75:eb7f4e656e0a7fb5",
+          "year": 115,
+          "schoolCode": "031",
+          "schoolName": "國立臺中教育大學",
+          "departmentCode": "031192",
+          "departmentName": "數位內容科技學系（青年儲蓄帳戶組)",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "high",
+          "matchConfidence": "medium",
+          "matchStatus": "identifier_conflict",
+          "historicValue": null,
+          "ref115Value": "031192",
+          "diff": "code reuse suspected: department code 031192 maps to different non-null names across years (some history names missing); human confirmation required before use as a cross-year key",
+          "mappingBasis": [
+            "same code 031192 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 031192 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        },
+        {
+          "anomalyId": "p75:1e60b399dda1b7d4",
+          "year": 115,
+          "schoolCode": "032",
+          "schoolName": "國立臺北教育大學",
+          "departmentCode": "032022",
+          "departmentName": "教育學系（芝山組）",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "high",
+          "matchConfidence": "medium",
+          "matchStatus": "identifier_conflict",
+          "historicValue": null,
+          "ref115Value": "032022",
+          "diff": "code reuse suspected: department code 032022 maps to different non-null names across years (some history names missing); human confirmation required before use as a cross-year key",
+          "mappingBasis": [
+            "same code 032022 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 032022 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        },
+        {
+          "anomalyId": "p75:8a19f20907e7e607",
+          "year": 115,
+          "schoolCode": "032",
+          "schoolName": "國立臺北教育大學",
+          "departmentCode": "032032",
+          "departmentName": "教育學系（公費生）",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "high",
+          "matchConfidence": "medium",
+          "matchStatus": "identifier_conflict",
+          "historicValue": null,
+          "ref115Value": "032032",
+          "diff": "code reuse suspected: department code 032032 maps to different non-null names across years (some history names missing); human confirmation required before use as a cross-year key",
+          "mappingBasis": [
+            "same code 032032 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 032032 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        }
+      ]
+    },
+    {
+      "cause": "missing_history_name_note",
+      "label": "歷史名稱缺漏提醒（match 狀態下的身份註記）",
+      "count": 2034,
+      "highCount": 0,
+      "description": "115 與歷史年份非 null 名稱相同（可配對），但部分缺漏（null）。列為 identity_mapping_issue 的 medium 註記，提醒身份連續性無法單憑名稱確認。",
+      "evidence": [
+        "非 null 名稱相等，matchStatus=matched，屬身份補充註記而非衝突。"
+      ],
+      "sample": [
+        {
+          "anomalyId": "p75:7fbbb2e80d741a6e",
+          "year": 115,
+          "schoolCode": "001",
+          "schoolName": "國立臺灣大學",
+          "departmentCode": "001012",
+          "departmentName": "中國文學系",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "medium",
+          "matchConfidence": "high",
+          "matchStatus": "matched",
+          "historicValue": null,
+          "ref115Value": "001012",
+          "diff": "history department name missing (null) for code 001012; identity continuity cannot be confirmed from name alone, treat as insufficient_evidence not code reuse",
+          "mappingBasis": [
+            "same code 001012 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 001012 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        },
+        {
+          "anomalyId": "p75:b469e9a74e080b3a",
+          "year": 115,
+          "schoolCode": "001",
+          "schoolName": "國立臺灣大學",
+          "departmentCode": "001022",
+          "departmentName": "外國語文學系",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "medium",
+          "matchConfidence": "high",
+          "matchStatus": "matched",
+          "historicValue": null,
+          "ref115Value": "001022",
+          "diff": "history department name missing (null) for code 001022; identity continuity cannot be confirmed from name alone, treat as insufficient_evidence not code reuse",
+          "mappingBasis": [
+            "same code 001022 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 001022 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        },
+        {
+          "anomalyId": "p75:8ab960a7fc19dc3d",
+          "year": 115,
+          "schoolCode": "001",
+          "schoolName": "國立臺灣大學",
+          "departmentCode": "001032",
+          "departmentName": "歷史學系",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "medium",
+          "matchConfidence": "high",
+          "matchStatus": "matched",
+          "historicValue": null,
+          "ref115Value": "001032",
+          "diff": "history department name missing (null) for code 001032; identity continuity cannot be confirmed from name alone, treat as insufficient_evidence not code reuse",
+          "mappingBasis": [
+            "same code 001032 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 001032 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        },
+        {
+          "anomalyId": "p75:f305d2f2e334e6e8",
+          "year": 115,
+          "schoolCode": "001",
+          "schoolName": "國立臺灣大學",
+          "departmentCode": "001042",
+          "departmentName": "哲學系",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "medium",
+          "matchConfidence": "high",
+          "matchStatus": "matched",
+          "historicValue": null,
+          "ref115Value": "001042",
+          "diff": "history department name missing (null) for code 001042; identity continuity cannot be confirmed from name alone, treat as insufficient_evidence not code reuse",
+          "mappingBasis": [
+            "same code 001042 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 001042 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        },
+        {
+          "anomalyId": "p75:71ea381b0b60d6de",
+          "year": 115,
+          "schoolCode": "001",
+          "schoolName": "國立臺灣大學",
+          "departmentCode": "001052",
+          "departmentName": "人類學系",
+          "admissionChannel": "application",
+          "variantIndex": null,
+          "field": "department_code",
+          "category": "identity_mapping_issue",
+          "priority": "medium",
+          "matchConfidence": "high",
+          "matchStatus": "matched",
+          "historicValue": null,
+          "ref115Value": "001052",
+          "diff": "history department name missing (null) for code 001052; identity continuity cannot be confirmed from name alone, treat as insufficient_evidence not code reuse",
+          "mappingBasis": [
+            "same code 001052 in 115 and history"
+          ],
+          "sourceFile": "D:\\落點\\data\\processed\\rules\\application-rules-115.json",
+          "sourceUrl": null,
+          "sourceSha256": "b47537547bc501b800a30443895f873460cf9127274fade055524ff34f55fd74",
+          "ocrRaw": null,
+          "structuredValue": null,
+          "ruleTriggered": "cross-year identity reconciliation",
+          "supportingEvidence": [
+            "same code 001052 in 115 and history"
+          ],
+          "contradictingEvidence": [],
+          "verificationStatus": "unconfirmed",
+          "needsHumanReview": true,
+          "reviewerNotes": null
+        }
+      ]
+    },
+    {
+      "cause": "no_115_counterpart",
+      "label": "無 115 年對照紀錄",
+      "count": 0,
+      "highCount": 0,
+      "description": "歷史年份有紀錄但 115 年無對應，屬 insufficient_evidence（無法比較），非身份衝突。原先誤列為 identity_mapping_issue，已修正。",
+      "evidence": [
+        "buildDepartmentMatches 之 no_match 鍵，已改為僅由歷史區塊的 insufficient_evidence 處理。"
+      ],
+      "sample": []
+    }
+  ],
+  "recommendations": [
+    "89 個真實 identifier_conflict（非 null 名稱不同）才是需要人工確認的代碼重編候選；",
+    "2,034 個為歷史名稱 null 的註記或無 115 對照，不應列為高優先級衝突。",
+    "人工確認前，不得以 identifier_conflict 作為跨年 join 鍵。",
+    "名稱相似度僅作線索，不得單獨證明兩個校系相同；招生管道不同亦不得合併。"
+  ]
+}

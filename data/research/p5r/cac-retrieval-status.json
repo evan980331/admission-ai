@@ -1,0 +1,91 @@
+{
+ "research_only": true,
+ "checkedAt": "2026-10-16",
+ "method": "offline only: local byte re-verification (SHA-256 recompute) + existing manifests; no fetching, no live navigation",
+ "states": [
+  "link_exists",
+  "page_readable",
+  "image_acquired",
+  "image_content_verified",
+  "data_parsed"
+ ],
+ "stateRule": "each state is independent; a later state never implies an earlier one was re-verified today",
+ "scope111_115": [
+  {
+   "year": 114,
+   "school": "001",
+   "pageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/001.htm",
+   "imageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/001.png",
+   "link_exists": "asserted (provenance of local capture)",
+   "page_readable": "asserted-at-capture (2026-10-11, operator browser)",
+   "image_acquired": "yes (browser-cdp-canvas-readback, re-encode)",
+   "image_content_verified": "yes-2026-10-16 (SHA-256 recompute MATCH meta+manifest; origin_verified=false unchanged)",
+   "data_parsed": "partial (40 a-table rows; top-5 uncovered; GT weak)"
+  },
+  {
+   "year": 114,
+   "school": "002",
+   "pageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/002.htm",
+   "imageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/002.png",
+   "link_exists": "asserted (provenance of local capture)",
+   "page_readable": "asserted-at-capture (2026-10-11, operator browser)",
+   "image_acquired": "yes (browser-cdp-canvas-readback, re-encode)",
+   "image_content_verified": "yes-2026-10-16 (SHA-256 recompute MATCH meta+manifest; origin_verified=false unchanged)",
+   "data_parsed": "partial (11 a-table rows; main body missing)"
+  },
+  {
+   "year": 114,
+   "school": "008",
+   "pageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/008.htm",
+   "imageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/008.png",
+   "link_exists": "asserted (provenance of local capture)",
+   "page_readable": "asserted-at-capture (2026-10-11, operator browser)",
+   "image_acquired": "yes (browser-cdp-canvas-readback, re-encode)",
+   "image_content_verified": "yes-2026-10-16 (SHA-256 recompute MATCH meta+manifest; origin_verified=false unchanged)",
+   "data_parsed": "partial (frozen GT 14 visual rows)"
+  },
+  {
+   "year": 111,
+   "school": "008",
+   "pageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/008.htm",
+   "imageUrl": "pattern-by-analogy-only (unverified, must not be asserted)",
+   "link_exists": "asserted (FingerTips collegeList ref + UTW 008012 outbound link text)",
+   "page_readable": "unknown (no fetch performed)",
+   "image_acquired": "no",
+   "image_content_verified": "no",
+   "data_parsed": "third_party-only (FingerTips TSV candidates, tier third_party, NOT downloaded)",
+   "next_operator_step": "open the exact page URL in own Chrome, single tab, per runbook; report the five fields in operator-action-list-111-113-008.md"
+  },
+  {
+   "year": 112,
+   "school": "008",
+   "pageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/112/112_sieve_standard/report/008.htm",
+   "imageUrl": "pattern-by-analogy-only (unverified, must not be asserted)",
+   "link_exists": "asserted (same two independent assertions, year-substituted)",
+   "page_readable": "unknown (no fetch performed)",
+   "image_acquired": "no",
+   "image_content_verified": "no",
+   "data_parsed": "third_party-only (FingerTips TSV candidates, tier third_party, NOT downloaded)",
+   "next_operator_step": "open the exact page URL in own Chrome, single tab, per runbook; report the five fields in operator-action-list-111-113-008.md"
+  },
+  {
+   "year": 113,
+   "school": "008",
+   "pageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/008.htm",
+   "imageUrl": "pattern-by-analogy-only (unverified, must not be asserted)",
+   "link_exists": "asserted (same two independent assertions, year-substituted)",
+   "page_readable": "unknown (no fetch performed)",
+   "image_acquired": "no",
+   "image_content_verified": "no",
+   "data_parsed": "third_party-only (FingerTips TSV candidates, tier third_party, NOT downloaded)",
+   "next_operator_step": "open the exact page URL in own Chrome, single tab, per runbook; report the five fields in operator-action-list-111-113-008.md"
+  }
+ ],
+ "expansionCandidates102_110": {
+  "102": "no evidence (below UTW link range; not asserted)",
+  "note": "inventory only; out of the 111-115 formal range; no fetching performed",
+  "103_110": "candidate (UTW outbound link text covers 103-114; raw images unverified)"
+ },
+ "automationAssessment": "no full automation: per-report manual capture + authorization record first; scripted live stays fail-closed (exit 3)",
+ "p55_note": "2026-10-16 P5.5: no new images acquired (operator Chrome evidence pending per operator-action-list-111-113-008.md); 111-113x008 remain link-asserted only; second-person strip review recorded separately in visual-002-second-review.json (does not change any retrieval state)"
+}

@@ -1,0 +1,34 @@
+[
+ {
+  "code": "100322",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "邊",
+    "severity": "warning",
+    "message": "同級分標記非受控值：邊"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 0
+ },
+ {
+  "code": "100382",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "|",
+    "severity": "warning",
+    "message": "同級分標記非受控值：|"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 1
+ }
+]

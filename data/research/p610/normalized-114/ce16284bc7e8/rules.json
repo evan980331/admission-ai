@@ -1,0 +1,149 @@
+[
+ {
+  "code": "927102",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "927102",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (927) 與學校代碼 (027) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "|",
+    "severity": "warning",
+    "message": "同級分標記非受控值：|"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 0
+ },
+ {
+  "code": "927172",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "927172",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (927) 與學校代碼 (027) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "|",
+    "severity": "warning",
+    "message": "同級分標記非受控值：|"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 1
+ },
+ {
+  "code": "227182",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "227182",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (227) 與學校代碼 (027) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "“+",
+    "severity": "warning",
+    "message": "同級分標記非受控值：“+"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 2
+ },
+ {
+  "code": "027202",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "|",
+    "severity": "warning",
+    "message": "同級分標記非受控值：|"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 3
+ },
+ {
+  "code": "927232",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "927232",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (927) 與學校代碼 (027) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "學",
+    "severity": "warning",
+    "message": "同級分標記非受控值：學"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 4
+ },
+ {
+  "code": "222272",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "222272",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (222) 與學校代碼 (027) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "和",
+    "severity": "warning",
+    "message": "同級分標記非受控值：和"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 5
+ },
+ {
+  "code": "027322",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "ls",
+    "severity": "warning",
+    "message": "同級分標記非受控值：ls"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 6
+ }
+]

@@ -1,0 +1,489 @@
+[
+ {
+  "research_only": true,
+  "academicYear": 113,
+  "schoolCode": "012",
+  "departmentCode": "012032",
+  "departmentName": "|無。由醫學余甲細。",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "113|012|012032|application|NULL",
+  "quota": "3",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": "前",
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "自然",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:自然",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/pict/012.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/012.htm",
+   "capturedAt": "2026-10-26T07:00:02.996Z",
+   "sha256": "32ca1143ce1317713788e5a6ddc58bcf2e0c214d9b597b87b5119625330c12a0",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\113\\apply-sieve\\report\\113_012.png",
+   "y0": 294,
+   "y1": 328,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 24,
+     "x1": 78
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 87,
+     "x1": 286
+    },
+    {
+     "semantic": "quota",
+     "x0": 434,
+     "x1": 607
+    },
+    {
+     "semantic": "check",
+     "x0": 618,
+     "x1": 643
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1475,
+     "x1": 1512
+    }
+   ]
+  },
+  "raw": {
+   "code": "012032",
+   "rowId": "anchor-012032",
+   "y0": 294,
+   "y1": 328,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "012032",
+     "kind": "numeric",
+     "tokenOrders": [
+      176
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012032",
+      "stream:code",
+      "tokens:176"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012032",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無。由醫學余甲細。",
+     "kind": "text",
+     "tokenOrders": [
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012032",
+      "stream:name",
+      "tokens:177,178,179,180,181,182,183,184,185"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "3",
+     "kind": "numeric",
+     "tokenOrders": [
+      186
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012032",
+      "stream:quota",
+      "tokens:186"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "前",
+     "kind": "text",
+     "tokenOrders": [
+      187
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012032",
+      "stream:check",
+      "tokens:187"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(1/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012032",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012032",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "自然",
+     "kind": "text",
+     "tokenOrders": [
+      225
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012032",
+      "stream:eq",
+      "tokens:225"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|上012032|無。由醫學余甲細。3前楷前標|頂森|一|一「頂標|二|6「55|一|一|3|一|國文14「(殿文+數學A)2。自然5"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 113,
+  "schoolCode": "012",
+  "departmentCode": "012072",
+  "departmentName": "|無。圖學恰驗生物技術學全|說|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "113|012|012072|application|NULL",
+  "quota": null,
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": "--",
+   "英文": "後標",
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "鑰",
+  "needsReview": true,
+  "reviewReasons": [
+   "quota-missing",
+   "eq-unknown:鑰",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/pict/012.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/012.htm",
+   "capturedAt": "2026-10-26T07:00:02.996Z",
+   "sha256": "32ca1143ce1317713788e5a6ddc58bcf2e0c214d9b597b87b5119625330c12a0",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\113\\apply-sieve\\report\\113_012.png",
+   "y0": 382,
+   "y1": 416,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 24,
+     "x1": 80
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 622
+    },
+    {
+     "semantic": "quota",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "check",
+     "x0": 638,
+     "x1": 698
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1379,
+     "x1": 1395
+    }
+   ]
+  },
+  "raw": {
+   "code": "012072",
+   "rowId": "anchor-012072",
+   "y0": 382,
+   "y1": 416,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "012072",
+     "kind": "numeric",
+     "tokenOrders": [
+      346
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012072",
+      "stream:code",
+      "tokens:346"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012072",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無。圖學恰驗生物技術學全|說|",
+     "kind": "text",
+     "tokenOrders": [
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012072",
+      "stream:name",
+      "tokens:347,348,349,350,351,352,353,354,355,356,357,358,359,360,361"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012072",
+      "stream:quota",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "quota-missing-or-non-numeric"
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "--後標",
+     "kind": "composite",
+     "tokenOrders": [
+      362,
+      363,
+      364
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012072",
+      "stream:check",
+      "tokens:362,363,364"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(2/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012072",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012072",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "鑰",
+     "kind": "text",
+     "tokenOrders": [
+      382
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:012072",
+      "stream:eq",
+      "tokens:382"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|上012072|無。圖學恰驗生物技術學全|說|一後標|二二二一|後機玫二二和上二六8自鑰3"
+  }
+ }
+]

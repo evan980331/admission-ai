@@ -1,0 +1,490 @@
+{
+ "research_only": true,
+ "generatedAt": "2026-10-16T12:08:31.211Z",
+ "source": "data/research/p5r/rekey-002.json",
+ "counts": {
+  "high": 12,
+  "medium": 34,
+  "low": 1
+ },
+ "items": [
+  {
+   "id": "rekey-uncorroborated-002112",
+   "severity": "high",
+   "key": "114|002|002112",
+   "mapping": "002112=>002102",
+   "reason": "rekey proposal without candidates OCR corroboration (name/quota match only): 特殊教育學系/15",
+   "mitigation": "P5.0 workbench confirm with strip evidence; mapping stays proposed-unconfirmed until then",
+   "status": "REVIEW (P5.5 second read agrees; awaiting operator workbench confirm; never auto-closed)",
+   "verdict": "REVIEW",
+   "verdictBasis": "identity consistent (UTW-114 name/quota == image visual == 115 official name); (name,quota) unique in image (proposer guarantees, else null); same-code image row differs (no contradiction). NOT VERIFIED: visual is single-reviewer provisional, no frozen GT for 002, candidates OCR is same-image (not independent). NOT REJECTED/INSUFFICIENT: proposal evidence sufficient, nothing contradicts. Evidence: 特殊教育學系/15; same-code image row: 特殊教育學系(公費生)/1; 115 same name/quota",
+   "flag": "none",
+   "operatorAsk": "second-reviewer strip read via P5.0 workbench (OK confirms the pairing)",
+   "secondReview": "agree (visual-002-second-review.json, image row 002102); workbench confirm still required"
+  },
+  {
+   "id": "rekey-uncorroborated-002152",
+   "severity": "high",
+   "key": "114|002|002152",
+   "mapping": "002152=>002132",
+   "reason": "rekey proposal without candidates OCR corroboration (name/quota match only): 教育學院學士班/8",
+   "mitigation": "P5.0 workbench confirm with strip evidence; mapping stays proposed-unconfirmed until then",
+   "status": "REVIEW (P5.5 second read agrees; awaiting operator workbench confirm; never auto-closed)",
+   "verdict": "REVIEW",
+   "verdictBasis": "identity consistent (UTW-114 name/quota == image visual == 115 official name); (name,quota) unique in image (proposer guarantees, else null); same-code image row differs (no contradiction). NOT VERIFIED: visual is single-reviewer provisional, no frozen GT for 002, candidates OCR is same-image (not independent). NOT REJECTED/INSUFFICIENT: proposal evidence sufficient, nothing contradicts. Evidence: 教育學院學士班/8; same-code: 國文學系/36; 115 name same, quota 8->9 (annual drift); CHAIN: image 002152 is also the target of 002172",
+   "flag": "chained-target; quota-drift-115",
+   "operatorAsk": "second-reviewer strip read via P5.0 workbench (OK confirms the pairing)",
+   "secondReview": "agree (visual-002-second-review.json, image row 002132); workbench confirm still required"
+  },
+  {
+   "id": "rekey-uncorroborated-002162",
+   "severity": "high",
+   "key": "114|002|002162",
+   "mapping": "002162=>002142",
+   "reason": "rekey proposal without candidates OCR corroboration (name/quota match only): 教育學院學士班(青年儲蓄帳戶組)/1",
+   "mitigation": "P5.0 workbench confirm with strip evidence; mapping stays proposed-unconfirmed until then",
+   "status": "REVIEW (P5.5 second read agrees; awaiting operator workbench confirm; never auto-closed)",
+   "verdict": "REVIEW",
+   "verdictBasis": "identity consistent (UTW-114 name/quota == image visual == 115 official name); (name,quota) unique in image (proposer guarantees, else null); same-code image row differs (no contradiction). NOT VERIFIED: visual is single-reviewer provisional, no frozen GT for 002, candidates OCR is same-image (not independent). NOT REJECTED/INSUFFICIENT: proposal evidence sufficient, nothing contradicts. Evidence: 教育學院學士班(青年儲蓄帳戶組)/1; same-code: 英語學系/40; 115 same",
+   "flag": "none",
+   "operatorAsk": "second-reviewer strip read via P5.0 workbench (OK confirms the pairing)",
+   "secondReview": "agree (visual-002-second-review.json, image row 002142); workbench confirm still required"
+  },
+  {
+   "id": "rekey-uncorroborated-002172",
+   "severity": "high",
+   "key": "114|002|002172",
+   "mapping": "002172=>002152",
+   "reason": "rekey proposal without candidates OCR corroboration (name/quota match only): 國文學系/36",
+   "mitigation": "P5.0 workbench confirm with strip evidence; mapping stays proposed-unconfirmed until then",
+   "status": "REVIEW (P5.5 second read agrees; awaiting operator workbench confirm; never auto-closed)",
+   "verdict": "REVIEW",
+   "verdictBasis": "identity consistent (UTW-114 name/quota == image visual == 115 official name); (name,quota) unique in image (proposer guarantees, else null); same-code image row differs (no contradiction). NOT VERIFIED: visual is single-reviewer provisional, no frozen GT for 002, candidates OCR is same-image (not independent). NOT REJECTED/INSUFFICIENT: proposal evidence sufficient, nothing contradicts. Evidence: 國文學系/36; same-code: 歷史學系/25; 115 same; CHAIN link (target is itself a UTW code)",
+   "flag": "chained-link",
+   "operatorAsk": "second-reviewer strip read via P5.0 workbench (OK confirms the pairing)",
+   "secondReview": "agree (visual-002-second-review.json, image row 002152); workbench confirm still required"
+  },
+  {
+   "id": "rekey-uncorroborated-002192",
+   "severity": "high",
+   "key": "114|002|002192",
+   "mapping": "002192=>002162",
+   "reason": "rekey proposal without candidates OCR corroboration (name/quota match only): 英語學系/40",
+   "mitigation": "P5.0 workbench confirm with strip evidence; mapping stays proposed-unconfirmed until then",
+   "status": "REVIEW (P5.5 second read agrees; awaiting operator workbench confirm; never auto-closed)",
+   "verdict": "REVIEW",
+   "verdictBasis": "identity consistent (UTW-114 name/quota == image visual == 115 official name); (name,quota) unique in image (proposer guarantees, else null); same-code image row differs (no contradiction). NOT VERIFIED: visual is single-reviewer provisional, no frozen GT for 002, candidates OCR is same-image (not independent). NOT REJECTED/INSUFFICIENT: proposal evidence sufficient, nothing contradicts. Evidence: 英語學系/40; same-code: 臺灣語文學系/8; 115 same",
+   "flag": "none",
+   "operatorAsk": "second-reviewer strip read via P5.0 workbench (OK confirms the pairing)",
+   "secondReview": "agree (visual-002-second-review.json, image row 002162); workbench confirm still required"
+  },
+  {
+   "id": "rekey-uncorroborated-002202",
+   "severity": "high",
+   "key": "114|002|002202",
+   "mapping": "002202=>002172",
+   "reason": "rekey proposal without candidates OCR corroboration (name/quota match only): 歷史學系/25",
+   "mitigation": "P5.0 workbench confirm with strip evidence; mapping stays proposed-unconfirmed until then",
+   "status": "REVIEW (P5.5 second read agrees; awaiting operator workbench confirm; never auto-closed)",
+   "verdict": "REVIEW",
+   "verdictBasis": "identity consistent (UTW-114 name/quota == image visual == 115 official name); (name,quota) unique in image (proposer guarantees, else null); same-code image row differs (no contradiction). NOT VERIFIED: visual is single-reviewer provisional, no frozen GT for 002, candidates OCR is same-image (not independent). NOT REJECTED/INSUFFICIENT: proposal evidence sufficient, nothing contradicts. Evidence: 歷史學系/25; same-code: 數學系/44; 115 same",
+   "flag": "none",
+   "operatorAsk": "second-reviewer strip read via P5.0 workbench (OK confirms the pairing)",
+   "secondReview": "agree (visual-002-second-review.json, image row 002172); workbench confirm still required"
+  },
+  {
+   "id": "rekey-uncorroborated-002212",
+   "severity": "high",
+   "key": "114|002|002212",
+   "mapping": "002212=>002182",
+   "reason": "rekey proposal without candidates OCR corroboration (name/quota match only): 地理學系/35",
+   "mitigation": "P5.0 workbench confirm with strip evidence; mapping stays proposed-unconfirmed until then",
+   "status": "REVIEW (P5.5 second read agrees; awaiting operator workbench confirm; never auto-closed)",
+   "verdict": "REVIEW",
+   "verdictBasis": "identity consistent (UTW-114 name/quota == image visual == 115 official name); (name,quota) unique in image (proposer guarantees, else null); same-code image row differs (no contradiction). NOT VERIFIED: visual is single-reviewer provisional, no frozen GT for 002, candidates OCR is same-image (not independent). NOT REJECTED/INSUFFICIENT: proposal evidence sufficient, nothing contradicts. Evidence: 地理學系/35; same-code: 數學系(公費生)/1; 115 same",
+   "flag": "none",
+   "operatorAsk": "second-reviewer strip read via P5.0 workbench (OK confirms the pairing)",
+   "secondReview": "agree (visual-002-second-review.json, image row 002182); workbench confirm still required"
+  },
+  {
+   "id": "rekey-uncorroborated-002282",
+   "severity": "high",
+   "key": "114|002|002282",
+   "mapping": "002282=>002242",
+   "reason": "rekey proposal without candidates OCR corroboration (name/quota match only): 化學系/37",
+   "mitigation": "P5.0 workbench confirm with strip evidence; mapping stays proposed-unconfirmed until then",
+   "status": "REVIEW (P5.5 second read agrees; awaiting operator workbench confirm; never auto-closed)",
+   "verdict": "REVIEW",
+   "verdictBasis": "identity consistent (UTW-114 name/quota == image visual == 115 official name); (name,quota) unique in image (proposer guarantees, else null); same-code image row differs (no contradiction). NOT VERIFIED: visual is single-reviewer provisional, no frozen GT for 002, candidates OCR is same-image (not independent). NOT REJECTED/INSUFFICIENT: proposal evidence sufficient, nothing contradicts. Evidence: 化學系/37; same-code: 資訊工程學系(APCS組)/3; 115 same",
+   "flag": "none",
+   "operatorAsk": "second-reviewer strip read via P5.0 workbench (OK confirms the pairing)",
+   "secondReview": "agree (visual-002-second-review.json, image row 002242); workbench confirm still required"
+  },
+  {
+   "id": "rekey-uncorroborated-002372",
+   "severity": "high",
+   "key": "114|002|002372",
+   "mapping": "002372=>002312",
+   "reason": "rekey proposal without candidates OCR corroboration (name/quota match only): 科技應用與人力資源發展學系/39",
+   "mitigation": "P5.0 workbench confirm with strip evidence; mapping stays proposed-unconfirmed until then",
+   "status": "REVIEW (P5.5 second read agrees; awaiting operator workbench confirm; never auto-closed)",
+   "verdict": "REVIEW",
+   "verdictBasis": "identity consistent (UTW-114 name/quota == image visual == 115 official name); (name,quota) unique in image (proposer guarantees, else null); same-code image row differs (no contradiction). NOT VERIFIED: visual is single-reviewer provisional, no frozen GT for 002, candidates OCR is same-image (not independent). NOT REJECTED/INSUFFICIENT: proposal evidence sufficient, nothing contradicts. Evidence: 科技應用與人力資源發展學系/39; same-code: 東亞學系/20; 115 same; target strip is search-region only (_search_002312.png), NO candidates row",
+   "flag": "weakest: no-candidates-row, search-strip-only",
+   "operatorAsk": "second-reviewer strip read via P5.0 workbench + confirm search-strip coverage of 002312 (no candidates row to fall back on)",
+   "secondReview": "agree (visual-002-second-review.json, image row 002312); workbench confirm still required"
+  },
+  {
+   "id": "rekey-uncorroborated-002472",
+   "severity": "high",
+   "key": "114|002|002472",
+   "mapping": "002472=>002402",
+   "reason": "rekey proposal without candidates OCR corroboration (name/quota match only): 晨光招生(學習科學學士學位學程)/3",
+   "mitigation": "P5.0 workbench confirm with strip evidence; mapping stays proposed-unconfirmed until then",
+   "status": "REVIEW (P5.5 second read agrees; awaiting operator workbench confirm; never auto-closed)",
+   "verdict": "REVIEW",
+   "verdictBasis": "identity consistent (UTW-114 name/quota == image visual == 115 official name); (name,quota) unique in image (proposer guarantees, else null); same-code image row differs (no contradiction). NOT VERIFIED: visual is single-reviewer provisional, no frozen GT for 002, candidates OCR is same-image (not independent). NOT REJECTED/INSUFFICIENT: proposal evidence sufficient, nothing contradicts. Evidence: 晨光招生(學習科學學士學位學程)/3; same-code: 設計學系視覺設計組/10; 115 same; inside offset-scan shift run 002472-002522",
+   "flag": "shift-zone",
+   "operatorAsk": "clear shift-zone context (offset-scan-002 run) then second-reviewer strip read via P5.0 workbench",
+   "secondReview": "agree (visual-002-second-review.json, image row 002402); workbench confirm still required"
+  },
+  {
+   "id": "rekey-uncorroborated-002482",
+   "severity": "high",
+   "key": "114|002|002482",
+   "mapping": "002482=>002412",
+   "reason": "rekey proposal without candidates OCR corroboration (name/quota match only): 晨光招生(生命科學系)/3",
+   "mitigation": "P5.0 workbench confirm with strip evidence; mapping stays proposed-unconfirmed until then",
+   "status": "REVIEW (P5.5 second read agrees; awaiting operator workbench confirm; never auto-closed)",
+   "verdict": "REVIEW",
+   "verdictBasis": "identity consistent (UTW-114 name/quota == image visual == 115 official name); (name,quota) unique in image (proposer guarantees, else null); same-code image row differs (no contradiction). NOT VERIFIED: visual is single-reviewer provisional, no frozen GT for 002, candidates OCR is same-image (not independent). NOT REJECTED/INSUFFICIENT: proposal evidence sufficient, nothing contradicts. Evidence: 晨光招生(生命科學系)/3; same-code: 美術學系繪畫組/13; 115 same; inside offset-scan shift run",
+   "flag": "shift-zone",
+   "operatorAsk": "clear shift-zone context (offset-scan-002 run) then second-reviewer strip read via P5.0 workbench",
+   "secondReview": "agree (visual-002-second-review.json, image row 002412); workbench confirm still required"
+  },
+  {
+   "id": "rekey-corroborated-002082",
+   "severity": "medium",
+   "key": "114|002|002082",
+   "mapping": "002082=>002092",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 公民教育與活動領導學系/30",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002122",
+   "severity": "medium",
+   "key": "114|002|002122",
+   "mapping": "002122=>002112",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 特殊教育學系(公費生)/1",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002132",
+   "severity": "medium",
+   "key": "114|002|002132",
+   "mapping": "002132=>002122",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 學習科學學士學位學程/5",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002232",
+   "severity": "medium",
+   "key": "114|002|002232",
+   "mapping": "002232=>002192",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 臺灣語文學系/8",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002242",
+   "severity": "medium",
+   "key": "114|002|002242",
+   "mapping": "002242=>002202",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 數學系/44",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002252",
+   "severity": "medium",
+   "key": "114|002|002252",
+   "mapping": "002252=>002222",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 物理學系/20",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002262",
+   "severity": "medium",
+   "key": "114|002|002262",
+   "mapping": "002262=>002232",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 物理學系國際組/15",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002302",
+   "severity": "medium",
+   "key": "114|002|002302",
+   "mapping": "002302=>002252",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 生命科學系/21",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002322",
+   "severity": "medium",
+   "key": "114|002|002322",
+   "mapping": "002322=>002262",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 地球科學系/13",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002332",
+   "severity": "medium",
+   "key": "114|002|002332",
+   "mapping": "002332=>002272",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 資訊工程學系/26",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002362",
+   "severity": "medium",
+   "key": "114|002|002362",
+   "mapping": "002362=>002302",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 營養科學學士學位學程/13",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002382",
+   "severity": "medium",
+   "key": "114|002|002382",
+   "mapping": "002382=>002322",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 圖文傳播學系/10",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002392",
+   "severity": "medium",
+   "key": "114|002|002392",
+   "mapping": "002392=>002332",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 機電工程學系/14",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002402",
+   "severity": "medium",
+   "key": "114|002|002402",
+   "mapping": "002402=>002342",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 電機工程學系/29",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002412",
+   "severity": "medium",
+   "key": "114|002|002412",
+   "mapping": "002412=>002352",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 光電工程學士學位學程/14",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002432",
+   "severity": "medium",
+   "key": "114|002|002432",
+   "mapping": "002432=>002362",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 華語文教學系應用華語文學組/18",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002442",
+   "severity": "medium",
+   "key": "114|002|002442",
+   "mapping": "002442=>002372",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 東亞學系/20",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002452",
+   "severity": "medium",
+   "key": "114|002|002452",
+   "mapping": "002452=>002382",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 企業管理學系/17",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm (known mismatch case, verified pairing logic)"
+  },
+  {
+   "id": "rekey-corroborated-002462",
+   "severity": "medium",
+   "key": "114|002|002462",
+   "mapping": "002462=>002392",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 設計學系產品設計組/10",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002492",
+   "severity": "medium",
+   "key": "114|002|002492",
+   "mapping": "002492=>002422",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 晨光招生(光電工程學士學位學程)/2",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002502",
+   "severity": "medium",
+   "key": "114|002|002502",
+   "mapping": "002502=>002432",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 晨光招生(企業管理學系)/2",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-corroborated-002512",
+   "severity": "medium",
+   "key": "114|002|002512",
+   "mapping": "002512=>002442",
+   "reason": "single-reviewer visual read + candidates corroboration, still unconfirmed: 晨光招生(表演藝術學系)/2",
+   "mitigation": "P5.0 workbench confirm; mapping banner visible",
+   "status": "pending-human-confirm"
+  },
+  {
+   "id": "rekey-insufficient-002092",
+   "severity": "medium",
+   "key": "114|002|002092",
+   "mapping": null,
+   "reason": "no image row matches (name,quota); stays unmapped: blank name or quota: nothing to match on (insufficient)",
+   "mitigation": "manual CAC page check per runbook; no mapping is applied (codeMapping null)",
+   "status": "insufficient-evidence"
+  },
+  {
+   "id": "rekey-insufficient-002102",
+   "severity": "medium",
+   "key": "114|002|002102",
+   "mapping": null,
+   "reason": "no image row matches (name,quota); stays unmapped: blank name or quota: nothing to match on (insufficient)",
+   "mitigation": "manual CAC page check per runbook; no mapping is applied (codeMapping null)",
+   "status": "insufficient-evidence"
+  },
+  {
+   "id": "rekey-insufficient-002142",
+   "severity": "medium",
+   "key": "114|002|002142",
+   "mapping": null,
+   "reason": "no image row matches (name,quota); stays unmapped: blank name or quota: nothing to match on (insufficient)",
+   "mitigation": "manual CAC page check per runbook; no mapping is applied (codeMapping null)",
+   "status": "insufficient-evidence"
+  },
+  {
+   "id": "rekey-insufficient-002182",
+   "severity": "medium",
+   "key": "114|002|002182",
+   "mapping": null,
+   "reason": "no image row matches (name,quota); stays unmapped: blank name or quota: nothing to match on (insufficient)",
+   "mitigation": "manual CAC page check per runbook; no mapping is applied (codeMapping null)",
+   "status": "insufficient-evidence"
+  },
+  {
+   "id": "rekey-insufficient-002222",
+   "severity": "medium",
+   "key": "114|002|002222",
+   "mapping": null,
+   "reason": "no image row matches (name,quota); stays unmapped: blank name or quota: nothing to match on (insufficient)",
+   "mitigation": "manual CAC page check per runbook; no mapping is applied (codeMapping null)",
+   "status": "insufficient-evidence"
+  },
+  {
+   "id": "rekey-insufficient-002272",
+   "severity": "medium",
+   "key": "114|002|002272",
+   "mapping": null,
+   "reason": "no image row matches (name,quota); stays unmapped: blank name or quota: nothing to match on (insufficient)",
+   "mitigation": "manual CAC page check per runbook; no mapping is applied (codeMapping null)",
+   "status": "insufficient-evidence"
+  },
+  {
+   "id": "rekey-insufficient-002292",
+   "severity": "medium",
+   "key": "114|002|002292",
+   "mapping": null,
+   "reason": "no image row matches (name,quota); stays unmapped: blank name or quota: nothing to match on (insufficient)",
+   "mitigation": "manual CAC page check per runbook; no mapping is applied (codeMapping null)",
+   "status": "insufficient-evidence"
+  },
+  {
+   "id": "rekey-insufficient-002312",
+   "severity": "medium",
+   "key": "114|002|002312",
+   "mapping": null,
+   "reason": "no image row matches (name,quota); stays unmapped: blank name or quota: nothing to match on (insufficient)",
+   "mitigation": "manual CAC page check per runbook; no mapping is applied (codeMapping null)",
+   "status": "insufficient-evidence"
+  },
+  {
+   "id": "rekey-insufficient-002422",
+   "severity": "medium",
+   "key": "114|002|002422",
+   "mapping": null,
+   "reason": "no image row matches (name,quota); stays unmapped: blank name or quota: nothing to match on (insufficient)",
+   "mitigation": "manual CAC page check per runbook; no mapping is applied (codeMapping null)",
+   "status": "insufficient-evidence"
+  },
+  {
+   "id": "rekey-insufficient-002522",
+   "severity": "medium",
+   "key": "114|002|002522",
+   "mapping": null,
+   "reason": "no image row matches (name,quota); stays unmapped: blank name or quota: nothing to match on (insufficient)",
+   "mitigation": "manual CAC page check per runbook; no mapping is applied (codeMapping null)",
+   "status": "insufficient-evidence"
+  },
+  {
+   "id": "rekey-insufficient-002542",
+   "severity": "medium",
+   "key": "114|002|002542",
+   "mapping": null,
+   "reason": "no image row matches (name,quota); stays unmapped: no image row matches (name,quota); stays unmapped",
+   "mitigation": "manual CAC page check per runbook; no mapping is applied (codeMapping null)",
+   "status": "insufficient-evidence"
+  },
+  {
+   "id": "no-image-111-113",
+   "severity": "high",
+   "key": null,
+   "mapping": null,
+   "reason": "111-113 sieve report images: zero acquired (64 schools x 3 years); only link assertions + third_party TSVs",
+   "mitigation": "manual single-page capture, 008 first (frozen GT exists)",
+   "status": "awaiting-manual-capture"
+  },
+  {
+   "id": "no-image-114-rest",
+   "severity": "medium",
+   "key": null,
+   "mapping": null,
+   "reason": "114 reports: 61 of 64 schools unsurveyed",
+   "mitigation": "manual single-page capture per runbook; URL invention forbidden",
+   "status": "awaiting-manual-capture"
+  },
+  {
+   "id": "merge-guard",
+   "severity": "low",
+   "key": null,
+   "mapping": null,
+   "reason": "cross-year/school/pipeline/group merge risk",
+   "mitigation": "enforced in code: sieve identity 5th segment, utw-verify group refusal, P50 groups[]+collision issue, rekey scope/year guard + conflict-null, recordKey single-row test",
+   "status": "guarded-by-tests"
+  }
+ ]
+}

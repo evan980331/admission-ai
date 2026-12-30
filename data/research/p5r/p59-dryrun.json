@@ -1,0 +1,217 @@
+{
+  "generatedAt": "2026-10-23T04:16:49.632Z",
+  "scope": "department_admissions (all years in DB)",
+  "itemType": {
+    "totalItems": 4178,
+    "typeCounts": {
+      "interview": 1741,
+      "review": 2208,
+      "written": 133,
+      "practical": 13,
+      "other": 82,
+      "portfolio": 1
+    },
+    "ruleCounts": {
+      "IT-01": 1741,
+      "IT-03": 2208,
+      "IT-02": 133,
+      "IT-04": 13,
+      "IT-05": 1
+    },
+    "predictedBackfill": 4096,
+    "unknown": 0,
+    "other": 82
+  },
+  "tech": {
+    "distribution": {
+      "applicable": 65,
+      "not_applicable": 0,
+      "unknown": 2142,
+      "needs_review": 0
+    },
+    "anomalyCount": 0,
+    "anomaliesSample": []
+  },
+  "classifiedSample": [
+    {
+      "id": "0002c0bb-3e2f-47f9-bea1-be6a3a928b45",
+      "admission_id": "a4ebbd31-02bb-47aa-8955-88bb5da66523",
+      "year": 115,
+      "name": "面試",
+      "predicted": "interview",
+      "ruleId": "IT-01",
+      "basis": "name contains 面試/口試/面談"
+    },
+    {
+      "id": "0007f0e2-48e2-4a82-9b96-35f2b514dbae",
+      "admission_id": "7c4c84b9-9314-422b-9db0-9e5a8218e110",
+      "year": 115,
+      "name": "審查資料",
+      "predicted": "review",
+      "ruleId": "IT-03",
+      "basis": "name contains 審查"
+    },
+    {
+      "id": "00422d79-60a7-443f-aab9-8dee372bf6aa",
+      "admission_id": "6129f1aa-cb1b-4b8c-9817-01707f0baf54",
+      "year": 115,
+      "name": "審查資料",
+      "predicted": "review",
+      "ruleId": "IT-03",
+      "basis": "name contains 審查"
+    },
+    {
+      "id": "004250ec-2c9e-4bcf-9741-9c9859785265",
+      "admission_id": "66d91ca8-2da2-4768-b0aa-3b50b87c69a2",
+      "year": 115,
+      "name": "綜合筆試(A)",
+      "predicted": "written",
+      "ruleId": "IT-02",
+      "basis": "name contains 筆試/測驗/學科"
+    },
+    {
+      "id": "0045c245-6c84-4c1d-b8df-01644bcd6285",
+      "admission_id": "79859c02-f642-41a4-8bb3-2884ffd4db7e",
+      "year": 115,
+      "name": "審查資料",
+      "predicted": "review",
+      "ruleId": "IT-03",
+      "basis": "name contains 審查"
+    },
+    {
+      "id": "004c4620-f63c-41c6-afb4-10e89d164460",
+      "admission_id": "97d26ede-4147-483e-b7d1-c20164686fd1",
+      "year": 115,
+      "name": "面試",
+      "predicted": "interview",
+      "ruleId": "IT-01",
+      "basis": "name contains 面試/口試/面談"
+    },
+    {
+      "id": "004eec72-3766-48d1-aab3-d2808274ea13",
+      "admission_id": "c44109b6-6e04-47d2-8b76-3425ad45f3cf",
+      "year": 115,
+      "name": "審查資料",
+      "predicted": "review",
+      "ruleId": "IT-03",
+      "basis": "name contains 審查"
+    },
+    {
+      "id": "0061d29f-6803-4d00-bdcd-63f207449726",
+      "admission_id": "a4f86424-d498-4e7b-b9d7-69c6e14723c9",
+      "year": 115,
+      "name": "面試",
+      "predicted": "interview",
+      "ruleId": "IT-01",
+      "basis": "name contains 面試/口試/面談"
+    },
+    {
+      "id": "0085f736-142c-4198-984f-0265d9dc7875",
+      "admission_id": "701997e6-86ec-4588-a60b-e98af3d77044",
+      "year": 115,
+      "name": "審查資料",
+      "predicted": "review",
+      "ruleId": "IT-03",
+      "basis": "name contains 審查"
+    },
+    {
+      "id": "008d7e8d-2c67-4304-8e5b-d50bcf025098",
+      "admission_id": "6c1a183d-15f7-42b5-99c0-7349effa1691",
+      "year": 115,
+      "name": "面試",
+      "predicted": "interview",
+      "ruleId": "IT-01",
+      "basis": "name contains 面試/口試/面談"
+    },
+    {
+      "id": "00963c9c-c029-4768-9549-79b1e6b0e82e",
+      "admission_id": "dba55b73-5ba6-439b-b445-9b32cf8a7793",
+      "year": 115,
+      "name": "審查資料",
+      "predicted": "review",
+      "ruleId": "IT-03",
+      "basis": "name contains 審查"
+    },
+    {
+      "id": "0096f3fc-38dd-43ed-8319-52bb6581a9d2",
+      "admission_id": "08ca2f7c-5d8c-44a8-aabe-cabde8e144eb",
+      "year": 115,
+      "name": "面試",
+      "predicted": "interview",
+      "ruleId": "IT-01",
+      "basis": "name contains 面試/口試/面談"
+    },
+    {
+      "id": "009cd63f-b945-4152-b6e0-da5413177335",
+      "admission_id": "4cc7bbf3-fbc5-4efe-b9f2-a531b0e426db",
+      "year": 115,
+      "name": "面試",
+      "predicted": "interview",
+      "ruleId": "IT-01",
+      "basis": "name contains 面試/口試/面談"
+    },
+    {
+      "id": "00afcf2b-0d0f-4bd9-8dcb-becdb2d59426",
+      "admission_id": "1d4f7670-a6c9-4634-aec1-1f4ffbccfc83",
+      "year": 115,
+      "name": "審查資料",
+      "predicted": "review",
+      "ruleId": "IT-03",
+      "basis": "name contains 審查"
+    },
+    {
+      "id": "00b26f85-0ca4-414b-82a6-4726eb3fa222",
+      "admission_id": "ba8f94d3-3bca-4aa5-9536-165a2f7cc1e8",
+      "year": 115,
+      "name": "筆試",
+      "predicted": "written",
+      "ruleId": "IT-02",
+      "basis": "name contains 筆試/測驗/學科"
+    },
+    {
+      "id": "00b3f19a-1e7f-41c9-b6b3-f1227ce24f18",
+      "admission_id": "57873792-2fbb-47f9-8ace-8519786043a7",
+      "year": 115,
+      "name": "審查資料",
+      "predicted": "review",
+      "ruleId": "IT-03",
+      "basis": "name contains 審查"
+    },
+    {
+      "id": "00c0f194-4043-4734-b2d1-d1a528a8072b",
+      "admission_id": "ebc6fdaf-60a3-49fe-b383-ee4aa83b3561",
+      "year": 115,
+      "name": "面試",
+      "predicted": "interview",
+      "ruleId": "IT-01",
+      "basis": "name contains 面試/口試/面談"
+    },
+    {
+      "id": "00cceb5e-4edf-4563-a9c7-c0e9221b762b",
+      "admission_id": "fb6770f8-63f7-409d-bd74-24042e4cd405",
+      "year": 115,
+      "name": "審查資料",
+      "predicted": "review",
+      "ruleId": "IT-03",
+      "basis": "name contains 審查"
+    },
+    {
+      "id": "00d2a652-2155-486d-9a00-75913af8e5bd",
+      "admission_id": "8c1eb444-7b9d-4ecd-b0cb-8cdbf6b6a0ac",
+      "year": 115,
+      "name": "面試",
+      "predicted": "interview",
+      "ruleId": "IT-01",
+      "basis": "name contains 面試/口試/面談"
+    },
+    {
+      "id": "00f3aefb-c54b-4c94-a61c-b6cdcf7d56a4",
+      "admission_id": "2e4f1933-408c-4def-9b45-8faaa580b193",
+      "year": 115,
+      "name": "面試",
+      "predicted": "interview",
+      "ruleId": "IT-01",
+      "basis": "name contains 面試/口試/面談"
+    }
+  ]
+}

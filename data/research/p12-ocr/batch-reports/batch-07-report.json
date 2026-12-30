@@ -1,0 +1,1459 @@
+{
+  "batchNo": 7,
+  "year": 111,
+  "range": "065-110",
+  "generatedAt": "2026-11-05T15:55:36.377Z",
+  "pipelineVersion": "p12.1-batch-ocr-v1.0.0",
+  "imagesProcessed": 8,
+  "departmentsRecognized": 99,
+  "parsedFields": 508,
+  "normalFields": 296,
+  "reviewFields": 211,
+  "failedFields": 1,
+  "unrecognizedFields": 1,
+  "admissionResultInserted": 29,
+  "evidenceRowsWritten": 495,
+  "completenessRowsWritten": 495,
+  "duplicateRecords": 0,
+  "reviewQueueAdded": 89,
+  "anomalyByType": {
+    "missing": 83,
+    "value_conflict": 5,
+    "ocr_failed": 1
+  },
+  "reviewEntries": [
+    {
+      "year": 111,
+      "schoolCode": "065",
+      "departmentCode": "065022",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_065"
+    },
+    {
+      "year": 111,
+      "schoolCode": "065",
+      "departmentCode": "065022",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_065"
+    },
+    {
+      "year": 111,
+      "schoolCode": "065",
+      "departmentCode": "065042",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_065"
+    },
+    {
+      "year": 111,
+      "schoolCode": "065",
+      "departmentCode": "065052",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_065"
+    },
+    {
+      "year": 111,
+      "schoolCode": "065",
+      "departmentCode": "065062",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_065"
+    },
+    {
+      "year": 111,
+      "schoolCode": "065",
+      "departmentCode": "065062",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_065"
+    },
+    {
+      "year": 111,
+      "schoolCode": "065",
+      "departmentCode": "065082",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_065"
+    },
+    {
+      "year": 111,
+      "schoolCode": "079",
+      "departmentCode": "072012",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_079"
+    },
+    {
+      "year": 111,
+      "schoolCode": "079",
+      "departmentCode": "922022",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_079"
+    },
+    {
+      "year": 111,
+      "schoolCode": "079",
+      "departmentCode": "029042",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_079"
+    },
+    {
+      "year": 111,
+      "schoolCode": "079",
+      "departmentCode": "029052",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_079"
+    },
+    {
+      "year": 111,
+      "schoolCode": "079",
+      "departmentCode": "929092",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_079"
+    },
+    {
+      "year": 111,
+      "schoolCode": "079",
+      "departmentCode": "922102",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_079"
+    },
+    {
+      "year": 111,
+      "schoolCode": "079",
+      "departmentCode": "922102",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_079"
+    },
+    {
+      "year": 111,
+      "schoolCode": "079",
+      "departmentCode": "979172",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_079"
+    },
+    {
+      "year": 111,
+      "schoolCode": "079",
+      "departmentCode": "907292",
+      "fieldName": "dept_name",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7000000000000001,
+      "image": "111_079"
+    },
+    {
+      "year": 111,
+      "schoolCode": "079",
+      "departmentCode": "029302",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_079"
+    },
+    {
+      "year": 111,
+      "schoolCode": "079",
+      "departmentCode": "079392",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_079"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "029072",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "999082",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "999082",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "999092",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "092112",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "099122",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "099132",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "909915",
+      "fieldName": "dept_name",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7000000000000001,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "099182",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "099182",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "909192",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "099202",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "099212",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "099222",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "909925",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "092262",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "999282",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "999282",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "099292",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "022302",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "099332",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "099342",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "099",
+      "departmentCode": "099362",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_099"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100032",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100132",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100152",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100192",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100212",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100232",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100272",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100302",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100322",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "無骨 懂 晤 能 源 工 程 學 和 2 一 還 柚 殉 楷 二 一 生 李 二 二 3 生 還 歡 人 自 2",
+      "candidateValue": "無骨 懂 晤 能 源 工 程 學 和 2 一 還 柚 殉 楷 二 一 生 李 二 二 3 生 還 歡 人 自 2",
+      "confidence": 0.85,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100322",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100362",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100382",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "和 無 加 醫學 系 B + 一 一 一 3 5 國際 歡 ^ 自",
+      "candidateValue": "和 無 加 醫學 系 B + 一 一 一 3 5 國際 歡 ^ 自",
+      "confidence": 1,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "100",
+      "departmentCode": "100382",
+      "fieldName": "quota",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "48",
+      "candidateValue": "48",
+      "confidence": 1,
+      "image": "111_100"
+    },
+    {
+      "year": 111,
+      "schoolCode": "101",
+      "departmentCode": "101032",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_101"
+    },
+    {
+      "year": 111,
+      "schoolCode": "101",
+      "departmentCode": "101032",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_101"
+    },
+    {
+      "year": 111,
+      "schoolCode": "101",
+      "departmentCode": "101052",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_101"
+    },
+    {
+      "year": 111,
+      "schoolCode": "101",
+      "departmentCode": "101052",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_101"
+    },
+    {
+      "year": 111,
+      "schoolCode": "101",
+      "departmentCode": "101072",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_101"
+    },
+    {
+      "year": 111,
+      "schoolCode": "101",
+      "departmentCode": "101092",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_101"
+    },
+    {
+      "year": 111,
+      "schoolCode": "101",
+      "departmentCode": "101092",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_101"
+    },
+    {
+      "year": 111,
+      "schoolCode": "101",
+      "departmentCode": "101132",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_101"
+    },
+    {
+      "year": 111,
+      "schoolCode": "101",
+      "departmentCode": "101192",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_101"
+    },
+    {
+      "year": 111,
+      "schoolCode": "101",
+      "departmentCode": "101232",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_101"
+    },
+    {
+      "year": 111,
+      "schoolCode": "101",
+      "departmentCode": "101272",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_101"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "109052",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "109052",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "109052",
+      "fieldName": "check_自然",
+      "status": "ocr_failed",
+      "reasons": [
+        "ocr_error"
+      ],
+      "originalValue": "3",
+      "candidateValue": "3",
+      "confidence": 0.35,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "109092",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "109122",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "109122",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "109132",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "109132",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "109142",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "140914",
+      "fieldName": "dept_name",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.55,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "140914",
+      "fieldName": "gender",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.55,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "109222",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "無 一 限 枯",
+      "candidateValue": "無 一 限 枯",
+      "confidence": 0.85,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "109",
+      "departmentCode": "109222",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_109"
+    },
+    {
+      "year": 111,
+      "schoolCode": "110",
+      "departmentCode": "110012",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_110"
+    },
+    {
+      "year": 111,
+      "schoolCode": "110",
+      "departmentCode": "110022",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_110"
+    },
+    {
+      "year": 111,
+      "schoolCode": "110",
+      "departmentCode": "110032",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_110"
+    },
+    {
+      "year": 111,
+      "schoolCode": "110",
+      "departmentCode": "110052",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_110"
+    },
+    {
+      "year": 111,
+      "schoolCode": "110",
+      "departmentCode": "110062",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_110"
+    },
+    {
+      "year": 111,
+      "schoolCode": "110",
+      "departmentCode": "110072",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_110"
+    },
+    {
+      "year": 111,
+      "schoolCode": "110",
+      "departmentCode": "110082",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_110"
+    },
+    {
+      "year": 111,
+      "schoolCode": "110",
+      "departmentCode": "110102",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_110"
+    },
+    {
+      "year": 111,
+      "schoolCode": "110",
+      "departmentCode": "110142",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_110"
+    },
+    {
+      "year": 111,
+      "schoolCode": "110",
+      "departmentCode": "110162",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "無 康 產業 菅 理 學 東",
+      "candidateValue": "無 康 產業 菅 理 學 東",
+      "confidence": 0.85,
+      "image": "111_110"
+    },
+    {
+      "year": 111,
+      "schoolCode": "110",
+      "departmentCode": "110162",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "111_110"
+    }
+  ],
+  "images": [
+    {
+      "stem": "111_065",
+      "year": 111,
+      "schoolCode": "065",
+      "sha256": "2f36901a0acf315b8624190c81a43b8bf0d53e9ee3b6db55a72dc0eb61bed797",
+      "departments": 5,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 59,
+          "elapsedMs": 5182
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 62,
+          "elapsedMs": 13231
+        }
+      },
+      "parsedFields": 26,
+      "normalFields": 19,
+      "reviewFields": 7,
+      "failedFields": 0
+    },
+    {
+      "stem": "111_079",
+      "year": 111,
+      "schoolCode": "079",
+      "sha256": "c46a9eb02d2252d95e4fb94c340186fbdcca17d0e771811d7483f860eaadd871",
+      "departments": 14,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 62,
+          "elapsedMs": 11155
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 40,
+          "elapsedMs": 31848
+        }
+      },
+      "parsedFields": 71,
+      "normalFields": 1,
+      "reviewFields": 70,
+      "failedFields": 0
+    },
+    {
+      "stem": "111_099",
+      "year": 111,
+      "schoolCode": "099",
+      "sha256": "1b81ca35f01c388956d313c697306f0157b57d2c3a8f4a48d457af08d2e04948",
+      "departments": 28,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 68,
+          "elapsedMs": 11413
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 50,
+          "elapsedMs": 27834
+        }
+      },
+      "parsedFields": 142,
+      "normalFields": 66,
+      "reviewFields": 76,
+      "failedFields": 0
+    },
+    {
+      "stem": "111_100",
+      "year": 111,
+      "schoolCode": "100",
+      "sha256": "0786359ef91fe99033bfdc95f621d2c74cb2114d9ae9b0888c90a42845b95249",
+      "departments": 19,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 55,
+          "elapsedMs": 23003
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 54,
+          "elapsedMs": 32894
+        }
+      },
+      "parsedFields": 96,
+      "normalFields": 78,
+      "reviewFields": 18,
+      "failedFields": 0
+    },
+    {
+      "stem": "111_101",
+      "year": 111,
+      "schoolCode": "101",
+      "sha256": "361f52b6a7b55162ceaaebefff086e1134486d9654bb4a41ae6ce403091b9446",
+      "departments": 9,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 57,
+          "elapsedMs": 13281
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 54,
+          "elapsedMs": 17643
+        }
+      },
+      "parsedFields": 47,
+      "normalFields": 36,
+      "reviewFields": 11,
+      "failedFields": 0
+    },
+    {
+      "stem": "111_108",
+      "year": 111,
+      "schoolCode": "108",
+      "sha256": "9334f2c59d86959017c12fb149c9e361f01b7a89c148baeed3048cf7968a74af",
+      "departments": 0,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 58,
+          "elapsedMs": 4479
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 40,
+          "elapsedMs": 14042
+        }
+      },
+      "parsedFields": 1,
+      "normalFields": 1,
+      "reviewFields": 0,
+      "failedFields": 0
+    },
+    {
+      "stem": "111_109",
+      "year": 111,
+      "schoolCode": "109",
+      "sha256": "d65a92f2d99a070774e91237b10c29bc8a5b8e176dbae9517a7bf3bf18a265d8",
+      "departments": 12,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 63,
+          "elapsedMs": 5252
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 45,
+          "elapsedMs": 16049
+        }
+      },
+      "parsedFields": 64,
+      "normalFields": 45,
+      "reviewFields": 18,
+      "failedFields": 1
+    },
+    {
+      "stem": "111_110",
+      "year": 111,
+      "schoolCode": "110",
+      "sha256": "b32dbb3a0145c064e54397b16cea72946d494c269f48ebdfc984cd0706844b35",
+      "departments": 12,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 75,
+          "elapsedMs": 1849
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 59,
+          "elapsedMs": 11654
+        }
+      },
+      "parsedFields": 61,
+      "normalFields": 50,
+      "reviewFields": 11,
+      "failedFields": 0
+    }
+  ],
+  "elapsedMs": 135076
+}

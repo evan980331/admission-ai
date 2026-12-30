@@ -1,0 +1,14 @@
+# P6.7-E Batch Photo Pipeline Run df8985ac770d
+- batch_version: p67-batch-pipeline-v0.2.1
+- school: 020
+- academic_year: 114
+- image: D:\落點\data\raw\official\114\apply-sieve\report\114_020.png
+- image_sha256: f02b4f02ecde30141e8519a47b800a158d9e4e2adcb7206766b241e66643bd4a
+- ocr: D:\落點\data\research\p610\tesseract-114\ocr\114_020.ocr.json
+- ocr_sha256: 97ccf90dd4a092a6281ad702f63c7ae70238dfe78efffa39f86f87a84ba24d3a
+- ocr_input_sha256: f02b4f02ecde30141e8519a47b800a158d9e4e2adcb7206766b241e66643bd4a
+- parser_version: photo-standardize-v0.1.0
+- research_only: true
+- report/114_020.png: f02b4f02ecde30141e8519a47b800a158d9e4e2adcb7206766b241e66643bd4a
+- report/114_020.ocr.json: 97ccf90dd4a092a6281ad702f63c7ae70238dfe78efffa39f86f87a84ba24d3a
+- report/114_020.png.meta.json: bdd006da66d9c537659bbec88d7fc847ca167d8e49d6035d9cccff1bd5f06c45

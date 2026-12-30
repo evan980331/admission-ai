@@ -1,0 +1,50 @@
+[
+ {
+  "code": "032182",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "ss",
+    "severity": "warning",
+    "message": "同級分標記非受控值：ss"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 0
+ },
+ {
+  "code": "032242",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "和",
+    "severity": "warning",
+    "message": "同級分標記非受控值：和"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 1
+ },
+ {
+  "code": "032262",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "|",
+    "severity": "warning",
+    "message": "同級分標記非受控值：|"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 2
+ }
+]

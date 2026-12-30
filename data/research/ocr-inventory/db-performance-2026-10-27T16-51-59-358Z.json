@@ -1,0 +1,138 @@
+{
+  "generatedAt": "2026-10-27T16:51:59.357Z",
+  "environment": "formal-neon",
+  "measurements": [
+    {
+      "name": "schools-search",
+      "sql": "SELECT school_code, name, short_name, school_type, location FROM schools WHERE school_code ILIKE $1 OR name ILIKE $1 ORDER BY school_code LIMIT 50",
+      "params": [
+        "%台%"
+      ],
+      "executionTimeMs": 200,
+      "rowCount": 0,
+      "explainPlan": "Limit  (cost=2.01..2.02 rows=2 width=53) (actual time=0.036..0.036 rows=0.00 loops=1)\n  Buffers: shared hit=1\n  ->  Sort  (cost=2.01..2.02 rows=2 width=53) (actual time=0.035..0.036 rows=0.00 loops=1)\n        Sort Key: school_code\n        Sort Method: quicksort  Memory: 25kB\n        Buffers: shared hit=1\n        ->  Seq Scan on schools  (cost=0.00..2.00 rows=2 width=53) (actual time=0.032..0.032 rows=0.00 loops=1)\n              Filter: ((school_code ~~* '%台%'::text) OR (name ~~* '%台%'::text))\n              Rows Removed by Filter: 67\n              Buffers: shared hit=1\nPlanning Time: 0.090 ms\nExecution Time: 0.055 ms",
+      "error": null,
+      "indexUsage": [],
+      "seqScan": true
+    },
+    {
+      "name": "departments-by-school",
+      "sql": "SELECT d.department_code, d.name, d.group_name, d.is_active, s.school_code, s.name AS school_name FROM departments d JOIN schools s ON s.id = d.school_id WHERE s.school_code = $1 ORDER BY d.department_code LIMIT 50",
+      "params": [
+        "001"
+      ],
+      "executionTimeMs": 195,
+      "rowCount": 50,
+      "explainPlan": "Limit  (cost=42.37..42.46 rows=33 width=69) (actual time=0.065..0.071 rows=50.00 loops=1)\n  Buffers: shared hit=5\n  ->  Sort  (cost=42.37..42.46 rows=33 width=69) (actual time=0.064..0.067 rows=50.00 loops=1)\n        Sort Key: d.department_code\n        Sort Method: quicksort  Memory: 33kB\n        Buffers: shared hit=5\n        ->  Nested Loop  (cost=4.54..41.54 rows=33 width=69) (actual time=0.035..0.050 rows=73.00 loops=1)\n              Buffers: shared hit=5\n              ->  Seq Scan on schools s  (cost=0.00..1.84 rows=1 width=38) (actual time=0.013..0.016 rows=1.00 loops=1)\n                    Filter: (school_code = '001'::text)\n                    Rows Removed by Filter: 66\n                    Buffers: shared hit=1\n              ->  Bitmap Heap Scan on departments d  (cost=4.54..39.36 rows=34 width=63) (actual time=0.020..0.024 rows=73.00 loops=1)\n                    Recheck Cond: (school_id = s.id)\n                    Heap Blocks: exact=2\n                    Buffers: shared hit=4\n                    ->  Bitmap Index Scan on idx_departments_school  (cost=0.00..4.54 rows=34 width=0) (actual time=0.012..0.012 rows=73.00 loops=1)\n                          Index Cond: (school_id = s.id)\n                          Index Searches: 1\n                          Buffers: shared hit=2\nPlanning Time: 0.130 ms\nExecution Time: 0.100 ms",
+      "error": null,
+      "indexUsage": [],
+      "seqScan": true
+    },
+    {
+      "name": "admissions-by-year-program",
+      "sql": "SELECT a.id, a.year, ap.program_type, a.quota, s.school_code, s.name AS school_name, d.department_code, d.name AS department_name FROM department_admissions a JOIN departments d ON d.id = a.department_id JOIN schools s ON s.id = d.school_id JOIN admission_programs ap ON ap.id = a.program_id WHERE a.year = $1 AND ap.program_type = $2 ORDER BY s.school_code, d.department_code LIMIT 100",
+      "params": [
+        115,
+        "application"
+      ],
+      "executionTimeMs": 392,
+      "rowCount": 100,
+      "explainPlan": "Limit  (cost=124.67..124.70 rows=12 width=113) (actual time=5.337..5.350 rows=100.00 loops=1)\n  Buffers: shared hit=11104\n  ->  Sort  (cost=124.67..124.70 rows=12 width=113) (actual time=5.336..5.342 rows=100.00 loops=1)\n        Sort Key: s.school_code, d.department_code\n        Sort Method: top-N heapsort  Memory: 39kB\n        Buffers: shared hit=11104\n        ->  Nested Loop  (cost=17.09..124.45 rows=12 width=113) (actual time=0.031..4.865 rows=2207.00 loops=1)\n              Buffers: shared hit=11104\n              ->  Nested Loop  (cost=16.94..122.47 rows=12 width=107) (actual time=0.027..3.148 rows=2207.00 loops=1)\n                    Buffers: shared hit=6690\n                    ->  Hash Join  (cost=16.66..117.93 rows=12 width=72) (actual time=0.021..0.716 rows=2207.00 loops=1)\n                          Hash Cond: (a.program_id = ap.id)\n                          Buffers: shared hit=69\n                          ->  Seq Scan on department_admissions a  (cost=0.00..95.46 rows=2196 width=56) (actual time=0.010..0.294 rows=2207.00 loops=1)\n                                Filter: (year = 115)\n                                Rows Removed by Filter: 1\n                                Buffers: shared hit=68\n                          ->  Hash  (cost=16.62..16.62 rows=3 width=48) (actual time=0.008..0.008 rows=5.00 loops=1)\n                                Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                                Buffers: shared hit=1\n                                ->  Seq Scan on admission_programs ap  (cost=0.00..16.62 rows=3 width=48) (actual time=0.004..0.005 rows=5.00 loops=1)\n                                      Filter: (program_type = 'application'::text)\n                                      Buffers: shared hit=1\n                    ->  Index Scan using departments_pkey on departments d  (cost=0.28..0.38 rows=1 width=67) (actual time=0.001..0.001 rows=1.00 loops=2207)\n                          Index Cond: (id = a.department_id)\n                          Index Searches: 2207\n                          Buffers: shared hit=6621\n              ->  Index Scan using schools_pkey on schools s  (cost=0.14..0.17 rows=1 width=38) (actual time=0.001..0.001 rows=1.00 loops=2207)\n                    Index Cond: (id = d.school_id)\n                    Index Searches: 2207\n                    Buffers: shared hit=4414\nPlanning:\n  Buffers: shared hit=16\nPlanning Time: 0.542 ms\nExecution Time: 5.396 ms",
+      "error": null,
+      "indexUsage": [
+        "departments_pkey",
+        "schools_pkey"
+      ],
+      "seqScan": true
+    },
+    {
+      "name": "admission-detail",
+      "sql": "SELECT a.id, a.year, ap.program_type, a.quota, a.final_quota, a.first_stage_weight, a.second_stage_weight, a.source_url, s.school_code, s.name AS school_name, d.department_code, d.name AS department_name, d.group_name, ds.source_name, ds.source_type, ds.data_version FROM department_admissions a JOIN departments d ON d.id = a.department_id JOIN schools s ON s.id = d.school_id JOIN admission_programs ap ON ap.id = a.program_id LEFT JOIN data_sources ds ON ds.id = a.source_id WHERE a.id = $1",
+      "params": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "executionTimeMs": 196,
+      "rowCount": 0,
+      "explainPlan": "Nested Loop Left Join  (cost=1.00..33.18 rows=1 width=355) (actual time=0.007..0.008 rows=0.00 loops=1)\n  Buffers: shared hit=2\n  ->  Nested Loop  (cost=0.85..24.97 rows=1 width=275) (actual time=0.007..0.007 rows=0.00 loops=1)\n        Buffers: shared hit=2\n        ->  Nested Loop  (cost=0.70..16.77 rows=1 width=259) (actual time=0.007..0.007 rows=0.00 loops=1)\n              Buffers: shared hit=2\n              ->  Nested Loop  (cost=0.56..16.60 rows=1 width=253) (actual time=0.007..0.007 rows=0.00 loops=1)\n                    Buffers: shared hit=2\n                    ->  Index Scan using department_admissions_pkey on department_admissions a  (cost=0.28..8.30 rows=1 width=207) (actual time=0.006..0.006 rows=0.00 loops=1)\n                          Index Cond: (id = '00000000-0000-0000-0000-000000000000'::uuid)\n                          Index Searches: 1\n                          Buffers: shared hit=2\n                    ->  Index Scan using departments_pkey on departments d  (cost=0.28..8.30 rows=1 width=78) (never executed)\n                          Index Cond: (id = a.department_id)\n                          Index Searches: 0\n              ->  Index Scan using schools_pkey on schools s  (cost=0.14..0.17 rows=1 width=38) (never executed)\n                    Index Cond: (id = d.school_id)\n                    Index Searches: 0\n        ->  Index Scan using admission_programs_pkey on admission_programs ap  (cost=0.15..8.17 rows=1 width=48) (never executed)\n              Index Cond: (id = a.program_id)\n              Index Searches: 0\n  ->  Index Scan using data_sources_pkey on data_sources ds  (cost=0.15..8.17 rows=1 width=112) (never executed)\n        Index Cond: (id = a.source_id)\n        Index Searches: 0\nPlanning:\n  Buffers: shared hit=16\nPlanning Time: 0.490 ms\nExecution Time: 0.048 ms",
+      "error": null,
+      "indexUsage": [
+        "department_admissions_pkey",
+        "departments_pkey",
+        "schools_pkey",
+        "admission_programs_pkey",
+        "data_sources_pkey"
+      ],
+      "seqScan": false
+    },
+    {
+      "name": "screening-rules-by-department",
+      "sql": "SELECT x.position, x.subject, x.requirement, x.multiplier, x.score_method, x.status, x.source_text FROM screening_subject_rules x JOIN department_admissions a ON a.id = x.admission_id JOIN departments d ON d.id = a.department_id WHERE a.year = $1 AND d.department_code = $2 ORDER BY x.position",
+      "params": [
+        115,
+        "001032"
+      ],
+      "executionTimeMs": 196,
+      "rowCount": 5,
+      "explainPlan": "Sort  (cost=69.76..69.77 rows=3 width=48) (actual time=0.162..0.163 rows=5.00 loops=1)\n  Sort Key: x.\"position\"\n  Sort Method: quicksort  Memory: 25kB\n  Buffers: shared hit=39\n  ->  Nested Loop  (cost=0.56..69.74 rows=3 width=48) (actual time=0.021..0.157 rows=5.00 loops=1)\n        Buffers: shared hit=39\n        ->  Nested Loop  (cost=0.28..69.16 rows=1 width=16) (actual time=0.018..0.151 rows=1.00 loops=1)\n              Buffers: shared hit=36\n              ->  Seq Scan on departments d  (cost=0.00..60.85 rows=1 width=16) (actual time=0.011..0.144 rows=1.00 loops=1)\n                    Filter: (department_code = '001032'::text)\n                    Rows Removed by Filter: 2210\n                    Buffers: shared hit=33\n              ->  Index Scan using idx_dept_adm_dept on department_admissions a  (cost=0.28..8.30 rows=1 width=32) (actual time=0.005..0.005 rows=1.00 loops=1)\n                    Index Cond: (department_id = d.id)\n                    Filter: (year = 115)\n                    Index Searches: 1\n                    Buffers: shared hit=3\n        ->  Index Scan using idx_screen_subj_adm on screening_subject_rules x  (cost=0.28..0.55 rows=3 width=64) (actual time=0.003..0.005 rows=5.00 loops=1)\n              Index Cond: (admission_id = a.id)\n              Index Searches: 1\n              Buffers: shared hit=3\nPlanning:\n  Buffers: shared hit=35\nPlanning Time: 0.740 ms\nExecution Time: 0.195 ms",
+      "error": null,
+      "indexUsage": [
+        "idx_dept_adm_dept",
+        "idx_screen_subj_adm"
+      ],
+      "seqScan": true
+    },
+    {
+      "name": "second-stage-items",
+      "sql": "SELECT ssi.position, ssi.name, ssi.requirement, ssi.weight, ssi.item_type, ssi.description FROM second_stage_items ssi JOIN department_admissions a ON a.id = ssi.admission_id WHERE a.id = $1 ORDER BY ssi.position",
+      "params": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "executionTimeMs": 194,
+      "rowCount": 0,
+      "explainPlan": "Sort  (cost=19.61..19.62 rows=2 width=88) (actual time=0.035..0.035 rows=0.00 loops=1)\n  Sort Key: ssi.\"position\"\n  Sort Method: quicksort  Memory: 25kB\n  Buffers: shared hit=3\n  ->  Nested Loop  (cost=4.58..19.60 rows=2 width=88) (actual time=0.031..0.032 rows=0.00 loops=1)\n        Buffers: shared hit=3\n        ->  Index Only Scan using department_admissions_pkey on department_admissions a  (cost=0.28..8.30 rows=1 width=16) (actual time=0.031..0.031 rows=0.00 loops=1)\n              Index Cond: (id = '00000000-0000-0000-0000-000000000000'::uuid)\n              Heap Fetches: 0\n              Index Searches: 1\n              Buffers: shared hit=3\n        ->  Bitmap Heap Scan on second_stage_items ssi  (cost=4.30..11.29 rows=2 width=104) (never executed)\n              Recheck Cond: (admission_id = '00000000-0000-0000-0000-000000000000'::uuid)\n              ->  Bitmap Index Scan on idx_stage2_adm  (cost=0.00..4.30 rows=2 width=0) (never executed)\n                    Index Cond: (admission_id = '00000000-0000-0000-0000-000000000000'::uuid)\n                    Index Searches: 0\nPlanning Time: 0.105 ms\nExecution Time: 0.069 ms",
+      "error": null,
+      "indexUsage": [
+        "department_admissions_pkey"
+      ],
+      "seqScan": false
+    },
+    {
+      "name": "fit-check-batch-query",
+      "sql": "SELECT s.school_code, d.department_code, d.name AS dept_name, a.source_url, ds.data_version FROM department_admissions a JOIN departments d ON d.id = a.department_id JOIN schools s ON s.id = d.school_id JOIN admission_programs ap ON ap.id = a.program_id LEFT JOIN data_sources ds ON ds.id = a.source_id WHERE a.year = $1 AND ap.program_type = $2 ORDER BY s.school_code, d.department_code LIMIT 200",
+      "params": [
+        115,
+        "application"
+      ],
+      "executionTimeMs": 399,
+      "rowCount": 200,
+      "explainPlan": "Limit  (cost=126.91..126.94 rows=12 width=167) (actual time=6.913..6.938 rows=200.00 loops=1)\n  Buffers: shared hit=15516\n  ->  Sort  (cost=126.91..126.94 rows=12 width=167) (actual time=6.912..6.922 rows=200.00 loops=1)\n        Sort Key: s.school_code, d.department_code\n        Sort Method: top-N heapsort  Memory: 77kB\n        Buffers: shared hit=15516\n        ->  Nested Loop Left Join  (cost=17.23..126.69 rows=12 width=167) (actual time=0.036..6.502 rows=2207.00 loops=1)\n              Buffers: shared hit=15516\n              ->  Nested Loop  (cost=17.09..124.45 rows=12 width=151) (actual time=0.032..4.907 rows=2207.00 loops=1)\n                    Buffers: shared hit=11104\n                    ->  Nested Loop  (cost=16.94..122.47 rows=12 width=163) (actual time=0.028..3.203 rows=2207.00 loops=1)\n                          Buffers: shared hit=6690\n                          ->  Hash Join  (cost=16.66..117.93 rows=12 width=128) (actual time=0.022..0.790 rows=2207.00 loops=1)\n                                Hash Cond: (a.program_id = ap.id)\n                                Buffers: shared hit=69\n                                ->  Seq Scan on department_admissions a  (cost=0.00..95.46 rows=2196 width=144) (actual time=0.011..0.270 rows=2207.00 loops=1)\n                                      Filter: (year = 115)\n                                      Rows Removed by Filter: 1\n                                      Buffers: shared hit=68\n                                ->  Hash  (cost=16.62..16.62 rows=3 width=16) (actual time=0.008..0.008 rows=5.00 loops=1)\n                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                                      Buffers: shared hit=1\n                                      ->  Seq Scan on admission_programs ap  (cost=0.00..16.62 rows=3 width=16) (actual time=0.005..0.006 rows=5.00 loops=1)\n                                            Filter: (program_type = 'application'::text)\n                                            Buffers: shared hit=1\n                          ->  Index Scan using departments_pkey on departments d  (cost=0.28..0.38 rows=1 width=67) (actual time=0.001..0.001 rows=1.00 loops=2207)\n                                Index Cond: (id = a.department_id)\n                                Index Searches: 2207\n                                Buffers: shared hit=6621\n                    ->  Index Scan using schools_pkey on schools s  (cost=0.14..0.17 rows=1 width=20) (actual time=0.001..0.001 rows=1.00 loops=2207)\n                          Index Cond: (id = d.school_id)\n                          Index Searches: 2207\n                          Buffers: shared hit=4414\n              ->  Index Scan using data_sources_pkey on data_sources ds  (cost=0.15..0.19 rows=1 width=48) (actual time=0.000..0.000 rows=1.00 loops=2207)\n                    Index Cond: (id = a.source_id)\n                    Index Searches: 2206\n                    Buffers: shared hit=4412\nPlanning:\n  Buffers: shared hit=16\nPlanning Time: 0.722 ms\nExecution Time: 6.991 ms",
+      "error": null,
+      "indexUsage": [
+        "departments_pkey",
+        "schools_pkey",
+        "data_sources_pkey"
+      ],
+      "seqScan": true
+    }
+  ],
+  "summary": {
+    "totalQueries": 7,
+    "successful": 7,
+    "failed": 0,
+    "avgExecutionTimeMs": 253.14285714285714,
+    "maxExecutionTimeMs": 399,
+    "queriesWithSeqScan": 5,
+    "queriesMissingIndexes": [
+      "schools-search",
+      "departments-by-school",
+      "admissions-by-year-program",
+      "screening-rules-by-department",
+      "fit-check-batch-query"
+    ]
+  },
+  "recommendations": [
+    "5 個查詢使用 Seq Scan，考慮為 WHERE/JOIN 欄位加索引",
+    "缺少索引的查詢: schools-search, departments-by-school, admissions-by-year-program, screening-rules-by-department, fit-check-batch-query",
+    "平均查詢時間 253.1ms 超過 100ms，建議優化熱門查詢"
+  ]
+}

@@ -1,0 +1,280 @@
+{
+ "research_only": true,
+ "runId": "b07b58e7c658",
+ "school": "110",
+ "count": 1,
+ "items": [
+  {
+   "research_only": true,
+   "academicYear": 112,
+   "schoolCode": "110",
+   "departmentCode": "110032",
+   "departmentName": "|無商學院國際爍舉學士學位學程。",
+   "groupName": null,
+   "programType": "application",
+   "identityKey": "112|110|110032|application|NULL",
+   "quota": "0",
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": "1",
+    "英文": "2",
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "二",
+   "needsReview": true,
+   "reviewReasons": [
+    "eq-unknown:二",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/112/112_sieve_standard/report/pict/110.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/112/112_sieve_standard/report/110.htm",
+    "capturedAt": "2026-10-26T06:59:04.584Z",
+    "sha256": "ea38c5ef48cc961e9c50c0f6bac822dd6a30c2287d1f12bb4075aae607c928f7",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\112\\apply-sieve\\report\\112_110.png",
+    "y0": 294,
+    "y1": 328,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 24,
+      "x1": 78
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 87,
+      "x1": 394
+     },
+     {
+      "semantic": "quota",
+      "x0": 415,
+      "x1": 498
+     },
+     {
+      "semantic": "check",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "mult",
+      "x0": 572,
+      "x1": 596
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 776,
+      "x1": 2005
+     }
+    ]
+   },
+   "raw": {
+    "code": "110032",
+    "rowId": "anchor-110032",
+    "y0": 294,
+    "y1": 328,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "110032",
+      "kind": "numeric",
+      "tokenOrders": [
+       88
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:110032",
+       "stream:code",
+       "tokens:88"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:110032",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|無商學院國際爍舉學士學位學程。",
+      "kind": "text",
+      "tokenOrders": [
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99,
+       100,
+       101,
+       102,
+       103,
+       104
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:110032",
+       "stream:name",
+       "tokens:89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "0",
+      "kind": "numeric",
+      "tokenOrders": [
+       105
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:110032",
+       "stream:quota",
+       "tokens:105"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:110032",
+       "stream:check",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(0/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "12",
+      "kind": "numeric",
+      "tokenOrders": [
+       106
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:110032",
+       "stream:mult",
+       "tokens:106"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:110032",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "二",
+      "kind": "text",
+      "tokenOrders": [
+       111
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:110032",
+       "stream:eq",
+       "tokens:111"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "|上110032|無商學院國際爍舉學士學位學程。012生一席機二二"
+   },
+   "ruleOverall": "warning",
+   "ruleViolations": [
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "二",
+     "severity": "warning",
+     "message": "同級分標記非受控值：二"
+    },
+    {
+     "rule": "check-mult-consistency",
+     "field": "checkStandards.國文",
+     "value": null,
+     "severity": "warning",
+     "message": "國文 有篩選倍率但無檢定標準"
+    },
+    {
+     "rule": "check-mult-consistency",
+     "field": "checkStandards.英文",
+     "value": null,
+     "severity": "warning",
+     "message": "英文 有篩選倍率但無檢定標準"
+    }
+   ],
+   "needsHumanReview": false
+  }
+ ]
+}

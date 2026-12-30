@@ -1,0 +1,777 @@
+{
+ "research_only": true,
+ "runId": "4191aa510ad3",
+ "school": "002",
+ "count": 3,
+ "items": [
+  {
+   "research_only": true,
+   "academicYear": 113,
+   "schoolCode": "002",
+   "departmentCode": "002202",
+   "departmentName": "|無芭史學系(公還生)。|",
+   "groupName": "公還生",
+   "programType": "application",
+   "identityKey": "113|002|002202|application|公還生",
+   "quota": "1",
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": "前",
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "|",
+   "needsReview": true,
+   "reviewReasons": [
+    "eq-unknown:|",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/pict/002.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/002.htm",
+    "capturedAt": "2026-10-26T06:59:20.289Z",
+    "sha256": "a47a145240c6495944a6835af4a666833305c37146bb4b79d21113ee8e9eeb8d",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\113\\apply-sieve\\report\\113_002.png",
+    "y0": 689,
+    "y1": 726,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 27,
+      "x1": 77
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 87,
+      "x1": 538
+     },
+     {
+      "semantic": "quota",
+      "x0": 573,
+      "x1": 609
+     },
+     {
+      "semantic": "check",
+      "x0": 618,
+      "x1": 643
+     },
+     {
+      "semantic": "mult",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 1991,
+      "x1": 2008
+     }
+    ]
+   },
+   "raw": {
+    "code": "002202",
+    "rowId": "anchor-002202",
+    "y0": 689,
+    "y1": 726,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "002202",
+      "kind": "numeric",
+      "tokenOrders": [
+       729
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002202",
+       "stream:code",
+       "tokens:729"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002202",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|無芭史學系(公還生)。|",
+      "kind": "composite",
+      "tokenOrders": [
+       730,
+       731,
+       732,
+       733,
+       734,
+       735,
+       736,
+       737,
+       738,
+       739,
+       740,
+       741,
+       742
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002202",
+       "stream:name",
+       "tokens:730,731,732,733,734,735,736,737,738,739,740,741,742"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "1",
+      "kind": "numeric",
+      "tokenOrders": [
+       743
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002202",
+       "stream:quota",
+       "tokens:743"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "前",
+      "kind": "text",
+      "tokenOrders": [
+       744
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002202",
+       "stream:check",
+       "tokens:744"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(1/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002202",
+       "stream:mult",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "mult-missing"
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002202",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "|",
+      "kind": "text",
+      "tokenOrders": [
+       791
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002202",
+       "stream:eq",
+       "tokens:791"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "|002202|無芭史學系(公還生)。|1前森|前標|一|一|前標|一|二|12|1||一|10|-|13|國六和41|國文3|英六12|社人4|-|-|“\"|"
+   },
+   "ruleOverall": "warning",
+   "ruleViolations": [
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "|",
+     "severity": "warning",
+     "message": "同級分標記非受控值：|"
+    },
+    {
+     "rule": "check-mult-consistency",
+     "field": "multipliers.國文",
+     "value": null,
+     "severity": "warning",
+     "message": "國文 有檢定標準但無篩選倍率"
+    }
+   ],
+   "needsHumanReview": false
+  },
+  {
+   "research_only": true,
+   "academicYear": 113,
+   "schoolCode": "002",
+   "departmentCode": "002412",
+   "departmentName": "|無說王學系eeR<-和|",
+   "groupName": null,
+   "programType": "application",
+   "identityKey": "113|002|002412|application|NULL",
+   "quota": "20",
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "|",
+   "needsReview": true,
+   "reviewReasons": [
+    "eq-unknown:|",
+    "no-subject-rules",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/pict/002.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/002.htm",
+    "capturedAt": "2026-10-26T06:59:20.289Z",
+    "sha256": "a47a145240c6495944a6835af4a666833305c37146bb4b79d21113ee8e9eeb8d",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\113\\apply-sieve\\report\\113_002.png",
+    "y0": 1232,
+    "y1": 1269,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 23,
+      "x1": 77
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 87,
+      "x1": 556
+     },
+     {
+      "semantic": "quota",
+      "x0": 571,
+      "x1": 588
+     },
+     {
+      "semantic": "check",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "mult",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 1991,
+      "x1": 2008
+     }
+    ]
+   },
+   "raw": {
+    "code": "002412",
+    "rowId": "anchor-002412",
+    "y0": 1232,
+    "y1": 1269,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "002412",
+      "kind": "numeric",
+      "tokenOrders": [
+       1679
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002412",
+       "stream:code",
+       "tokens:1679"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002412",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|無說王學系eeR<-和|",
+      "kind": "composite",
+      "tokenOrders": [
+       1680,
+       1681,
+       1682,
+       1683,
+       1684,
+       1685,
+       1686,
+       1687,
+       1688
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002412",
+       "stream:name",
+       "tokens:1680,1681,1682,1683,1684,1685,1686,1687,1688"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "20",
+      "kind": "numeric",
+      "tokenOrders": [
+       1689
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002412",
+       "stream:quota",
+       "tokens:1689"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002412",
+       "stream:check",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(0/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002412",
+       "stream:mult",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "mult-missing"
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002412",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "|",
+      "kind": "text",
+      "tokenOrders": [
+       1734
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002412",
+       "stream:eq",
+       "tokens:1734"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "|上002412|無說王學系eeR<-和|20|均柚|前林|二|均机|均標|二|二|4|5||3|-||-|英文3|國交2|數上7|-|-|-|\"|"
+   },
+   "ruleOverall": "warning",
+   "ruleViolations": [
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "|",
+     "severity": "warning",
+     "message": "同級分標記非受控值：|"
+    }
+   ],
+   "needsHumanReview": false
+  },
+  {
+   "research_only": true,
+   "academicYear": 113,
+   "schoolCode": "002",
+   "departmentCode": "002482",
+   "departmentName": "|無民光招生(表演藝術學十學位學窒)|",
+   "groupName": "表演藝術學十學位學窒",
+   "programType": "application",
+   "identityKey": "113|002|002482|application|表演藝術學十學位學窒",
+   "quota": "2",
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "上",
+   "needsReview": true,
+   "reviewReasons": [
+    "eq-unknown:上",
+    "no-subject-rules",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/pict/002.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/002.htm",
+    "capturedAt": "2026-10-26T06:59:20.289Z",
+    "sha256": "a47a145240c6495944a6835af4a666833305c37146bb4b79d21113ee8e9eeb8d",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\113\\apply-sieve\\report\\113_002.png",
+    "y0": 1489,
+    "y1": 1526,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 25,
+      "x1": 77
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 87,
+      "x1": 551
+     },
+     {
+      "semantic": "quota",
+      "x0": 568,
+      "x1": 586
+     },
+     {
+      "semantic": "check",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "mult",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 714,
+      "x1": 814
+     }
+    ]
+   },
+   "raw": {
+    "code": "002482",
+    "rowId": "anchor-002482",
+    "y0": 1489,
+    "y1": 1526,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "002482",
+      "kind": "numeric",
+      "tokenOrders": [
+       2005
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002482",
+       "stream:code",
+       "tokens:2005"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002482",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|無民光招生(表演藝術學十學位學窒)|",
+      "kind": "composite",
+      "tokenOrders": [
+       2006,
+       2007,
+       2008,
+       2009,
+       2010,
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020,
+       2021
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002482",
+       "stream:name",
+       "tokens:2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "2",
+      "kind": "numeric",
+      "tokenOrders": [
+       2022
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002482",
+       "stream:quota",
+       "tokens:2022"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002482",
+       "stream:check",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(0/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002482",
+       "stream:mult",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "mult-missing"
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002482",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "上",
+      "kind": "text",
+      "tokenOrders": [
+       2028
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:002482",
+       "stream:eq",
+       "tokens:2028"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "[上002482|無民光招生(表演藝術學十學位學窒)|2|去柚應楷上10"
+   },
+   "ruleOverall": "warning",
+   "ruleViolations": [
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "上",
+     "severity": "warning",
+     "message": "同級分標記非受控值：上"
+    }
+   ],
+   "needsHumanReview": false
+  }
+ ]
+}

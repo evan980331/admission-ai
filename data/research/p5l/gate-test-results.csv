@@ -1,0 +1,10 @@
+test,pass,detail
+T1-four-rows-valid-status,True,n=4
+T1-prior-was-review,True,transitions needs_review->source_verified allowed by P5-K schema
+T2-no-115-overwrite,True,leaks=0
+T2-115-not-truth,True,
+T3-candidate-set-exactly-4,True,first non-empty set; formal import still needs authorization (not done)
+T4-records-complete,True,
+T5-008422-all-unresolved,True,n=5
+T5-s1eq-not-comparable,True,n=6
+T5-changed-not-overwritten,True,008212quota 15vs20 noted; 008422quota falls under unresolved

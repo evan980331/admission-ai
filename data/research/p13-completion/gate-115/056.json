@@ -1,0 +1,202 @@
+{
+  "mode": "dry-run",
+  "parser_version": "p4-normalize-v0.1.0",
+  "data_version": "p4-normalize-115",
+  "expectedTotal": 21,
+  "summary": {
+    "total": 21,
+    "normalized": 21,
+    "errors": 0,
+    "warnings": 21,
+    "duplicateKeys": [],
+    "perSchool": {
+      "056": {
+        "total": 21,
+        "normalized": 21,
+        "errors": 0,
+        "warnings": 21
+      }
+    },
+    "childTotals": {
+      "subjects": 49,
+      "overQuota": 46,
+      "tieBreak": 76,
+      "secondStage": 51,
+      "apcs": 0,
+      "review": 21,
+      "special": 126,
+      "schedule": 21,
+      "notices": 80,
+      "techGroups": 16,
+      "techItems": 59
+    }
+  },
+  "errors": 0,
+  "warnings": 21,
+  "error_details": [
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056012|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056012|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056022|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056022|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056032|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056032|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056042|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056042|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056052|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056052|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056062|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056062|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056072|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056072|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056082|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056082|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056092|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056092|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056102|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056102|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056112|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056112|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056122|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056122|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056132|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056132|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056142|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056142|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056152|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056152|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056162|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056162|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056172|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056172|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056182|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056182|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056192|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056192|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056202|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056202|application"
+    },
+    {
+      "level": "warning",
+      "check": "apcs-absent",
+      "detail": "115|056|056212|application: no apcs rows (informational; only APCS-group departments carry them)",
+      "identityKey": "115|056|056212|application"
+    }
+  ],
+  "tech_corroboration": {
+    "counts": {
+      "verified": 0,
+      "failed": 0,
+      "not_checked": 0,
+      "not_applicable": 21
+    },
+    "identifiers": {
+      "verified": [],
+      "failed": [],
+      "not_checked": [],
+      "not_applicable": [
+        "115|056|056012|application",
+        "115|056|056022|application",
+        "115|056|056032|application",
+        "115|056|056042|application",
+        "115|056|056052|application",
+        "115|056|056062|application",
+        "115|056|056072|application",
+        "115|056|056082|application",
+        "115|056|056092|application",
+        "115|056|056102|application",
+        "115|056|056112|application",
+        "115|056|056122|application",
+        "115|056|056132|application",
+        "115|056|056142|application",
+        "115|056|056152|application",
+        "115|056|056162|application",
+        "115|056|056172|application",
+        "115|056|056182|application",
+        "115|056|056192|application",
+        "115|056|056202|application",
+        "115|056|056212|application"
+      ]
+    }
+  },
+  "generated_at": "2026-11-29T05:33:32.561Z",
+  "import": null
+}

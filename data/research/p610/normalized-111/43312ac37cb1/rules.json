@@ -1,0 +1,177 @@
+[
+ {
+  "code": "926012",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "926012",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (926) 與學校代碼 (026) 不符"
+   },
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "|",
+    "severity": "warning",
+    "message": "同級分標記非受控值：|"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 0
+ },
+ {
+  "code": "026092",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 1
+ },
+ {
+  "code": "929002",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "929002",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (929) 與學校代碼 (026) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "|",
+    "severity": "warning",
+    "message": "同級分標記非受控值：|"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 2
+ },
+ {
+  "code": "926142",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "926142",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (926) 與學校代碼 (026) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "|",
+    "severity": "warning",
+    "message": "同級分標記非受控值：|"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 3
+ },
+ {
+  "code": "926152",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "926152",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (926) 與學校代碼 (026) 不符"
+   },
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "本",
+    "severity": "warning",
+    "message": "同級分標記非受控值：本"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 4
+ },
+ {
+  "code": "926162",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "926162",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (926) 與學校代碼 (026) 不符"
+   },
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 5
+ },
+ {
+  "code": "926172",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "926172",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (926) 與學校代碼 (026) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "說",
+    "severity": "warning",
+    "message": "同級分標記非受控值：說"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 6
+ }
+]

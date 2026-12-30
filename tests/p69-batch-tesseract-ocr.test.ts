@@ -17,15 +17,38 @@ describe("P6.10 Tesseract output integrity", () => {
 
     expect(parseTsvToWinRtFormat(tsv)).toEqual([
       {
+        pageNum: 1,
         text: "表頭",
         words: [{ text: "表頭", x: 20, y: 10, w: 15, h: 10, confidence: 75 }],
       },
       {
+        pageNum: 1,
         text: "校系低信心",
         words: [
           { text: "校系", x: 20, y: 40, w: 15, h: 10, confidence: 92 },
           { text: "低信心", x: 80, y: 40, w: 12, h: 10, confidence: 18 },
         ],
+      },
+    ]);
+  });
+
+  it("sorts multi-page TSV by page_num first, then by y", () => {
+    const tsv = [
+      "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext",
+      "5\t1\t1\t1\t2\t1\t80\t40\t12\t10\t18\t低信心",
+      "5\t2\t1\t1\t1\t1\t20\t10\t15\t10\t75\t表頭",
+    ].join("\n");
+
+    expect(parseTsvToWinRtFormat(tsv)).toEqual([
+      {
+        pageNum: 1,
+        text: "低信心",
+        words: [{ text: "低信心", x: 80, y: 40, w: 12, h: 10, confidence: 18 }],
+      },
+      {
+        pageNum: 2,
+        text: "表頭",
+        words: [{ text: "表頭", x: 20, y: 10, w: 15, h: 10, confidence: 75 }],
       },
     ]);
   });

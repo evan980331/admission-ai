@@ -1,0 +1,645 @@
+{
+ "research_only": true,
+ "inputs": {
+  "001": {
+   "path": "data/raw/official/114/apply-sieve/report/114_001.png",
+   "sha256": "35dcc4d818f0cfb32e677806aaf6a30175ea92903348612f46e0edc20e99b5f4"
+  },
+  "002": {
+   "path": "data/raw/official/114/apply-sieve/report/114_002.png",
+   "sha256": "f4180e684e7413e1d42a192a909e51621f72fc63c5330168e79251d3981c952b"
+  },
+  "008": {
+   "path": "data/raw/official/114/apply-sieve/report/114_008.png",
+   "sha256": "a181de043229e86b5bfbc83fb443f9dabf6c9ec642141d290d6f05cad3e9a4d1"
+  }
+ },
+ "runs": {
+  "a-001": {
+   "run": "a-001",
+   "image": "001",
+   "meta": {
+    "extract_s": 831.6,
+    "ocr_init_s": 1.6,
+    "versions": {
+     "img2table": "?",
+     "paddleocr": "3.7.0",
+     "paddlepaddle": "3.3.1"
+    },
+    "params": {
+     "lang": "ch",
+     "implicit_rows": false,
+     "implicit_columns": false,
+     "borderless_tables": false,
+     "min_confidence": 50,
+     "MKLDNN": "disabled-via-PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT=0"
+    }
+   },
+   "tables": [
+    {
+     "table": 0,
+     "rows": 22,
+     "cols": 25,
+     "codes": [
+      "001202",
+      "001212",
+      "001222",
+      "001232",
+      "001242",
+      "001252",
+      "001262",
+      "001272",
+      "001282",
+      "001292",
+      "001302",
+      "001312",
+      "001322",
+      "001332",
+      "001342",
+      "001352",
+      "001362",
+      "001372",
+      "001382",
+      "001392"
+     ],
+     "dup_codes": {}
+    },
+    {
+     "table": 1,
+     "rows": 22,
+     "cols": 23,
+     "codes": [
+      "001402",
+      "001412",
+      "001422",
+      "001432",
+      "001442",
+      "001452",
+      "001462",
+      "001472",
+      "001482",
+      "001492",
+      "001502",
+      "001512",
+      "001522",
+      "001532",
+      "001542",
+      "001552",
+      "001562",
+      "001572",
+      "001582",
+      "001592"
+     ],
+     "dup_codes": {}
+    }
+   ],
+   "code_coverage": {
+    "found_unique": 40,
+    "candidate_unique": null,
+    "missing": []
+   },
+   "specials": {
+    "star": 39,
+    "dash": 201,
+    "wu": 40,
+    "yi": 0,
+    "null_cells": 175
+   },
+   "xlsx": {
+    "path": "data/research/p5g/a-001/a-native.xlsx",
+    "sheets": [
+     {
+      "title": "Page 1 - Table 1",
+      "max_row": 22,
+      "max_col": 25,
+      "merged": 8
+     },
+     {
+      "title": "Page 1 - Table 2",
+      "max_row": 22,
+      "max_col": 23,
+      "merged": 10
+     }
+    ]
+   }
+  },
+  "a-002": {
+   "run": "a-002",
+   "image": "002",
+   "meta": {
+    "extract_s": 1032.4,
+    "ocr_init_s": 1.7,
+    "versions": {
+     "img2table": "?",
+     "paddleocr": "3.7.0",
+     "paddlepaddle": "3.3.1"
+    },
+    "params": {
+     "lang": "ch",
+     "implicit_rows": false,
+     "implicit_columns": false,
+     "borderless_tables": false,
+     "min_confidence": 50,
+     "MKLDNN": "disabled-via-PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT=0"
+    }
+   },
+   "tables": [
+    {
+     "table": 0,
+     "rows": 8,
+     "cols": 29,
+     "codes": [
+      "002472",
+      "002482",
+      "002492"
+     ],
+     "dup_codes": {
+      "002482": 2,
+      "002492": 2
+     }
+    },
+    {
+     "table": 1,
+     "rows": 9,
+     "cols": 29,
+     "codes": [
+      "002502",
+      "002512",
+      "002522"
+     ],
+     "dup_codes": {
+      "002502": 2,
+      "002512": 2,
+      "002522": 2
+     }
+    }
+   ],
+   "code_coverage": {
+    "found_unique": 6,
+    "candidate_unique": 51,
+    "missing": [
+     "002012",
+     "002022",
+     "002032",
+     "002042",
+     "002052",
+     "002062",
+     "002072",
+     "002082",
+     "002092",
+     "002102",
+     "002112",
+     "002122",
+     "002132",
+     "002142",
+     "002152",
+     "002162",
+     "002172",
+     "002182",
+     "002192",
+     "002202",
+     "002212",
+     "002222",
+     "002232",
+     "002242",
+     "002252",
+     "002262",
+     "002272",
+     "002282",
+     "002292",
+     "002302",
+     "002322",
+     "002332",
+     "002342",
+     "002352",
+     "002362",
+     "002372",
+     "002382",
+     "002392",
+     "002402",
+     "002412",
+     "002422",
+     "002432",
+     "002442",
+     "002452",
+     "002462"
+    ]
+   },
+   "specials": {
+    "star": 3,
+    "dash": 39,
+    "wu": 11,
+    "yi": 0,
+    "null_cells": 144
+   },
+   "xlsx": {
+    "path": "data/research/p5g/a-002/a-native.xlsx",
+    "sheets": [
+     {
+      "title": "Page 1 - Table 1",
+      "max_row": 8,
+      "max_col": 29,
+      "merged": 54
+     },
+     {
+      "title": "Page 1 - Table 2",
+      "max_row": 9,
+      "max_col": 29,
+      "merged": 69
+     }
+    ]
+   }
+  },
+  "a-002-borderless": {
+   "run": "a-002-borderless",
+   "image": "002",
+   "meta": {
+    "extract_s": 1029.8,
+    "ocr_init_s": 1.8,
+    "versions": {
+     "img2table": "?",
+     "paddleocr": "3.7.0",
+     "paddlepaddle": "3.3.1"
+    },
+    "params": {
+     "lang": "ch",
+     "implicit_rows": false,
+     "implicit_columns": false,
+     "borderless_tables": true,
+     "min_confidence": 50,
+     "MKLDNN": "disabled-via-PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT=0"
+    }
+   },
+   "tables": [
+    {
+     "table": 0,
+     "rows": 3,
+     "cols": 4,
+     "codes": [
+      "002012",
+      "002022",
+      "002032"
+     ],
+     "dup_codes": {}
+    },
+    {
+     "table": 1,
+     "rows": 17,
+     "cols": 7,
+     "codes": [
+      "002042",
+      "002052",
+      "002062",
+      "002072",
+      "002082",
+      "002092",
+      "002102",
+      "002112",
+      "002122",
+      "002132",
+      "002142",
+      "002152",
+      "002162",
+      "002172",
+      "002182",
+      "002192",
+      "002202"
+     ],
+     "dup_codes": {}
+    },
+    {
+     "table": 2,
+     "rows": 20,
+     "cols": 7,
+     "codes": [
+      "002212",
+      "002222",
+      "002232",
+      "002242",
+      "002252",
+      "002262",
+      "002272",
+      "002292",
+      "002302",
+      "002312",
+      "002322",
+      "002332",
+      "002342",
+      "002352",
+      "002362",
+      "002372",
+      "002382",
+      "002392",
+      "002402",
+      "002412"
+     ],
+     "dup_codes": {}
+    },
+    {
+     "table": 3,
+     "rows": 5,
+     "cols": 11,
+     "codes": [],
+     "dup_codes": {}
+    },
+    {
+     "table": 4,
+     "rows": 3,
+     "cols": 9,
+     "codes": [],
+     "dup_codes": {}
+    },
+    {
+     "table": 5,
+     "rows": 14,
+     "cols": 18,
+     "codes": [
+      "002452"
+     ],
+     "dup_codes": {
+      "002452": 12
+     }
+    },
+    {
+     "table": 6,
+     "rows": 8,
+     "cols": 5,
+     "codes": [
+      "002452",
+      "002462"
+     ],
+     "dup_codes": {
+      "002452": 7
+     }
+    },
+    {
+     "table": 7,
+     "rows": 8,
+     "cols": 29,
+     "codes": [
+      "002472",
+      "002482",
+      "002492"
+     ],
+     "dup_codes": {
+      "002482": 2,
+      "002492": 2
+     }
+    },
+    {
+     "table": 8,
+     "rows": 9,
+     "cols": 29,
+     "codes": [
+      "002502",
+      "002512",
+      "002522"
+     ],
+     "dup_codes": {
+      "002502": 2,
+      "002512": 2,
+      "002522": 2
+     }
+    }
+   ],
+   "code_coverage": {
+    "found_unique": 48,
+    "candidate_unique": 51,
+    "missing": [
+     "002282",
+     "002422",
+     "002432",
+     "002442"
+    ]
+   },
+   "specials": {
+    "star": 7,
+    "dash": 65,
+    "wu": 23,
+    "yi": 0,
+    "null_cells": 296
+   },
+   "xlsx": {
+    "path": "data/research/p5g/a-002-borderless/a-native.xlsx",
+    "sheets": [
+     {
+      "title": "Page 1 - Table 1",
+      "max_row": 8,
+      "max_col": 29,
+      "merged": 54
+     },
+     {
+      "title": "Page 1 - Table 2",
+      "max_row": 9,
+      "max_col": 29,
+      "merged": 69
+     }
+    ]
+   }
+  },
+  "a-008": {
+   "run": "a-008",
+   "image": "008",
+   "meta": {
+    "extract_s": 550.5,
+    "ocr_init_s": 1.7,
+    "versions": {
+     "img2table": "?",
+     "paddleocr": "3.7.0",
+     "paddlepaddle": "3.3.1"
+    },
+    "params": {
+     "lang": "ch",
+     "implicit_rows": false,
+     "implicit_columns": false,
+     "borderless_tables": false,
+     "min_confidence": 50,
+     "MKLDNN": "disabled-via-PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT=0"
+    }
+   },
+   "tables": [
+    {
+     "table": 0,
+     "rows": 22,
+     "cols": 25,
+     "codes": [
+      "008012",
+      "008022",
+      "008032",
+      "008042",
+      "008052",
+      "008062",
+      "008072",
+      "008082",
+      "008092",
+      "008102",
+      "008112",
+      "008122",
+      "008132",
+      "008142",
+      "008152",
+      "008162",
+      "008172",
+      "008182",
+      "008192",
+      "008202"
+     ],
+     "dup_codes": {}
+    },
+    {
+     "table": 1,
+     "rows": 22,
+     "cols": 25,
+     "codes": [
+      "008212",
+      "008222",
+      "008232",
+      "008242",
+      "008252",
+      "008262",
+      "008272",
+      "008282",
+      "008292",
+      "008302",
+      "008312",
+      "008322",
+      "008332",
+      "008342",
+      "008352",
+      "008362",
+      "008372",
+      "008382",
+      "008392",
+      "008402"
+     ],
+     "dup_codes": {}
+    },
+    {
+     "table": 2,
+     "rows": 3,
+     "cols": 21,
+     "codes": [
+      "008412"
+     ],
+     "dup_codes": {}
+    },
+    {
+     "table": 3,
+     "rows": 4,
+     "cols": 29,
+     "codes": [
+      "008422"
+     ],
+     "dup_codes": {}
+    }
+   ],
+   "code_coverage": {
+    "found_unique": 42,
+    "candidate_unique": 42,
+    "missing": []
+   },
+   "specials": {
+    "star": 39,
+    "dash": 419,
+    "wu": 42,
+    "yi": 0,
+    "null_cells": 79
+   },
+   "xlsx": {
+    "path": "data/research/p5g/a-008/a-native.xlsx",
+    "sheets": [
+     {
+      "title": "Page 1 - Table 1",
+      "max_row": 22,
+      "max_col": 25,
+      "merged": 8
+     },
+     {
+      "title": "Page 1 - Table 2",
+      "max_row": 22,
+      "max_col": 25,
+      "merged": 8
+     },
+     {
+      "title": "Page 1 - Table 3",
+      "max_row": 3,
+      "max_col": 21,
+      "merged": 8
+     },
+     {
+      "title": "Page 1 - Table 4",
+      "max_row": 4,
+      "max_col": 29,
+      "merged": 20
+     }
+    ]
+   }
+  }
+ },
+ "comparison_rows": [
+  {
+   "image": "001",
+   "pipeline": "A-defaults",
+   "success": "yes",
+   "num_tables": 2,
+   "table_shapes": "22x25;22x23",
+   "code_coverage": "40 codes",
+   "missing_codes": "",
+   "star": 39,
+   "dash": 201,
+   "wu": 40,
+   "yi": 0,
+   "null_cells": 175,
+   "extract_s": 831.6,
+   "eval": "47-field-separate"
+  },
+  {
+   "image": "002",
+   "pipeline": "A-defaults",
+   "success": "yes",
+   "num_tables": 2,
+   "table_shapes": "8x29;9x29",
+   "code_coverage": "6/51",
+   "missing_codes": "002012|002022|002032|002042|002052|002062|002072|002082|002092|002102|002112|002122|002132|002142|002152|002162|002172|002182|002192|002202|002212|002222|002232|002242|002252|002262|002272|002282|002292|002302|002322|002332|002342|002352|002362|002372|002382|002392|002402|002412|002422|002432|002442|002452|002462",
+   "star": 3,
+   "dash": 39,
+   "wu": 11,
+   "yi": 0,
+   "null_cells": 144,
+   "extract_s": 1032.4,
+   "eval": "structure+usability"
+  },
+  {
+   "image": "002",
+   "pipeline": "A-borderless",
+   "success": "yes",
+   "num_tables": 9,
+   "table_shapes": "3x4;17x7;20x7;5x11;3x9;14x18;8x5;8x29;9x29",
+   "code_coverage": "48/51",
+   "missing_codes": "002282|002422|002432|002442",
+   "star": 7,
+   "dash": 65,
+   "wu": 23,
+   "yi": 0,
+   "null_cells": 296,
+   "extract_s": 1029.8,
+   "eval": "structure+usability"
+  },
+  {
+   "image": "008",
+   "pipeline": "A-defaults",
+   "success": "yes",
+   "num_tables": 4,
+   "table_shapes": "22x25;22x25;3x21;4x29",
+   "code_coverage": "42/42",
+   "missing_codes": "",
+   "star": 39,
+   "dash": 419,
+   "wu": 42,
+   "yi": 0,
+   "null_cells": 79,
+   "extract_s": 550.5,
+   "eval": "structure+usability"
+  }
+ ]
+}

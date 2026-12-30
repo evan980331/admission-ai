@@ -1,0 +1,110 @@
+[
+ {
+  "code": "046282",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 0
+ },
+ {
+  "code": "049322",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "049322",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (049) 與學校代碼 (046) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "|",
+    "severity": "warning",
+    "message": "同級分標記非受控值：|"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 1
+ },
+ {
+  "code": "946432",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "946432",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (946) 與學校代碼 (046) 不符"
+   },
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "機",
+    "severity": "warning",
+    "message": "同級分標記非受控值：機"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 2
+ },
+ {
+  "code": "046512",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "ls",
+    "severity": "warning",
+    "message": "同級分標記非受控值：ls"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 3
+ },
+ {
+  "code": "246942",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "246942",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (246) 與學校代碼 (046) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 4
+ }
+]

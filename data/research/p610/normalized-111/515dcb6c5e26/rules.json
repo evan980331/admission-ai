@@ -1,0 +1,64 @@
+[
+ {
+  "code": "012092",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "012092",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (012) 與學校代碼 (017) 不符"
+   },
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 0
+ },
+ {
+  "code": "917262",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "917262",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (917) 與學校代碼 (017) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "smssbhil",
+    "severity": "warning",
+    "message": "同級分標記非受控值：smssbhil"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 1
+ },
+ {
+  "code": "017432",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "圖",
+    "severity": "warning",
+    "message": "同級分標記非受控值：圖"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 2
+ }
+]

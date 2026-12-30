@@ -1,0 +1,2790 @@
+{
+ "research_only": true,
+ "created_at": "2026-10-11T16:03:53.771597+00:00",
+ "rule": "truth ONLY from P5-H sample (uncertain excluded) + P5-L 4 reviewed cells; 001 GT never used for 008; agreement is never correctness; gemini eq has no column semantics (proxy rule documented per field)",
+ "sources": {
+  "image": "data/raw/official/114/apply-sieve/report/114_008.png",
+  "image_sha256": "a181de043229e86b5bfbc83fb443f9dabf6c9ec642141d290d6f05cad3e9a4d1",
+  "paddle": "data/research/p5g/a-008/a-table{0..3}.json (img2table2.0.0+PaddleOCR3.7.0-ch-defaults)",
+  "gemini": "data/research/gemini-ocr/114_008.gemini.json (gemini-3.1-flash-lite, 2026-10-11)",
+  "gt": [
+   "data/research/p5h/sample-008.csv",
+   "data/research/p5l/review-008.csv"
+  ],
+  "gt_isolation": "tests/fixtures/sieve/groundtruth-114-001.json is school 001; NOT used"
+ },
+ "departments": [
+  {
+   "code": "008012",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008012",
+     "gemini": "008012",
+     "gt": "008012",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": "無",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "name": {
+     "paddle": "應用數學系",
+     "gemini": "應用數學系",
+     "gt": "應用數學系",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "quota": {
+     "paddle": "68",
+     "gemini": "68",
+     "gt": "68",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "s1_first": {
+     "paddle": "數學A8",
+     "gemini": "數學A8",
+     "gt": "數學A8",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "數學A8",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": "*",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": "--",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008022",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008022",
+     "gemini": "008022",
+     "gt": "008022",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": "無",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "name": {
+     "paddle": "物理學系物理組",
+     "gemini": "物理學系光電與材料科學組",
+     "gt": "物理學系物理組",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "quota": {
+     "paddle": "36",
+     "gemini": "36",
+     "gt": "36",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "s1_first": {
+     "paddle": "自然9",
+     "gemini": "自然9",
+     "gt": "自然9",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "數學A9",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": "*",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": "--",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008032",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008032",
+     "gemini": "008032",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "物理學系光電與材料科學組",
+     "gemini": "物理學系光電與材料科學組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "39",
+     "gemini": "39",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "自然10",
+     "gemini": "自然10",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "數學A9",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008042",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008042",
+     "gemini": "008042",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "化學系化學組",
+     "gemini": "化學系化學組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "40",
+     "gemini": "40",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "(英文+數學A)15",
+     "gemini": "(英文+數學A)15",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "自然11",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008052",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008052",
+     "gemini": "008052",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "化學系材料化學組",
+     "gemini": "化學系材料化學組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "37",
+     "gemini": "37",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "(英文+數學A)15",
+     "gemini": "(英文+數學A)15",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "自然12",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008062",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008062",
+     "gemini": "008062",
+     "gt": "008062",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": "無",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "name": {
+     "paddle": "心理學系",
+     "gemini": "心理學系",
+     "gt": "心理學系",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "quota": {
+     "paddle": "74",
+     "gemini": "74",
+     "gt": "74",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "s1_first": {
+     "paddle": "國英數A自34",
+     "gemini": "(英文數學A)34",
+     "gt": "國英數A自34",
+     "gt_src": "P5-L-review",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "數學A7",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": "*",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": "--",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008072",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008072",
+     "gemini": "008072",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "生物科技學系",
+     "gemini": "生物科技學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "68",
+     "gemini": "68",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "自然8",
+     "gemini": "自然8",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "英文8",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008082",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008082",
+     "gemini": "008082",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "化學工程學系綠能製程組",
+     "gemini": "化學工程學系綠能製程組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "36",
+     "gemini": "36",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "英數A自27",
+     "gemini": "英數A自27",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008092",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008092",
+     "gemini": "008092",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "化學工程學系生化工程組",
+     "gemini": "化學工程學系生化工程組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "36",
+     "gemini": "36",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "英數A自29",
+     "gemini": "英數A自29",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008102",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008102",
+     "gemini": "008102",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "化學工程學系材料工程組",
+     "gemini": "化學工程學系材料工程組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "35",
+     "gemini": "35",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "英數A自31",
+     "gemini": "英數A自31",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008112",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008112",
+     "gemini": "008112",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "土木工程學系",
+     "gemini": "土木工程學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "108",
+     "gemini": "108",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "(國文+數學A)18",
+     "gemini": "(國文+數學A)18",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008122",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008122",
+     "gemini": "008122",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "機械工程學系",
+     "gemini": "機械工程學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "123",
+     "gemini": "123",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "數學A8",
+     "gemini": "數學A8",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "國數A自29",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008132",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008132",
+     "gemini": "008132",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "生物醫學工程學系",
+     "gemini": "生物醫學工程學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "76",
+     "gemini": "76",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "自然11",
+     "gemini": "自然11",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008142",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008142",
+     "gemini": "008142",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "環境工程學系",
+     "gemini": "環境工程學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "37",
+     "gemini": "37",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "自然9",
+     "gemini": "自然9",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "國英自28",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008152",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008152",
+     "gemini": "008152",
+     "gt": "008152",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": "無",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "name": {
+     "paddle": "電機資訊學院學士班",
+     "gemini": "電機資訊學院學士班",
+     "gt": "電機資訊學院學士班",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "quota": {
+     "paddle": "28",
+     "gemini": "28",
+     "gt": "28",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "s1_first": {
+     "paddle": "數學A10",
+     "gemini": "數學A10",
+     "gt": "數學A10",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": "*",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": "--",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008162",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008162",
+     "gemini": "008162",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "工業與系統工程學系工程組",
+     "gemini": "工業與系統工程學系工程組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "64",
+     "gemini": "64",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "(國文+數學A)18",
+     "gemini": "(國文+數學A)18",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008172",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008172",
+     "gemini": "008172",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "工業與系統工程學系管理組",
+     "gemini": "工業與系統工程學系管理組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "29",
+     "gemini": "29",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "(國文+英文)20",
+     "gemini": "(國文+英文)20",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008182",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008182",
+     "gemini": "008182",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "電子工程學系",
+     "gemini": "電子工程學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "100",
+     "gemini": "100",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "英文11",
+     "gemini": "英文11",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008192",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008192",
+     "gemini": "008192",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "資訊工程學系",
+     "gemini": "資訊工程學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "66",
+     "gemini": "66",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "英文12",
+     "gemini": "英文12",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008202",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 0,
+   "fields": {
+    "code": {
+     "paddle": "008202",
+     "gemini": "008202",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "電機工程學系",
+     "gemini": "電機工程學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "73",
+     "gemini": "73",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "(英文+數學A)21",
+     "gemini": "(英文+數學A)21",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008212",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008212",
+     "gemini": "008212",
+     "gt": "008212",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": "無",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "name": {
+     "paddle": "中原大學美國威大密爾瓦基分校電機與資訊工程雙學士學位學程",
+     "gemini": "中原大學美國威大學爾瓦基分校電機與資訊工程雙學士學位學程",
+     "gt": "中原大學美國威大密爾瓦基分校電機與資訊工程雙學士學位學程",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "quota": {
+     "paddle": "15",
+     "gemini": "15",
+     "gt": "15",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "s1_first": {
+     "paddle": "(英文+數學A)18",
+     "gemini": "(英文+數學A)18",
+     "gt": "(英文+數學A)18",
+     "gt_src": "P5-L-review",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": "*",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": "--",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008222",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008222",
+     "gemini": "008222",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "電機資訊學院智慧運算與大數據學士班",
+     "gemini": "電機資訊學院智慧聯網大數據學士班",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "33",
+     "gemini": "33",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "(英文+數學A)17",
+     "gemini": "(英文+數學A)17",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": "paddle=電機資訊學院智慧運算與大數據學士班 vs gemini=電機資訊學院智慧聯網大數據學士班 (no GT -> disputed)"
+  },
+  {
+   "code": "008232",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008232",
+     "gemini": "008232",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "企業管理學系服務業管理組",
+     "gemini": "企業管理學系服務業管理組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "32",
+     "gemini": "32",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "(國文+社會)18",
+     "gemini": "(國文+社會)18",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008242",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008242",
+     "gemini": "008242",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "企業管理學系高科技業管理組",
+     "gemini": "企業管理學系高科技管理組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "33",
+     "gemini": "33",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "(國文+社會)21",
+     "gemini": "(國文+社會)21",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": "paddle=企業管理學系高科技業管理組 vs gemini=企業管理學系高科技管理組 (no GT -> disputed)"
+  },
+  {
+   "code": "008252",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008252",
+     "gemini": "008252",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "企業管理學系工商管理組",
+     "gemini": "企業管理學系工商管理組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "59",
+     "gemini": "59",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "(國文+社會)22",
+     "gemini": "(國文+社會)22",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008262",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008262",
+     "gemini": "008262",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "國際經營與貿易學系",
+     "gemini": "國際經營與貿易學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "52",
+     "gemini": "52",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "數學B5",
+     "gemini": "數學B5",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "(國文+社會)20",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008272",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008272",
+     "gemini": "008272",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "會計學系",
+     "gemini": "會計學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "86",
+     "gemini": "86",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "(英文+社會)16",
+     "gemini": "(國文+社會)16",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008282",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008282",
+     "gemini": "008282",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "資訊管理學系",
+     "gemini": "資訊管理學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "48",
+     "gemini": "48",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "國文12",
+     "gemini": "國文12",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008292",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008292",
+     "gemini": "008292",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "財務金融學系",
+     "gemini": "財務金融學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "65",
+     "gemini": "65",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "國文11",
+     "gemini": "國文11",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "社會12",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008302",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008302",
+     "gemini": "008302",
+     "gt": "008302",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": "無",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "name": {
+     "paddle": "中原大學與美國天普大學商學管理雙學士學位學程",
+     "gemini": "中原大學與美國天普大學商學管理雙學士學位學程",
+     "gt": "中原大學與美國天普大學商學管理雙學士學位學程",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "quota": {
+     "paddle": "12",
+     "gemini": "12",
+     "gt": "12",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "s1_first": {
+     "paddle": "國文10",
+     "gemini": "國文10",
+     "gt": "國文10",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "英文8",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": "*",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": "--",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008312",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008312",
+     "gemini": "008312",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "財經法律學系財貿法組",
+     "gemini": "財經法律學系財經法組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "32",
+     "gemini": "32",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "國文12",
+     "gemini": "國文12",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "英文9",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": "paddle=財經法律學系財貿法組 vs gemini=財經法律學系財經法組 (no GT -> disputed)"
+  },
+  {
+   "code": "008322",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008322",
+     "gemini": "008322",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "財經法律學系科技法組",
+     "gemini": "財經法律學系科技法組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "32",
+     "gemini": "32",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "國文11",
+     "gemini": "國文11",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "英文10",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008332",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008332",
+     "gemini": "008332",
+     "gt": "008332",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": "無",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "name": {
+     "paddle": "建築學系",
+     "gemini": "建築學系",
+     "gt": "建築學系",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "quota": {
+     "paddle": "36",
+     "gemini": "36",
+     "gt": "36",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "s1_first": {
+     "paddle": "國英數A30",
+     "gemini": "國英數A30",
+     "gt": "國英數A30",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": "*",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": "--",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008342",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008342",
+     "gemini": "008342",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "室內設計學系",
+     "gemini": "室內設計學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "33",
+     "gemini": "33",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "國文11",
+     "gemini": "國文11",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "國英社32",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008352",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008352",
+     "gemini": "008352",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "商業設計學系商業設計組",
+     "gemini": "商業設計學系商業設計組",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "32",
+     "gemini": "32",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "國英21",
+     "gemini": "國英21",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008362",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008362",
+     "gemini": "008362",
+     "gt": "008362",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": "無",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "name": {
+     "paddle": "商業設計學系產品設計組乙類",
+     "gemini": "商業設計學系產品設計乙類",
+     "gt": "商業設計學系產品設計組乙類",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "quota": {
+     "paddle": "5",
+     "gemini": "5",
+     "gt": "5",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "s1_first": {
+     "paddle": "國英自30",
+     "gemini": "國英自30",
+     "gt": "國英自30",
+     "gt_src": "P5-L-review",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": "*",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": "--",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008372",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008372",
+     "gemini": "008372",
+     "gt": "008372",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": "無",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "name": {
+     "paddle": "地景建築學系",
+     "gemini": "地景建築學系",
+     "gt": "地景建築學系",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "quota": {
+     "paddle": "36",
+     "gemini": "36",
+     "gt": "36",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "s1_first": {
+     "paddle": "國文11",
+     "gemini": "國文11",
+     "gt": "國文11",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "--",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": "*",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--present",
+     "gt": "--",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008382",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008382",
+     "gemini": "008382",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "英國牛津布魯克斯大學建築及都市設計雙學士學位學程",
+     "gemini": "英國中津肯普大學建築及都市設計雙學士學位學程",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "12",
+     "gemini": "12",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "國文11",
+     "gemini": "國文11",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": null,
+     "gemini": "英文8",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": "paddle=英國牛津布魯克斯大學建築及都市設計雙學士學位學程 vs gemini=英國中津肯普大學建築及都市設計雙學士學位學程 (no GT -> disputed)"
+  },
+  {
+   "code": "008392",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008392",
+     "gemini": "008392",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "name": {
+     "paddle": "特殊教育學系",
+     "gemini": "特殊教育學系",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "quota": {
+     "paddle": "28",
+     "gemini": "28",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "s1_first": {
+     "paddle": "英文6",
+     "gemini": "英文6",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "eq_last": {
+     "paddle": "-–",
+     "gemini": "國文11",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": null,
+     "gt_src": null,
+     "paddle_verdict": "unverified",
+     "gemini_verdict": "unverified"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008402",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 1,
+   "fields": {
+    "code": {
+     "paddle": "008402",
+     "gemini": "008402",
+     "gt": "008402",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": "無",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "name": {
+     "paddle": "應用外國語文學系",
+     "gemini": "應用外國語文學系",
+     "gt": "應用外國語文學系",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "quota": {
+     "paddle": "61",
+     "gemini": "61",
+     "gt": "61",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "s1_first": {
+     "paddle": "國文10",
+     "gemini": "國文10",
+     "gt": "國文10",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "英文9",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": "*",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": "--",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008412",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 2,
+   "fields": {
+    "code": {
+     "paddle": "008412",
+     "gemini": "008412",
+     "gt": "008412",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": "無",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "name": {
+     "paddle": "應用華語文學系",
+     "gemini": "應用語文學系",
+     "gt": "應用華語文學系",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "quota": {
+     "paddle": "74",
+     "gemini": "74",
+     "gt": "74",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "s1_first": {
+     "paddle": "英文5",
+     "gemini": "英文5",
+     "gt": "英文5",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "eq_last": {
+     "paddle": "*",
+     "gemini": "國文10",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": "*",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": "--",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    }
+   },
+   "name_dispute": null
+  },
+  {
+   "code": "008422",
+   "paddle_present": true,
+   "gemini_present": true,
+   "table": 3,
+   "fields": {
+    "code": {
+     "paddle": "008422",
+     "gemini": "008422",
+     "gt": "008422",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "gender": {
+     "paddle": "無",
+     "gemini": "無",
+     "gt": "無",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "name": {
+     "paddle": "商業設計學系產品設計組甲類",
+     "gemini": "商業設計學系產品設計甲",
+     "gt": "商業設計學系產品設計組甲類",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    },
+    "quota": {
+     "paddle": "14",
+     "gemini": "14",
+     "gt": "14",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "s1_first": {
+     "paddle": "彩繪技法72",
+     "gemini": "彩繪技法72",
+     "gt": "彩繪技法72",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_hit"
+    },
+    "eq_last": {
+     "paddle": null,
+     "gemini": "創意表現75",
+     "gemini_note": "screening_last is last-nonempty-screening, NOT the eq column; tail dashes/stars dropped",
+     "gt": "--",
+     "gt_src": "P5-L-review",
+     "paddle_verdict": "verified_miss",
+     "gemini_verdict": "verified_miss"
+    },
+    "dash_seen": {
+     "paddle": "--present",
+     "gemini": "--absent",
+     "gt": "--",
+     "gt_src": "P5-H-sample",
+     "paddle_verdict": "verified_hit",
+     "gemini_verdict": "verified_miss"
+    }
+   },
+   "name_dispute": null
+  }
+ ]
+}

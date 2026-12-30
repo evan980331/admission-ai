@@ -1,0 +1,768 @@
+{
+ "research_only": true,
+ "runId": "29ad091a602a",
+ "school": "004",
+ "count": 3,
+ "items": [
+  {
+   "research_only": true,
+   "academicYear": 111,
+   "schoolCode": "004",
+   "departmentCode": "904162",
+   "departmentName": "|無了利所海洋工程學人|",
+   "groupName": null,
+   "programType": "application",
+   "identityKey": "111|004|904162|application|NULL",
+   "quota": "26",
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "|",
+   "needsReview": true,
+   "reviewReasons": [
+    "eq-unknown:|",
+    "no-subject-rules",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/004.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/004.htm",
+    "capturedAt": "2026-10-26T06:55:51.694Z",
+    "sha256": "4acb12f13d98be56766189e4167180141fa53b7198a8d7cc75a6c84d460e7292",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_004.png",
+    "y0": 600,
+    "y1": 638,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 24,
+      "x1": 79
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 90,
+      "x1": 554
+     },
+     {
+      "semantic": "quota",
+      "x0": 569,
+      "x1": 595
+     },
+     {
+      "semantic": "check",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "mult",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 1993,
+      "x1": 2010
+     }
+    ]
+   },
+   "raw": {
+    "code": "904162",
+    "rowId": "anchor-904162",
+    "y0": 600,
+    "y1": 638,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "904162",
+      "kind": "numeric",
+      "tokenOrders": [
+       674
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:904162",
+       "stream:code",
+       "tokens:674"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:904162",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|無了利所海洋工程學人|",
+      "kind": "text",
+      "tokenOrders": [
+       675,
+       676,
+       677,
+       678,
+       679,
+       680,
+       681,
+       682,
+       683,
+       684
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:904162",
+       "stream:name",
+       "tokens:675,676,677,678,679,680,681,682,683,684"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "26",
+      "kind": "numeric",
+      "tokenOrders": [
+       685
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:904162",
+       "stream:quota",
+       "tokens:685"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:904162",
+       "stream:check",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(0/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:904162",
+       "stream:mult",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "mult-missing"
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:904162",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "|",
+      "kind": "text",
+      "tokenOrders": [
+       725
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:904162",
+       "stream:eq",
+       "tokens:725"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "[上904162|無了利所海洋工程學人|26|均机|均楷前機|一|一|前楷-|6|8|3「||一|4|-|英X8|國X11|自然|加學Al0|-|-|*|"
+   },
+   "ruleOverall": "fail",
+   "ruleViolations": [
+    {
+     "rule": "department-code-school-match",
+     "field": "departmentCode",
+     "value": "904162",
+     "severity": "fail",
+     "message": "代碼前 3 碼 (904) 與學校代碼 (004) 不符"
+    },
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "|",
+     "severity": "warning",
+     "message": "同級分標記非受控值：|"
+    }
+   ],
+   "needsHumanReview": true
+  },
+  {
+   "research_only": true,
+   "academicYear": 111,
+   "schoolCode": "004",
+   "departmentCode": "004932",
+   "departmentName": "|短成星招全力組Gt)|",
+   "groupName": null,
+   "programType": "application",
+   "identityKey": "111|004|004932|application|NULL",
+   "quota": "12",
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "Xi",
+   "needsReview": true,
+   "reviewReasons": [
+    "eq-unknown:Xi",
+    "no-subject-rules",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/004.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/004.htm",
+    "capturedAt": "2026-10-26T06:55:51.694Z",
+    "sha256": "4acb12f13d98be56766189e4167180141fa53b7198a8d7cc75a6c84d460e7292",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_004.png",
+    "y0": 1660,
+    "y1": 1697,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 31,
+      "x1": 79
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 90,
+      "x1": 555
+     },
+     {
+      "semantic": "quota",
+      "x0": 570,
+      "x1": 596
+     },
+     {
+      "semantic": "check",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "mult",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 1499,
+      "x1": 1525
+     }
+    ]
+   },
+   "raw": {
+    "code": "004932",
+    "rowId": "anchor-004932",
+    "y0": 1660,
+    "y1": 1697,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "004932",
+      "kind": "numeric",
+      "tokenOrders": [
+       2462
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004932",
+       "stream:code",
+       "tokens:2462"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004932",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|短成星招全力組Gt)|",
+      "kind": "composite",
+      "tokenOrders": [
+       2463,
+       2464,
+       2465,
+       2466,
+       2467,
+       2468,
+       2469,
+       2470,
+       2471
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004932",
+       "stream:name",
+       "tokens:2463,2464,2465,2466,2467,2468,2469,2470,2471"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "12",
+      "kind": "numeric",
+      "tokenOrders": [
+       2472
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004932",
+       "stream:quota",
+       "tokens:2472"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004932",
+       "stream:check",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(0/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004932",
+       "stream:mult",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "mult-missing"
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004932",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "Xi",
+      "kind": "text",
+      "tokenOrders": [
+       2490
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004932",
+       "stream:eq",
+       "tokens:2490"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "|004932|短成星招全力組Gt)|12|殉柚殉機|一的第4社會1|莫X8|國Xi"
+   },
+   "ruleOverall": "warning",
+   "ruleViolations": [
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "Xi",
+     "severity": "warning",
+     "message": "同級分標記非受控值：Xi"
+    }
+   ],
+   "needsHumanReview": false
+  },
+  {
+   "research_only": true,
+   "academicYear": 111,
+   "schoolCode": "004",
+   "departmentCode": "004572",
+   "departmentName": "|大|孔星招生成組(生點)|",
+   "groupName": "生點",
+   "programType": "application",
+   "identityKey": "111|004|004572|application|生點",
+   "quota": "16",
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "|",
+   "needsReview": true,
+   "reviewReasons": [
+    "eq-unknown:|",
+    "no-subject-rules",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/004.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/004.htm",
+    "capturedAt": "2026-10-26T06:55:51.694Z",
+    "sha256": "4acb12f13d98be56766189e4167180141fa53b7198a8d7cc75a6c84d460e7292",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_004.png",
+    "y0": 1748,
+    "y1": 1785,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 24,
+      "x1": 79
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 90,
+      "x1": 555
+     },
+     {
+      "semantic": "quota",
+      "x0": 570,
+      "x1": 596
+     },
+     {
+      "semantic": "check",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "mult",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 1992,
+      "x1": 2011
+     }
+    ]
+   },
+   "raw": {
+    "code": "004572",
+    "rowId": "anchor-004572",
+    "y0": 1748,
+    "y1": 1785,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "004572",
+      "kind": "numeric",
+      "tokenOrders": [
+       2589
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004572",
+       "stream:code",
+       "tokens:2589"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004572",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|大|孔星招生成組(生點)|",
+      "kind": "composite",
+      "tokenOrders": [
+       2590,
+       2591,
+       2592,
+       2593,
+       2594,
+       2595,
+       2596,
+       2597,
+       2598,
+       2599,
+       2600
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004572",
+       "stream:name",
+       "tokens:2590,2591,2592,2593,2594,2595,2596,2597,2598,2599,2600"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "16",
+      "kind": "numeric",
+      "tokenOrders": [
+       2601
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004572",
+       "stream:quota",
+       "tokens:2601"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004572",
+       "stream:check",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(0/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004572",
+       "stream:mult",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "mult-missing"
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004572",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "|",
+      "kind": "text",
+      "tokenOrders": [
+       2642
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:004572",
+       "stream:eq",
+       "tokens:2642"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "[上004572|大|孔星招生成組(生點)|16|--均柚|均禁|一|一|交李二|一|8|53|二|一|3|一|共X8|到#A6|自S1|-|=|-|=|"
+   },
+   "ruleOverall": "warning",
+   "ruleViolations": [
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "|",
+     "severity": "warning",
+     "message": "同級分標記非受控值：|"
+    }
+   ],
+   "needsHumanReview": false
+  }
+ ]
+}

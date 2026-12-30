@@ -1,0 +1,292 @@
+{
+ "research_only": true,
+ "runId": "b7cbb0bbfde3",
+ "school": "058",
+ "count": 1,
+ "items": [
+  {
+   "research_only": true,
+   "academicYear": 111,
+   "schoolCode": "058",
+   "departmentCode": "998102",
+   "departmentName": "|無際務人金融學系國還到國到國到區避到還到轉到各古到葉江華到主天華強還到到和還衝",
+   "groupName": null,
+   "programType": "application",
+   "identityKey": "111|058|998102|application|NULL",
+   "quota": "2",
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "圖",
+   "needsReview": true,
+   "reviewReasons": [
+    "eq-unknown:圖",
+    "no-subject-rules",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/058.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/058.htm",
+    "capturedAt": "2026-10-26T06:56:58.087Z",
+    "sha256": "4e9a42d6347bce18fb5fa6301c92a13a95211560ae961aae64060029153e3b28",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_058.png",
+    "y0": 424,
+    "y1": 464,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 29,
+      "x1": 77
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 87,
+      "x1": 1255
+     },
+     {
+      "semantic": "quota",
+      "x0": 1254,
+      "x1": 1289
+     },
+     {
+      "semantic": "check",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "mult",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 1990,
+      "x1": 2011
+     }
+    ]
+   },
+   "raw": {
+    "code": "998102",
+    "rowId": "anchor-998102",
+    "y0": 424,
+    "y1": 464,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "998102",
+      "kind": "numeric",
+      "tokenOrders": [
+       231
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:998102",
+       "stream:code",
+       "tokens:231"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:998102",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|無際務人金融學系國還到國到國到區避到還到轉到各古到葉江華到主天華強還到到和還衝",
+      "kind": "text",
+      "tokenOrders": [
+       232,
+       233,
+       234,
+       235,
+       236,
+       237,
+       238,
+       239,
+       240,
+       241,
+       242,
+       243,
+       244,
+       245,
+       246,
+       247,
+       248,
+       249,
+       250,
+       251,
+       252,
+       253,
+       254,
+       255,
+       256,
+       257,
+       258,
+       259,
+       260,
+       261,
+       262,
+       263,
+       264,
+       265,
+       266,
+       267
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:998102",
+       "stream:name",
+       "tokens:232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "2",
+      "kind": "numeric",
+      "tokenOrders": [
+       268
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:998102",
+       "stream:quota",
+       "tokens:268"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:998102",
+       "stream:check",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(0/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:998102",
+       "stream:mult",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "mult-missing"
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:998102",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "圖",
+      "kind": "text",
+      "tokenOrders": [
+       300
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:998102",
+       "stream:eq",
+       "tokens:300"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "|998102|無際務人金融學系國還到國到國到區避到還到轉到各古到葉江華到主天華強還到到和還衝2天加還天各還寬寬生入守還圖說到福神轉宮燈到神神對還加本補生加圖放到加圖"
+   },
+   "ruleOverall": "fail",
+   "ruleViolations": [
+    {
+     "rule": "department-code-school-match",
+     "field": "departmentCode",
+     "value": "998102",
+     "severity": "fail",
+     "message": "代碼前 3 碼 (998) 與學校代碼 (058) 不符"
+    },
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "圖",
+     "severity": "warning",
+     "message": "同級分標記非受控值：圖"
+    }
+   ],
+   "needsHumanReview": true
+  }
+ ]
+}

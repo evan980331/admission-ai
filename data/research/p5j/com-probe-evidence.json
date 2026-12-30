@@ -1,0 +1,195 @@
+{
+  "schema": "p0j1-com-probe-evidence/v1",
+  "generated_at": "2026-10-18",
+  "mode": "research_only",
+  "target": "https://www.com.tw/cross/",
+  "source_class": "candidate_unverified",
+  "access_method": "operator-visible browser tabs, read-only, one page at a time; no bulk enumeration; no file download; no form submit; no captcha solving; no login",
+  "db_writes": 0,
+  "migrations": 0,
+  "files_downloaded": 0,
+  "sha256_computed": 0,
+  "pii_copied": 0,
+  "note_on_pii": "only column structure and aggregate counts were inspected; no candidate row, no 准考證號, no name was recorded",
+  "probes": [
+    {
+      "url": "https://www.com.tw/cross/",
+      "status": "200",
+      "verified": [
+        "title: 115大學交叉查榜 | 快速好用的大學申請查榜平台-www.com.tw",
+        "banner: 115年 大學申請交叉查榜 第二階段 : 100% ( 2224 / 2224 ) 校系已放榜",
+        "per-school status text 全部放榜 for 64 schools (001,002,003,004,005,006,007,008,009,011,012,013,014,015,016,017,018,019,020,021,022,023,026,027,028,030,031,032,033,034,035,036,038,039,040,041,042,044,045,046,047,050,051,056,058,059,060,063,065,079,099,100,101,108,109,110,112,113,130,134,150,151,152,153)",
+        "footer disclaimer on every page: (網站榜單若有誤，以錄取學校公告榜單為準)",
+        "year sidebar links exist for 115..102 (110 and earlier labelled 指考, 111+ labelled 分科)"
+      ]
+    },
+    {
+      "url": "https://www.com.tw/cross/university_list114.html",
+      "status": "200",
+      "verified": [
+        "banner: 114年 大學申請交叉查榜 第二階段 : 99% ( 2162 / 2186 ) 校系已放榜",
+        "=> 24 departments NOT released in 114 per the site itself"
+      ]
+    },
+    {
+      "url": "https://www.com.tw/cross/tech_university_list115.html",
+      "status": "200",
+      "verified": [
+        "banner: 115學測科大申請交叉查榜 第二階段 : 74% ( 443 / 602 ) 校系已放榜",
+        "per-school status is date-based: 全部放榜 vs 5/22放榜 / 5/25放榜 / 5/27放榜"
+      ]
+    },
+    {
+      "url": "https://www.com.tw/cross/university_001_115.html",
+      "status": "200",
+      "verified": [
+        "columns: 學系 / 交叉查榜 / 校系分則查詢 / 已放榜 (no 放榜日 column in 115)",
+        "dept code is 6-digit (001012, 001022, ...)",
+        "校系分則查詢 links point directly to cac.edu.tw official 6-digit pages (115_001022.htm) => rule data is CAC official content"
+      ]
+    },
+    {
+      "url": "https://www.com.tw/cross/university_001_114.html",
+      "status": "200",
+      "verified": [
+        "columns include 校系分則 / 放榜日 / 已放榜 => column set differs between 114 and 115",
+        "154 交叉查榜 dept links on this school page"
+      ]
+    },
+    {
+      "url": "https://www.com.tw/cross/check_001022_NO_1_115_0_3.html",
+      "status": "200",
+      "verified": [
+        "roster table header: ['', 統計分析, 學測應試號碼, 姓 名, 校系名稱 [隱藏 科技大學校系], 二階甄試]",
+        "each candidate = a multi-row block: 學測應試號碼 + '考區 : <candidate high school>', then the list of departments that candidate applied to",
+        "no literal 正取 / 備取 / 未錄取 text anywhere on the page (count = 0 in 115 and 114)",
+        "result marker rendered as inline base64 PNG in class='leftred' container; 467 inline data-URI images, sizes 22x18 .. 90x20",
+        "467 candidate blocks on this page",
+        "page header links to CAC 第一階篩選標準 report (cac.edu.tw/CacLink/apply115/.../report/XXX.htm), CAC standard_html page, and a third-party host https://www.jctv.ntut.edu.tw/downloads/115/caac/115_repot_##.pdf"
+      ],
+      "unknown": [
+        "semantic meaning of the inline PNG marker (visual confirmation not possible: browser screenshot unavailable in this session)",
+        "roster population definition (all applicants vs stage-1 passers)"
+      ]
+    },
+    {
+      "url": "https://www.com.tw/cross/check_001022_NO_1_114_0_3.html",
+      "status": "200",
+      "verified": [
+        "same roster header and same image-marker rendering as 115; 642 inline data-URI images => field structure is consistent across 114/115"
+      ]
+    },
+    {
+      "url": "https://www.com.tw/cross/uncontinuequery115.html",
+      "status": "200",
+      "verified": [
+        "form: 貼上批次學測應試號碼 + 驗證碼 (captcha) + 查詢"
+      ],
+      "blocked": "captcha-gated bulk candidate lookup; not attempted, not solvable within policy"
+    },
+    {
+      "url": "https://www.com.tw/cross/namequery115.html",
+      "status": "200",
+      "verified": [
+        "form: 姓名 + 驗證碼 (captcha) + 查詢"
+      ],
+      "blocked": "captcha-gated name lookup; not attempted"
+    },
+    {
+      "url": "https://www.com.tw/cross/test_county115.html",
+      "status": "200",
+      "verified": [
+        "依考區（縣市）查榜 aggregate list: county -> count of 考區 (aggregate, non-PII)"
+      ]
+    },
+    {
+      "url": "https://www.com.tw/exam/university_list115.html",
+      "status": "200",
+      "verified": [
+        "this tree is 分科測驗 (distribution), not application; 58 school entries rendered on this page vs 64 on /cross/",
+        "URL pattern university_{school}_{year}.html"
+      ]
+    },
+    {
+      "url": "https://www.com.tw/exam/university_001_115.html",
+      "status": "200",
+      "verified": [
+        "columns: 校系代碼(4-digit) / 系名 / 榜單查詢 / 錄取分數(平均) / 採計科目",
+        "採計科目 rendered as img alt/title text (e.g. 歷史x1.25 地理x1 國文x1.5 英文x1.25)"
+      ]
+    },
+    {
+      "url": "https://www.com.tw/exam/check_0001_NO_0_115_0_3.html",
+      "status": "200",
+      "verified": [
+        "header fields: 共計錄取 19 人 / 分科測驗採計加權值 / 一般生錄取分數 265.50 / 同分參酌 國50 / 原住民·退伍軍·外僑生 錄取分數 '---' / 統計分析",
+        "roster columns: 准考證號碼 / 考區(candidate high school) / 校系名稱",
+        "aggregate block: 一般生 考區所在縣市分佈-統計分析 with per-city counts",
+        "fields 招收名額 / 第一階段 / 預定甄試人數 / 實際甄試人數 render BLANK on this page => must be treated as null, never 0"
+      ],
+      "note": "no candidate row was recorded; only structure and aggregates"
+    },
+    {
+      "url": "https://www.com.tw/exam/group_list_a115.html",
+      "status": "200",
+      "verified": [
+        "title 各系組最低錄取分數 - 115年分科測驗查榜落點分析; index organised by 採計科目組合 (第一/二/三類組)"
+      ],
+      "unknown": "per-combination department table not reachable as a plain link (not an <a>); inner page content unverified"
+    },
+    {
+      "url": "https://www.com.tw/robots.txt",
+      "status": "200",
+      "verified": [
+        "content is only: 'User-agent: Mediapartners-Google' + 'Disallow: /'",
+        "no User-agent: * group, no explicit allow for general agents"
+      ],
+      "interpretation": "per project conservative policy this equals 'no explicit permission' -> manual browsing only, no automated bulk collection"
+    },
+    {
+      "url": "https://www.com.tw/",
+      "status": "200",
+      "verified": [
+        "no 服務條款 / 隱私政策 / 著作權 / 授權 links in footer; footer contains only '祝你 金榜題名' + the disclaimer"
+      ],
+      "unknown": "terms of service, privacy policy, licensing = unknown"
+    },
+    {
+      "url": "https://www.com.tw/p.html",
+      "status": "200",
+      "verified": [
+        "service index page (落點分析/備審指引/歷年試題); no terms/privacy/licence links found"
+      ]
+    }
+  ],
+  "metrics_not_to_be_conflated": {
+    "official_cac_115_dept_groups": 2206,
+    "com_115_universe": 2224,
+    "com_115_reported_released": 2224,
+    "com_114_universe": 2186,
+    "com_114_reported_released": 2162,
+    "com_115_tech_universe": 602,
+    "com_115_tech_reported_released": 443,
+    "com_departments_with_actual_result_data": "unknown (not enumerated)",
+    "com_parseable_result_rows": "unknown (result marker semantics unverified)"
+  },
+  "unresolved": [
+    "COM 2224 vs CAC 2206: composition of the 18-row difference",
+    "roster population definition",
+    "inline PNG marker semantics",
+    "cross-year stability of COM codes",
+    "terms/licensing/authorization",
+    "how the rosters are produced (official feed / user report / crawl)"
+  ],
+  "gates": {
+    "C1_policy_confirmed": false,
+    "C2_counts_reproducible": false,
+    "C3_provenance_and_representativeness": false,
+    "C4_duplicates_and_crossyear_keys": false,
+    "C5_label_definition_fixed": false,
+    "C6_missing_vs_not_released_vs_not_admitted_separated": true,
+    "C7_application_vs_distribution_separated": true,
+    "C8_enough_for_backtest": false,
+    "C9_no_personal_probability_claim": true
+  }
+}

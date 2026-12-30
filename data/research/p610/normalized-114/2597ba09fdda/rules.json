@@ -1,0 +1,188 @@
+[
+ {
+  "code": "907062",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "907062",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (907) 與學校代碼 (007) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "其",
+    "severity": "warning",
+    "message": "同級分標記非受控值：其"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 0
+ },
+ {
+  "code": "007112",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "英文",
+    "severity": "warning",
+    "message": "同級分標記非受控值：英文"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 1
+ },
+ {
+  "code": "007132",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "協和",
+    "severity": "warning",
+    "message": "同級分標記非受控值：協和"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 2
+ },
+ {
+  "code": "007162",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "自然",
+    "severity": "warning",
+    "message": "同級分標記非受控值：自然"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 3
+ },
+ {
+  "code": "007182",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 4
+ },
+ {
+  "code": "007202",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 5
+ },
+ {
+  "code": "007222",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "國",
+    "severity": "warning",
+    "message": "同級分標記非受控值：國"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 6
+ },
+ {
+  "code": "007242",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "自然",
+    "severity": "warning",
+    "message": "同級分標記非受控值：自然"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 7
+ },
+ {
+  "code": "907262",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "907262",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (907) 與學校代碼 (007) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "自然",
+    "severity": "warning",
+    "message": "同級分標記非受控值：自然"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 8
+ }
+]

@@ -1,0 +1,13 @@
+rule_id,area,check,pass_criteria,fail_action,evidence_needed
+R01,identity,校系身分（school+code+正規化名三元一致）,"三元一致才可比對；任一漂移→identity_unresolved",抑制欄位差異並送人工,同年度官方來源雙方
+R02,cross-year,跨年度對應禁止唯代碼歸戶,更名／分組／管道變即unresolved,禁止歸戶；114缺源即blocked,兩年官方分則原文
+R03,quota-gender,名額數字型別＋性別枚舉（無/男/女/空白各態）,型別不合或枚舉外→needs_review,退回人工；25/29類異值須第二證據,原圖格＋獨立源
+R04,sieve,檢定／倍率／順序集合比對（有序）,順序錯位按changed逐格；缺格按removed(須先排除未覆蓋),先判定覆蓋再判值,表頭＋儲存格座標
+R05,specials,--/*/無/''/null/0六態區分,"任一合併即fail；null只表無內容",整批退回；星號零檢出即告警,原生格影像
+R06,coverage,OCR列數 vs 官方候選清單覆蓋率,未錨定列記未覆蓋（非不存在）,"001頂部5列、002主表體皆記未覆蓋",候選清單＋錨定記錄
+R07,evidence,欄位座標／裁切證據,每候選有region或缺失聲明,無證據→needs_review,座標／裁切檔
+R08,provenance,原始雜湊與產物血緣,source_sha256必備；衍生註明母產物,缺源→rejected候選（非不存在）,sha＋血緣鏈
+R09,correlated-error,多模型一致≠正確（machine_agreed上限 locked）,一致仍須獨立證據才可升級,禁止自動升級source_verified,獨立源或人工
+R10,drift,同校系多年度身分漂移偵測,名稱／管道變即unresolved,年度紀錄永不合併,多年官方來源
+R11,missing,來源缺失／欄位缺失／真空值三區分,缺源≠條件變動≠空白,誤標即fail,缺失聲明
+R12,confidence,OCR信心門檻,狀態＝尚未校準；不得編造門檻,任何寫死門檻fail,校準資料（目前無）

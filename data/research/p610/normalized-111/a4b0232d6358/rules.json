@@ -1,0 +1,312 @@
+[
+ {
+  "code": "947012",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "947012",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (947) 與學校代碼 (047) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "和",
+    "severity": "warning",
+    "message": "同級分標記非受控值：和"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 0
+ },
+ {
+  "code": "947032",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "947032",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (947) 與學校代碼 (047) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 1
+ },
+ {
+  "code": "047062",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 2
+ },
+ {
+  "code": "947072",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "947072",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (947) 與學校代碼 (047) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "和",
+    "severity": "warning",
+    "message": "同級分標記非受控值：和"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 3
+ },
+ {
+  "code": "047082",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 4
+ },
+ {
+  "code": "047092",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 5
+ },
+ {
+  "code": "947112",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "947112",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (947) 與學校代碼 (047) 不符"
+   },
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "multipliers.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有檢定標準但無篩選倍率"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 6
+ },
+ {
+  "code": "947132",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "947132",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (947) 與學校代碼 (047) 不符"
+   },
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 7
+ },
+ {
+  "code": "047142",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "楷",
+    "severity": "warning",
+    "message": "同級分標記非受控值：楷"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 8
+ },
+ {
+  "code": "047192",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 9
+ },
+ {
+  "code": "947172",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "947172",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (947) 與學校代碼 (047) 不符"
+   },
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 10
+ },
+ {
+  "code": "047222",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "本",
+    "severity": "warning",
+    "message": "同級分標記非受控值：本"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 11
+ },
+ {
+  "code": "047232",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 12
+ },
+ {
+  "code": "047252",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 13
+ },
+ {
+  "code": "947262",
+  "overall": "fail",
+  "violations": [
+   {
+    "rule": "department-code-school-match",
+    "field": "departmentCode",
+    "value": "947262",
+    "severity": "fail",
+    "message": "代碼前 3 碼 (947) 與學校代碼 (047) 不符"
+   },
+   {
+    "rule": "quota-present",
+    "field": "quota",
+    "value": null,
+    "severity": "warning",
+    "message": "招生名額缺漏（null，不補 0）"
+   }
+  ],
+  "autoPass": false,
+  "needsHumanReview": true,
+  "standardizedIndex": 14
+ }
+]

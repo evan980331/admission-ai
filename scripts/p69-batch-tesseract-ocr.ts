@@ -13,7 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 
 const ROOT = process.cwd();
 const TESSERACT = "C:\\Program Files\\Tesseract-OCR\\tesseract.exe";
@@ -23,7 +23,11 @@ const PREPROCESSOR = path.join(ROOT, "scripts", "p69-preprocess-ocr.py");
 const OUTPUT_ROOT = path.join(ROOT, "data", "research", "p610", "tesseract-runs");
 const LANGUAGE = "chi_tra";
 const PSM = "6";
-const RUNNER_VERSION = "p610-tesseract-runner-v1";
+const OEM = "1";
+// Concurrency: one Tesseract process per image, limited workers so each
+// engine keeps a single thread (OMP_THREAD_LIMIT=1).
+const CONCURRENCY = Number(process.env.OCR_CONCURRENCY ?? "3");
+const RUNNER_VERSION = "p610-tesseract-runner-v2";
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(name);
@@ -40,6 +44,36 @@ function shaFile(p: string): string {
 
 function ensureDir(p: string): void {
   fs.mkdirSync(p, { recursive: true });
+}
+
+function hasBestTessdata(): boolean {
+  return fs.existsSync(path.join(TESSDATA, `${LANGUAGE}_best.traineddata`));
+}
+
+/**
+ * Run Tesseract asynchronously (spawn, not spawnSync) so multiple images can
+ * be OCR'd in parallel. Each engine instance is pinned to a single thread via
+ * OMP_THREAD_LIMIT=1, which is usually faster than one multi-threaded process.
+ */
+function runTesseract(args: string[], env: NodeJS.ProcessEnv): Promise<{
+  stdout: string;
+  stderr: string;
+  status: number | null;
+  error: Error | null;
+}> {
+  return new Promise((resolve) => {
+    const child = spawn(TESSERACT, args, { windowsHide: true, env });
+    let stdout = "";
+    let stderr = "";
+    child.stdout.setEncoding("utf8");
+    child.stderr.setEncoding("utf8");
+    child.stdout.on("data", (d: string) => (stdout += d));
+    child.stderr.on("data", (d: string) => (stderr += d));
+    child.on("error", (e: Error) => resolve({ stdout, stderr, status: null, error: e }));
+    child.on("close", (code: number | null) =>
+      resolve({ stdout, stderr, status: code, error: null }),
+    );
+  });
 }
 
 function getPhotoDir(year: number): string {
@@ -60,14 +94,14 @@ function discoverPhotos(years: number[], schools: Set<string> | null): { year: n
   return photos.sort((a, b) => a.year - b.year || a.school.localeCompare(b.school));
 }
 
-export function parseTsvToWinRtFormat(tsvContent: string): {
+export interface WrLine {
+  pageNum: number;
   text: string;
   words: { text: string; x: number; y: number; w: number; h: number; confidence: number }[];
-}[] {
-  const lineMap = new Map<string, {
-    text: string;
-    words: { text: string; x: number; y: number; w: number; h: number; confidence: number }[];
-  }>();
+}
+
+export function parseTsvToWinRtFormat(tsvContent: string): WrLine[] {
+  const lineMap = new Map<string, WrLine>();
 
   for (const row of tsvContent.split(/\r?\n/)) {
     const cols = row.split("\t");
@@ -75,15 +109,16 @@ export function parseTsvToWinRtFormat(tsvContent: string): {
     const text = cols[11]?.trim() ?? "";
     if (!text) continue;
 
+    const pageNum = Number(cols[1]);
     const left = Number(cols[6]);
     const top = Number(cols[7]);
     const width = Number(cols[8]);
     const height = Number(cols[9]);
     const confidence = Number(cols[10]);
-    if (![left, top, width, height, confidence].every(Number.isFinite)) continue;
+    if (![pageNum, left, top, width, height, confidence].every(Number.isFinite)) continue;
 
     const lineKey = `${cols[1]}_${cols[2]}_${cols[3]}_${cols[4]}`;
-    const line = lineMap.get(lineKey) ?? { text: "", words: [] };
+    const line = lineMap.get(lineKey) ?? { pageNum, text: "", words: [] };
     line.words.push({ text, x: left, y: top, w: width, h: height, confidence });
     lineMap.set(lineKey, line);
   }
@@ -94,7 +129,9 @@ export function parseTsvToWinRtFormat(tsvContent: string): {
       line.text = line.words.map((word) => word.text).join("");
       return line;
     })
-    .sort((a, b) => (a.words[0]?.y ?? 0) - (b.words[0]?.y ?? 0));
+    // Multi-page Tesseract input emits page_num per image. Sort by page first,
+    // then by the first word's y so cell order is stable across pages.
+    .sort((a, b) => a.pageNum - b.pageNum || (a.words[0]?.y ?? 0) - (b.words[0]?.y ?? 0));
 }
 
 export function ocrOutputMatchesRun(
@@ -166,13 +203,17 @@ async function main(): Promise<void> {
   assertEngineSucceeded(versionResult);
   const engineVersion = versionResult.stdout.split(/\r?\n/, 1)[0] ?? "unknown";
   const trainedDataSha256 = shaFile(path.join(TESSDATA, `${LANGUAGE}.traineddata`));
+  const preprocessorSha256 = shaFile(PREPROCESSOR);
   const configuration = {
     runnerVersion: RUNNER_VERSION,
     engineVersion,
     language: LANGUAGE,
     psm: PSM,
+    oem: Number(OEM),
     trainedDataSha256,
-    preprocessVersion: "p69-preprocess-ocr.py",
+    preprocessorSha256,
+    preprocessVersion: path.basename(PREPROCESSOR),
+    tessdataMode: hasBestTessdata() ? "best" : "standard",
   };
   const configurationSha256 = crypto.createHash("sha256").update(JSON.stringify(configuration)).digest("hex");
 
@@ -291,16 +332,21 @@ async function main(): Promise<void> {
         windowsHide: true,
       });
 
-      const env = { ...process.env, TESSDATA_PREFIX: TESSDATA };
+      const env = {
+        ...process.env,
+        TESSDATA_PREFIX: TESSDATA,
+        OMP_THREAD_LIMIT: "1",
+      };
       stage = "engine";
       const result = spawnSync(TESSERACT, [
         preprocessedPath,
         path.join(attemptRoot, key),
         "--tessdata-dir", TESSDATA,
         "-l", LANGUAGE,
+        "--oem", OEM,
         "--psm", PSM,
         "-c", "tessedit_create_tsv=1",
-      ], { encoding: "utf8", timeout: 120000, windowsHide: true, env, maxBuffer: 64 * 1024 * 1024 });
+      ], { encoding: "utf8", timeout: 120000, windowsHide: true, env, maxBuffer: 256 * 1024 * 1024 });
       assertEngineSucceeded(result);
       const generatedTsvPath = path.join(attemptRoot, `${key}.tsv`);
       if (!fs.existsSync(generatedTsvPath)) throw new Error("Tesseract TSV output was not created");

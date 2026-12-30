@@ -1,0 +1,156 @@
+{
+  "schema": "p0j-source-probe-evidence/v1",
+  "generated_at": "2026-10-18",
+  "mode": "research_only",
+  "access_method": "operator-visible browser tabs, read-only, single page at a time; no bulk enumeration, no file download, no form submit, no login",
+  "robots_note": "cac.edu.tw robots Disallow:/ (documented 2026-10-04, NOT re-verified this round); ceec.edu.tw robots 404 -> conservative manual download; uac.edu.tw content-signals only",
+  "db_writes": 0,
+  "migrations": 0,
+  "probes": [
+    {
+      "url": "https://www.uac.edu.tw/",
+      "site": "UAC",
+      "result": "200",
+      "observed": "nav: 重要時程/招生簡章/校系分則/文件審查/下載專區/相關網站/高中作業專區/大學作業專區; latest-year links include 115_result_presentation.pdf, 115_result_data.pdf, 115_result_school_data.pdf, 114_result_presentation.pdf, 114_result_data.pdf, 114_result_school_data.pdf"
+    },
+    {
+      "url": "https://www.uac.edu.tw/downloads.htm",
+      "site": "UAC",
+      "result": "200",
+      "observed": "years 106-115, 15 items each; per-year files {YY}data/{YY}_04.pdf .. _15.pdf (110-114); item4=各系組最低錄取分數及錄取人數一覽表, item5=校系條件與招生名額錄取人數一覽表, item12=登記生錄取率分析表, item15=放榜記者會統計資料; 114 sizes: item4 1.20MB, item5 2.16MB"
+    },
+    {
+      "url": "https://www.uac.edu.tw/114data/114_04.pdf",
+      "site": "UAC",
+      "result": "linked-from-downloads (file not downloaded)",
+      "observed": "officially titled 114學年度大學分發入學各系組最低錄取分數及錄取人數一覽表; column set per public index text: 系組代碼/校名/系組名/採計及加權/錄取人數(含外加)/普通生錄取分數/普通生同分參酌/原住民/退伍軍人/僑生/蒙藏生/派外子女 錄取分數; empty shown as '-----'"
+    },
+    {
+      "url": "https://www.uac.edu.tw/113data/113_result_school_data.pdf",
+      "site": "UAC",
+      "result": "PDF loaded in viewer (not downloaded)",
+      "observed": "exists; text not extractable in this environment (pdf text layer not exposed)"
+    },
+    {
+      "url": "https://www.uac.edu.tw/112data/112_result_school_data.pdf",
+      "site": "UAC",
+      "result": "PDF loaded in viewer",
+      "observed": "exists"
+    },
+    {
+      "url": "https://www.uac.edu.tw/111data/111_result_school_data.pdf",
+      "site": "UAC",
+      "result": "PDF loaded in viewer",
+      "observed": "exists"
+    },
+    {
+      "url": "https://www.uac.edu.tw/110data/110_result_school_data.pdf",
+      "site": "UAC",
+      "result": "404 Not Found",
+      "observed": "110 uses different naming (downloads page lists 110data/110_04.pdf)"
+    },
+    {
+      "url": "https://www.uac.edu.tw/113data/113_result_data.pdf",
+      "site": "UAC",
+      "result": "404 Not Found",
+      "observed": "aggregate statistics file naming differs by year (111/112 exist)"
+    },
+    {
+      "url": "https://www2.uac.edu.tw/uac115_note/",
+      "site": "UAC",
+      "result": "200",
+      "observed": "01 採計科目組合及最低登記標準一覽表(html uac4129.html) / 02 accu.txt / 03 accu.xls / 04 4121.pdf 校系檢定及採計科目統計表 / 05 count.xlsx 各系組招生名額表 / 06 uacres.pdf 文件審查人數統計表"
+    },
+    {
+      "url": "https://www2.uac.edu.tw/uac114_note/ | uac113_note | uac112_note | uac111_note | uac110_note | uac109_note | uac108_note",
+      "site": "UAC",
+      "result": "200 (all seven)",
+      "observed": "identical file naming across 108-115 (uac4129.html, accu.txt, accu.xls, 4121.pdf, count.xlsx, uacres.pdf)"
+    },
+    {
+      "url": "https://www2.uac.edu.tw/uac115_note/uac4129.html",
+      "site": "UAC",
+      "result": "200",
+      "observed": "採計科目組合及最低登記標準一覽表; 164 rows for 115; columns 組合編號/分科測驗/學科能力測驗/術科考試/系組數/招生名額/最低登記標準 -> combination level, NOT dept level; 最低登記標準 is a registration threshold, must not be treated as result"
+    },
+    {
+      "url": "https://campus5.ncku.edu.tw/uac/rsco/",
+      "site": "UAC(sub)",
+      "result": "403 Forbidden",
+      "observed": "複查結果公告 unreachable from this environment; cannot be relied on"
+    },
+    {
+      "url": "https://www.cac.edu.tw/",
+      "site": "CAC",
+      "result": "200",
+      "observed": "JS shell with links to star116 and apply116 only"
+    },
+    {
+      "url": "https://www.cac.edu.tw/apply116/index.php",
+      "site": "CAC",
+      "result": "200",
+      "observed": "menu includes 校系分則查詢(query.php), 榜單(list.php), 放榜結果(result.php), 網路登記志願(rank.php), 網路分發(dispense.php), 放棄(abandon.php), 統計資料(stat_2.php), 歷年統計(history_statistics.php), 資料表件下載(download_4.php), 歷年資料查詢"
+    },
+    {
+      "url": "https://www.cac.edu.tw/apply116/history_statistics.php",
+      "site": "CAC",
+      "result": "200",
+      "observed": "year selector 102-115; per-year links to cacportal/apply_his_report/{YY}/{YY}_member_statistics.php and {YY}_sieve_standard/collegeList.htm"
+    },
+    {
+      "url": "https://www.cac.edu.tw/cacportal/apply_his_report/115/115_member_statistics.php",
+      "site": "CAC",
+      "result": "200",
+      "observed": "year-level aggregate only: 64 schools / 2206 depts / 50450 quota (national 19897, private 30553); 報名 78,280人 / 439,247校系數; 通過篩選 65,914人 / 190,120校系數; 正取 50,140; 備取 69,642; 獲分發 42,628; 放棄入學 2,471 (統計至115年6月14日); 外加名額 原住民/離島/願景 separately. NO per-department breakdown."
+    },
+    {
+      "url": "https://www.cac.edu.tw/apply115/stat_2.php",
+      "site": "CAC",
+      "result": "200",
+      "observed": "identical content to 115_member_statistics.php (same aggregate numbers)"
+    },
+    {
+      "url": "https://www.cac.edu.tw/apply115/result.php",
+      "site": "CAC",
+      "result": "200",
+      "observed": "entries: 第一階段篩選結果查詢(已停止查詢), 各校系招生名額及外加名額第一階段篩選通過名單(依學測應試號碼排序)(已停止查詢), 第一階段篩選結果複查申請(已停止申請), 第一階段篩選複查結果查詢(已停止查詢) -> candidate-level, login-gated, cycle-only, contains 應試號碼"
+    },
+    {
+      "url": "https://www.cac.edu.tw/apply115/list.php",
+      "site": "CAC",
+      "result": "200",
+      "observed": "各校榜單連結 page showed only toggle 依學校排列/依榜示日期排列; no school list links rendered (JS or season dependent) -> unverified, not usable as source this round"
+    },
+    {
+      "url": "https://www.cac.edu.tw/apply115/download_4.php | apply116/download_4.php",
+      "site": "CAC",
+      "result": "200",
+      "observed": "資料表件下載: '目前尚無資料' for both 115 and 116 -> no bulk structured download available"
+    },
+    {
+      "url": "https://www.ceec.edu.tw/",
+      "site": "CEEC",
+      "result": "200",
+      "observed": "sections: 高中英語聽力測驗 / 學科能力測驗 / 分科測驗 / 術科行政 / 公開資訊 / 下載專區"
+    },
+    {
+      "url": "https://www.ceec.edu.tw/xmdoc?xsmsid=0J018604485538810196",
+      "site": "CEEC",
+      "result": "200",
+      "observed": "學科能力測驗統計資料 index; per-year pages 106-115 via sid= parameter"
+    },
+    {
+      "url": "https://www.ceec.edu.tw/xmdoc/cont?xsmsid=0J018604485538810196&sid=0Q056289672991900264",
+      "site": "CEEC",
+      "result": "200",
+      "observed": "115學年度學科能力測驗統計圖表; 17 items, all .xls: 報名人數統計總表, 各考區及各分區試場考生人數統計表, 各選考組合報名人數總表, 缺考人數統計總表, 各集報學校報名人數統計總表, 原得總分與級分對照表, 各科級分人數百分比累計表, 2至4科不同科目組合級分人數百分比累計表, 各科級分人數百分比分布圖, 各科成績標準一覽表, 非選擇題題分及需第三閱差分表, 國語文寫作分數人數統計表, 英文非選擇題分數人數統計表, 答對率及鑑別度(圖/表), 選擇題選項分析. Cohort-level only; no department dimension; no admission results"
+    }
+  ],
+  "conclusions": {
+    "dept_level_result_source": "UAC 各系組最低錄取分數及錄取人數一覽表 (106-115), manual download required, PDF parsing + human verification",
+    "candidate_level_source": "none available publicly (CEEC publishes no candidate scores; CAC sieve pass list is login-gated and closed; school rosters are personal data)",
+    "year_aggregate_anchor": "CAC stat_2 / member_statistics (102-115) can be used only as total reconciliation anchor",
+    "files_downloaded": 0,
+    "sha256_computed": 0
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "p0k-uac-114-source-evidence/v1",
+  "generated_at": "2026-10-18",
+  "mode": "research_only",
+  "target": "University Admission Committee (UAC) — https://www.uac.edu.tw/",
+  "academic_year": "114",
+  "access_method": "operator-visible browser tabs, read-only page views only; NO file download, NO save, NO parsing of file contents, NO form submit",
+  "files_downloaded": 0,
+  "sha256_computed": 0,
+  "db_writes": 0,
+  "migrations": 0,
+  "probes": [
+    {
+      "url": "https://www.uac.edu.tw/robots.txt",
+      "status": "200",
+      "bytes_of_text": 1248,
+      "verified": [
+        "content is a content-signals preamble only: search / ai-input / ai-train signal definitions plus 'neither grants nor restricts' clause",
+        "no User-agent / Disallow / Allow directives anywhere in the file",
+        "no content-signal VALUES set for this site"
+      ],
+      "interpretation": "robots neither prohibits nor grants; project policy (docs/data-sources/official-115-application.md) keeps UAC on manual-download; ai-train permission must NOT be inferred"
+    },
+    {
+      "url": "https://www.uac.edu.tw/downloads.htm",
+      "status": "200",
+      "verified": [
+        "year blocks present: 115(no block observed),114,113,112,111,110,109,108,107,106 — 114 block is the first full block",
+        "114 block has exactly 15 items with titles, hrefs and file sizes as recorded in uac-114-file-inventory.md §1"
+      ],
+      "links_114": [
+        { "n": 1, "title": "114學年度大學分發入學招生簡章", "href": "114data/114recruit_s.pdf", "size": "2.55MB" },
+        { "n": 2, "title": "114高中學力代碼表", "href": "114data/high_school_code.xlsx", "size": "35kb" },
+        { "n": 3, "title": "採計組合最低登記標準、系組資訊及成績人數累計表", "href": "uac114_note/uac4129.html", "size": "--" },
+        { "n": 4, "title": "各系組最低錄取分數及錄取人數一覽表", "href": "114data/114_04.pdf", "size": "1.20MB" },
+        { "n": 5, "title": "校系條件與招生名額錄取人數一覽表", "href": "114data/114_05.pdf", "size": "2.16MB" },
+        { "n": 6, "title": "分發人數統計及填寫志願分析表", "href": "114data/114_06.pdf", "size": "113kb" },
+        { "n": 7, "title": "登記生填寫志願數統計表", "href": "114data/114_07.pdf", "size": "145kb" },
+        { "n": 8, "title": "錄取生填寫志願數統計表", "href": "114data/114_08.pdf", "size": "145kb" },
+        { "n": 9, "title": "錄取生錄取志願序統計表", "href": "114data/114_09.pdf", "size": "145kb" },
+        { "n": 10, "title": "特種生錄取率分析表", "href": "114data/114_10.pdf", "size": "118kb" },
+        { "n": 11, "title": "登記生出生年次分析表", "href": "114data/114_11.pdf", "size": "160kb" },
+        { "n": 12, "title": "登記生錄取率分析表", "href": "114data/114_12.pdf", "size": "120kb" },
+        { "n": 13, "title": "錄取生出生年次分析表", "href": "114data/114_13.pdf", "size": "160kb" },
+        { "n": 14, "title": "校系檢定及採計科目統計表", "href": "114data/114_14.pdf", "size": "72.3kb" },
+        { "n": 15, "title": "放榜記者會統計資料", "href": "114data/114_15.pdf", "size": "372kb" }
+      ]
+    },
+    {
+      "url": "https://www.uac.edu.tw/",
+      "status": "200",
+      "verified_links_114": [
+        { "text": "114學年度分發入學志願表申請", "href": "114data/apply_form.doc" },
+        { "text": "114學年度分發入學放榜記者會簡報", "href": "114data/114_result_presentation.pdf" },
+        { "text": "相關統計資料", "href": "114data/114_result_data.pdf" },
+        { "text": "114學年度分發入學各系組最低錄取標準表", "href": "114data/114_result_school_data.pdf" },
+        { "text": "114學年度分發入學招生訊息(含回流後招生名額、成績人數累計表、最低登記標準)", "href": "uac114_note/" },
+        { "text": "114學年度分發入學招生訊息公告", "href": "114data/1140729news.pdf" },
+        { "text": "114學年度登記志願單機版(更新最低登記標準)", "href": "114data/114single/" },
+        { "text": "下載離線更新版", "href": "https://www2.uac.edu.tw/114data/114single_web/" },
+        { "text": "114學年度大學分發入學登記相關資訊開放下載", "href": "114data/114inform.pdf" },
+        { "text": "114學年度大學分發入學招生簡章開放下載", "href": "114data/114recruit.pdf" },
+        { "text": "114分發入學增刪、更名、調整分組等異動系組列表", "href": "114data/114dept_upd.pdf" },
+        { "text": "114分發入學採計組合統計表", "href": "114data/114uacnote.pdf" },
+        { "text": "114學年度分發入學採計術科校系列表", "href": "114data/114_skill.pdf" },
+        { "text": "114學年度分發入學校系參採學測科目一覽表", "href": "114data/114_basic.pdf" },
+        { "text": "114學年度分發入學檢定英聽系組列表", "href": "114data/114EL.pdf" }
+      ],
+      "duplicate_candidates": [
+        "114recruit.pdf vs 114recruit_s.pdf (簡章)",
+        "114_15.pdf vs 114_result_presentation.pdf (放榜記者會統計)",
+        "114_04.pdf vs 114_result_school_data.pdf (最低錄取標準表) — same file? unknown"
+      ]
+    },
+    {
+      "url": "https://www2.uac.edu.tw/uac114_note/",
+      "status": "200",
+      "verified": [
+        "title: 大學考試入學分發委員會--114學年度招生訊息",
+        "6 numbered items with identical filenames across 108-115 (verified in P0-J for 108-115)"
+      ],
+      "items": [
+        { "n": "01", "label": "採計科目組合及最低登記標準一覽表", "href": "uac4129.html", "type": "html" },
+        { "n": "02", "label": "採計科目所有組合成績人數累計表", "href": "accu.txt", "type": "txt" },
+        { "n": "03", "label": "採計科目所有組合成績人數累計表", "href": "accu.xls", "type": "xls" },
+        { "n": "04", "label": "校系檢定及採計科目統計表", "href": "4121.pdf", "type": "pdf" },
+        { "n": "05", "label": "分發入學各系組招生名額表", "href": "count.xlsx", "type": "xlsx" },
+        { "n": "06", "label": "文件審查人數統計表", "href": "uacres.pdf", "type": "pdf" }
+      ]
+    },
+    {
+      "url": "https://www2.uac.edu.tw/uac114_note/uac4129.html",
+      "status": "200",
+      "verified": [
+        "title block: 114學年度大學分發入學 採計科目組合及最低登記標準一覽表",
+        "table rows: 164; distinct drill-down link sets: 161 x uacpdf/uac4135_N.pdf (系組資訊) and 161 x uacpdf/uac4131_N.pdf (組合成績人數累計) => 161 採計組合",
+        "columns: 組合編號 / 分科測驗 / 學科能力測驗 / 術科考試 / 系組數(註1) / 招生名額(註2) / 最低登記標準",
+        "註1: 點選系組數可查閱該採計組合之系組資訊; 註2: 點選招生名額可查閱該採計組合之組合成績人數累計表"
+      ],
+      "classification": "最低登記標準 = 規則/門檻，不是錄取結果",
+      "note": "322 drill-down PDFs exist; NOT included in the minimal download set"
+    }
+  ],
+  "minimal_download_set_proposed": [
+    { "local": "114_04.pdf", "url": "https://www.uac.edu.tw/114data/114_04.pdf", "purpose": "T1 admitted count + T2 min admitted score" },
+    { "local": "114_05.pdf", "url": "https://www.uac.edu.tw/114data/114_05.pdf", "purpose": "quota + admitted cross-source" },
+    { "local": "114_12.pdf", "url": "https://www.uac.edu.tw/114data/114_12.pdf", "purpose": "denominator candidate (錄取率), grain unverified" },
+    { "local": "count.xlsx", "url": "https://www2.uac.edu.tw/uac114_note/count.xlsx", "purpose": "per dept-group quota / universe" },
+    { "local": "114_dept_upd.pdf", "url": "https://www.uac.edu.tw/114data/114_dept_upd.pdf", "purpose": "cross-year code change evidence (rekey)" }
+  ],
+  "unknown": [
+    "actual bytes / sha256 / page counts / sheet names / columns of every listed file (no download performed)",
+    "114_04.pdf vs 114_result_school_data.pdf identity",
+    "114_15.pdf vs 114_result_presentation.pdf identity",
+    "grain of 114_05.pdf and 114_12.pdf",
+    "sheet structure of count.xlsx",
+    "whether 114_12.pdf is dept-group level (blocking for a real denominator)",
+    "explicit terms-of-service / licensing page on UAC"
+  ],
+  "blocked": [
+    "automated download: robots.txt grants no permission for any use (including ai-train) -> manual download only"
+  ]
+}

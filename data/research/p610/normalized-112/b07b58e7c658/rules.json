@@ -1,0 +1,32 @@
+[
+ {
+  "code": "110032",
+  "overall": "warning",
+  "violations": [
+   {
+    "rule": "eq-valid",
+    "field": "eqFlag",
+    "value": "二",
+    "severity": "warning",
+    "message": "同級分標記非受控值：二"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "checkStandards.國文",
+    "value": null,
+    "severity": "warning",
+    "message": "國文 有篩選倍率但無檢定標準"
+   },
+   {
+    "rule": "check-mult-consistency",
+    "field": "checkStandards.英文",
+    "value": null,
+    "severity": "warning",
+    "message": "英文 有篩選倍率但無檢定標準"
+   }
+  ],
+  "autoPass": true,
+  "needsHumanReview": false,
+  "standardizedIndex": 0
+ }
+]

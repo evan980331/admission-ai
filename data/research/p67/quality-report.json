@@ -1,0 +1,86 @@
+{
+ "totalPhotos": 3,
+ "successPhotos": 3,
+ "failedPhotos": 0,
+ "totalRows": 167,
+ "totalValidCode": 167,
+ "totalMissingQuota": 39,
+ "totalNeedsReview": 167,
+ "totalAutoPass": 161,
+ "totalRulePass": 1,
+ "totalRuleWarning": 160,
+ "totalRuleFail": 6,
+ "totalRuleInsufficient": 0,
+ "totalGtFieldComparisons": 147,
+ "totalGtFieldMatches": 85,
+ "fieldAccuracy": 0.5782312925170068,
+ "gtByField": {
+  "code": {
+   "total": 53,
+   "correct": 53
+  },
+  "quota": {
+   "total": 45,
+   "correct": 32
+  },
+  "eq": {
+   "total": 49,
+   "correct": 0
+  }
+ },
+ "requiredFieldsComplete": 1,
+ "autoPassRate": 0.9640718562874252,
+ "reviewRate": 1,
+ "violationCounts": {
+  "quota-present": 39,
+  "eq-valid": 164,
+  "check-mult-consistency": 196,
+  "multiplier-positive": 6
+ },
+ "schoolStats": {
+  "008": {
+   "rows": 42,
+   "autoPass": 0,
+   "needsReview": 42,
+   "fail": 0
+  },
+  "001": {
+   "rows": 74,
+   "autoPass": 0,
+   "needsReview": 74,
+   "fail": 3
+  },
+  "002": {
+   "rows": 51,
+   "autoPass": 0,
+   "needsReview": 51,
+   "fail": 3
+  }
+ },
+ "perRun": [
+  {
+   "runId": "69ac35584525",
+   "school": "008",
+   "rows": 42,
+   "autoPassRate": 1,
+   "reviewRate": 0,
+   "fieldAccuracy": 0.6016949152542372
+  },
+  {
+   "runId": "c7947c2cc403",
+   "school": "001",
+   "rows": 74,
+   "autoPassRate": 0.9594594594594594,
+   "reviewRate": 0.04054054054054054,
+   "fieldAccuracy": 0.4827586206896552
+  },
+  {
+   "runId": "e08ff6c150e7",
+   "school": "002",
+   "rows": 51,
+   "autoPassRate": 0.9411764705882353,
+   "reviewRate": 0.058823529411764705,
+   "fieldAccuracy": null
+  }
+ ]
+}

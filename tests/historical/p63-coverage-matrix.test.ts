@@ -29,6 +29,7 @@ function mkSource(overrides: Partial<DiscoveredSource> = {}): DiscoveredSource {
     notes: "test notes",
     localFileFound: true,
     localFilePath: "/tmp/test.tsv",
+    rawFilePath: null,
     acquirable: true,
     acquirableBlockedReason: null,
     ...overrides,

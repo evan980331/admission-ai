@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-11-02T13:09:37.316Z",
+  "version": "p8.5-import-plan-v1",
+  "database": {
+    "project": "blue-union-44034956",
+    "branch": "br-misty-tree-b4ymvfil",
+    "database": "neondb",
+    "access": "read_only",
+    "note": "本階段禁止任何 Neon 寫入操作"
+  },
+  "existingDatabaseState": {
+    "department_admissions": {
+      "111": 0,
+      "112": 0,
+      "113": 0,
+      "114": 1,
+      "115": 2207
+    },
+    "historical_results": {
+      "111": 0,
+      "112": 0,
+      "113": 0,
+      "114": 1,
+      "115": 0
+    }
+  },
+  "importCandidates": 2474,
+  "importReady": 2474,
+  "skippedRecords": 0,
+  "yearStats": {
+    "111": {
+      "admissions": 322,
+      "uniqueSchools": 47,
+      "uniqueDepts": 322
+    },
+    "112": {
+      "admissions": 766,
+      "uniqueSchools": 42,
+      "uniqueDepts": 766
+    },
+    "113": {
+      "admissions": 759,
+      "uniqueSchools": 46,
+      "uniqueDepts": 759
+    },
+    "114": {
+      "admissions": 627,
+      "uniqueSchools": 44,
+      "uniqueDepts": 627
+    }
+  },
+  "byImportClass": {
+    "A": 6,
+    "B": 2468,
+    "C": 0,
+    "D": 0,
+    "E": 0,
+    "F": 0
+  },
+  "dryRunPreview": {
+    "totalInserts": 2474,
+    "totalSkips": 0,
+    "totalUpdates": 0,
+    "totalDeletes": 0,
+    "ddlChanges": 0
+  },
+  "recommendations": [
+    "115 年資料全面凍結，不修改",
+    "僅匯入分類 A（官方驗證）和 B（第三方完整）記錄",
+    "分類 C 需要人工複核後方可匯入",
+    "分類 D、E、F 不匯入，保留在研究資料區",
+    "所有寫入需使用 upsert（ON CONFLICT DO NOTHING）保證冪等",
+    "匯入前需取得 Neon 寫入授權"
+  ]
+}

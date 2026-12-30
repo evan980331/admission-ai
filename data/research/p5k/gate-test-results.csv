@@ -1,0 +1,22 @@
+test,pass,detail
+T1-008-coverage-complete,True,42/42
+T1-008-importable-empty,True,machine_candidate only; no human GT -> nothing importable
+T2-001-missing-flagged-uncovered,True,"missing=001012|001022|001032|001042|001052 (recorded as 未覆蓋, not absent)"
+T2-001402-dispute-to-review,True,"prefill=25 vs GT=29 -> needs_review, excluded from importable"
+T3-star-kept,True,
+T3-dash-kept,True,
+T3-null-distinct,True,
+T3-wu-not-rewritten,True,
+T3-no-empty-merge,True,no '' raw values at all
+T4-real-114-source-missing,True,
+T4-synthetic-rename-blocked,True,labeled-synthetic; gate suppresses cross-year merge
+T5-machine-agreed-blocked,True,80 agreed rows stay out (no independent evidence)
+T6-needs-review-blocked,True,"4 uncertain/disputed rows -> needs_review, excluded"
+T7-001-top-not-absent,True,recorded 未覆蓋；never 'school has no such dept'
+T7-008422-eq-not-nostar,True,null tail kept as dispute (strip may misattribute); not 'no-star'
+T8-provenance-complete,True,checked=1008+001 rows
+T8-method-versions,True,"{'img2table': '?', 'paddleocr': '3.7.0', 'paddlepaddle': '3.3.1'}"
+N1-agreed-rejected,True,
+N2-review-rejected,True,
+N3-candidate-rejected,True,
+N4-special-merge-rejected,True,R05: merge attempt fails by construction

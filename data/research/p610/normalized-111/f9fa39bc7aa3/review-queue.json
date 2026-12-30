@@ -1,0 +1,260 @@
+{
+ "research_only": true,
+ "runId": "f9fa39bc7aa3",
+ "school": "031",
+ "count": 1,
+ "items": [
+  {
+   "research_only": true,
+   "academicYear": 111,
+   "schoolCode": "031",
+   "departmentCode": "031142",
+   "departmentName": "|無歐位內容科技學繼。|",
+   "groupName": null,
+   "programType": "application",
+   "identityKey": "111|031|031142|application|NULL",
+   "quota": "2",
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "ussn",
+   "needsReview": true,
+   "reviewReasons": [
+    "eq-unknown:ussn",
+    "no-subject-rules",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/031.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/031.htm",
+    "capturedAt": "2026-10-26T06:56:29.699Z",
+    "sha256": "b132581ebbdac8c9cfe1331a4e0c5989d5816f41a65756cb3a60779e07f56023",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_031.png",
+    "y0": 516,
+    "y1": 553,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 25,
+      "x1": 81
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 89,
+      "x1": 541
+     },
+     {
+      "semantic": "quota",
+      "x0": 570,
+      "x1": 592
+     },
+     {
+      "semantic": "check",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "mult",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 1833,
+      "x1": 2010
+     }
+    ]
+   },
+   "raw": {
+    "code": "031142",
+    "rowId": "anchor-031142",
+    "y0": 516,
+    "y1": 553,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "031142",
+      "kind": "numeric",
+      "tokenOrders": [
+       431
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:031142",
+       "stream:code",
+       "tokens:431"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:031142",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|無歐位內容科技學繼。|",
+      "kind": "text",
+      "tokenOrders": [
+       432,
+       433,
+       434,
+       435,
+       436,
+       437,
+       438,
+       439,
+       440,
+       441,
+       442
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:031142",
+       "stream:name",
+       "tokens:432,433,434,435,436,437,438,439,440,441,442"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "2",
+      "kind": "numeric",
+      "tokenOrders": [
+       443
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:031142",
+       "stream:quota",
+       "tokens:443"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:031142",
+       "stream:check",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(0/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:031142",
+       "stream:mult",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "mult-missing"
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:031142",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "ussn",
+      "kind": "text",
+      "tokenOrders": [
+       489
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:031142",
+       "stream:eq",
+       "tokens:489"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "[上031142|無歐位內容科技學繼。|2「均全均屁|一|均林|一|均楷一一|一|一「一「一|一|3|國號數B和自4|-|-|-|l-ussn"
+   },
+   "ruleOverall": "warning",
+   "ruleViolations": [
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "ussn",
+     "severity": "warning",
+     "message": "同級分標記非受控值：ussn"
+    }
+   ],
+   "needsHumanReview": false
+  }
+ ]
+}

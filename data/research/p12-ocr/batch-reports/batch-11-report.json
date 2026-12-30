@@ -1,0 +1,5572 @@
+{
+  "batchNo": 11,
+  "year": 112,
+  "range": "018-027",
+  "generatedAt": "2026-11-05T16:06:55.952Z",
+  "pipelineVersion": "p12.1-batch-ocr-v1.0.0",
+  "imagesProcessed": 8,
+  "departmentsRecognized": 112,
+  "parsedFields": 576,
+  "normalFields": 132,
+  "reviewFields": 444,
+  "failedFields": 0,
+  "unrecognizedFields": 0,
+  "admissionResultInserted": 40,
+  "evidenceRowsWritten": 568,
+  "completenessRowsWritten": 568,
+  "duplicateRecords": 0,
+  "reviewQueueAdded": 378,
+  "anomalyByType": {
+    "misidentification": 295,
+    "missing": 70,
+    "value_conflict": 13
+  },
+  "reviewEntries": [
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018012",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "018012",
+      "candidateValue": "018012",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018012",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 尋 國 語文 學 系 0 譚 楷 二",
+      "candidateValue": "無 尋 國 語文 學 系 0 譚 楷 二",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018012",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018012",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018012",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[018012 | 無 尋 國 語文 學 系 0 譚 楷 二",
+      "candidateValue": "[018012 | 無 尋 國 語文 學 系 0 譚 楷 二",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018022",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "018022",
+      "candidateValue": "018022",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018022",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 國 班 牙 語文 學 系 作 。 了 訂 林 雇 楷 二",
+      "candidateValue": "無 國 班 牙 語文 學 系 作 。 了 訂 林 雇 楷 二",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018022",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018022",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018022",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[018022 | 無 國 班 牙 語文 學 系 | 作 。 了 訂 林 雇 楷 二",
+      "candidateValue": "[018022 | 無 國 班 牙 語文 學 系 | 作 。 了 訂 林 雇 楷 二",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018032",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "018032",
+      "candidateValue": "018032",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018032",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "和 無 由 本 語文 茸 二 全 二",
+      "candidateValue": "和 無 由 本 語文 茸 二 全 二",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018032",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018032",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018032",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "上 018032 和 無 由 本 語文 茸 二 全 二",
+      "candidateValue": "上 018032 和 無 由 本 語文 茸 二 全 二",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018052",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "018052",
+      "candidateValue": "018052",
+      "confidence": 1,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018052",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 陸 會 工作 與 兒童 少年 福利 學 系 上",
+      "candidateValue": "無 陸 會 工作 與 兒童 少年 福利 學 系 上",
+      "confidence": 1,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018052",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018052",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "90",
+      "candidateValue": "90",
+      "confidence": 1,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018052",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "| 018052 | 無 陸 會 工作 與 兒童 少年 福利 學 系 上 90 後 楷 二",
+      "candidateValue": "| 018052 | 無 陸 會 工作 與 兒童 少年 福利 學 系 上 90 後 楷 二",
+      "confidence": 1,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018122",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "018122",
+      "candidateValue": "018122",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018122",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 載 品 殼 養 學 系 當 養 與 保健 組 2 麻生 護 楷 二 上 二 二 應 楷 二",
+      "candidateValue": "無 載 品 殼 養 學 系 當 養 與 保健 組 2 麻生 護 楷 二 上 二 二 應 楷 二",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018122",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018122",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018122",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[上 018122 | 無 載 品 殼 養 學 系 當 養 與 保健 組 | 2 | 麻生 護 楷 | 二 上 二 二 應 楷 二",
+      "candidateValue": "[上 018122 | 無 載 品 殼 養 學 系 當 養 與 保健 組 | 2 | 麻生 護 楷 | 二 上 二 二 應 楷 二",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018132",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "018132",
+      "candidateValue": "018132",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018132",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 信 品 勞 養 學 系 食品 與 生 物 技術 組 2 護欄 護 楷 二 上 二 二 說 機",
+      "candidateValue": "無 信 品 勞 養 學 系 食品 與 生 物 技術 組 2 護欄 護 楷 二 上 二 二 說 機",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018132",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018132",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018132",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[018132 | 無 信 品 勞 養 學 系 食品 與 生 物 技術 組 | 2 | 護欄 護 楷 | 二 上 二 二 說 機",
+      "candidateValue": "[018132 | 無 信 品 勞 養 學 系 食品 與 生 物 技術 組 | 2 | 護欄 護 楷 | 二 上 二 二 說 機",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018142",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "018142",
+      "candidateValue": "018142",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018142",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 估 以 品 科學 償 圖 國 2 白 避 區 到 加 到 加 到 可 到 本 到 加 可 纏 歡 到 攻 滲 還 到 區 到 還 到 本 到 加 可 各 加 加 EE 天 六 還 加 還 本國 于",
+      "candidateValue": "無 估 以 品 科學 償 圖 國 2 白 避 區 到 加 到 加 到 可 到 本 到 加 可 纏 歡 到 攻 滲 還 到 區 到 還 到 本 到 加 可 各 加 加 EE 天 六 還 加 還 本國 于",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018142",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018142",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018142",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "| 018142 | 無 |[ 估 以 品 科學 償 圖 | 國 2 白 避 區 到 加 到 加 到 可 到 本 到 加 可 纏 歡 到 攻 滲 還 到 區 到 還 到 本 到 加 可 各 加 加 EE 天 六 還 加 還 本國 于 寬 和 宮 各 天 加 轉 富 宮 宮 加 加 著 江 國 加",
+      "candidateValue": "| 018142 | 無 |[ 估 以 品 科學 償 圖 | 國 2 白 避 區 到 加 到 加 到 可 到 本 到 加 可 纏 歡 到 攻 滲 還 到 區 到 還 到 本 到 加 可 各 加 加 EE 天 六 還 加 還 本國 于 寬 和 宮 各 天 加 轉 富 宮 宮 加 加 著 江 國 加",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018152",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "018152",
+      "candidateValue": "018152",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018152",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 臣 料 科學 臣 大 數 拼 分 析 全 應 用 學 系 轉 還 到 加 到 加 公所 司 歡 到 本 到 加 可 神 攻 玉 區 到 虹 到 昨天 加 到 本 到 本宮 各 條 于 點 生 宮 ",
+      "candidateValue": "無 臣 料 科學 臣 大 數 拼 分 析 全 應 用 學 系 轉 還 到 加 到 加 公所 司 歡 到 本 到 加 可 神 攻 玉 區 到 虹 到 昨天 加 到 本 到 本宮 各 條 于 點 生 宮 ",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018152",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018152",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018152",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[018152 | 無 臣 料 科學 臣 大 數 拼 分 析 全 應 用 學 系 轉 還 到 加 到 加 公所 司 歡 到 本 到 加 可 神 攻 玉 區 到 虹 到 昨天 加 到 本 到 本宮 各 條 于 點 生 宮 和 還 還 富國 點 富 加",
+      "candidateValue": "[018152 | 無 臣 料 科學 臣 大 數 拼 分 析 全 應 用 學 系 轉 還 到 加 到 加 公所 司 歡 到 本 到 加 可 神 攻 玉 區 到 虹 到 昨天 加 到 本 到 本宮 各 條 于 點 生 宮 和 還 還 富國 點 富 加",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018192",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "018192",
+      "candidateValue": "018192",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018192",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 世 光 事業 學 系 上 0 了 李 二 和",
+      "candidateValue": "無 世 光 事業 學 系 上 0 了 李 二 和",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018192",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018192",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018192",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[018192 | 無 世 光 事業 學 系 上 0 了 李 二 和",
+      "candidateValue": "[018192 | 無 世 光 事業 學 系 上 0 了 李 二 和",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018212",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "無 臣 訊 管理 學 系 此",
+      "candidateValue": "無 臣 訊 管理 學 系 此",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018212",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018232",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "無 賢 訊 傳 福 工 程 學 系 轉型 到 人 國 到 加 到 加 公所 局 加 到 加 到 加 可 神 攻 汶 攻 天 還 到 還 到 還 到 本 到 和 EE 計生 各 生 還 還 生 加 加 ",
+      "candidateValue": "無 賢 訊 傳 福 工 程 學 系 轉型 到 人 國 到 加 到 加 公所 局 加 到 加 到 加 可 神 攻 汶 攻 天 還 到 還 到 還 到 本 到 和 EE 計生 各 生 還 還 生 加 加 ",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018232",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018272",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "無 了 讓 字 會 理學 士 學 位 學 程 轉 汶 國 到 器 違 歡 到 本 到 可 到 歡 到 加 可 加 攻 玉 本 到 蟬 到 本 到 到 本 到 加 加 神 2ET 戰 還 加 加 國 寬",
+      "candidateValue": "無 了 讓 字 會 理學 士 學 位 學 程 轉 汶 國 到 器 違 歡 到 本 到 可 到 歡 到 加 可 加 攻 玉 本 到 蟬 到 本 到 到 本 到 加 加 神 2ET 戰 還 加 加 國 寬",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018272",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018282",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "018282",
+      "candidateValue": "018282",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018282",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 障 字 外 語 教育 學 士 學 位 學 程 2 人 譚 生 後 第",
+      "candidateValue": "無 障 字 外 語 教育 學 士 學 位 學 程 2 人 譚 生 後 第",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018282",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018282",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "018",
+      "departmentCode": "018282",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[018282 | 無 障 字 外 語 教育 學 士 學 位 學 程 | 2 人 譚 生 後 第",
+      "candidateValue": "[018282 | 無 障 字 外 語 教育 學 士 學 位 學 程 | 2 人 譚 生 後 第",
+      "confidence": 0.85,
+      "image": "112_018"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020012",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020012",
+      "candidateValue": "020012",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020012",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "二 無 也 國 文 學 系 0 說 陸 仙 二 二 一座 楷 二",
+      "candidateValue": "二 無 也 國 文 學 系 0 說 陸 仙 二 二 一座 楷 二",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020012",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020012",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020012",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "上 020012 二 無 也 國 文 學 系 0 說 陸 仙 二 二 一座 楷 二",
+      "candidateValue": "上 020012 二 無 也 國 文 學 系 0 說 陸 仙 二 二 一座 楷 二",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "220022",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020042",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020042",
+      "candidateValue": "020042",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020042",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 圖 觀 設計 學 人 2 下 柚 後 機",
+      "candidateValue": "無 圖 觀 設計 學 人 2 下 柚 後 機",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020042",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020042",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020042",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020042 | 無 圖 觀 設計 學 人 | 2 下 柚 後 機",
+      "candidateValue": "[020042 | 無 圖 觀 設計 學 人 | 2 下 柚 後 機",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020072",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020082",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020082",
+      "candidateValue": "020082",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020082",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 圖 書 資訊 學 系",
+      "candidateValue": "無 圖 書 資訊 學 系",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020082",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020082",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "29",
+      "candidateValue": "29",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020082",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020082 | 無 圖 書 資訊 學 系 29 | 一座 楷 應 楷",
+      "candidateValue": "[020082 | 無 圖 書 資訊 學 系 29 | 一座 楷 應 楷",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020102",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020102",
+      "candidateValue": "020102",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020102",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 一 亨 宙 學 系 4 一 做 機 一 一 一 後 機 3",
+      "candidateValue": "無 一 亨 宙 學 系 4 一 做 機 一 一 一 後 機 3",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020102",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020102",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020102",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020102 | 無 一 亨 宙 學 系 4 | 一 做 機 | 一 一 | 一 後 機 3",
+      "candidateValue": "[020102 | 無 一 亨 宙 學 系 4 | 一 做 機 | 一 一 | 一 後 機 3",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020112",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020122",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020132",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020132",
+      "candidateValue": "020132",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020132",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 圖 學 系",
+      "candidateValue": "無 圖 學 系",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020132",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020132",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "16",
+      "candidateValue": "16",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020132",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020132 | 無 圖 學 系 | 16 | 前 机 | 大 林 | 頂 棍 | 一 | 一 | 頂 機 | | 和 85 |53「| | |3| - | 圖 六 14 (| 隕 文 + 數 學 A28| 自 然 5 | | | |「 * |",
+      "candidateValue": "[020132 | 無 圖 學 系 | 16 | 前 机 | 大 林 | 頂 棍 | 一 | 一 | 頂 機 | | 和 85 |53「| | |3| - | 圖 六 14 (| 隕 文 + 數 學 A28| 自 然 5 | | | |「 * |",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020142",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020142",
+      "candidateValue": "020142",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020142",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 圖 學 系 ( 公 細 生 ) bt 7 前 柚 大林 頂 柯 一 一 頂 機 s8",
+      "candidateValue": "無 圖 學 系 ( 公 細 生 ) bt 7 前 柚 大林 頂 柯 一 一 頂 機 s8",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020142",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020142",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "53",
+      "candidateValue": "53",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020142",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020142 | 無 圖 學 系 ( 公 細 生 ) bt | 7 前 柚 大林 | 頂 柯 | 一 | 一 | 頂 機 | |s8|53「|53「|-|-|3| - | 加 13 | 謹 文 數 學 A2d 自 然 4 | - | - | - | +* |",
+      "candidateValue": "[020142 | 無 圖 學 系 ( 公 細 生 ) bt | 7 前 柚 大林 | 頂 柯 | 一 | 一 | 頂 機 | |s8|53「|53「|-|-|3| - | 加 13 | 謹 文 數 學 A2d 自 然 4 | - | - | - | +* |",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020152",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020152",
+      "candidateValue": "020152",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020152",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 臨床 心理 學 系 。 3 「 鹿 柚 底 機 應 楷 二 二 二 二 玉生",
+      "candidateValue": "無 臨床 心理 學 系 。 3 「 鹿 柚 底 機 應 楷 二 二 二 二 玉生",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020152",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020152",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020152",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020152 | 無 臨床 心理 學 系 。 | 3 「 鹿 柚 底 機 應 楷 | 二 二 二 二 玉生",
+      "candidateValue": "[020152 | 無 臨床 心理 學 系 。 | 3 「 鹿 柚 底 機 應 楷 | 二 二 二 二 玉生",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020162",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020162",
+      "candidateValue": "020162",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020162",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 職能 洽 說 學 系",
+      "candidateValue": "無 職能 洽 說 學 系",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020162",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020162",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020162",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020162 | 無 職能 洽 說 學 系",
+      "candidateValue": "[020162 | 無 職能 洽 說 學 系",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020172",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020182",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020182",
+      "candidateValue": "020182",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020182",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 虞 學 系 次 訊 數 學 組",
+      "candidateValue": "無 虞 學 系 次 訊 數 學 組",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020182",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020182",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "30",
+      "candidateValue": "30",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020182",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020182 | 無 虞 學 系 次 訊 數 學 組 030 一 化 楷 二",
+      "candidateValue": "[020182 | 無 虞 學 系 次 訊 數 學 組 030 一 化 楷 二",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020192",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020192",
+      "candidateValue": "020192",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020192",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 國 學 系 應 用 數 最 納",
+      "candidateValue": "無 國 學 系 應 用 數 最 納",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020192",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020192",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020192",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020192 | 無 國 學 系 應 用 數 最 納",
+      "candidateValue": "[020192 | 無 國 學 系 應 用 數 最 納",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020212",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "920232",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "220242",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "902023",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020262",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020262",
+      "candidateValue": "020262",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020262",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "二 無 轉機 了 竹 肌 生 一 李 二",
+      "candidateValue": "二 無 轉機 了 竹 肌 生 一 李 二",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020262",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020262",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020262",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020262 二 無 轉機 了 竹 肌 生 一 李 二",
+      "candidateValue": "[020262 二 無 轉機 了 竹 肌 生 一 李 二",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020282",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "220292",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020302",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020302",
+      "candidateValue": "020302",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020302",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "」 無 了 國 語文 學 系",
+      "candidateValue": "」 無 了 國 語文 學 系",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020302",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020302",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "22",
+      "candidateValue": "22",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020302",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020302 |」 無 了 國 語文 學 系 | 22 交 欄 前 楷 二",
+      "candidateValue": "[020302 |」 無 了 國 語文 學 系 | 22 交 欄 前 楷 二",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020312",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020322",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020322",
+      "candidateValue": "020322",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020322",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "。 無 。 國 狂 時 語文 茸 生 一 俐 李 二",
+      "candidateValue": "。 無 。 國 狂 時 語文 茸 生 一 俐 李 二",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020322",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020322",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020322",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020322 | 。 無 。 國 狂 時 語文 茸 生 一 俐 李 二 |",
+      "candidateValue": "[020322 | 。 無 。 國 狂 時 語文 茸 生 一 俐 李 二 |",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "220332",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020342",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020342",
+      "candidateValue": "020342",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020342",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 蘭 大 利 語文 孚 生 天 楷",
+      "candidateValue": "無 蘭 大 利 語文 孚 生 天 楷",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020342",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020342",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020342",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020342 | 無 蘭 大 利 語文 孚 生 天 楷",
+      "candidateValue": "[020342 | 無 蘭 大 利 語文 孚 生 天 楷",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020352",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020352",
+      "candidateValue": "020352",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020352",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 。 障 語 語文 學 系 站 仙 後 楷 二 二",
+      "candidateValue": "無 。 障 語 語文 學 系 站 仙 後 楷 二 二",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020352",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020352",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020352",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020352 | 無 。 障 語 語文 學 系 | 站 仙 後 楷 二 二",
+      "candidateValue": "[020352 | 無 。 障 語 語文 學 系 | 站 仙 後 楷 二 二",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020362",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020362",
+      "candidateValue": "020362",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020362",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 職 品 服裝 學 系 織品 設 放 組 0",
+      "candidateValue": "無 職 品 服裝 學 系 織品 設 放 組 0",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020362",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020362",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "39",
+      "candidateValue": "39",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020362",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020362 | 無 職 品 服裝 學 系 織品 設 放 組 0 39 二 一 梆 楷 二",
+      "candidateValue": "[020362 | 無 職 品 服裝 學 系 織品 設 放 組 0 39 二 一 梆 楷 二",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020372",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020372",
+      "candidateValue": "020372",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020372",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 職 品 服裝 學 系 服飾 設計 組 轉 避 加 本 到 區 日 中 到 到 本 到 還 到 還 可 加 臨到 本 天 本 到 本 到 華強 本 到 半 避 還 CC 天 生還 還 若 生生 生 ",
+      "candidateValue": "無 職 品 服裝 學 系 服飾 設計 組 轉 避 加 本 到 區 日 中 到 到 本 到 還 到 還 可 加 臨到 本 天 本 到 本 到 華強 本 到 半 避 還 CC 天 生還 還 若 生生 生 ",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020372",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020372",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020372",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020372 | 無 職 品 服裝 學 系 服飾 設計 組 轉 避 加 本 到 區 日 中 到 到 本 到 還 到 還 可 加 臨到 本 天 本 到 本 到 華強 本 到 半 避 還 CC 天 生還 還 若 生生 生 轉 寬 下 天 天 生 加 加 寬 天 入 轉 還 對 天 寬 玉 點 加 窒 到 國 加 加 玉藻 江 加 加",
+      "candidateValue": "[020372 | 無 職 品 服裝 學 系 服飾 設計 組 轉 避 加 本 到 區 日 中 到 到 本 到 還 到 還 可 加 臨到 本 天 本 到 本 到 華強 本 到 半 避 還 CC 天 生還 還 若 生生 生 轉 寬 下 天 天 生 加 加 寬 天 入 轉 還 對 天 寬 玉 點 加 窒 到 國 加 加 玉藻 江 加 加",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020382",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020382",
+      "candidateValue": "020382",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020382",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 職 品 腿 裝 學 系 織品 服飾 行 負 組 一 者 第",
+      "candidateValue": "無 職 品 腿 裝 學 系 織品 服飾 行 負 組 一 者 第",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020382",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020382",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020382",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[上 020382 | 無 職 品 腿 裝 學 系 織品 服飾 行 負 組 一 者 第",
+      "candidateValue": "[上 020382 | 無 職 品 腿 裝 學 系 織品 服飾 行 負 組 一 者 第",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020422",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020432",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020432",
+      "candidateValue": "020432",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020432",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 了 圖 養 科學 人",
+      "candidateValue": "無 了 圖 養 科學 人",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020432",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020432",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "30",
+      "candidateValue": "30",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020432",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020432 | 無 了 圖 養 科學 人 | 30 | | 化 機 底 禁 | 底 標 | 一 | 麻 機 二 美 訪 和",
+      "candidateValue": "[020432 | 無 了 圖 養 科學 人 | 30 | | 化 機 底 禁 | 底 標 | 一 | 麻 機 二 美 訪 和",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020442",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020442",
+      "candidateValue": "020442",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020442",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 陸 律 學 系 下 萄 科 前 楷 二",
+      "candidateValue": "無 陸 律 學 系 下 萄 科 前 楷 二",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020442",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020442",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020442",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020442 | 無 陸 律 學 系 下 萄 科 前 楷 二",
+      "candidateValue": "[020442 | 無 陸 律 學 系 下 萄 科 前 楷 二",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020452",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020452",
+      "candidateValue": "020452",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020452",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 開 經 法 律 學 系 3 取樣 前 機 二 二 二 國 了 和 英文 2",
+      "candidateValue": "無 開 經 法 律 學 系 3 取樣 前 機 二 二 二 國 了 和 英文 2",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020452",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020452",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020452",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020452 | 無 開 經 法 律 學 系 | 3 取樣 前 機 二 二 二 國 了 和 英文 2",
+      "candidateValue": "[020452 | 無 開 經 法 律 學 系 | 3 取樣 前 機 二 二 二 國 了 和 英文 2",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020452",
+      "fieldName": "check_英文",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "2",
+      "candidateValue": "2",
+      "confidence": 0.425,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020462",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020462",
+      "candidateValue": "020462",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020462",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 。 卻 業 管理 學 系",
+      "candidateValue": "無 。 卻 業 管理 學 系",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020462",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020462",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "30",
+      "candidateValue": "30",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020462",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020462 | 無 。 卻 業 管理 學 系 | 30 | 一 「 均 柚 | 一 後 楷 | 二 二 和 學 5 | 半數 B19",
+      "candidateValue": "[020462 | 無 。 卻 業 管理 學 系 | 30 | 一 「 均 柚 | 一 後 楷 | 二 二 和 學 5 | 半數 B19",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020492",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020492",
+      "candidateValue": "020492",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020492",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 。 隆 訊 管理 學 系",
+      "candidateValue": "無 。 隆 訊 管理 學 系",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020492",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020492",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "68",
+      "candidateValue": "68",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020492",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020492 | 無 。 隆 訊 管理 學 系 68 | 一 去 柚 一 後 楷 | 3 一 | 貸 如 數 學 1 國 2",
+      "candidateValue": "[020492 | 無 。 隆 訊 管理 學 系 68 | 一 去 柚 一 後 楷 | 3 一 | 貸 如 數 學 1 國 2",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "220512",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020522",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020532",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020532",
+      "candidateValue": "020532",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020532",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "」 無 。 陰 融 與 國 際 企 業 孚 生 人",
+      "candidateValue": "」 無 。 陰 融 與 國 際 企 業 孚 生 人",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020532",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020532",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020532",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020532 |」 無 。 陰 融 與 國 際 企 業 孚 生 人",
+      "candidateValue": "[020532 |」 無 。 陰 融 與 國 際 企 業 孚 生 人",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020552",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020552",
+      "candidateValue": "020552",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020552",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 陸 會 工作 學 系 3 位 後 楷 二 2",
+      "candidateValue": "無 陸 會 工作 學 系 3 位 後 楷 二 2",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020552",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020552",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020552",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020552 | 無 陸 會 工作 學 系 3 位 後 楷 二 2",
+      "candidateValue": "[020552 | 無 陸 會 工作 學 系 3 位 後 楷 二 2",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "220572",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020582",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020582",
+      "candidateValue": "020582",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020582",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 所 箇 學 系",
+      "candidateValue": "無 所 箇 學 系",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020582",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020582",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "31",
+      "candidateValue": "31",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020582",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020582 | 無 所 箇 學 系 | 31 把 柚 後 機 一 一 後 楷 二 二 和",
+      "candidateValue": "[020582 | 無 所 箇 學 系 | 31 把 柚 後 機 一 一 後 楷 二 二 和",
+      "confidence": 1,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020592",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020592",
+      "candidateValue": "020592",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020592",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 人 心 理 學 系 ( 衣 年 儲 黑 帳 所 組) 2 化 查 後 楷 一 ~ 覆 李 二 上",
+      "candidateValue": "無 人 心 理 學 系 ( 衣 年 儲 黑 帳 所 組) 2 化 查 後 楷 一 ~ 覆 李 二 上",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020592",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020592",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020592",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[020592 | 無 人 心 理 學 系 ( 衣 年 儲 黑 帳 所 組) | 2 | 化 查 | 後 楷 一 ~ 覆 李 二 上",
+      "candidateValue": "[020592 | 無 人 心 理 學 系 ( 衣 年 儲 黑 帳 所 組) | 2 | 化 查 | 後 楷 一 ~ 覆 李 二 上",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020602",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "020602",
+      "candidateValue": "020602",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020602",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 了 民 主 教研 修 學 二 學 位 學 租 。 和 藹 計",
+      "candidateValue": "無 了 民 主 教研 修 學 二 學 位 學 租 。 和 藹 計",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020602",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020602",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "020",
+      "departmentCode": "020602",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "| 020602 | 無 了 民 主 教研 修 學 二 學 位 學 租 。 和 藹 計",
+      "candidateValue": "| 020602 | 無 了 民 主 教研 修 學 二 學 位 學 租 。 和 藹 計",
+      "confidence": 0.85,
+      "image": "112_020"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021012",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021012",
+      "candidateValue": "021012",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021012",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "生 無 畏 般 孚 生 者 楷",
+      "candidateValue": "生 無 畏 般 孚 生 者 楷",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021012",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021012",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021012",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "上 021012 生 無 畏 般 孚 生 者 楷 |",
+      "candidateValue": "上 021012 生 無 畏 般 孚 生 者 楷 |",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021022",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021022",
+      "candidateValue": "021022",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021022",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "。 無 。 了 運 管理 肌 生 0 和 一 「 均 楷 一 均 楷 二 上 二 一 3 一 5 一 一 6 『 國 英 數 B 社",
+      "candidateValue": "。 無 。 了 運 管理 肌 生 0 和 一 「 均 楷 一 均 楷 二 上 二 一 3 一 5 一 一 6 『 國 英 數 B 社",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021022",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021022",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "30",
+      "candidateValue": "30",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021022",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "| 021022 | 。 無 。 了 運 管理 肌 生 0 和 | 一 「 均 楷 | 一 均 楷 | 二 上 二 一 | 3 | 一 | 5 | 一 | 一 | 6 『 國 英 數 B 社 30|。 數 學 B7 | 英文 0 上 *” |",
+      "candidateValue": "| 021022 | 。 無 。 了 運 管理 肌 生 0 和 | 一 「 均 楷 | 一 均 楷 | 二 上 二 一 | 3 | 一 | 5 | 一 | 一 | 6 『 國 英 數 B 社 30|。 數 學 B7 | 英文 0 上 *” |",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021022",
+      "fieldName": "check_英文",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "0",
+      "candidateValue": "0",
+      "confidence": 0.5,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021032",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021032",
+      "candidateValue": "021032",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021032",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "。 無 。 隱 輸 科 孚 系 網 0 寺 柚 一列 楷 太 二",
+      "candidateValue": "。 無 。 隱 輸 科 孚 系 網 0 寺 柚 一列 楷 太 二",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021032",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021032",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021032",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "| 021032 | 。 無 。 隱 輸 科 孚 系 網 0 寺 柚 一列 楷 太 二",
+      "candidateValue": "| 021032 | 。 無 。 隱 輸 科 孚 系 網 0 寺 柚 一列 楷 太 二",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021042",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021042",
+      "candidateValue": "021042",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021042",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "。 無 。 隱 輸 科學 系 B 細",
+      "candidateValue": "。 無 。 隱 輸 科學 系 B 細",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021042",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021042",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "0",
+      "candidateValue": "0",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021042",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "| 021042 | 。 無 。 隱 輸 科學 系 B 細 00 對 二 机 者 楷 | 二",
+      "candidateValue": "| 021042 | 。 無 。 隱 輸 科學 系 B 細 00 對 二 机 者 楷 | 二",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021052",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021052",
+      "candidateValue": "021052",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021052",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "。 無 。 凍 機 工程 孚 答 0 3 一 「 寺 机 均 機 二 一 朮 機 坊 和 9",
+      "candidateValue": "。 無 。 凍 機 工程 孚 答 0 3 一 「 寺 机 均 機 二 一 朮 機 坊 和 9",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021052",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021052",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021052",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[021052 | 。 無 。 凍 機 工程 孚 答 0 3 | 一 「 寺 机 | 均 機 | 二 一 朮 機 坊 和 9",
+      "candidateValue": "[021052 | 。 無 。 凍 機 工程 孚 答 0 3 | 一 「 寺 机 | 均 機 | 二 一 朮 機 坊 和 9",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021062",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021062",
+      "candidateValue": "021062",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021062",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 遜 洋 觀光 管理 學 十 學 位 學 程 。 1 「 均 機 後 標 一 後 欄 後 機 二 二 和 二 3 一 一 學 B6 社會",
+      "candidateValue": "無 遜 洋 觀光 管理 學 十 學 位 學 程 。 1 「 均 機 後 標 一 後 欄 後 機 二 二 和 二 3 一 一 學 B6 社會",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021062",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021062",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "10",
+      "candidateValue": "10",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021062",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "| 上 021062 | 無 遜 洋 觀光 管理 學 十 學 位 學 程 。 | 1 「 均 機 | 後 標 | 一 | 後 欄 後 機 二 二 和 二 3 一 | 一 | 學 B6 | 社會 10 | 國 文 1 美 9 上 *” |",
+      "candidateValue": "| 上 021062 | 無 遜 洋 觀光 管理 學 十 學 位 學 程 。 | 1 「 均 機 | 後 標 | 一 | 後 欄 後 機 二 二 和 二 3 一 | 一 | 學 B6 | 社會 10 | 國 文 1 美 9 上 *” |",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021062",
+      "fieldName": "check_社會",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "10",
+      "candidateValue": "10",
+      "confidence": 0.5,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021082",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021082",
+      "candidateValue": "021082",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021082",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 隆 洋 經 螢 管 理學 十 學 位 學 程",
+      "candidateValue": "無 隆 洋 經 螢 管 理學 十 學 位 學 程",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021082",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021082",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "12",
+      "candidateValue": "12",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021082",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[021082 | 無 隆 洋 經 螢 管 理學 十 學 位 學 程 12 | 一 「 均 楷 | 一 後 楷 二 二 上 二 | 4 一 | 6 | 一 | 一 | 8 『 國 英 數 B 社 40|。 數 學 B8 | 英文 0 上\" |",
+      "candidateValue": "[021082 | 無 隆 洋 經 螢 管 理學 十 學 位 學 程 12 | 一 「 均 楷 | 一 後 楷 二 二 上 二 | 4 一 | 6 | 一 | 一 | 8 『 國 英 數 B 社 40|。 數 學 B8 | 英文 0 上\" |",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021082",
+      "fieldName": "check_英文",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "0",
+      "candidateValue": "0",
+      "confidence": 0.5,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021092",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021092",
+      "candidateValue": "021092",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021092",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 說 晶 科 孚 系 0 入 一 「 寺 柚 訂 楷 二 上 二 朮 楷 坊 和",
+      "candidateValue": "無 說 晶 科 孚 系 0 入 一 「 寺 柚 訂 楷 二 上 二 朮 楷 坊 和",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021092",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021092",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021092",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[021092 | 無 說 晶 科 孚 系 0 入 | 一 「 寺 柚 | 訂 楷 | 二 上 二 朮 楷 坊 和",
+      "candidateValue": "[021092 | 無 說 晶 科 孚 系 0 入 | 一 「 寺 柚 | 訂 楷 | 二 上 二 朮 楷 坊 和",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021102",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021102",
+      "candidateValue": "021102",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021102",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 朱 產 著 駐 生 一 後 林 二 二 一 朮 機 二 和 二 二 一 一 一 3》 6 『 富商 數 A 自",
+      "candidateValue": "無 朱 產 著 駐 生 一 後 林 二 二 一 朮 機 二 和 二 二 一 一 一 3》 6 『 富商 數 A 自",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021102",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021102",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "27",
+      "candidateValue": "27",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021102",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "| 021102 | 無 朱 產 著 駐 生 一 後 林 | 二 二 | 一 朮 機 二 和 二 二 | 一 | 一 | 一 | 3》| 6 |『 富商 數 A 自 27 上 自 蔡 10",
+      "candidateValue": "| 021102 | 無 朱 產 著 駐 生 一 後 林 | 二 二 | 一 朮 機 二 和 二 二 | 一 | 一 | 一 | 3》| 6 |『 富商 數 A 自 27 上 自 蔡 10",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021112",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "無 了 鄧 科學 暨 生 物 科 拉 孚 系 二 楷 二 和 二 3》 8 國 茉 四",
+      "candidateValue": "無 了 鄧 科學 暨 生 物 科 拉 孚 系 二 楷 二 和 二 3》 8 國 茉 四",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021112",
+      "fieldName": "quota",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "22",
+      "candidateValue": "22",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021132",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021132",
+      "candidateValue": "021132",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021132",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 隱 境 生 物 與 漲 苹 科學 學 系",
+      "candidateValue": "無 隱 境 生 物 與 漲 苹 科學 學 系",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021132",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021132",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "17",
+      "candidateValue": "17",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021132",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[021132 | 無 隱 境 生 物 與 漲 苹 科學 學 系 | 17 | 後 椰 | 後 柚 [後 梯 二 和 和",
+      "candidateValue": "[021132 | 無 隱 境 生 物 與 漲 苹 科學 學 系 | 17 | 後 椰 | 後 柚 [後 梯 二 和 和",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021142",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021142",
+      "candidateValue": "021142",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021142",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 。 遜 淨 環境 實 訊 系 0 為 。 一 「 均 他 均 機 二 一 後 楷 坊 和",
+      "candidateValue": "無 。 遜 淨 環境 實 訊 系 0 為 。 一 「 均 他 均 機 二 一 後 楷 坊 和",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021142",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021142",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021142",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "| 021142 | 無 。 遜 淨 環境 實 訊 系 0 | 為 。 | 一 「 均 他 | 均 機 | 二 | 一 [後 楷 坊 和",
+      "candidateValue": "| 021142 | 無 。 遜 淨 環境 實 訊 系 0 | 為 。 | 一 「 均 他 | 均 機 | 二 | 一 [後 楷 坊 和",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021152",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021152",
+      "candidateValue": "021152",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021152",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 際 民 與 機 軍工 程 胰 季",
+      "candidateValue": "無 際 民 與 機 軍工 程 胰 季",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021152",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021152",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "0",
+      "candidateValue": "0",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021152",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "| 上 021152 | 無 際 民 與 機 軍工 程 胰 季 000 | 一 「 均 李 二 | 一 朮 機 二 生 3 和 353| 一 | 一 | 6 | 45 | 自然 10 | 數 學 AS 。 | 數 A 自 20 | 英文 0 | | * |",
+      "candidateValue": "| 上 021152 | 無 際 民 與 機 軍工 程 胰 季 000 | 一 「 均 李 二 | 一 朮 機 二 生 3 和 353| 一 | 一 | 6 | 45 | 自然 10 | 數 學 AS 。 | 數 A 自 20 | 英文 0 | | * |",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021152",
+      "fieldName": "check_英文",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "0",
+      "candidateValue": "0",
+      "confidence": 0.5,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021152",
+      "fieldName": "check_自然",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "10",
+      "candidateValue": "10",
+      "confidence": 0.5,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021162",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021162",
+      "candidateValue": "021162",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021162",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 際 統 工程 臨 廚 艙 胰 泰 0",
+      "candidateValue": "無 際 統 工程 臨 廚 艙 胰 泰 0",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021162",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021162",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "39",
+      "candidateValue": "39",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021162",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "| 021162 | 無 際 統 工程 臨 廚 艙 胰 泰 0 | 39。 | 一 「 均 字 | 均 機 | 二 一 朮 楷 玉生",
+      "candidateValue": "| 021162 | 無 際 統 工程 臨 廚 艙 胰 泰 0 | 39。 | 一 「 均 字 | 均 機 | 二 一 朮 楷 玉生",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021192",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021192",
+      "candidateValue": "021192",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021192",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "》 無 隆 洋 工程 科 拉 學 士 學 位 學 程 0 一 「 一 後 機 一 一 均 機 二 一 一",
+      "candidateValue": "》 無 隆 洋 工程 科 拉 學 士 學 位 學 程 0 一 「 一 後 機 一 一 均 機 二 一 一",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021192",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021192",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "35",
+      "candidateValue": "35",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021192",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[021192》 | 無 隆 洋 工程 科 拉 學 士 學 位 學 程 0 | 一 「 一 | 後 機 | 一 | 一 | 均 機 | 二 一 | 一 35| 一 | 一 |「45| 5 |『 國 英 數 A 自 37 | 自 蔡 10 數 學 As",
+      "candidateValue": "[021192》 | 無 隆 洋 工程 科 拉 學 士 學 位 學 程 0 | 一 「 一 | 後 機 | 一 | 一 | 均 機 | 二 一 | 一 35| 一 | 一 |「45| 5 |『 國 英 數 A 自 37 | 自 蔡 10 數 學 As",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021202",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021202",
+      "candidateValue": "021202",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021202",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "? 無 隆 洋 工程 科技 學 二 學 位 學 程 (青年 儲 革 帳 据 彌 0 1",
+      "candidateValue": "? 無 隆 洋 工程 科技 學 二 學 位 學 程 (青年 儲 革 帳 据 彌 0 1",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021202",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021202",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021202",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[021202? | 無 隆 洋 工程 科技 學 二 學 位 學 程 (青年 儲 革 帳 据 彌 0 1",
+      "candidateValue": "[021202? | 無 隆 洋 工程 科技 學 二 學 位 學 程 (青年 儲 革 帳 据 彌 0 1",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021212",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "無 。 隱 機 工程 學 和 0 和 「 光 柚 均 標 均 機 二 二 朮 機 二 二 二 二 二",
+      "candidateValue": "無 。 隱 機 工程 學 和 0 和 「 光 柚 均 標 均 機 二 二 朮 機 二 二 二 二 二",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021212",
+      "fieldName": "quota",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "35",
+      "candidateValue": "35",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021232",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021232",
+      "candidateValue": "021232",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021232",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "。 無 。 隆 訊 工程 孚 從",
+      "candidateValue": "。 無 。 隆 訊 工程 孚 從",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021232",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021232",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "0",
+      "candidateValue": "0",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021232",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[021232 | 。 無 。 隆 訊 工程 孚 從 00 | 和 。 | 一 「 均 林 | 均 機 | 二 一 朮 機 二 太 二 二 二 二 | 4 和 鵲 數 A 邊 52 電學 A11",
+      "candidateValue": "[021232 | 。 無 。 隆 訊 工程 孚 從 00 | 和 。 | 一 「 均 林 | 均 機 | 二 一 朮 機 二 太 二 二 二 二 | 4 和 鵲 數 A 邊 52 電學 A11",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021252",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "無 了 臣 訊 工程 學 作 ( 青 年 儲 革 由 所 網 》 0",
+      "candidateValue": "無 了 臣 訊 工程 學 作 ( 青 年 儲 革 由 所 網 》 0",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021252",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021272",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021272",
+      "candidateValue": "021272",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021272",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 也 電 與 材料 科技 絮 0",
+      "candidateValue": "無 也 電 與 材料 科技 絮 0",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021272",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021272",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "16",
+      "candidateValue": "16",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021272",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[021272 | 無 也 電 與 材料 科技 絮 0 16 。 | 一 「 均 林 | 均 楷 | 二 一 均 楷 二 美 文 10 | 邊 藉 1 最 學 9",
+      "candidateValue": "[021272 | 無 也 電 與 材料 科技 絮 0 16 。 | 一 「 均 林 | 均 楷 | 二 一 均 楷 二 美 文 10 | 邊 藉 1 最 學 9",
+      "confidence": 1,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021282",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021292",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021292",
+      "candidateValue": "021292",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021292",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 。 降 肖 法 政 學 二 學 位 學 各 第",
+      "candidateValue": "無 。 降 肖 法 政 學 二 學 位 學 各 第",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021292",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021292",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021292",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "| 021292 | 無 。 降 肖 法 政 學 二 學 位 學 各 第",
+      "candidateValue": "| 021292 | 無 。 降 肖 法 政 學 二 學 位 學 各 第",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021302",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "021302",
+      "candidateValue": "021302",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021302",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 隆 肖 法政 學 二 學 位 學 程 (青年 儲 革 剛 据 細 ) 0 1 和 肖 生",
+      "candidateValue": "無 隆 肖 法政 學 二 學 位 學 程 (青年 儲 革 剛 据 細 ) 0 1 和 肖 生",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021302",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021302",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "021",
+      "departmentCode": "021302",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[021302 | 無 隆 肖 法政 學 二 學 位 學 程 (青年 儲 革 剛 据 細 ) 0 1 和 肖 生",
+      "candidateValue": "[021302 | 無 隆 肖 法政 學 二 學 位 學 程 (青年 儲 革 剛 据 細 ) 0 1 和 肖 生",
+      "confidence": 0.85,
+      "image": "112_021"
+    },
+    {
+      "year": 112,
+      "schoolCode": "022",
+      "departmentCode": "022012",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "022012",
+      "candidateValue": "022012",
+      "confidence": 0.85,
+      "image": "112_022"
+    },
+    {
+      "year": 112,
+      "schoolCode": "022",
+      "departmentCode": "022012",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "二 一 無 一 國 說 好 系 還 賈 二 一 萄 楷 二",
+      "candidateValue": "二 一 無 一 國 說 好 系 還 賈 二 一 萄 楷 二",
+      "confidence": 0.85,
+      "image": "112_022"
+    },
+    {
+      "year": 112,
+      "schoolCode": "022",
+      "departmentCode": "022012",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_022"
+    },
+    {
+      "year": 112,
+      "schoolCode": "022",
+      "departmentCode": "022012",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_022"
+    },
+    {
+      "year": 112,
+      "schoolCode": "022",
+      "departmentCode": "022012",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "022012 二 一 無 一 國 說 好 系 還 賈 二 一 萄 楷 二",
+      "candidateValue": "022012 二 一 無 一 國 說 好 系 還 賈 二 一 萄 楷 二",
+      "confidence": 0.85,
+      "image": "112_022"
+    },
+    {
+      "year": 112,
+      "schoolCode": "022",
+      "departmentCode": "022032",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "022032",
+      "candidateValue": "022032",
+      "confidence": 1,
+      "image": "112_022"
+    },
+    {
+      "year": 112,
+      "schoolCode": "022",
+      "departmentCode": "022032",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "無 姨 環 學 系",
+      "candidateValue": "無 姨 環 學 系",
+      "confidence": 1,
+      "image": "112_022"
+    },
+    {
+      "year": 112,
+      "schoolCode": "022",
+      "departmentCode": "022032",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_022"
+    },
+    {
+      "year": 112,
+      "schoolCode": "022",
+      "departmentCode": "022032",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "value_conflict",
+        "misidentification"
+      ],
+      "originalValue": "16",
+      "candidateValue": "16",
+      "confidence": 1,
+      "image": "112_022"
+    },
+    {
+      "year": 112,
+      "schoolCode": "022",
+      "departmentCode": "022032",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[022032 無 姨 環 學 系 | 16 | 一 後 林 | 一 | 後 科 均 機 二 學 B7 美 六 人",
+      "candidateValue": "[022032 無 姨 環 學 系 | 16 | 一 後 林 | 一 | 後 科 均 機 二 學 B7 美 六 人",
+      "confidence": 1,
+      "image": "112_022"
+    },
+    {
+      "year": 112,
+      "schoolCode": "022",
+      "departmentCode": "222152",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_022"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026012",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "026012",
+      "candidateValue": "026012",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026012",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 圖 學 bb 林 大 林 頂 慄 一 一 項 林 二 3 3 S 一 一 8 一 加 學 A+ 自 然 )",
+      "candidateValue": "無 圖 學 bb 林 大 林 頂 慄 一 一 項 林 二 3 3 S 一 一 8 一 加 學 A+ 自 然 )",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026012",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026012",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "24",
+      "candidateValue": "24",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026012",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[上 026012 | 無 圖 學 bb 林 | 大 林 | 頂 慄 | 一 | 一 | 項 林 | 二 3 | 3 | S | 一 | 一 | 8 | 一 | 加 學 A+ 自 然 )24| (國 文 英 229",
+      "candidateValue": "[上 026012 | 無 圖 學 bb 林 | 大 林 | 頂 慄 | 一 | 一 | 項 林 | 二 3 | 3 | S | 一 | 一 | 8 | 一 | 加 學 A+ 自 然 )24| (國 文 英 229",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026022",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "026022",
+      "candidateValue": "026022",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026022",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 陸 轎 學 系 。 力 「 頂 但 前 柚 前 標 一 一 前 機 一",
+      "candidateValue": "無 陸 轎 學 系 。 力 「 頂 但 前 柚 前 標 一 一 前 機 一",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026022",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026022",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "10",
+      "candidateValue": "10",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026022",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[026022 | 無 陸 轎 學 系 。 | 力 「 頂 但 | 前 柚 前 標 | 一 | 一 | 前 機 | 一 | 10| 3|8「| | 一 | 5 | 一 | 圖 文 14 | 昭 學 A12 | 自然 3 | 英 Xl | - | - | * |!",
+      "candidateValue": "[026022 | 無 陸 轎 學 系 。 | 力 「 頂 但 | 前 柚 前 標 | 一 | 一 | 前 機 | 一 | 10| 3|8「| | 一 | 5 | 一 | 圖 文 14 | 昭 學 A12 | 自然 3 | 英 Xl | - | - | * |!",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026022",
+      "fieldName": "check_自然",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "3",
+      "candidateValue": "3",
+      "confidence": 0.5,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "226072",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "226092",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026132",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "026132",
+      "candidateValue": "026132",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026132",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 職業 安全 衛生 學 系",
+      "candidateValue": "無 職業 安全 衛生 學 系",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026132",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026132",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "30",
+      "candidateValue": "30",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026132",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[026132 | 無 職業 安全 衛生 學 系 | 30 「 雇 棍 雇 機 [應 機 | 二 二 | 座 楷 二 和 二 二 二 二 二 | 3 和 國 半 數 A 自 37",
+      "candidateValue": "[026132 | 無 職業 安全 衛生 學 系 | 30 「 雇 棍 雇 機 [應 機 | 二 二 | 座 楷 二 和 二 二 二 二 二 | 3 和 國 半 數 A 自 37",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026142",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "226132",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "226172",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026192",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "026192",
+      "candidateValue": "026192",
+      "confidence": 0.85,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026192",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無 (公共 衛生 學 系 (A 組 ) 上 說 李 二",
+      "candidateValue": "無 (公共 衛生 學 系 (A 組 ) 上 說 李 二",
+      "confidence": 0.85,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026192",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 0.85,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026192",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing",
+        "misidentification"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026192",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[上 026192 | 無 (公共 衛生 學 系 (A 組 ) 上 說 李 二 |",
+      "candidateValue": "[上 026192 | 無 (公共 衛生 學 系 (A 組 ) 上 說 李 二 |",
+      "confidence": 0.85,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026202",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "026202",
+      "candidateValue": "026202",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026202",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "? 無 。 際 共 衛生 學 系 (B 組 ) 和",
+      "candidateValue": "? 無 。 際 共 衛生 學 系 (B 組 ) 和",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026202",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "無",
+      "candidateValue": "無",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026202",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "30",
+      "candidateValue": "30",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026202",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[026202? | 無 。 際 共 衛生 學 系 (B 組 ) 和 30 應 生 二 |",
+      "candidateValue": "[026202? | 無 。 際 共 衛生 學 系 (B 組 ) 和 30 應 生 二 |",
+      "confidence": 1,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "026",
+      "departmentCode": "026222",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_026"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "027012",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "無 由 國 文 學 系",
+      "candidateValue": "無 由 國 文 學 系",
+      "confidence": 1,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "027012",
+      "fieldName": "quota",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "15",
+      "candidateValue": "15",
+      "confidence": 1,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "022032",
+      "fieldName": "dept_code",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "022032",
+      "candidateValue": "022032",
+      "confidence": 1,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "022032",
+      "fieldName": "dept_name",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "男 圖 場 藝術 學 系",
+      "candidateValue": "男 圖 場 藝術 學 系",
+      "confidence": 1,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "022032",
+      "fieldName": "gender",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "男",
+      "candidateValue": "男",
+      "confidence": 1,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "022032",
+      "fieldName": "quota",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "17",
+      "candidateValue": "17",
+      "confidence": 1,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "022032",
+      "fieldName": "raw_row",
+      "status": "misidentification",
+      "reasons": [
+        "misidentification"
+      ],
+      "originalValue": "[上 022032 | 男 圖 場 藝術 學 系 17 | 交 机 掏 楷 二 二",
+      "candidateValue": "[上 022032 | 男 圖 場 藝術 學 系 17 | 交 机 掏 楷 二 二",
+      "confidence": 1,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "027162",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "無 機 械 與 機 電工 程 學 系 全 英語 組",
+      "candidateValue": "無 機 械 與 機 電工 程 學 系 全 英語 組",
+      "confidence": 1,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "027162",
+      "fieldName": "quota",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "28",
+      "candidateValue": "28",
+      "confidence": 1,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "092714",
+      "fieldName": "dept_name",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.7000000000000001,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "922252",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "027302",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "027392",
+      "fieldName": "dept_name",
+      "status": "value_conflict",
+      "reasons": [
+        "value_conflict"
+      ],
+      "originalValue": "無 也 六 南 星 G 組 ( 西 灣 學 院 ) 1 拘 柚 均 杜 均 宙 前科 二 2",
+      "candidateValue": "無 也 六 南 星 G 組 ( 西 灣 學 院 ) 1 拘 柚 均 杜 均 宙 前科 二 2",
+      "confidence": 0.85,
+      "image": "112_027"
+    },
+    {
+      "year": 112,
+      "schoolCode": "027",
+      "departmentCode": "027392",
+      "fieldName": "quota",
+      "status": "missing",
+      "reasons": [
+        "missing"
+      ],
+      "originalValue": null,
+      "candidateValue": null,
+      "confidence": 0.85,
+      "image": "112_027"
+    }
+  ],
+  "images": [
+    {
+      "stem": "112_018",
+      "year": 112,
+      "schoolCode": "018",
+      "sha256": "43182cceee8bb8a88ffeaa4e4e79c6314e5534439f4531753307f5a79e9678f2",
+      "departments": 13,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 84,
+          "elapsedMs": 2072
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 54,
+          "elapsedMs": 20084
+        }
+      },
+      "parsedFields": 66,
+      "normalFields": 10,
+      "reviewFields": 56,
+      "failedFields": 0
+    },
+    {
+      "stem": "112_019",
+      "year": 112,
+      "schoolCode": "019",
+      "sha256": "94c60ee59bc67efc305be20a4ea76082492f56b4c0e16faa9de175af547faf6e",
+      "departments": 0,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 78,
+          "elapsedMs": 2185
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 83,
+          "elapsedMs": 2275
+        }
+      },
+      "parsedFields": 1,
+      "normalFields": 1,
+      "reviewFields": 0,
+      "failedFields": 0
+    },
+    {
+      "stem": "112_020",
+      "year": 112,
+      "schoolCode": "020",
+      "sha256": "7f3d3fc2942fdda7ecc1c6a2d81536ede205beeead9d1122782efad9b51f0013",
+      "departments": 45,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 88,
+          "elapsedMs": 24230
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 44,
+          "elapsedMs": 59897
+        }
+      },
+      "parsedFields": 227,
+      "normalFields": 37,
+      "reviewFields": 190,
+      "failedFields": 0
+    },
+    {
+      "stem": "112_021",
+      "year": 112,
+      "schoolCode": "021",
+      "sha256": "730e3808c6b153d37c94653e975fd9626066648656aafcdadd7cde3c7e0c120b",
+      "departments": 24,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 82,
+          "elapsedMs": 1952
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 58,
+          "elapsedMs": 27612
+        }
+      },
+      "parsedFields": 126,
+      "normalFields": 19,
+      "reviewFields": 107,
+      "failedFields": 0
+    },
+    {
+      "stem": "112_022",
+      "year": 112,
+      "schoolCode": "022",
+      "sha256": "0528435106d516122d7ac725577d8c5d47a9c893a458ced3d84d8b344bb1f2b4",
+      "departments": 4,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 84,
+          "elapsedMs": 34301
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 56,
+          "elapsedMs": 22218
+        }
+      },
+      "parsedFields": 21,
+      "normalFields": 6,
+      "reviewFields": 15,
+      "failedFields": 0
+    },
+    {
+      "stem": "112_023",
+      "year": 112,
+      "schoolCode": "023",
+      "sha256": "226c0ef19755578f50755a2b9db72e3e6e5134d463aa0a382d193ac2e77a2823",
+      "departments": 0,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 80,
+          "elapsedMs": 6824
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 81,
+          "elapsedMs": 8672
+        }
+      },
+      "parsedFields": 1,
+      "normalFields": 1,
+      "reviewFields": 0,
+      "failedFields": 0
+    },
+    {
+      "stem": "112_026",
+      "year": 112,
+      "schoolCode": "026",
+      "sha256": "cba348bf7635a9bf553cb691300f75532ec1cc4bdcbdd9f433629264508206e9",
+      "departments": 12,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 71,
+          "elapsedMs": 9730
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 55,
+          "elapsedMs": 14323
+        }
+      },
+      "parsedFields": 62,
+      "normalFields": 14,
+      "reviewFields": 48,
+      "failedFields": 0
+    },
+    {
+      "stem": "112_027",
+      "year": 112,
+      "schoolCode": "027",
+      "sha256": "f3fffebc42111a28d609c6797548ecdde6329059d374aab797f97989db9447df",
+      "departments": 14,
+      "ocr": {
+        "psm3": {
+          "success": true,
+          "confidence": 90,
+          "elapsedMs": 2861
+        },
+        "psm6": {
+          "success": true,
+          "confidence": 45,
+          "elapsedMs": 30948
+        }
+      },
+      "parsedFields": 72,
+      "normalFields": 44,
+      "reviewFields": 28,
+      "failedFields": 0
+    }
+  ],
+  "elapsedMs": 160073
+}

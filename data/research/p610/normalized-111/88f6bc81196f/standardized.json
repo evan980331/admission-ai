@@ -1,0 +1,247 @@
+[
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "130",
+  "departmentCode": "130132",
+  "departmentName": "|無|隆會學暨社會工作學系上和也較二和和|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|130|130132|application|NULL",
+  "quota": null,
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": null,
+  "needsReview": true,
+  "reviewReasons": [
+   "quota-missing",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/130.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/130.htm",
+   "capturedAt": "2026-10-26T06:57:19.880Z",
+   "sha256": "12f26c5d37d50cb8692549c26fa485550683d8ce59509a8df014a68b4d3c86c7",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_130.png",
+   "y0": 490,
+   "y1": 528,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 29,
+     "x1": 80
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 2007
+    },
+    {
+     "semantic": "quota",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 0,
+     "x1": 0
+    }
+   ]
+  },
+  "raw": {
+   "code": "130132",
+   "rowId": "anchor-130132",
+   "y0": 490,
+   "y1": 528,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "130132",
+     "kind": "numeric",
+     "tokenOrders": [
+      545
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:130132",
+      "stream:code",
+      "tokens:545"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:130132",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無|隆會學暨社會工作學系上和也較二和和|",
+     "kind": "text",
+     "tokenOrders": [
+      546,
+      547,
+      548,
+      549,
+      550,
+      551,
+      552,
+      553,
+      554,
+      555,
+      556,
+      557,
+      558,
+      559,
+      560,
+      561,
+      562,
+      563,
+      564,
+      565
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:130132",
+      "stream:name",
+      "tokens:546,547,548,549,550,551,552,553,554,555,556,557,558,559,560,561,562,563,564,565"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:130132",
+      "stream:quota",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "quota-missing-or-non-numeric"
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:130132",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:130132",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:130132",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:130132",
+      "stream:eq",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|130132|無|隆會學暨社會工作學系上和也較二和和|"
+  }
+ }
+]

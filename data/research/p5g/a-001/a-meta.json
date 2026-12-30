@@ -1,0 +1,62 @@
+{
+ "research_only": true,
+ "pipeline": "A:img2table+PaddleOCR",
+ "image": "data/raw/official/114/apply-sieve/report/114_001.png",
+ "params": {
+  "lang": "ch",
+  "implicit_rows": false,
+  "implicit_columns": false,
+  "borderless_tables": false,
+  "min_confidence": 50,
+  "MKLDNN": "disabled-via-PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT=0"
+ },
+ "versions": {
+  "img2table": "?",
+  "paddleocr": "3.7.0",
+  "paddlepaddle": "3.3.1"
+ },
+ "ocr_init_s": 1.6,
+ "extract_s": 831.6,
+ "num_tables": 2,
+ "tables": [
+  {
+   "index": 0,
+   "rows": 22,
+   "cols": 25,
+   "bbox": [
+    9,
+    749,
+    2006,
+    1448
+   ],
+   "cells": 550,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "6\n001192\n數學A12\n無\n經濟學系A組\n20\n前標\n前標\n3\n6\n(社會+自然)26\n*\n--\n--\n--\n--\n--\n--\n--\n--\n--\n-−\n–\n【一般校系】",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 1,
+   "rows": 22,
+   "cols": 23,
+   "bbox": [
+    9,
+    1481,
+    2006,
+    2032
+   ],
+   "cells": 506,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "【一般校系】",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  }
+ ],
+ "xlsx_s": 1.9
+}

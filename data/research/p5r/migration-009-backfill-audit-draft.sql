@@ -1,0 +1,26 @@
+-- DRAFT MIGRATION — NOT IN db/migrations/, NOT auto-applied.
+-- Purpose: traceable audit log for item_type backfill.
+-- Promote to db/migrations/ only after explicit authorization and review.
+--
+-- CREATE TABLE IF NOT EXISTS item_type_backfill_audit (
+--   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+--   admission_item_id uuid NOT NULL REFERENCES second_stage_items(id),
+--   year integer NOT NULL,
+--   before_item_type text,
+--   after_item_type text NOT NULL,
+--   predicted_type text NOT NULL,
+--   rule_id text,
+--   rule_version text NOT NULL,
+--   source_name text NOT NULL,
+--   execution_id text NOT NULL,
+--   updated_at timestamptz NOT NULL DEFAULT now()
+-- );
+--
+-- CREATE INDEX IF NOT EXISTS idx_item_type_backfill_audit_item
+--   ON item_type_backfill_audit(admission_item_id);
+-- CREATE INDEX IF NOT EXISTS idx_item_type_backfill_audit_exec
+--   ON item_type_backfill_audit(execution_id);
+--
+-- ROLLBACK:
+-- DROP TABLE IF EXISTS item_type_backfill_audit;
+EOF

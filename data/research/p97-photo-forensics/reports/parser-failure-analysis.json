@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-11-04T13:55:06.623Z",
+  "version": "p97-parser-failure-analysis-v1",
+  "previousPipeline": "p85-extract-fields-v4 + p86-complete-pipeline-v2",
+  "failureReasons": [
+    {
+      "stage": "OCR text extraction",
+      "issue": "P8.5 OCR 使用 tesseract.js chi_tra 模式，文字辨識率約 74-96%，但字形損傷嚴重（如 標→楷、機、椰）",
+      "impact": "中文科目名稱和檢定標準無法可靠識別",
+      "evidence": "OCR JSON 文字包含大量亂碼字符（如 '國 疝 舌 加 自 加 回 同'）"
+    },
+    {
+      "stage": "Bounding box usage",
+      "issue": "P8.6 管線使用 TSV 的 left/top 座標但僅按 y 座標分組，未按 x 座標劃分欄位",
+      "impact": "所有欄位文字被合併為單一行，無法區分代碼、名稱、名額、倍率等",
+      "evidence": "p86-complete-pipeline.ts 的 groupByY 僅按 y 座標（容差 10px）分組，忽略 x 位置"
+    },
+    {
+      "stage": "Regex parsing",
+      "issue": "使用單一 regex 嘗試解析所有年度，對 OCR 字形損傷不具容錯",
+      "impact": "倍率、超篩順序、檢定標準等欄位完全未提取",
+      "evidence": "p85-extract-fields-v4.ts 僅提取 code、name、quota，不提取 check/mult/s1/eq"
+    },
+    {
+      "stage": "Column position awareness",
+      "issue": "未利用 OCR 詞的 x 座標將文字分配到對應欄位",
+      "impact": "不同欄位的文字混在一起，無法區分哪個數字是倍率哪個是名額",
+      "evidence": "TSV 有完整的 left/top/width/height/conf 座標但被忽略"
+    },
+    {
+      "stage": "Ground truth validation",
+      "issue": "僅 114_001 有 6 筆 Ground Truth，其他 255 張圖片無人工驗證",
+      "impact": "無法確認解析正確性，無法迭代改進 parser",
+      "evidence": "114_001.groundtruth.json 只有 12 行，多欄位標記為 '?'"
+    }
+  ],
+  "dataLossByStage": {
+    "original_png": 256,
+    "ocr_json": 256,
+    "tsv_with_positions": 256,
+    "parsed_departments_p85": 2474,
+    "with_quota_p85": 2411,
+    "with_screening_rules_p86": 0,
+    "recovered_by_p97": {
+      "check_standards": 1085,
+      "multipliers": 917,
+      "s1": 56,
+      "eq": 393,
+      "quota": 1419
+    }
+  }
+}

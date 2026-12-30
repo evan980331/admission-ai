@@ -1,0 +1,15 @@
+# P6.7-E Batch Photo Pipeline Run e1db20851e54
+- batch_version: p67-batch-pipeline-v0.2.1
+- school: 001
+- academic_year: 114
+- image: D:\落點\data\raw\official\114\apply-sieve\report\114_001.png
+- image_sha256: 35dcc4d818f0cfb32e677806aaf6a30175ea92903348612f46e0edc20e99b5f4
+- ocr: D:\落點\data\research\p610\tesseract-114\ocr\114_001.ocr.json
+- ocr_sha256: c55dae93920e440599caf85ca1de0718aa530007d64fcc8fbbe2edd8b35e42c4
+- ocr_input_sha256: 35dcc4d818f0cfb32e677806aaf6a30175ea92903348612f46e0edc20e99b5f4
+- parser_version: photo-standardize-v0.1.0
+- research_only: true
+- report/114_001.png: 35dcc4d818f0cfb32e677806aaf6a30175ea92903348612f46e0edc20e99b5f4
+- report/114_001.ocr.json: c55dae93920e440599caf85ca1de0718aa530007d64fcc8fbbe2edd8b35e42c4
+- report/114_001.png.meta.json: e0d998fa6de110fe6123fbcaff02e6a0e899aececc3d7b4ceed722bd68fd4091
+- report/114_001.manifest.json: 368bd5a0106cc6a25661d7c016a2d7fdb90fee2e72c3c5c5436e1c52f40ed522

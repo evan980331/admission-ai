@@ -1,0 +1,27 @@
+{
+  "research_only": true,
+  "reviewer": "second-reviewer (P5.5 offline strip read, 2026-10-16)",
+  "method": "independent read of committed strip PNGs; first readings in visual-002.json (provisional-visual-single-reviewer) are preserved untouched",
+  "scope": "image rows targeted by the 11 high-risk rekey proposals (P5.4 REVIEW set)",
+  "readings": [
+    { "code": "002102", "name": "特殊教育學系", "quota": "15", "eq": "*", "strip": "strips-002x/002102.png", "agreement": "agree", "note": "neighbors 002092/002112 visible; same-code 002112 is a different dept (公費生/1)" },
+    { "code": "002132", "name": "教育學院學士班", "quota": "8", "eq": "*", "strip": "strips-002x/002142.png", "agreement": "agree", "note": "read in 002142 strip window; full row visible" },
+    { "code": "002142", "name": "教育學院學士班(青年儲蓄帳戶組)", "quota": "1", "eq": "--", "strip": "strips-002x/002142.png", "agreement": "agree", "note": "full row visible" },
+    { "code": "002152", "name": "國文學系", "quota": "36", "eq": "*", "strip": "strips-002x/002152.png", "agreement": "agree", "note": "also visible in 002142/002162 windows; chained target of 002172, consistent" },
+    { "code": "002162", "name": "英語學系", "quota": "40", "eq": "*", "strip": "strips-002x/002162.png", "agreement": "agree", "note": "full row visible" },
+    { "code": "002172", "name": "歷史學系", "quota": "25", "eq": "*", "strip": "strips-002x/002162.png", "agreement": "agree", "note": "read in 002162 strip window; full row visible" },
+    { "code": "002182", "name": "地理學系", "quota": "35", "eq": "*", "strip": "strips-002x/002172.png", "agreement": "agree", "note": "read in 002172 strip window; full row visible" },
+    { "code": "002242", "name": "化學系", "quota": "37", "eq": "*", "strip": "strips-002x/002242.png", "agreement": "agree", "note": "full row visible" },
+    { "code": "002312", "name": "科技應用與人力資源發展學系", "quota": "39", "eq": "*", "strip": "strips-002x/_search_002312.png", "agreement": "agree", "note": "search strip covers the FULL row (code+name+quota+filters+eq); no candidates row exists for 002312" },
+    { "code": "002402", "name": "晨光招生(學習科學學士學位學程)", "quota": "3", "eq": "*", "strip": "strips-002x/002402.png", "agreement": "agree", "note": "parenthetical distinguishes it from 002412 晨光(生命科學系); both quota 3" },
+    { "code": "002412", "name": "晨光招生(生命科學系)", "quota": "3", "eq": "*", "strip": "strips-002x/002412.png", "agreement": "agree", "note": "full row visible" },
+    { "code": "002472", "name": "設計學系視覺設計組", "quota": "10", "eq": "*", "strip": "strips-002/002472.png", "agreement": "agree", "note": "same-code row differs from UTW 晨光/3: reassignment confirmed, not a local shift (targets 002402/002412 lie outside the shift run)" },
+    { "code": "002482", "name": "美術學系繪畫組", "quota": "13", "eq": "*", "strip": "strips-002/002482.png", "agreement": "agree", "note": "same-code row differs from UTW 晨光/3; same conclusion as 002472" }
+  ],
+  "specialChecks": {
+    "002372_coverage": "search strip shows the complete 002312 row; coverage sufficient for review",
+    "shift_zone_002472_002482": "same-code rows are unrelated departments; verified targets sit outside the offset run: cross-block reassignment, not off-by-N shift",
+    "quota_drift_002152_8_to_9": "115 official page: same code+name, quota 9 vs UTW-114 8; off-by-one annual variation, not a mismatch (all other identity conditions identical)"
+  },
+  "summary": "13/13 agree with first readings; 0 disagreements; 0 uncertain. Second read strengthens but does NOT close REVIEW: workbench confirm by the operator is still required, and no entry enters formal results."
+}

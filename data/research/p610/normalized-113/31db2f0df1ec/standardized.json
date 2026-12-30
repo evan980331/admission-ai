@@ -1,0 +1,242 @@
+[
+ {
+  "research_only": true,
+  "academicYear": 113,
+  "schoolCode": "060",
+  "departmentCode": "060032",
+  "departmentName": "|無降動事業管理學系|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "113|060|060032|application|NULL",
+  "quota": "16",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": "後",
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "美",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:美",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/pict/060.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/113/113_sieve_standard/report/060.htm",
+   "capturedAt": "2026-10-26T07:01:00.680Z",
+   "sha256": "10ae3cc67fe31b8f8b06136d3388f5efe76c5836ea34d9bb4c28e36a1446b70a",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\113\\apply-sieve\\report\\113_060.png",
+   "y0": 335,
+   "y1": 370,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 28,
+     "x1": 78
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 87,
+     "x1": 556
+    },
+    {
+     "semantic": "quota",
+     "x0": 570,
+     "x1": 592
+    },
+    {
+     "semantic": "check",
+     "x0": 618,
+     "x1": 647
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1269,
+     "x1": 1287
+    }
+   ]
+  },
+  "raw": {
+   "code": "060032",
+   "rowId": "anchor-060032",
+   "y0": 335,
+   "y1": 370,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "060032",
+     "kind": "numeric",
+     "tokenOrders": [
+      136
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:060032",
+      "stream:code",
+      "tokens:136"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:060032",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無降動事業管理學系|",
+     "kind": "text",
+     "tokenOrders": [
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:060032",
+      "stream:name",
+      "tokens:137,138,139,140,141,142,143,144,145"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "16",
+     "kind": "numeric",
+     "tokenOrders": [
+      146
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:060032",
+      "stream:quota",
+      "tokens:146"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "後",
+     "kind": "text",
+     "tokenOrders": [
+      147
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:060032",
+      "stream:check",
+      "tokens:147"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(1/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:060032",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:060032",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "美",
+     "kind": "text",
+     "tokenOrders": [
+      164
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:060032",
+      "stream:eq",
+      "tokens:164"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|060032|無降動事業管理學系|16後機|後楷|一上一後標上二二二國說美2"
+  }
+ }
+]

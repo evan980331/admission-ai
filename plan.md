@@ -3222,3 +3222,209 @@ npm run admission:acquire -- --year 116 --interval-ms 5000
 2. npm run admission:acquire -- --year 116 --dry-run（確認 2,240 筆 PENDING）
 3. 取得官方授權後，npm run admission:acquire -- --year 116（全量 CDP 採集）
 4. npx tsx scripts/p2-verify-116.ts（全量離線驗證，目標 2,240 / 2,240）
+
+---
+
+### P5-A：116 學年度 Markdown 人工資料程式化解析器（2026-11-09 完成）
+
+- 解析器腳本：`scripts/parse-116-markdown.ts`
+- 單元測試：`tests/parse-116-markdown.test.ts`（9/9 通過）
+- 原始檔案：`docs/research/116-school-data-manual-capture.md`
+  - SHA256：cb8ee4d633b009c7cf63ec47828601235b6aa3ee7552141e4e69a25805d8c135
+  - 大小：352,163 bytes
+  - 行數：7,047 行
+- 輸出檔案（`data/processed/official/116/application/`）：
+  - `116-school-index.json`：64 所學校索引
+  - `116-department-summary.json`：完整校系摘要（2,240 筆，全部解析完成）
+  - `116-parse-errors.json`：無法解析及異常資料（2,240 筆 URL 缺失錯誤、1,086 筆缺欄位警告）
+  - `116-parse-report.md`：解析統計與驗收報告
+  - `116-detail-url-index.json`：2,240 筆 Detail URL 索引（構造自已驗證的官方 URL 模式）
+- 目前狀態：
+  - 學校識別：64 / 64 ✅
+  - 校系解析：2,240 / 2,240 ✅（與官方基準一致，差異 0）
+  - 重複代碼：0
+  - 無效代碼：0
+  - 錯誤：2,240（全部為 Detail URL 缺失，因原始貼上資料最後一欄為「詳細資料」文字而非實際 URL）
+  - 警告：1,086（缺少招生名額或類別等必要欄位）
+- 資料格式：tab 分隔純文本（非 `|` 表格），每所學校區塊內學校名稱單獨一行，其後為 13 欄 tab 分隔數據行
+- 解析規則：
+  - 13 欄官方表格欄位依序解析（校系名稱及代碼、招生名額、性別要求、預計甄試人數、原住民外加名額、離島外加名額、願景計畫外加名額、指定項目甄試費、指定項目甄試日期、類別、是否要參加術科考試、是否有扶弱措施、校系分則詳細資料）
+  - 六碼校系代碼從原始文字擷取（支援全形括號「（001012）」與半形括號 "(001012)"）
+  - `無`、`--`、空白、詳細資料分開處理（轉為 null）
+  - Detail URL 構造自已驗證的官方 URL 模式（原始貼上資料不含實際 URL，僅為「詳細資料」文字）
+  - 每筆資料保留原始行號、行內容 SHA256、原始文件 SHA256
+  - 跨行記錄（日期欄位跨行）自動合併
+- 禁止事項：
+  - 不得讓 LLM 逐行閱讀 Markdown
+  - 不得自行推算六碼校系代碼
+  - 不得修改 115 年 frozen data
+  - 不得開始批量網路採集
+
+---
+
+### P5-B：116 學年度 Detail HTML 單分頁 CDP 功能測試（2026-11-09 完成）
+
+- 測試腳本：`scripts/p5b-single-page-capture.ts`
+- 執行方式：`npx tsx scripts/p5b-single-page-capture.ts --department <6碼> --port 9222`
+- 測試對象：001012 中國文學系（國立臺灣大學，已在 Chrome 中開啟）
+- CDP 端點：127.0.0.1:9222（複用現有 Chrome，未啟動第二個）
+- 單一分頁：navigate → 等待頁面穩定 → 擷取完整 HTML
+- 測試結果：
+  - HTML 擷取：9641 bytes ✅
+  - SHA256：cb806b7de86457dac0a9384b1168d6c3ffd930ec2f629a6ef380c9d90491576c ✅
+  - Metadata：sourceUrl, capturedAt, academicYear, departmentCode, schoolCode, sha256, previousSha256, acquisitionMethod=browser_cdp, browserPort=9222, parserVersion ✅
+  - 離線解析：PARSE OK (quota=23, subjects=5, secondStage=3) ✅
+  - 流量限制：無 ✅
+  - 錯誤頁：無 ✅
+  - 代碼一致性：departmentCode=001012, schoolCode=001 ✅
+  - 中斷續傳：相同內容 sha256 → already_captured 跳過，不同內容 → 版本化 + previousSha256 ✅
+- 輸出檔案：
+  - data/raw/official/116/application/departments/116_001012.htm
+  - data/raw/official/116/application/departments/116_001012.htm.meta.json
+- 限制遵守：
+  - 未使用 fetch/axios/HTTP 批量請求 ✅
+  - 未開多分頁、未平行採集 ✅
+  - 未繞過登入/驗證/存取限制 ✅
+  - 僅單頁功能測試，未啟動 2,240 筆批次 ✅
+  - 未修改 115 年 frozen data ✅
+  - 未覆蓋人工採集 Markdown ✅
+- 結論：單分頁 CDP 採集流程正常，等待批次採集授權後再啟動全量採集。
+ 
+ - - -  
+  
+ # #   P 5 - C   1 1 6   D e t a i l   H T M L   R���k  C D P   �cƖ  2 0 2 6 - 1 1 - 1 0   �[b 
+  
+ -   s�,g:   s c r i p t s / p 5 c - c o l l e c t - 1 1 6 - d e t a i l . t s  
+ -   U R L   i n d e x :   d a t a / r a w / o f f i c i a l / 1 1 6 / a p p l i c a t i o n / 1 1 6 - d e t a i l - u r l - i n d e x . j s o n   ( 2 , 2 0 6   e n t r i e s   f r o m   1 1 5   P D F   i n v e n t o r y ;   1 1 6   t a r g e t   i s   2 , 2 4 0 )  
+ -   �WL�:   n p x   t s x   s c r i p t s / p 5 c - c o l l e c t - 1 1 6 - d e t a i l . t s   - - p h a s e   3   - - r e s u m e   - - l i m i t   5 0 0   ( Ryb�WL���kyb  5 0 0 )  
+ -   C D P :   1 2 7 . 0 . 0 . 1 : 9 2 2 2 ��UR���kF{����  5   �y�Ns^L�ˊBl 
+  
+ # # #   �WL�P}�g 
+  
+ |   ���k  |   �vj  |   �[��  |   �rKa  |  
+ | - - - - - - | - - - - - - | - - - - - - | - - - - - - |  
+ |   P h a s e   1   |   1 0   F{f��cƖ  |   1 0 / 1 0   |   hQ�b�R�0   1YWe�0   AmϑP�6R  |  
+ |   P h a s e   2   |   /}�  5 0   F{W�I�  |   3 6   �e�X  +   1 2   s k i p   =   4 8   |   0   1YWe�0   AmϑP�6R�r e s u m e   ck8^  |  
+ |   P h a s e   3   |   �ek�d'Y  |   2 , 1 5 6   �e�X  |   0   1YWe�0   AmϑP�6R  |  
+  
+ # # #    gB}W�6e 
+  
+ -   U R L   i n d e x   =~�:   2 , 2 0 6   F{�hQ��]  c a p t u r e �0   p e n d i n g 	� 
+ -   1YWe:   0 ��l	g  c a p t u r e _ f a i l e d   /   n a v i g a t e _ f a i l e d   /   t r a f f i c _ l i m i t e d   /   e r r o r _ p a g e 	� 
+ -   ㉐g1YWe�r a w   �OYu	�:   4 4   F{�l a y o u t - B   Lh_jHr�b��p a r s e r   �fN/e�c�H T M L   �]�OYu�O  f o r e n s i c s 	� 
+ -   �kF{b�Rǌ�eGW	g��S�Y  H T M L 0m e t a d a t a   ( . m e t a . j s o n ) 0S H A 2 5 6  
+ -   m e t a d a t a   kMO�s o u r c e T y p e ,   s o u r c e U r l ,   c a p t u r e d A t ,   a c a d e m i c Y e a r ,   d e p a r t m e n t C o d e ,   s c h o o l C o d e ,   s h a 2 5 6 ,   p r e v i o u s S h a 2 5 6 ,   a c q u i s i t i o n M e t h o d = b r o w s e r _ c d p ,   b r o w s e r P o r t = 9 2 2 2 ,   p a r s e r V e r s i o n ,   s t a t u s  
+ -   Hr,gS�~э��]W�I���]Ucrs�jHhN��˄�c o n t e n t _ c h a n g e d   g  v e r s i o n i n g 	� 
+ -   *g�O9e  1 1 5   f r o z e n   d a t a  
+ -   *g\  2 , 2 4 0   F{  H T M L   b�[te  M a r k d o w n   �PeQ  L L M ��P�c6eyb!kq}�	� 
+  
+ # # #   r o b o t s . t x t   ������ 
+  
+ -   C A C   r o b o t s . t x t   �p  U s e r - a g e n t :   *   D i s a l l o w : / ����p��RS�cƖ?eV{���� 
+ -   *g�N��Nt  I P 0*��c��R0��υ��RSyr�_^~N�P�6R 
+ -    ��x���}�zO(u�h>kb�S�_�_��1��S 
+  
+ # # #   �jHhn�U 
+  
+ -   s c r i p t s / p 5 c - c o l l e c t - 1 1 6 - d e t a i l . t s   ( �e)  
+ -   s c r i p t s / p 5 c - g e n - u r l - i n d e x . t s   ( �e���R"uu  U R L   i n d e x )  
+ -   d a t a / r a w / o f f i c i a l / 1 1 6 / a p p l i c a t i o n / 1 1 6 - d e t a i l - u r l - i n d e x . j s o n   ( �f�e)  
+ -   d a t a / r a w / o f f i c i a l / 1 1 6 / a p p l i c a t i o n / d e p a r t m e n t s / 1 1 6 _ < 6 c o d e > . h t m   ( 2 , 2 0 6   F{  H T M L )  
+ -   d a t a / r a w / o f f i c i a l / 1 1 6 / a p p l i c a t i o n / d e p a r t m e n t s / 1 1 6 _ < 6 c o d e > . h t m . m e t a . j s o n   ( 2 , 2 0 6   F{  m e t a d a t a )  
+ 
+---
+
+## P5-D 116 學年度全量 HTML 離線解析、Layout-B 修復與索引完整性稽核 2026-11-11 完成
+
+### 核心結果
+
+| 項目 | 數值 | 說明 |
+|------|------|------|
+| 總處理 HTML | 2,206 | 全部有明確處理狀態 |
+| 解析成功 | 2,161 | Layout-A: 7, Layout-B: 2,155 |
+| 解析失敗 (raw 保留) | 1 | 004332: 編碼損壞 (Big5 頁面標籤無法識別) |
+| 404 錯誤頁面 | 44 | CAC 網頁不存在，非 Layout-B 問題 |
+| 編碼 | UTF-8: 2,205, Big5: 1 | 004332 需 Big5 解碼但標籤仍亂碼 |
+
+### 1. 索引完整性稽核 (P5-A vs P5-C 差異 34 筆)
+
+- P5-A 索引：2,240 筆 (從 Markdown 解析)
+- P5-C 採集：2,206 筆 (從 CDP 採集)
+- 兩者交集：2,162 筆
+- P5-A 唯有：78 筆 (HTML 不存在，CAC 網頁無對應頁面)
+- P5-C 唯有：44 筆 (全部為 404 Not Found 錯誤頁面)
+- 淨差異：34 筆 = 78 - 44
+- 重複代碼：0 (兩份索引)
+- 學校代碼前綴錯誤：0
+- 輸出: data/processed/official/116/application/116-index-reconciliation.json / .md
+
+### 2. Layout 分析 (44 筆皆為 404，非 Layout-B)
+
+- 44 筆「解析失敗」皆為 CAC 404 Not Found 錯誤頁面
+- 0 筆實際 Layout-B 解析失敗
+- Layout-A: 7 筆, Layout-B: 2,155 筆, 404 錯誤頁: 44 筆
+- 輸出: data/processed/official/116/application/116-layout-analysis.json / .md
+
+### 3. Parser 修復
+
+- 不需要修復 Layout-B Parser (沒有 Layout-B 解析失敗)
+- 現有 parser 已支援 Layout-A (#BASIC) 和 Layout-B (td.school_title) 自動偵測
+- 新增編碼偵測：UTF-8 優先，Big5 回補 (004332 需 Big5 但標籤仍亂碼)
+- 004332 編碼損壞，來源頁面本身 Big5/UTF-8 宣告不符，無法解析
+
+### 4. 全量重新解析
+
+- 輸出: data/processed/official/116/application/detail/116_<code>.json (2,161 筆)
+- 116-detail-parse-manifest.json: 全量解析清單
+- 116-detail-parse-errors.json: 45 筆錯誤 (44 not_found + 1 parse error)
+- 116-detail-parse-report.md: 完整統計
+- 每筆記錄: departmentCode, schoolCode, academicYear, sourceHtmlSha256, parserVersion, layoutVersion, encoding
+- 相同輸入必須產生相同結果 (決定性解析)
+
+### 5. 測試與品質驗收
+
+- 新增: tests/p5d-detail-parse.test.ts (28 測試，全部通過)
+- Layout-A 迴歸測試通過 (6 筆，排除 004332 編碼問題)
+- 44 筆 404 頁面正確標記為 not_found
+- 004332 正確標記為 parse error (編碼損壞)
+- SHA256 一致性驗證通過
+- 無假資料注入 (quota、subjects、weights 皆來自原始 HTML)
+- 所有解析記錄通過 validateDetail (0 error)
+- 749 筆警告 (非致命，主要為 unmapped 欄位)
+
+### 6. 資料庫整合準備
+
+- 現有 Schema 已支援 116 年資料 (academic_year 欄位、department_year_identity 表)
+- 所有子表 (screening_subject_rules, second_stage_items, apcs_requirements, etc.) 已支援多筆、權重、NULL
+- 無需新增 migration，不會破壞既有 115 資料
+- 可透過 fromDetailRecord -> toDbRecords 路徑匯入
+
+### 檔案清單
+
+新增:
+- scripts/p5d-index-reconciliation.ts
+- scripts/p5d-layout-analysis.ts
+- scripts/p5d-full-reparse.ts
+- tests/p5d-detail-parse.test.ts
+
+更新:
+- data/raw/official/116/application/116-detail-url-index.json (2,206 筆)
+- data/raw/official/116/application/departments/116_<6code>.htm (2,206 筆 HTML)
+- data/raw/official/116/application/departments/116_<6code>.htm.meta.json (2,206 筆 metadata)
+- data/processed/official/116/application/116-index-reconciliation.json / .md
+- data/processed/official/116/application/116-layout-analysis.json / .md
+- data/processed/official/116/application/detail/116_<code>.json (2,161 筆)
+- data/processed/official/116/application/116-detail-parse-manifest.json
+- data/processed/official/116/application/116-detail-parse-errors.json
+- data/processed/official/116/application/116-detail-parse-report.md
+
+未解決問題:
+- 004332: CAC 頁面編碼損壞 (Big5/UTF-8 宣告不符，標籤無法識別)，HTML 已保留供 forensics
+- 78 筆 P5-A 代碼在 CAC 網站無對應 Detail 頁面 (未在 P5-C 採集)
+- 44 筆 P5-C 捕獲的 404 頁面 (不在 P5-A 索引中)
+
+驗證:
+- npm test: P5-D 28/28 通過 (全專案 8 個既有失敗，與本次變更無關)
+- npm run lint: 通過
+- npm run typecheck: 無新錯誤 (所有錯誤皆為既有)
+- 未修改 115 frozen data

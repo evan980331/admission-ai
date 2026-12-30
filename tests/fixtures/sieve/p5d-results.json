@@ -1,0 +1,1115 @@
+{
+ "research_only": true,
+ "image": "data/raw/official/114/apply-sieve/report/114_001.png",
+ "groundtruth": "tests/fixtures/sieve/groundtruth-114-001.json",
+ "rule": "zone-filtered join includes expected; identical for all variants; no GT patching; PILOT mapped with band-core window (no neighbour bleed); A-vs-PILOT geometry differs (strip vs full-image) so that pair is NOT directly comparable",
+ "engines": {
+  "ocr": "Windows.Media.Ocr inbox zh-Hant-TW (local rerun)",
+  "ref": "pilot WinRT full-image OCR (existing output)",
+  "tools": "PIL 10.2.0 + numpy (preinstalled); no new deps; tesseract absent so method F unavailable"
+ },
+ "subset": [
+  {
+   "id": "001012.name",
+   "expected": "中國文學系",
+   "zone": [
+    140,
+    345
+   ]
+  },
+  {
+   "id": "001022.name",
+   "expected": "外國語文學系",
+   "zone": [
+    140,
+    345
+   ]
+  },
+  {
+   "id": "001052.name",
+   "expected": "人類學系",
+   "zone": [
+    140,
+    345
+   ]
+  },
+  {
+   "id": "001592.name",
+   "expected": "資訊工程學系",
+   "zone": [
+    140,
+    345
+   ]
+  },
+  {
+   "id": "001412.name",
+   "expected": "森林環境暨資源學系",
+   "zone": [
+    140,
+    345
+   ]
+  },
+  {
+   "id": "001032.name",
+   "expected": "歷史學系",
+   "zone": [
+    140,
+    345
+   ]
+  },
+  {
+   "id": "001042.name",
+   "expected": "哲學系",
+   "zone": [
+    140,
+    345
+   ]
+  },
+  {
+   "id": "001242.name",
+   "expected": "醫學系",
+   "zone": [
+    140,
+    345
+   ]
+  },
+  {
+   "id": "001012.gender",
+   "expected": "無",
+   "zone": [
+    80,
+    165
+   ]
+  },
+  {
+   "id": "001042.gender",
+   "expected": "無",
+   "zone": [
+    80,
+    165
+   ]
+  },
+  {
+   "id": "001012.quota",
+   "expected": "23",
+   "zone": [
+    520,
+    620
+   ]
+  },
+  {
+   "id": "001592.quota",
+   "expected": "57",
+   "zone": [
+    520,
+    620
+   ]
+  },
+  {
+   "id": "001242.quota",
+   "expected": "51",
+   "zone": [
+    520,
+    620
+   ]
+  },
+  {
+   "id": "001012.s1",
+   "expected": "社會13",
+   "zone": null
+  },
+  {
+   "id": "001022.s1",
+   "expected": "英文15",
+   "zone": null
+  },
+  {
+   "id": "001592.s1",
+   "expected": "(英文+自然)26",
+   "zone": null
+  },
+  {
+   "id": "001242.s1",
+   "expected": "國文14",
+   "zone": null
+  },
+  {
+   "id": "001012.eq",
+   "expected": "*",
+   "zone": null
+  },
+  {
+   "id": "001022.eq",
+   "expected": "*",
+   "zone": null
+  },
+  {
+   "id": "001012.dash5",
+   "expected": "--",
+   "zone": null
+  },
+  {
+   "id": "001022.dash5",
+   "expected": "--",
+   "zone": null
+  },
+  {
+   "id": "001242.dash3",
+   "expected": "--",
+   "zone": null
+  }
+ ],
+ "summary": {
+  "PILOT": {
+   "n": 22,
+   "hits": 4,
+   "missed": 3,
+   "wrongvalue": 15
+  },
+  "A": {
+   "n": 22,
+   "hits": 3,
+   "missed": 3,
+   "wrongvalue": 16
+  },
+  "B": {
+   "n": 22,
+   "hits": 11,
+   "missed": 3,
+   "wrongvalue": 8
+  },
+  "C": {
+   "n": 22,
+   "hits": 7,
+   "missed": 2,
+   "wrongvalue": 13
+  },
+  "D": {
+   "n": 22,
+   "hits": 10,
+   "missed": 4,
+   "wrongvalue": 8
+  },
+  "E": {
+   "n": 13,
+   "hits": 8,
+   "missed": 5,
+   "wrongvalue": 0
+  }
+ },
+ "cer": {
+  "PILOT": 0.2,
+  "A": 0.3,
+  "B": 0.225,
+  "C": 0.225,
+  "D": 0.125,
+  "E": 0.15
+ },
+ "digitPrec": {
+  "PILOT": "1/3",
+  "A": "2/3",
+  "B": "3/3",
+  "C": "2/3",
+  "D": "1/3",
+  "E": "2/3"
+ },
+ "starHit": {
+  "PILOT": "0/2",
+  "A": "0/2",
+  "B": "0/2",
+  "C": "0/2",
+  "D": "0/2",
+  "E": "0/2"
+ },
+ "dashHit": {
+  "PILOT": "0/3",
+  "A": "0/3",
+  "B": "0/3",
+  "C": "0/3",
+  "D": "0/3",
+  "E": "0/3"
+ },
+ "delta": {
+  "PILOT": {
+   "improve": [
+    "001032.name A=\"\" PILOT=\"歷史學系\"",
+    "001592.s1 A=\"001592資訊二程學系57頂頂102一5(芵文+然)26 PILOT=\"001592資訊二程學系頂頂頂102一5(英文+自然)26"
+   ],
+   "regress": [
+    "001592.quota A=\"57\" PILOT=\"\""
+   ]
+  },
+  "B": {
+   "improve": [
+    "001022.name A=\"外誇文學系\" B=\"外國語文學系\"",
+    "001052.name A=\"入類學系\" B=\"人類學系\"",
+    "001592.name A=\"資訊二程學系\" B=\"資訊工程學系\"",
+    "001412.name A=\"林環境暨資源學系\" B=\"森林環境暨資源學系\"",
+    "001042.name A=\"學系\" B=\"哲學系\"",
+    "001012.quota A=\"\" B=\"23\"",
+    "001012.s1 A=\"001012益中文學系68社13英文12國文15\" B=\"001012文23前標均標均標均標均368社會13芵文12",
+    "001022.s1 A=\"001022外誇文學系49前標頂均均芵文15\" B=\"001022外國語文學系49前標頂標均標均標前標25英文1"
+   ],
+   "regress": []
+  },
+  "C": {
+   "improve": [
+    "001012.name A=\"中文學系\" C=\"中國文學系\"",
+    "001052.name A=\"入類學系\" C=\"人類學系\"",
+    "001592.name A=\"資訊二程學系\" C=\"資訊工程學系\"",
+    "001022.s1 A=\"001022外誇文學系49前標頂均均芵文15\" C=\"001022益外國訁吾文學系49前標頂均均前英文15\""
+   ],
+   "regress": []
+  },
+  "D": {
+   "improve": [
+    "001012.name A=\"中文學系\" D=\"中國文學系\"",
+    "001022.name A=\"外誇文學系\" D=\"外國語文學系\"",
+    "001052.name A=\"入類學系\" D=\"人類學系\"",
+    "001592.name A=\"資訊二程學系\" D=\"資訊工程學系\"",
+    "001412.name A=\"林環境暨資源學系\" D=\"森林環境暨資源學系\"",
+    "001042.name A=\"學系\" D=\"哲學系\"",
+    "001012.s1 A=\"001012益中文學系68社13英文12國文15\" D=\"001012益中國文學系6社會13英文12國文15\"",
+    "001592.s1 A=\"001592資訊二程學系57頂頂102一5(芵文+然)26 D=\"001592資訊工程學系頂標頂頂標102-5(英文+自然)"
+   ],
+   "regress": [
+    "001592.quota A=\"57\" D=\"\""
+   ]
+  }
+ },
+ "msTotal": {
+  "A": 3272,
+  "B": 3471,
+  "C": 3212,
+  "D": 3088,
+  "E": 1349
+ },
+ "perCase": {
+  "001012.name": {
+   "expected": "中國文學系",
+   "kind": "name",
+   "pilot": {
+    "text": "中文學系",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "中文學系",
+     "hit": false,
+     "ms": 150,
+     "sha": "4e71af658edc16626c14f874513e63d90a25abde4ee50101e9eaa9f9a9ce4f04"
+    },
+    "B": {
+     "text": "文",
+     "hit": false,
+     "ms": 151,
+     "sha": "8fafeb6034bedc73577ca2219bcb26fa3b8c6f32334a0defb680f5494c754443"
+    },
+    "C": {
+     "text": "中國文學系",
+     "hit": true,
+     "ms": 142,
+     "sha": "3c12fa43679a9ed0012495d49d04adfa1ccba27045e1f3ee11261124e786295c"
+    },
+    "D": {
+     "text": "中國文學系",
+     "hit": true,
+     "ms": 131,
+     "sha": "d4e3696cd95f14fe8a08a317d6a7a5868a9098ed4f6cf169dfda975ccc875177"
+    },
+    "E": {
+     "text": "中國文學系",
+     "hit": true,
+     "ms": 157,
+     "sha": "236a38699aa8fb836145d55f4c6f220912096e782cf81d47dde613bdce56b307"
+    }
+   }
+  },
+  "001022.name": {
+   "expected": "外國語文學系",
+   "kind": "name",
+   "pilot": {
+    "text": "外誇文學系",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "外誇文學系",
+     "hit": false,
+     "ms": 147,
+     "sha": "2804665c4e931acfdcef93e313d02565423dc9bce0239e449a444cd7d2ea68f5"
+    },
+    "B": {
+     "text": "外國語文學系",
+     "hit": true,
+     "ms": 178,
+     "sha": "fb02cd4187038ff04a1f7736ccb3860bc105ff815ba5a5f5fb75a4232015ecf4"
+    },
+    "C": {
+     "text": "外國訁吾文學系",
+     "hit": false,
+     "ms": 134,
+     "sha": "bd958fc87addb713f39f1ef0386b83e5418101001db3d3a6033a220f2590b8ea"
+    },
+    "D": {
+     "text": "外國語文學系",
+     "hit": true,
+     "ms": 146,
+     "sha": "5da65e531a37df53d1b1738b2822e038edd29961cbb6b0150a4698349c5d180e"
+    },
+    "E": {
+     "text": "外國語文學系",
+     "hit": true,
+     "ms": 120,
+     "sha": "b79dd8aa7245104d030fa1239ef1712c1fee7ec0f008b5e54749497400aadfb2"
+    }
+   }
+  },
+  "001052.name": {
+   "expected": "人類學系",
+   "kind": "name",
+   "pilot": {
+    "text": "入類學系",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "入類學系",
+     "hit": false,
+     "ms": 149,
+     "sha": "d160ff8b74cf20ab45ac3feb6d0807ec39eb75f852e1ef14e81877c8a19dd31a"
+    },
+    "B": {
+     "text": "人類學系",
+     "hit": true,
+     "ms": 146,
+     "sha": "068c60bc93314f90046535edfa277ae9c9c7b7b704f6e55684eb9b7dd68fd843"
+    },
+    "C": {
+     "text": "人類學系",
+     "hit": true,
+     "ms": 141,
+     "sha": "3c3dd9129c94ad7a2a6f9e389bfea00adb6543770132a024b3378479780b42ee"
+    },
+    "D": {
+     "text": "人類學系",
+     "hit": true,
+     "ms": 136,
+     "sha": "51803c79d99ac75c99ffa2c50faef40abb030a3f8ecfc1ab550a70b5380a9af1"
+    },
+    "E": {
+     "text": "人類學系",
+     "hit": true,
+     "ms": 127,
+     "sha": "058b331b13ab4fc49e5f754568ae5c46a03daccff6f65828ee67daa821ca1d19"
+    }
+   }
+  },
+  "001592.name": {
+   "expected": "資訊工程學系",
+   "kind": "name",
+   "pilot": {
+    "text": "資訊二程學系",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "資訊二程學系",
+     "hit": false,
+     "ms": 151,
+     "sha": "df3c4335833b593ba39705543dda5d64e9e583b930cc94e8d1770371e27493fc"
+    },
+    "B": {
+     "text": "資訊工程學系",
+     "hit": true,
+     "ms": 161,
+     "sha": "a2b7e9ca8ef18aba7cb61ee02e4a2414a6bf98ec88c2263d9fac8eba8f9cd0c3"
+    },
+    "C": {
+     "text": "資訊工程學系",
+     "hit": true,
+     "ms": 144,
+     "sha": "8e9c5a8fe3f0e0f406ab8c8943cee43ba025c1a7e20485b7a395d5ce53af60d8"
+    },
+    "D": {
+     "text": "資訊工程學系",
+     "hit": true,
+     "ms": 150,
+     "sha": "1a75df63f013c535715537bf9a66f7957081643eac8594e5e3188b136e8770d1"
+    },
+    "E": {
+     "text": "資訊工程學系",
+     "hit": true,
+     "ms": 108,
+     "sha": "61c8f2a0c4f93405d285620e3016ff322ef45a54aad197c4231694fdde1c65e9"
+    }
+   }
+  },
+  "001412.name": {
+   "expected": "森林環境暨資源學系",
+   "kind": "name",
+   "pilot": {
+    "text": "林環境暨資源學系",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "林環境暨資源學系",
+     "hit": false,
+     "ms": 143,
+     "sha": "311a7dd84dd649ada2a5bc13d14e742a0860f43f0d56d286e0f7752b48315ec1"
+    },
+    "B": {
+     "text": "森林環境暨資源學系",
+     "hit": true,
+     "ms": 149,
+     "sha": "6e3610ce798cde05fc98fdff1b1d24f606d5feac1ab518e2933a099d2a52ba6c"
+    },
+    "C": {
+     "text": "林環境暨資源學系",
+     "hit": false,
+     "ms": 126,
+     "sha": "248f7b11db0532de57c8ae14584f215453d4893218eb44321662f32122471d10"
+    },
+    "D": {
+     "text": "森林環境暨資源學系",
+     "hit": true,
+     "ms": 134,
+     "sha": "4e6434f3dc0b68ac1e010ef1030458c0ace23f589c013d93a6db0e085d06bbd3"
+    },
+    "E": {
+     "text": "森林環境暨資源學系",
+     "hit": true,
+     "ms": 125,
+     "sha": "5df114848b80da8b0385e7683d42abfb1e3f8824261a91f5195a968bdddcd208"
+    }
+   }
+  },
+  "001032.name": {
+   "expected": "歷史學系",
+   "kind": "name",
+   "pilot": {
+    "text": "歷史學系",
+    "hit": true
+   },
+   "runs": {
+    "A": {
+     "text": "",
+     "hit": false,
+     "ms": 142,
+     "sha": "721b18493d87b70cc6c82f78b664504318336cc0b50617d4010e8dfb969b3f6b"
+    },
+    "B": {
+     "text": "",
+     "hit": false,
+     "ms": 151,
+     "sha": "6c2a4163f5d2f783b20713c1262dee518286b8a81824550f1b4df11d9b8fe691"
+    },
+    "C": {
+     "text": "",
+     "hit": false,
+     "ms": 136,
+     "sha": "233f47da44753c0b1f388ffbe7ac9ae39fe069ada0cc3160fbdde5e3491fc8e2"
+    },
+    "D": {
+     "text": "",
+     "hit": false,
+     "ms": 149,
+     "sha": "18f467c85d78cc5b4b286e4ffe1cfed30886c53914f65b8254d435ddca6a127c"
+    },
+    "E": {
+     "text": "歷史學系",
+     "hit": true,
+     "ms": 114,
+     "sha": "4fa34a23c6131f05e80c94c5ce4165912a7b8bc3888acbccf43db57c60274326"
+    }
+   }
+  },
+  "001042.name": {
+   "expected": "哲學系",
+   "kind": "name",
+   "pilot": {
+    "text": "學系",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "學系",
+     "hit": false,
+     "ms": 129,
+     "sha": "5c62b28008cb8167c4b30ce07481df35e12a6951f2c3b6ba4afbc980cd5b0374"
+    },
+    "B": {
+     "text": "哲學系",
+     "hit": true,
+     "ms": 151,
+     "sha": "2e73f2bebb0bc8f21dce8bb29c2420931af115c69e00fa48cb17504340161478"
+    },
+    "C": {
+     "text": "學系",
+     "hit": false,
+     "ms": 120,
+     "sha": "f7c91d0c6dd9ce99d51a13f9b35695544b99e70b4fceafff7b42228d71f188b2"
+    },
+    "D": {
+     "text": "哲學系",
+     "hit": true,
+     "ms": 132,
+     "sha": "e2def3b0ed51ee445671b4d025ee314fde08a9e5d0b9889bf343a55d2e62e472"
+    },
+    "E": {
+     "text": "",
+     "hit": false,
+     "ms": 106,
+     "sha": "f7ef0d0854b79e93041c665904e28855cf50c4c97fb385993b7960d94b8a48d8"
+    }
+   }
+  },
+  "001242.name": {
+   "expected": "醫學系",
+   "kind": "name",
+   "pilot": {
+    "text": "學系",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "學系",
+     "hit": false,
+     "ms": 150,
+     "sha": "c96f919c760d4b54cd214e89c9f331ca973593b03a25022d3c05e405c60f1611"
+    },
+    "B": {
+     "text": "學系",
+     "hit": false,
+     "ms": 145,
+     "sha": "096fe091b6542d8e4f0b8055f1d17b527866c1c390cb5fae0de1a04653f56d9e"
+    },
+    "C": {
+     "text": "學系",
+     "hit": false,
+     "ms": 142,
+     "sha": "031d3598e7804b52e05b25248e7d6495d6fb0a15451609f4f72bbe4e90185f82"
+    },
+    "D": {
+     "text": "學系",
+     "hit": false,
+     "ms": 134,
+     "sha": "431aa1c031a034d5510902ddc1f40149e4ebb4d2e831a4dca41dc2cc5fc98f5e"
+    },
+    "E": {
+     "text": "",
+     "hit": false,
+     "ms": 98,
+     "sha": "fdb3d6e01259c9b434c6f8a7870ac2fc49f88c91d5550fd923f071d8b5e1bddb"
+    }
+   }
+  },
+  "001012.gender": {
+   "expected": "無",
+   "kind": "gender",
+   "pilot": {
+    "text": "益",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "益",
+     "hit": false,
+     "ms": 163,
+     "sha": "4e71af658edc16626c14f874513e63d90a25abde4ee50101e9eaa9f9a9ce4f04"
+    },
+    "B": {
+     "text": "",
+     "hit": false,
+     "ms": 184,
+     "sha": "8fafeb6034bedc73577ca2219bcb26fa3b8c6f32334a0defb680f5494c754443"
+    },
+    "C": {
+     "text": "益",
+     "hit": false,
+     "ms": 161,
+     "sha": "3c12fa43679a9ed0012495d49d04adfa1ccba27045e1f3ee11261124e786295c"
+    },
+    "D": {
+     "text": "益",
+     "hit": false,
+     "ms": 129,
+     "sha": "d4e3696cd95f14fe8a08a317d6a7a5868a9098ed4f6cf169dfda975ccc875177"
+    },
+    "E": {
+     "text": "",
+     "hit": false,
+     "ms": 62,
+     "sha": "87b77b31a326fe17b1bb55e0f86df71962f0467dce6e081abc95fb20ece92704"
+    }
+   }
+  },
+  "001042.gender": {
+   "expected": "無",
+   "kind": "gender",
+   "pilot": {
+    "text": "",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "",
+     "hit": false,
+     "ms": 132,
+     "sha": "5c62b28008cb8167c4b30ce07481df35e12a6951f2c3b6ba4afbc980cd5b0374"
+    },
+    "B": {
+     "text": "",
+     "hit": false,
+     "ms": 159,
+     "sha": "2e73f2bebb0bc8f21dce8bb29c2420931af115c69e00fa48cb17504340161478"
+    },
+    "C": {
+     "text": "益",
+     "hit": false,
+     "ms": 127,
+     "sha": "f7c91d0c6dd9ce99d51a13f9b35695544b99e70b4fceafff7b42228d71f188b2"
+    },
+    "D": {
+     "text": "",
+     "hit": false,
+     "ms": 141,
+     "sha": "e2def3b0ed51ee445671b4d025ee314fde08a9e5d0b9889bf343a55d2e62e472"
+    },
+    "E": {
+     "text": "",
+     "hit": false,
+     "ms": 63,
+     "sha": "662c89b0993faf96cbcaf01d90dc02a56e4b2a8e8e23a35997777597baee1d67"
+    }
+   }
+  },
+  "001012.quota": {
+   "expected": "23",
+   "kind": "quota",
+   "pilot": {
+    "text": "",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "",
+     "hit": false,
+     "ms": 151,
+     "sha": "4e71af658edc16626c14f874513e63d90a25abde4ee50101e9eaa9f9a9ce4f04"
+    },
+    "B": {
+     "text": "23",
+     "hit": true,
+     "ms": 152,
+     "sha": "8fafeb6034bedc73577ca2219bcb26fa3b8c6f32334a0defb680f5494c754443"
+    },
+    "C": {
+     "text": "",
+     "hit": false,
+     "ms": 155,
+     "sha": "3c12fa43679a9ed0012495d49d04adfa1ccba27045e1f3ee11261124e786295c"
+    },
+    "D": {
+     "text": "",
+     "hit": false,
+     "ms": 129,
+     "sha": "d4e3696cd95f14fe8a08a317d6a7a5868a9098ed4f6cf169dfda975ccc875177"
+    },
+    "E": {
+     "text": "23",
+     "hit": true,
+     "ms": 102,
+     "sha": "6d61fc3e28f690fe2ffb2aff81a62ce56e33df0514581d1151dd90d1b0686447"
+    }
+   }
+  },
+  "001592.quota": {
+   "expected": "57",
+   "kind": "quota",
+   "pilot": {
+    "text": "",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "57",
+     "hit": true,
+     "ms": 145,
+     "sha": "df3c4335833b593ba39705543dda5d64e9e583b930cc94e8d1770371e27493fc"
+    },
+    "B": {
+     "text": "57",
+     "hit": true,
+     "ms": 174,
+     "sha": "a2b7e9ca8ef18aba7cb61ee02e4a2414a6bf98ec88c2263d9fac8eba8f9cd0c3"
+    },
+    "C": {
+     "text": "57",
+     "hit": true,
+     "ms": 143,
+     "sha": "8e9c5a8fe3f0e0f406ab8c8943cee43ba025c1a7e20485b7a395d5ce53af60d8"
+    },
+    "D": {
+     "text": "",
+     "hit": false,
+     "ms": 134,
+     "sha": "1a75df63f013c535715537bf9a66f7957081643eac8594e5e3188b136e8770d1"
+    },
+    "E": {
+     "text": "57",
+     "hit": true,
+     "ms": 104,
+     "sha": "e0c05bd201b8c5fd3dc6f51ae637f6ea70738105da2bdae736ffced6f163a6ca"
+    }
+   }
+  },
+  "001242.quota": {
+   "expected": "51",
+   "kind": "quota",
+   "pilot": {
+    "text": "51",
+    "hit": true
+   },
+   "runs": {
+    "A": {
+     "text": "51",
+     "hit": true,
+     "ms": 156,
+     "sha": "c96f919c760d4b54cd214e89c9f331ca973593b03a25022d3c05e405c60f1611"
+    },
+    "B": {
+     "text": "51",
+     "hit": true,
+     "ms": 177,
+     "sha": "096fe091b6542d8e4f0b8055f1d17b527866c1c390cb5fae0de1a04653f56d9e"
+    },
+    "C": {
+     "text": "51",
+     "hit": true,
+     "ms": 159,
+     "sha": "031d3598e7804b52e05b25248e7d6495d6fb0a15451609f4f72bbe4e90185f82"
+    },
+    "D": {
+     "text": "51",
+     "hit": true,
+     "ms": 184,
+     "sha": "431aa1c031a034d5510902ddc1f40149e4ebb4d2e831a4dca41dc2cc5fc98f5e"
+    },
+    "E": {
+     "text": "",
+     "hit": false,
+     "ms": 63,
+     "sha": "512bffa619387c371718dfe6da205eefbbc0e13621be0408be1f57359b4c1556"
+    }
+   }
+  },
+  "001012.s1": {
+   "expected": "社會13",
+   "kind": "s1",
+   "pilot": {
+    "text": "001012益中文學系、均均均標均368社13英文12國文15",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "001012益中文學系68社13英文12國文15",
+     "hit": false,
+     "ms": 141,
+     "sha": "4e71af658edc16626c14f874513e63d90a25abde4ee50101e9eaa9f9a9ce4f04"
+    },
+    "B": {
+     "text": "001012文23前標均標均標均標均368社會13芵文12國文15",
+     "hit": true,
+     "ms": 149,
+     "sha": "8fafeb6034bedc73577ca2219bcb26fa3b8c6f32334a0defb680f5494c754443"
+    },
+    "C": {
+     "text": "001012益中國文學系、均均均標均368社13英文12國文15",
+     "hit": false,
+     "ms": 143,
+     "sha": "3c12fa43679a9ed0012495d49d04adfa1ccba27045e1f3ee11261124e786295c"
+    },
+    "D": {
+     "text": "001012益中國文學系6社會13英文12國文15",
+     "hit": true,
+     "ms": 146,
+     "sha": "d4e3696cd95f14fe8a08a317d6a7a5868a9098ed4f6cf169dfda975ccc875177"
+    }
+   }
+  },
+  "001022.s1": {
+   "expected": "英文15",
+   "kind": "s1",
+   "pilot": {
+    "text": "001022外誇文學系前標頂均均…芵文15",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "001022外誇文學系49前標頂均均芵文15",
+     "hit": false,
+     "ms": 148,
+     "sha": "2804665c4e931acfdcef93e313d02565423dc9bce0239e449a444cd7d2ea68f5"
+    },
+    "B": {
+     "text": "001022外國語文學系49前標頂標均標均標前標25英文15",
+     "hit": true,
+     "ms": 154,
+     "sha": "fb02cd4187038ff04a1f7736ccb3860bc105ff815ba5a5f5fb75a4232015ecf4"
+    },
+    "C": {
+     "text": "001022益外國訁吾文學系49前標頂均均前英文15",
+     "hit": true,
+     "ms": 145,
+     "sha": "bd958fc87addb713f39f1ef0386b83e5418101001db3d3a6033a220f2590b8ea"
+    },
+    "D": {
+     "text": "001022外國語文學系覀示覀覀示覀英文",
+     "hit": false,
+     "ms": 142,
+     "sha": "5da65e531a37df53d1b1738b2822e038edd29961cbb6b0150a4698349c5d180e"
+    }
+   }
+  },
+  "001592.s1": {
+   "expected": "(英文+自然)26",
+   "kind": "s1",
+   "pilot": {
+    "text": "001592資訊二程學系頂頂頂102一5(英文+自然)26數學A15",
+    "hit": true
+   },
+   "runs": {
+    "A": {
+     "text": "001592資訊二程學系57頂頂102一5(芵文+然)26數學A15",
+     "hit": false,
+     "ms": 150,
+     "sha": "df3c4335833b593ba39705543dda5d64e9e583b930cc94e8d1770371e27493fc"
+    },
+    "B": {
+     "text": "001592益資訊工程學系57頂標頂102.510(芵文+自然)26數學A15",
+     "hit": false,
+     "ms": 157,
+     "sha": "a2b7e9ca8ef18aba7cb61ee02e4a2414a6bf98ec88c2263d9fac8eba8f9cd0c3"
+    },
+    "C": {
+     "text": "001592益資訊工程學系57頂頂102一510(芵文+然)26數學A15",
+     "hit": false,
+     "ms": 154,
+     "sha": "8e9c5a8fe3f0e0f406ab8c8943cee43ba025c1a7e20485b7a395d5ce53af60d8"
+    },
+    "D": {
+     "text": "001592資訊工程學系頂標頂頂標102-5(英文+自然)26數學A15",
+     "hit": true,
+     "ms": 136,
+     "sha": "1a75df63f013c535715537bf9a66f7957081643eac8594e5e3188b136e8770d1"
+    }
+   }
+  },
+  "001242.s1": {
+   "expected": "國文14",
+   "kind": "s1",
+   "pilot": {
+    "text": "001242益學系5142223國文14國英數Aä5S(英文+數學",
+    "hit": true
+   },
+   "runs": {
+    "A": {
+     "text": "001242益學系5142223國文14國英數Aä5S(A+英文+然數)44學",
+     "hit": true,
+     "ms": 156,
+     "sha": "c96f919c760d4b54cd214e89c9f331ca973593b03a25022d3c05e405c60f1611"
+    },
+    "B": {
+     "text": "001242益學系51頂標頂標頂严頂標42223國文14國英數A自58(A+ä英文+然數)44學",
+     "hit": true,
+     "ms": 158,
+     "sha": "096fe091b6542d8e4f0b8055f1d17b527866c1c390cb5fae0de1a04653f56d9e"
+    },
+    "C": {
+     "text": "001242益學系51頂標頂頂頂標42223國文14國英數Aä5S(A+英文自+然數)44學",
+     "hit": true,
+     "ms": 154,
+     "sha": "031d3598e7804b52e05b25248e7d6495d6fb0a15451609f4f72bbe4e90185f82"
+    },
+    "D": {
+     "text": "001242益學系51頂標頂慓頂標4222國文14國英數A自58(A-英文自+數)44學",
+     "hit": true,
+     "ms": 144,
+     "sha": "431aa1c031a034d5510902ddc1f40149e4ebb4d2e831a4dca41dc2cc5fc98f5e"
+    }
+   }
+  },
+  "001012.eq": {
+   "expected": "*",
+   "kind": "eq",
+   "pilot": {
+    "text": "001012益中文學系、均均均標均368社13英文12國文15",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "001012益中文學系68社13英文12國文15",
+     "hit": false,
+     "ms": 147,
+     "sha": "4e71af658edc16626c14f874513e63d90a25abde4ee50101e9eaa9f9a9ce4f04"
+    },
+    "B": {
+     "text": "001012文23前標均標均標均標均368社會13芵文12國文15",
+     "hit": false,
+     "ms": 146,
+     "sha": "8fafeb6034bedc73577ca2219bcb26fa3b8c6f32334a0defb680f5494c754443"
+    },
+    "C": {
+     "text": "001012益中國文學系、均均均標均368社13英文12國文15",
+     "hit": false,
+     "ms": 142,
+     "sha": "3c12fa43679a9ed0012495d49d04adfa1ccba27045e1f3ee11261124e786295c"
+    },
+    "D": {
+     "text": "001012益中國文學系6社會13英文12國文15",
+     "hit": false,
+     "ms": 127,
+     "sha": "d4e3696cd95f14fe8a08a317d6a7a5868a9098ed4f6cf169dfda975ccc875177"
+    }
+   }
+  },
+  "001022.eq": {
+   "expected": "*",
+   "kind": "eq",
+   "pilot": {
+    "text": "001022外誇文學系前標頂均均…芵文15",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "001022外誇文學系49前標頂均均芵文15",
+     "hit": false,
+     "ms": 143,
+     "sha": "2804665c4e931acfdcef93e313d02565423dc9bce0239e449a444cd7d2ea68f5"
+    },
+    "B": {
+     "text": "001022外國語文學系49前標頂標均標均標前標25英文15",
+     "hit": false,
+     "ms": 160,
+     "sha": "fb02cd4187038ff04a1f7736ccb3860bc105ff815ba5a5f5fb75a4232015ecf4"
+    },
+    "C": {
+     "text": "001022益外國訁吾文學系49前標頂均均前英文15",
+     "hit": false,
+     "ms": 146,
+     "sha": "bd958fc87addb713f39f1ef0386b83e5418101001db3d3a6033a220f2590b8ea"
+    },
+    "D": {
+     "text": "001022外國語文學系覀示覀覀示覀英文",
+     "hit": false,
+     "ms": 134,
+     "sha": "5da65e531a37df53d1b1738b2822e038edd29961cbb6b0150a4698349c5d180e"
+    }
+   }
+  },
+  "001012.dash5": {
+   "expected": "--",
+   "kind": "dash",
+   "pilot": {
+    "text": "001012益中文學系、均均均標均368社13英文12國文15",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "001012益中文學系68社13英文12國文15",
+     "hit": false,
+     "ms": 150,
+     "sha": "4e71af658edc16626c14f874513e63d90a25abde4ee50101e9eaa9f9a9ce4f04"
+    },
+    "B": {
+     "text": "001012文23前標均標均標均標均368社會13芵文12國文15",
+     "hit": false,
+     "ms": 151,
+     "sha": "8fafeb6034bedc73577ca2219bcb26fa3b8c6f32334a0defb680f5494c754443"
+    },
+    "C": {
+     "text": "001012益中國文學系、均均均標均368社13英文12國文15",
+     "hit": false,
+     "ms": 157,
+     "sha": "3c12fa43679a9ed0012495d49d04adfa1ccba27045e1f3ee11261124e786295c"
+    },
+    "D": {
+     "text": "001012益中國文學系6社會13英文12國文15",
+     "hit": false,
+     "ms": 133,
+     "sha": "d4e3696cd95f14fe8a08a317d6a7a5868a9098ed4f6cf169dfda975ccc875177"
+    }
+   }
+  },
+  "001022.dash5": {
+   "expected": "--",
+   "kind": "dash",
+   "pilot": {
+    "text": "001022外誇文學系前標頂均均…芵文15",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "001022外誇文學系49前標頂均均芵文15",
+     "hit": false,
+     "ms": 157,
+     "sha": "2804665c4e931acfdcef93e313d02565423dc9bce0239e449a444cd7d2ea68f5"
+    },
+    "B": {
+     "text": "001022外國語文學系49前標頂標均標均標前標25英文15",
+     "hit": false,
+     "ms": 153,
+     "sha": "fb02cd4187038ff04a1f7736ccb3860bc105ff815ba5a5f5fb75a4232015ecf4"
+    },
+    "C": {
+     "text": "001022益外國訁吾文學系49前標頂均均前英文15",
+     "hit": false,
+     "ms": 166,
+     "sha": "bd958fc87addb713f39f1ef0386b83e5418101001db3d3a6033a220f2590b8ea"
+    },
+    "D": {
+     "text": "001022外國語文學系覀示覀覀示覀英文",
+     "hit": false,
+     "ms": 148,
+     "sha": "5da65e531a37df53d1b1738b2822e038edd29961cbb6b0150a4698349c5d180e"
+    }
+   }
+  },
+  "001242.dash3": {
+   "expected": "--",
+   "kind": "dash",
+   "pilot": {
+    "text": "001242益學系5142223國文14國英數Aä5S(英文+數學",
+    "hit": false
+   },
+   "runs": {
+    "A": {
+     "text": "001242益學系5142223國文14國英數Aä5S(A+英文+然數)44學",
+     "hit": false,
+     "ms": 172,
+     "sha": "c96f919c760d4b54cd214e89c9f331ca973593b03a25022d3c05e405c60f1611"
+    },
+    "B": {
+     "text": "001242益學系51頂標頂標頂严頂標42223國文14國英數A自58(A+ä英文+然數)44學",
+     "hit": false,
+     "ms": 165,
+     "sha": "096fe091b6542d8e4f0b8055f1d17b527866c1c390cb5fae0de1a04653f56d9e"
+    },
+    "C": {
+     "text": "001242益學系51頂標頂頂頂標42223國文14國英數Aä5S(A+英文自+然數)44學",
+     "hit": false,
+     "ms": 175,
+     "sha": "031d3598e7804b52e05b25248e7d6495d6fb0a15451609f4f72bbe4e90185f82"
+    },
+    "D": {
+     "text": "001242益學系51頂標頂慓頂標4222國文14國英數A自58(A-英文自+數)44學",
+     "hit": false,
+     "ms": 149,
+     "sha": "431aa1c031a034d5510902ddc1f40149e4ebb4d2e831a4dca41dc2cc5fc98f5e"
+    }
+   }
+  }
+ }
+}

@@ -45,6 +45,20 @@ export interface OcrCandidate {
   decision: OcrReviewDecision | null;
   provenanceComplete: boolean;
   provenanceMissing: string[];
+  // P12.1 OCR detail (research_only). Populated for batch-1 historical-image candidates.
+  fieldName?: string | null;
+  originalValue?: string | null;
+  candidateValue?: string | null | (string | null)[];
+  candidateValues?: Array<{ value: string | null; confidence: number | null; source: string | null; occurrences: number }>;
+  anomalyStatus?: string | null;
+  anomalyReasons?: string[];
+  anomalyDescription?: string | null;
+  confidence?: number | null;
+  image?: string | null;
+  rawImagePath?: string | null;
+  rawImageSha256?: string | null;
+  hasRealConflict?: boolean;
+  _dupInfo?: { mergedFrom: number; duplicateRemoved: number } | null;
 }
 
 export interface ReviewQueueSummary {
@@ -266,6 +280,20 @@ export function loadCandidates(filters: {
       riskReasons: risk.reasons,
       provenanceComplete: prov.complete,
       provenanceMissing: prov.missing,
+      // P12.1 OCR detail (research_only). Populated for batch-1 historical-image candidates.
+      fieldName: rec.fieldName ?? null,
+      originalValue: rec.originalValue ?? null,
+      candidateValue: rec.candidateValue ?? null,
+      candidateValues: rec.candidateValues ?? null,
+      anomalyStatus: rec.anomalyStatus ?? null,
+      anomalyReasons: rec.anomalyReasons ?? [],
+      anomalyDescription: rec.anomalyDescription ?? null,
+      confidence: rec.confidence ?? null,
+      image: rec.image ?? null,
+      rawImagePath: rec.rawImagePath ?? rec.rowLocation?.imagePath ?? null,
+      rawImageSha256: rec.rawImageSha256 ?? rec.provenance?.sha256 ?? null,
+      hasRealConflict: rec.hasRealConflict ?? null,
+      _dupInfo: rec._dupInfo ?? null,
     };
   });
 

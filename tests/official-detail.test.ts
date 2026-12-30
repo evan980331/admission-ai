@@ -7,6 +7,9 @@ import { fromDetailRecord } from "../src/domain/admission/fromDetail";
 import { validateDetail } from "../src/data/importers/official/application115/detail/validator";
 import { toP2Row, toP3Input } from "../src/data/importers/official/application115/detail/normalizer";
 import { normalizeHistoricalBatch } from "../src/data/normalization/index";
+import { toDbRecords } from "../src/domain/admission/toDbRecords";
+import { buildChildInserts, recordKey } from "../src/data/loaders/official/admission";
+import { parseSequenceItem } from "../src/data/importers/official/application115/detail/sequence-parse";
 
 const FIX = path.join(__dirname, "fixtures", "official", "application115", "detail");
 const htmlOf = (f: string) => fs.readFileSync(path.join(FIX, f), "utf8");
@@ -259,5 +262,65 @@ describe("tech block shapes (synthetic, offline)", () => {
     const { record } = parseTech(g3);
     expect(record!.techScreening).toBeNull();
     expect(record!.unmapped.filter((u) => u.includes("tech"))).toHaveLength(0);
+  });
+});
+
+describe("P1 001082 gender stays one record (regression, local official file)", () => {
+  const RAW_001082 = path.join(__dirname, "..", "data", "raw", "official", "115", "application", "departments", "115_001082.htm");
+  it("single admission row with gender as attribute, never split in two", () => {
+    const { record } = parseDetailHtml(fs.readFileSync(RAW_001082, "utf8"), {
+      sourceUrl: "local:115_001082.htm",
+      dataVersion: "test",
+    });
+    expect(record).not.toBeNull();
+    expect(record!.departmentCode).toBe("001082");
+    expect(record!.genderRequirement).toBe("男8女9");
+    const { canonical } = fromDetailRecord(record!);
+    const db = toDbRecords(canonical);
+    // Gender survives as exactly one attribute row on the single record.
+    const genderStmts = buildChildInserts("admission-id-under-test", db).filter((s) =>
+      s.text.startsWith("INSERT INTO special_requirements") && s.values[1] === "gender_restriction",
+    );
+    expect(genderStmts).toHaveLength(1);
+    expect(genderStmts[0]!.values[2]).toBe("男8女9");
+    // recordKey has no group dimension: one key addresses exactly one row.
+    expect(recordKey(db)).toBe("115|001|001082");
+  });
+});
+
+describe("P0-C/A expectedInterviewCount bridge (regression)", () => {
+  it("parsed interview count survives the P2 bridge row (DB column still missing, see draft)", () => {
+    const { record } = parse("115_001012.htm", "001012");
+    expect(record!.expectedInterviewCount).toBe(69);
+    const row = toP2Row(record!);
+    // Bridge preserves the value: loss happens only at DB write (no column).
+    // department_admissions has no expected-screening-count column as of
+    // 001_initial_schema.sql; see data/research/p5r/dept-admissions-expected-count.draft.sql.
+    expect(row.expected_screening_count).toBe(69);
+    expect(row.quota).toBe(23);
+  });
+});
+
+describe("P0-C/C sequence item classifier (real DB samples)", () => {
+  it("parses over_quota sum/single shapes without inventing ratios", () => {
+    expect(parseSequenceItem("一、學測國文、英文之級分總和")).toMatchObject({
+      position: 1, mode: "sum", subjects: ["國文", "英文"], stage: null,
+    });
+    expect(parseSequenceItem("二、學測英文級分")).toMatchObject({
+      position: 2, mode: "single", subjects: ["英文"], stage: null,
+    });
+    expect(parseSequenceItem("三、學測國文級分")).toMatchObject({ position: 3, mode: "single" });
+  });
+  it("parses tie_break stage refs and keeps unknowns as null (raw retained)", () => {
+    expect(parseSequenceItem("一、面試")).toMatchObject({ position: 1, mode: "stage-ref", stage: "面試" });
+    expect(parseSequenceItem("二、審查資料")).toMatchObject({ position: 2, mode: "stage-ref" });
+    expect(parseSequenceItem("二、學科能力測驗成績")).toMatchObject({ position: 2, mode: "stage-ref" });
+    expect(parseSequenceItem("一、指定項目甄試成績")).toMatchObject({ position: 1, mode: "stage-ref" });
+    expect(parseSequenceItem("一、面談")).toMatchObject({ position: 1, mode: "stage-ref", stage: "面談" });
+    // Abbreviated subject lists stay null pending an audited alias table (no guessing).
+    expect(parseSequenceItem("一、學測國英數A自級分總和")).toBeNull();
+    expect(parseSequenceItem("三、學測英文級分")).toMatchObject({ position: 3, mode: "single" });
+    expect(parseSequenceItem("依本系規定")).toBeNull();
+    expect(parseSequenceItem("")).toBeNull();
   });
 });

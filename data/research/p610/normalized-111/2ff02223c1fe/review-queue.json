@@ -1,0 +1,265 @@
+{
+ "research_only": true,
+ "runId": "2ff02223c1fe",
+ "school": "005",
+ "count": 1,
+ "items": [
+  {
+   "research_only": true,
+   "academicYear": 111,
+   "schoolCode": "005",
+   "departmentCode": "909032",
+   "departmentName": "|租",
+   "groupName": null,
+   "programType": "application",
+   "identityKey": "111|005|909032|application|NULL",
+   "quota": null,
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": "--",
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "他",
+   "needsReview": true,
+   "reviewReasons": [
+    "quota-missing",
+    "eq-unknown:他",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/005.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/005.htm",
+    "capturedAt": "2026-10-26T06:55:54.593Z",
+    "sha256": "37e0a04fb47b7f8adae91979f5e6dc9d6c4123be04c11ae692f10dac472352f1",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_005.png",
+    "y0": 274,
+    "y1": 311,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 32,
+      "x1": 81
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 89,
+      "x1": 151
+     },
+     {
+      "semantic": "quota",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "check",
+      "x0": 150,
+      "x1": 171
+     },
+     {
+      "semantic": "mult",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 686,
+      "x1": 701
+     }
+    ]
+   },
+   "raw": {
+    "code": "909032",
+    "rowId": "anchor-909032",
+    "y0": 274,
+    "y1": 311,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "909032",
+      "kind": "numeric",
+      "tokenOrders": [
+       92
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:909032",
+       "stream:code",
+       "tokens:92"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:909032",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|租",
+      "kind": "text",
+      "tokenOrders": [
+       93,
+       94
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:909032",
+       "stream:name",
+       "tokens:93,94"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:909032",
+       "stream:quota",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "quota-missing-or-non-numeric"
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "--",
+      "kind": "dash",
+      "tokenOrders": [
+       95
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:909032",
+       "stream:check",
+       "tokens:95"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(1/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:909032",
+       "stream:mult",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "mult-missing"
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:909032",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "他",
+      "kind": "text",
+      "tokenOrders": [
+       104
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:909032",
+       "stream:eq",
+       "tokens:104"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "上909032|租一蘭學系|3條們佛他"
+   },
+   "ruleOverall": "fail",
+   "ruleViolations": [
+    {
+     "rule": "department-code-school-match",
+     "field": "departmentCode",
+     "value": "909032",
+     "severity": "fail",
+     "message": "代碼前 3 碼 (909) 與學校代碼 (005) 不符"
+    },
+    {
+     "rule": "quota-present",
+     "field": "quota",
+     "value": null,
+     "severity": "warning",
+     "message": "招生名額缺漏（null，不補 0）"
+    },
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "他",
+     "severity": "warning",
+     "message": "同級分標記非受控值：他"
+    }
+   ],
+   "needsHumanReview": true
+  }
+ ]
+}

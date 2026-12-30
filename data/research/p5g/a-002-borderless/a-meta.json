@@ -1,0 +1,195 @@
+{
+ "research_only": true,
+ "pipeline": "A:img2table+PaddleOCR",
+ "image": "data/raw/official/114/apply-sieve/report/114_002.png",
+ "params": {
+  "lang": "ch",
+  "implicit_rows": false,
+  "implicit_columns": false,
+  "borderless_tables": true,
+  "min_confidence": 50,
+  "MKLDNN": "disabled-via-PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT=0"
+ },
+ "versions": {
+  "img2table": "?",
+  "paddleocr": "3.7.0",
+  "paddlepaddle": "3.3.1"
+ },
+ "ocr_init_s": 1.8,
+ "extract_s": 1029.8,
+ "num_tables": 9,
+ "tables": [
+  {
+   "index": 0,
+   "rows": 3,
+   "cols": 4,
+   "bbox": [
+    26,
+    257,
+    1430,
+    317
+   ],
+   "cells": 12,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "校系名稱\n性別要求\n招生名額\n學測科\n數學\n數學\n數學\n數學\n國文英文\n英文\n社會\n自然\n英聽\n社會\n自然\n國文\n篩選順序\n篩選順序二\n目組合\nA\nB\nA\nB",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 1,
+   "rows": 17,
+   "cols": 7,
+   "bbox": [
+    26,
+    323,
+    1632,
+    711
+   ],
+   "cells": 119,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": null,
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 2,
+   "rows": 20,
+   "cols": 7,
+   "bbox": [
+    26,
+    821,
+    1540,
+    1255
+   ],
+   "cells": 140,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "性別要求\n校系名稱\n招生名額\n數學\n數學\n數學\n學測科\n數學\n國文英文\n國文英文\n社會\n英聽\n社會\n自然\n篩選順序一\n篩選順序二\n篩選順序三\n自然\n目組合\nB\nB\nA\nA",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 3,
+   "rows": 5,
+   "cols": 11,
+   "bbox": [
+    19,
+    1263,
+    1980,
+    1424
+   ],
+   "cells": 55,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": null,
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 4,
+   "rows": 3,
+   "cols": 9,
+   "bbox": [
+    19,
+    1588,
+    1980,
+    1711
+   ],
+   "cells": 27,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "【檢定、倍率篩選APCS校系】",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 5,
+   "rows": 14,
+   "cols": 18,
+   "bbox": [
+    19,
+    1893,
+    2458,
+    2500
+   ],
+   "cells": 252,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "【音樂校系】",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 6,
+   "rows": 8,
+   "cols": 5,
+   "bbox": [
+    27,
+    2508,
+    1377,
+    2852
+   ],
+   "cells": 40,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": null,
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 7,
+   "rows": 8,
+   "cols": 29,
+   "bbox": [
+    9,
+    3029,
+    2826,
+    3246
+   ],
+   "cells": 232,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "【美術校系】",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 8,
+   "rows": 9,
+   "cols": 29,
+   "bbox": [
+    9,
+    3419,
+    2826,
+    3642
+   ],
+   "cells": 261,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "【體育校系】",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  }
+ ],
+ "xlsx_s": 3.0
+}

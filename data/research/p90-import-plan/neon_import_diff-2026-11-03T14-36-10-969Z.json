@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-11-03T14:36:10.972Z",
+  "version": "p90-import-diff-v1",
+  "database": {
+    "project": "blue-union-44034956",
+    "branch": "br-misty-tree-b4ymvfil",
+    "database": "neondb",
+    "access": "read_only"
+  },
+  "existingDatabase": {
+    "department_admissions": {
+      "111": 0,
+      "112": 0,
+      "113": 0,
+      "114": 1,
+      "115": 2207
+    },
+    "screening_subject_rules": {
+      "111": 0,
+      "112": 0,
+      "113": 0,
+      "114": 0,
+      "115": 5965
+    },
+    "second_stage_items": {
+      "111": 0,
+      "112": 0,
+      "113": 0,
+      "114": 0,
+      "115": 4178
+    },
+    "schools": 67,
+    "departments": 2211,
+    "data_sources": 5
+  },
+  "proposedChanges": {
+    "department_admissions": {
+      "existing111_114": 1,
+      "newCandidates": 2474,
+      "importReady": 2392,
+      "classA": 6,
+      "classB": 2386,
+      "classC": 62,
+      "classD": 0,
+      "classE": 20,
+      "classF": 0,
+      "updates": 0,
+      "deletes": 0,
+      "conflicts": 20
+    },
+    "screening_subject_rules": {
+      "existing": 0,
+      "newCandidates": 2474,
+      "unresolved": 2474
+    },
+    "second_stage_items": {
+      "existing": 0,
+      "newCandidates": 2474,
+      "unresolved": 2474
+    }
+  },
+  "yearComparison": [
+    {
+      "year": 111,
+      "existing": 0,
+      "newCandidates": 322,
+      "netChange": 322
+    },
+    {
+      "year": 112,
+      "existing": 0,
+      "newCandidates": 766,
+      "netChange": 766
+    },
+    {
+      "year": 113,
+      "existing": 0,
+      "newCandidates": 759,
+      "netChange": 759
+    },
+    {
+      "year": 114,
+      "existing": 1,
+      "newCandidates": 627,
+      "netChange": 626
+    }
+  ],
+  "importantNotes": [
+    "115年資料全面凍結，不修改",
+    "114年現有1筆TEST記錄，不受影響",
+    "所有新記錄均為INSERT，無UPDATE/DELETE",
+    "分類A（官方驗證）6筆可優先匯入",
+    "分類B（第三方完整）2,386筆需使用者授權後匯入",
+    "分類E（未確認身分）20筆不可匯入，需人工審查",
+    "所有寫入需使用ON CONFLICT DO NOTHING保證冪等"
+  ]
+}

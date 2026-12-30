@@ -1,0 +1,895 @@
+{
+  "generatedAt": "2026-10-27T14:41:20.882Z",
+  "checks": [
+    {
+      "id": "connection",
+      "status": "PASS",
+      "detail": "Neon connection established"
+    },
+    {
+      "id": "migration-version",
+      "status": "PASS",
+      "detail": "applied 8/8"
+    },
+    {
+      "id": "count:schools",
+      "status": "PASS",
+      "detail": "67 rows"
+    },
+    {
+      "id": "count:departments",
+      "status": "PASS",
+      "detail": "2211 rows"
+    },
+    {
+      "id": "count:department_admissions",
+      "status": "PASS",
+      "detail": "2208 rows"
+    },
+    {
+      "id": "count:screening_subject_rules",
+      "status": "PASS",
+      "detail": "5965 rows"
+    },
+    {
+      "id": "count:second_stage_items",
+      "status": "PASS",
+      "detail": "4231 rows"
+    },
+    {
+      "id": "count:historical_results",
+      "status": "PASS",
+      "detail": "1 rows"
+    },
+    {
+      "id": "count:data_sources",
+      "status": "PASS",
+      "detail": "5 rows"
+    },
+    {
+      "id": "constraint:admission_notices:CHECK",
+      "status": "PASS",
+      "detail": "9 CHECK(s)"
+    },
+    {
+      "id": "constraint:admission_notices:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:admission_notices:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:admission_notices:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:admission_preferences:CHECK",
+      "status": "PASS",
+      "detail": "10 CHECK(s)"
+    },
+    {
+      "id": "constraint:admission_preferences:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "3 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:admission_preferences:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:admission_preferences:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:admission_programs:CHECK",
+      "status": "PASS",
+      "detail": "7 CHECK(s)"
+    },
+    {
+      "id": "constraint:admission_programs:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:admission_programs:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:admission_schedule:CHECK",
+      "status": "PASS",
+      "detail": "5 CHECK(s)"
+    },
+    {
+      "id": "constraint:admission_schedule:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:admission_schedule:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:admission_schedule:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:apcs_requirements:CHECK",
+      "status": "PASS",
+      "detail": "8 CHECK(s)"
+    },
+    {
+      "id": "constraint:apcs_requirements:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:apcs_requirements:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:apcs_requirements:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:backfill_audit:CHECK",
+      "status": "PASS",
+      "detail": "10 CHECK(s)"
+    },
+    {
+      "id": "constraint:backfill_audit:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:backfill_audit:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:classification_evidence:CHECK",
+      "status": "PASS",
+      "detail": "8 CHECK(s)"
+    },
+    {
+      "id": "constraint:classification_evidence:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:classification_evidence:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:classification_evidence:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:data_import_runs:CHECK",
+      "status": "PASS",
+      "detail": "9 CHECK(s)"
+    },
+    {
+      "id": "constraint:data_import_runs:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:data_import_runs:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:data_sources:CHECK",
+      "status": "PASS",
+      "detail": "5 CHECK(s)"
+    },
+    {
+      "id": "constraint:data_sources:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:data_sources:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:department_admissions:CHECK",
+      "status": "PASS",
+      "detail": "10 CHECK(s)"
+    },
+    {
+      "id": "constraint:department_admissions:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "3 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:department_admissions:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:department_admissions:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:departments:CHECK",
+      "status": "PASS",
+      "detail": "7 CHECK(s)"
+    },
+    {
+      "id": "constraint:departments:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:departments:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:departments:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:historical_results:CHECK",
+      "status": "PASS",
+      "detail": "12 CHECK(s)"
+    },
+    {
+      "id": "constraint:historical_results:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "3 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:historical_results:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:historical_results:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:model_versions:CHECK",
+      "status": "PASS",
+      "detail": "4 CHECK(s)"
+    },
+    {
+      "id": "constraint:model_versions:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:model_versions:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:other_review_decisions:CHECK",
+      "status": "PASS",
+      "detail": "9 CHECK(s)"
+    },
+    {
+      "id": "constraint:other_review_decisions:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:other_review_decisions:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:other_review_decisions:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:review_requirements:CHECK",
+      "status": "PASS",
+      "detail": "9 CHECK(s)"
+    },
+    {
+      "id": "constraint:review_requirements:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:review_requirements:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:review_requirements:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:row_source_links:CHECK",
+      "status": "PASS",
+      "detail": "8 CHECK(s)"
+    },
+    {
+      "id": "constraint:row_source_links:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:row_source_links:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:row_source_links:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:schema_migrations:CHECK",
+      "status": "PASS",
+      "detail": "2 CHECK(s)"
+    },
+    {
+      "id": "constraint:schema_migrations:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:schools:CHECK",
+      "status": "PASS",
+      "detail": "5 CHECK(s)"
+    },
+    {
+      "id": "constraint:schools:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:schools:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:score_distributions:CHECK",
+      "status": "PASS",
+      "detail": "8 CHECK(s)"
+    },
+    {
+      "id": "constraint:score_distributions:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:score_distributions:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:score_statistics:CHECK",
+      "status": "PASS",
+      "detail": "6 CHECK(s)"
+    },
+    {
+      "id": "constraint:score_statistics:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:score_statistics:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:screening_sequences:CHECK",
+      "status": "PASS",
+      "detail": "10 CHECK(s)"
+    },
+    {
+      "id": "constraint:screening_sequences:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:screening_sequences:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:screening_sequences:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:screening_subject_rules:CHECK",
+      "status": "PASS",
+      "detail": "10 CHECK(s)"
+    },
+    {
+      "id": "constraint:screening_subject_rules:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:screening_subject_rules:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:screening_subject_rules:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:second_stage_items:CHECK",
+      "status": "PASS",
+      "detail": "8 CHECK(s)"
+    },
+    {
+      "id": "constraint:second_stage_items:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:second_stage_items:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:second_stage_items:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:source_records:CHECK",
+      "status": "PASS",
+      "detail": "13 CHECK(s)"
+    },
+    {
+      "id": "constraint:source_records:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:source_records:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:special_requirements:CHECK",
+      "status": "PASS",
+      "detail": "6 CHECK(s)"
+    },
+    {
+      "id": "constraint:special_requirements:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:special_requirements:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:special_requirements:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:student_aptitude_preferences:CHECK",
+      "status": "PASS",
+      "detail": "8 CHECK(s)"
+    },
+    {
+      "id": "constraint:student_aptitude_preferences:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:student_aptitude_preferences:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:student_aptitude_preferences:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:student_career_preferences:CHECK",
+      "status": "PASS",
+      "detail": "8 CHECK(s)"
+    },
+    {
+      "id": "constraint:student_career_preferences:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:student_career_preferences:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:student_career_preferences:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:student_department_preferences:CHECK",
+      "status": "PASS",
+      "detail": "11 CHECK(s)"
+    },
+    {
+      "id": "constraint:student_department_preferences:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:student_department_preferences:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:student_department_preferences:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:student_exam_scores:CHECK",
+      "status": "PASS",
+      "detail": "9 CHECK(s)"
+    },
+    {
+      "id": "constraint:student_exam_scores:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:student_exam_scores:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:student_exam_scores:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:student_interest_preferences:CHECK",
+      "status": "PASS",
+      "detail": "8 CHECK(s)"
+    },
+    {
+      "id": "constraint:student_interest_preferences:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:student_interest_preferences:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:student_interest_preferences:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:student_profiles:CHECK",
+      "status": "PASS",
+      "detail": "5 CHECK(s)"
+    },
+    {
+      "id": "constraint:student_profiles:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:student_region_preferences:CHECK",
+      "status": "PASS",
+      "detail": "10 CHECK(s)"
+    },
+    {
+      "id": "constraint:student_region_preferences:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:student_region_preferences:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:student_region_preferences:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:student_special_scores:CHECK",
+      "status": "PASS",
+      "detail": "9 CHECK(s)"
+    },
+    {
+      "id": "constraint:student_special_scores:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:student_special_scores:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:student_special_scores:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:tech_screening_groups:CHECK",
+      "status": "PASS",
+      "detail": "7 CHECK(s)"
+    },
+    {
+      "id": "constraint:tech_screening_groups:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "1 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:tech_screening_groups:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:tech_screening_groups:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "constraint:tech_screening_items:CHECK",
+      "status": "PASS",
+      "detail": "9 CHECK(s)"
+    },
+    {
+      "id": "constraint:tech_screening_items:FOREIGN KEY",
+      "status": "PASS",
+      "detail": "2 FOREIGN KEY(s)"
+    },
+    {
+      "id": "constraint:tech_screening_items:PRIMARY KEY",
+      "status": "PASS",
+      "detail": "1 PRIMARY KEY(s)"
+    },
+    {
+      "id": "constraint:tech_screening_items:UNIQUE",
+      "status": "PASS",
+      "detail": "1 UNIQUE(s)"
+    },
+    {
+      "id": "indexes:admission_notices",
+      "status": "PASS",
+      "detail": "admission_notices_admission_id_position_key, admission_notices_pkey, idx_notices_adm"
+    },
+    {
+      "id": "indexes:admission_preferences",
+      "status": "PASS",
+      "detail": "admission_preferences_pkey, admission_preferences_year_department_id_program_id_key"
+    },
+    {
+      "id": "indexes:admission_programs",
+      "status": "PASS",
+      "detail": "admission_programs_pkey, admission_programs_year_program_type_key"
+    },
+    {
+      "id": "indexes:admission_schedule",
+      "status": "PASS",
+      "detail": "admission_schedule_admission_id_key, admission_schedule_pkey, idx_schedule_adm"
+    },
+    {
+      "id": "indexes:apcs_requirements",
+      "status": "PASS",
+      "detail": "apcs_requirements_admission_id_position_key, apcs_requirements_pkey, idx_apcs_adm"
+    },
+    {
+      "id": "indexes:backfill_audit",
+      "status": "PASS",
+      "detail": "backfill_audit_pkey, idx_backfill_audit_exec, idx_backfill_audit_item, idx_backfill_audit_year"
+    },
+    {
+      "id": "indexes:classification_evidence",
+      "status": "PASS",
+      "detail": "classification_evidence_item_id_rule_version_key, classification_evidence_pkey, idx_class_evidence_item, idx_class_evidence_rule_version, idx_class_evidence_status"
+    },
+    {
+      "id": "indexes:data_import_runs",
+      "status": "PASS",
+      "detail": "data_import_runs_pkey"
+    },
+    {
+      "id": "indexes:data_sources",
+      "status": "PASS",
+      "detail": "data_sources_pkey, data_sources_source_name_data_version_key, idx_data_sources_type"
+    },
+    {
+      "id": "indexes:department_admissions",
+      "status": "PASS",
+      "detail": "department_admissions_pkey, department_admissions_year_department_id_program_id_key, idx_dept_adm_dept, idx_dept_adm_program, idx_dept_adm_year"
+    },
+    {
+      "id": "indexes:departments",
+      "status": "PASS",
+      "detail": "departments_pkey, departments_school_id_department_code_key, idx_departments_school"
+    },
+    {
+      "id": "indexes:historical_results",
+      "status": "PASS",
+      "detail": "historical_results_pkey, historical_results_year_department_id_program_id_key, idx_hist_dept, idx_hist_program, idx_hist_year"
+    },
+    {
+      "id": "indexes:model_versions",
+      "status": "PASS",
+      "detail": "model_versions_name_version_key, model_versions_pkey"
+    },
+    {
+      "id": "indexes:other_review_decisions",
+      "status": "PASS",
+      "detail": "idx_other_review_item, idx_other_review_status, idx_other_review_year, other_review_decisions_item_id_key, other_review_decisions_pkey"
+    },
+    {
+      "id": "indexes:review_requirements",
+      "status": "PASS",
+      "detail": "idx_review_adm, review_requirements_admission_id_position_key, review_requirements_pkey"
+    },
+    {
+      "id": "indexes:row_source_links",
+      "status": "PASS",
+      "detail": "idx_row_source_links_row, idx_row_source_links_source, row_source_links_pkey, row_source_links_row_id_table_name_source_id_key"
+    },
+    {
+      "id": "indexes:schema_migrations",
+      "status": "PASS",
+      "detail": "schema_migrations_pkey"
+    },
+    {
+      "id": "indexes:schools",
+      "status": "PASS",
+      "detail": "schools_pkey, schools_school_code_key"
+    },
+    {
+      "id": "indexes:score_distributions",
+      "status": "PASS",
+      "detail": "idx_score_dist_exam, idx_score_dist_subject, idx_score_dist_year, score_distributions_pkey, score_distributions_year_exam_type_subject_score_key"
+    },
+    {
+      "id": "indexes:score_statistics",
+      "status": "PASS",
+      "detail": "idx_score_stat_exam, idx_score_stat_subject, idx_score_stat_year, score_statistics_pkey, score_statistics_year_exam_type_subject_key"
+    },
+    {
+      "id": "indexes:screening_sequences",
+      "status": "PASS",
+      "detail": "idx_screen_seq_adm, screening_sequences_admission_id_kind_position_key, screening_sequences_pkey"
+    },
+    {
+      "id": "indexes:screening_subject_rules",
+      "status": "PASS",
+      "detail": "idx_screen_subj_adm, screening_subject_rules_admission_id_subject_key, screening_subject_rules_pkey"
+    },
+    {
+      "id": "indexes:second_stage_items",
+      "status": "PASS",
+      "detail": "idx_stage2_adm, second_stage_items_admission_id_position_key, second_stage_items_pkey"
+    },
+    {
+      "id": "indexes:source_records",
+      "status": "PASS",
+      "detail": "idx_source_records_status, idx_source_records_tier, idx_source_records_year, source_records_pkey, source_records_source_name_academic_year_content_hash_key"
+    },
+    {
+      "id": "indexes:special_requirements",
+      "status": "PASS",
+      "detail": "idx_special_adm, special_requirements_admission_id_kind_key, special_requirements_pkey"
+    },
+    {
+      "id": "indexes:student_aptitude_preferences",
+      "status": "PASS",
+      "detail": "idx_student_aptitude_prefs_student, student_aptitude_preferences_pkey, student_aptitude_preferences_student_id_dimension_key"
+    },
+    {
+      "id": "indexes:student_career_preferences",
+      "status": "PASS",
+      "detail": "idx_student_career_prefs_student, student_career_preferences_pkey, student_career_preferences_student_id_label_key"
+    },
+    {
+      "id": "indexes:student_department_preferences",
+      "status": "PASS",
+      "detail": "idx_student_dept_prefs_dept, idx_student_dept_prefs_student, student_department_preference_student_id_school_code_depart_key, student_department_preferences_pkey"
+    },
+    {
+      "id": "indexes:student_exam_scores",
+      "status": "PASS",
+      "detail": "idx_student_exam_scores_student, student_exam_scores_pkey, student_exam_scores_student_id_academic_year_subject_key"
+    },
+    {
+      "id": "indexes:student_interest_preferences",
+      "status": "PASS",
+      "detail": "idx_student_interest_prefs_student, student_interest_preferences_pkey, student_interest_preferences_student_id_label_key"
+    },
+    {
+      "id": "indexes:student_profiles",
+      "status": "PASS",
+      "detail": "idx_student_profiles_year, student_profiles_pkey"
+    },
+    {
+      "id": "indexes:student_region_preferences",
+      "status": "PASS",
+      "detail": "idx_student_region_prefs_student, student_region_preferences_pkey, student_region_preferences_student_id_region_key"
+    },
+    {
+      "id": "indexes:student_special_scores",
+      "status": "PASS",
+      "detail": "idx_student_special_scores_student, student_special_scores_pkey, student_special_scores_student_id_academic_year_key"
+    },
+    {
+      "id": "indexes:tech_screening_groups",
+      "status": "PASS",
+      "detail": "idx_tech_group_adm, tech_screening_groups_admission_id_key, tech_screening_groups_pkey"
+    },
+    {
+      "id": "indexes:tech_screening_items",
+      "status": "PASS",
+      "detail": "idx_tech_item_adm, idx_tech_item_group, tech_screening_items_group_id_position_key, tech_screening_items_pkey"
+    },
+    {
+      "id": "orphan:department_admissions",
+      "status": "PASS",
+      "detail": "0 orphans"
+    },
+    {
+      "id": "duplicate:department_admissions",
+      "status": "PASS",
+      "detail": "0 duplicate year+department+program groups"
+    },
+    {
+      "id": "coverage:admissions-by-year",
+      "status": "PASS",
+      "detail": "114=1, 115=2207"
+    },
+    {
+      "id": "special-values:quota",
+      "status": "PASS",
+      "detail": "{\"n_null\":0,\"n_zero\":0}"
+    },
+    {
+      "id": "historical-results",
+      "status": "BLOCKED",
+      "detail": "1 rows; insufficient for probability model"
+    },
+    {
+      "id": "isolation:ocr-staging",
+      "status": "PASS",
+      "detail": "source_records=0, row_source_links=0 (staging layer, separate from formal admissions)"
+    },
+    {
+      "id": "credentials:no-connection-strings-in-source_url",
+      "status": "PASS",
+      "detail": "0 source_url values contain connection-string patterns"
+    }
+  ]
+}

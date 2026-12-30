@@ -1,0 +1,4823 @@
+[
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "013012",
+  "departmentName": "|無機眉嫩電腦輔助工程學生",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|013012|application|NULL",
+  "quota": "0",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "上",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:上",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 230,
+   "y1": 265,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 26,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 346
+    },
+    {
+     "semantic": "quota",
+     "x0": 468,
+     "x1": 598
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1324,
+     "x1": 2007
+    }
+   ]
+  },
+  "raw": {
+   "code": "013012",
+   "rowId": "anchor-013012",
+   "y0": 230,
+   "y1": 265,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "013012",
+     "kind": "numeric",
+     "tokenOrders": [
+      77
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013012",
+      "stream:code",
+      "tokens:77"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013012",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無機眉嫩電腦輔助工程學生",
+     "kind": "text",
+     "tokenOrders": [
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013012",
+      "stream:name",
+      "tokens:78,79,80,81,82,83,84,85,86,87"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "0",
+     "kind": "numeric",
+     "tokenOrders": [
+      88
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013012",
+      "stream:quota",
+      "tokens:88"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013012",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013012",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013012",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "上",
+     "kind": "text",
+     "tokenOrders": [
+      102
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013012",
+      "stream:eq",
+      "tokens:102"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上013012|無機眉嫩電腦輔助工程學生0生一[後机二一一3國基數A自36上"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "015032",
+  "departmentName": "|無比業工程與和紋彷理學欠人綱",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|015032|application|NULL",
+  "quota": "0",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "楷",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:楷",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 274,
+   "y1": 308,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 26,
+     "x1": 82
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 91,
+     "x1": 375
+    },
+    {
+     "semantic": "quota",
+     "x0": 389,
+     "x1": 536
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 698,
+     "x1": 2007
+    }
+   ]
+  },
+  "raw": {
+   "code": "015032",
+   "rowId": "anchor-015032",
+   "y0": 274,
+   "y1": 308,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "015032",
+     "kind": "numeric",
+     "tokenOrders": [
+      128
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015032",
+      "stream:code",
+      "tokens:128"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015032",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無比業工程與和紋彷理學欠人綱",
+     "kind": "text",
+     "tokenOrders": [
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015032",
+      "stream:name",
+      "tokens:129,130,131,132,133,134,135,136,137,138,139,140,141,142"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "0",
+     "kind": "numeric",
+     "tokenOrders": [
+      143
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015032",
+      "stream:quota",
+      "tokens:143"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015032",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015032",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015032",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "楷",
+     "kind": "text",
+     "tokenOrders": [
+      145
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015032",
+      "stream:eq",
+      "tokens:145"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上015032|無比業工程與和紋彷理學欠人綱0人楷"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "013092",
+  "departmentName": "|無還匯用數學生了",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|013092|application|NULL",
+  "quota": null,
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": null,
+  "needsReview": true,
+  "reviewReasons": [
+   "quota-missing",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 406,
+   "y1": 441,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 30,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 263
+    },
+    {
+     "semantic": "quota",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 0,
+     "x1": 0
+    }
+   ]
+  },
+  "raw": {
+   "code": "013092",
+   "rowId": "anchor-013092",
+   "y0": 406,
+   "y1": 441,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "013092",
+     "kind": "numeric",
+     "tokenOrders": [
+      292
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013092",
+      "stream:code",
+      "tokens:292"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013092",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無還匯用數學生了",
+     "kind": "text",
+     "tokenOrders": [
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013092",
+      "stream:name",
+      "tokens:293,294,295,296,297,298,299,300"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013092",
+      "stream:quota",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "quota-missing-or-non-numeric"
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013092",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013092",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013092",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:013092",
+      "stream:eq",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|013092|無還匯用數學生了"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "015142",
+  "departmentName": "|無圖際伍營與買易學但",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|015142|application|NULL",
+  "quota": "90",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": "--",
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "二",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:二",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 516,
+   "y1": 551,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 26,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 438
+    },
+    {
+     "semantic": "quota",
+     "x0": 573,
+     "x1": 594
+    },
+    {
+     "semantic": "check",
+     "x0": 623,
+     "x1": 653
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 777,
+     "x1": 2007
+    }
+   ]
+  },
+  "raw": {
+   "code": "015142",
+   "rowId": "anchor-015142",
+   "y0": 516,
+   "y1": 551,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "015142",
+     "kind": "numeric",
+     "tokenOrders": [
+      438
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015142",
+      "stream:code",
+      "tokens:438"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015142",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無圖際伍營與買易學但",
+     "kind": "text",
+     "tokenOrders": [
+      439,
+      440,
+      441,
+      442,
+      443,
+      444,
+      445,
+      446,
+      447,
+      448,
+      449
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015142",
+      "stream:name",
+      "tokens:439,440,441,442,443,444,445,446,447,448,449"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "90",
+     "kind": "numeric",
+     "tokenOrders": [
+      450
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015142",
+      "stream:quota",
+      "tokens:450"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "--",
+     "kind": "dash",
+     "tokenOrders": [
+      451
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015142",
+      "stream:check",
+      "tokens:451"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(1/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015142",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015142",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "二",
+     "kind": "text",
+     "tokenOrders": [
+      457
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015142",
+      "stream:eq",
+      "tokens:457"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上015142|無圖際伍營與買易學但90一的賈一後楷二"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "015132",
+  "departmentName": "|無國際企業芝理全英語學士學位學程|32。|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|015132|application|NULL",
+  "quota": null,
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": "--",
+   "英文": "均",
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "交",
+  "needsReview": true,
+  "reviewReasons": [
+   "quota-missing",
+   "eq-unknown:交",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 538,
+   "y1": 572,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 26,
+     "x1": 82
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 91,
+     "x1": 624
+    },
+    {
+     "semantic": "quota",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "check",
+     "x0": 640,
+     "x1": 685
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1377,
+     "x1": 1395
+    }
+   ]
+  },
+  "raw": {
+   "code": "015132",
+   "rowId": "anchor-015132",
+   "y0": 538,
+   "y1": 572,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "015132",
+     "kind": "numeric",
+     "tokenOrders": [
+      459
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015132",
+      "stream:code",
+      "tokens:459"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015132",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無國際企業芝理全英語學士學位學程|32。|",
+     "kind": "text",
+     "tokenOrders": [
+      460,
+      461,
+      462,
+      463,
+      464,
+      465,
+      466,
+      467,
+      468,
+      469,
+      470,
+      471,
+      472,
+      473,
+      474,
+      475,
+      476,
+      477,
+      478,
+      479
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015132",
+      "stream:name",
+      "tokens:460,461,462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478,479"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015132",
+      "stream:quota",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "quota-missing-or-non-numeric"
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "--均",
+     "kind": "composite",
+     "tokenOrders": [
+      480,
+      481
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015132",
+      "stream:check",
+      "tokens:480,481"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(2/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015132",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015132",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "交",
+     "kind": "text",
+     "tokenOrders": [
+      511
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015132",
+      "stream:eq",
+      "tokens:511"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上015132|無國際企業芝理全英語學士學位學程|32。|一均楷|二二二一二一用一3一|一|一|一|5|國對加B社3|其交0"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "919172",
+  "departmentName": "|無合作全由暨社會事業經營學人|12。|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|919172|application|NULL",
+  "quota": null,
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": "--",
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "|",
+  "needsReview": true,
+  "reviewReasons": [
+   "quota-missing",
+   "eq-unknown:|",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 582,
+   "y1": 617,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 26,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 624
+    },
+    {
+     "semantic": "quota",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "check",
+     "x0": 641,
+     "x1": 655
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1995,
+     "x1": 2011
+    }
+   ]
+  },
+  "raw": {
+   "code": "919172",
+   "rowId": "anchor-919172",
+   "y0": 582,
+   "y1": 617,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "919172",
+     "kind": "numeric",
+     "tokenOrders": [
+      528
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:919172",
+      "stream:code",
+      "tokens:528"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:919172",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無合作全由暨社會事業經營學人|12。|",
+     "kind": "text",
+     "tokenOrders": [
+      529,
+      530,
+      531,
+      532,
+      533,
+      534,
+      535,
+      536,
+      537,
+      538,
+      539,
+      540,
+      541,
+      542,
+      543
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:919172",
+      "stream:name",
+      "tokens:529,530,531,532,533,534,535,536,537,538,539,540,541,542,543"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:919172",
+      "stream:quota",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "quota-missing-or-non-numeric"
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "--",
+     "kind": "dash",
+     "tokenOrders": [
+      544
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:919172",
+      "stream:check",
+      "tokens:544"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(1/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:919172",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:919172",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "|",
+     "kind": "text",
+     "tokenOrders": [
+      575
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:919172",
+      "stream:eq",
+      "tokens:575"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上919172|無合作全由暨社會事業經營學人|12。|一[後李|二一後楷二二二生二二二一一|一|6國二數B鶴39苞9|*|"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "019232",
+  "departmentName": "|無即國家學系",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|019232|application|NULL",
+  "quota": "30",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "二",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:二",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 806,
+   "y1": 841,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 30,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 87,
+     "x1": 408
+    },
+    {
+     "semantic": "quota",
+     "x0": 571,
+     "x1": 591
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 776,
+     "x1": 2007
+    }
+   ]
+  },
+  "raw": {
+   "code": "019232",
+   "rowId": "anchor-019232",
+   "y0": 806,
+   "y1": 841,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "019232",
+     "kind": "numeric",
+     "tokenOrders": [
+      727
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019232",
+      "stream:code",
+      "tokens:727"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019232",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無即國家學系",
+     "kind": "text",
+     "tokenOrders": [
+      728,
+      729,
+      730,
+      731,
+      732,
+      733,
+      734
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019232",
+      "stream:name",
+      "tokens:728,729,730,731,732,733,734"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "30",
+     "kind": "numeric",
+     "tokenOrders": [
+      735
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019232",
+      "stream:quota",
+      "tokens:735"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019232",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019232",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019232",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "二",
+     "kind": "text",
+     "tokenOrders": [
+      744
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019232",
+      "stream:eq",
+      "tokens:744"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|019232|無即國家學系30|馬疝|後繼二二二二"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "019242",
+  "departmentName": "|無化國語安學系和還加四",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|019242|application|NULL",
+  "quota": null,
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": null,
+  "needsReview": true,
+  "reviewReasons": [
+   "quota-missing",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 828,
+   "y1": 863,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 30,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 2007
+    },
+    {
+     "semantic": "quota",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 0,
+     "x1": 0
+    }
+   ]
+  },
+  "raw": {
+   "code": "019242",
+   "rowId": "anchor-019242",
+   "y0": 828,
+   "y1": 863,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "019242",
+     "kind": "numeric",
+     "tokenOrders": [
+      746
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019242",
+      "stream:code",
+      "tokens:746"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019242",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無化國語安學系和還加四",
+     "kind": "text",
+     "tokenOrders": [
+      747,
+      748,
+      749,
+      750,
+      751,
+      752,
+      753,
+      754,
+      755,
+      756,
+      757,
+      758
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019242",
+      "stream:name",
+      "tokens:747,748,749,750,751,752,753,754,755,756,757,758"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019242",
+      "stream:quota",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "quota-missing-or-non-numeric"
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019242",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019242",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019242",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019242",
+      "stream:eq",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|019242|無化國語安學系和還加四"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "913252",
+  "departmentName": "|無陸訊工程學衝擊細|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|913252|application|NULL",
+  "quota": "3",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "|",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:|",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 850,
+   "y1": 885,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 28,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 540
+    },
+    {
+     "semantic": "quota",
+     "x0": 571,
+     "x1": 591
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1995,
+     "x1": 2011
+    }
+   ]
+  },
+  "raw": {
+   "code": "913252",
+   "rowId": "anchor-913252",
+   "y0": 850,
+   "y1": 885,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "913252",
+     "kind": "numeric",
+     "tokenOrders": [
+      760
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913252",
+      "stream:code",
+      "tokens:760"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913252",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無陸訊工程學衝擊細|",
+     "kind": "text",
+     "tokenOrders": [
+      761,
+      762,
+      763,
+      764,
+      765,
+      766,
+      767,
+      768,
+      769
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913252",
+      "stream:name",
+      "tokens:761,762,763,764,765,766,767,768,769"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "3",
+     "kind": "numeric",
+     "tokenOrders": [
+      770
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913252",
+      "stream:quota",
+      "tokens:770"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913252",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913252",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913252",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "|",
+     "kind": "text",
+     "tokenOrders": [
+      801
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913252",
+      "stream:eq",
+      "tokens:801"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上913252|無陸訊工程學衝擊細|3|一|後賈後楷二二二二一|一|一|3|數昌A5|圖其歡A27||*|"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "913262",
+  "departmentName": "|無陸訊工程學系寢組|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|913262|application|NULL",
+  "quota": "20",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "|",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:|",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 872,
+   "y1": 907,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 26,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 554
+    },
+    {
+     "semantic": "quota",
+     "x0": 571,
+     "x1": 591
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1993,
+     "x1": 2011
+    }
+   ]
+  },
+  "raw": {
+   "code": "913262",
+   "rowId": "anchor-913262",
+   "y0": 872,
+   "y1": 907,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "913262",
+     "kind": "numeric",
+     "tokenOrders": [
+      804
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913262",
+      "stream:code",
+      "tokens:804"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913262",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無陸訊工程學系寢組|",
+     "kind": "text",
+     "tokenOrders": [
+      805,
+      806,
+      807,
+      808,
+      809,
+      810,
+      811,
+      812,
+      813,
+      814
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913262",
+      "stream:name",
+      "tokens:805,806,807,808,809,810,811,812,813,814"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "20",
+     "kind": "numeric",
+     "tokenOrders": [
+      815
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913262",
+      "stream:quota",
+      "tokens:815"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913262",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913262",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913262",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "|",
+     "kind": "text",
+     "tokenOrders": [
+      853
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913262",
+      "stream:eq",
+      "tokens:853"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|上913262|無陸訊工程學系寢組|20|一|後柚一後楷一二二一一|5「一|一|3|數8B13|國匡加3-|-|-|-|*|"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "913282",
+  "departmentName": "|無隱耶工程學系曙細上罰|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|913282|application|NULL",
+  "quota": null,
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": "--",
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "自",
+  "needsReview": true,
+  "reviewReasons": [
+   "quota-missing",
+   "eq-unknown:自",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 894,
+   "y1": 929,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 28,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 626
+    },
+    {
+     "semantic": "quota",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "check",
+     "x0": 639,
+     "x1": 658
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1286,
+     "x1": 1302
+    }
+   ]
+  },
+  "raw": {
+   "code": "913282",
+   "rowId": "anchor-913282",
+   "y0": 894,
+   "y1": 929,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "913282",
+     "kind": "numeric",
+     "tokenOrders": [
+      855
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913282",
+      "stream:code",
+      "tokens:855"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913282",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無隱耶工程學系曙細上罰|",
+     "kind": "text",
+     "tokenOrders": [
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913282",
+      "stream:name",
+      "tokens:856,857,858,859,860,861,862,863,864,865,866,867"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913282",
+      "stream:quota",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "quota-missing-or-non-numeric"
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "--",
+     "kind": "dash",
+     "tokenOrders": [
+      868
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913282",
+      "stream:check",
+      "tokens:868"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(1/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913282",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913282",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "自",
+     "kind": "text",
+     "tokenOrders": [
+      883
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913282",
+      "stream:eq",
+      "tokens:883"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上913282|無隱耶工程學系曙細上罰|一發同後第二二二一|3和國數A自9"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "913302",
+  "departmentName": "|無隱尼工程學衝擊仙人",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|913302|application|NULL",
+  "quota": "90",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "自",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:自",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 938,
+   "y1": 973,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 28,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 578
+    },
+    {
+     "semantic": "quota",
+     "x0": 577,
+     "x1": 591
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1286,
+     "x1": 1302
+    }
+   ]
+  },
+  "raw": {
+   "code": "913302",
+   "rowId": "anchor-913302",
+   "y0": 938,
+   "y1": 973,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "913302",
+     "kind": "numeric",
+     "tokenOrders": [
+      905
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913302",
+      "stream:code",
+      "tokens:905"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913302",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無隱尼工程學衝擊仙人",
+     "kind": "text",
+     "tokenOrders": [
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913302",
+      "stream:name",
+      "tokens:906,907,908,909,910,911,912,913,914"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "90",
+     "kind": "numeric",
+     "tokenOrders": [
+      915
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913302",
+      "stream:quota",
+      "tokens:915"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913302",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913302",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913302",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "自",
+     "kind": "text",
+     "tokenOrders": [
+      936
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913302",
+      "stream:eq",
+      "tokens:936"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|上913302|無隱尼工程學衝擊仙人90|一後机後楷二下二二二二一一|3國加加A自2"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "913322",
+  "departmentName": "|無固動控制工程學系記細有",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|913322|application|NULL",
+  "quota": "2",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "自",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:自",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 982,
+   "y1": 1017,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 28,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 580
+    },
+    {
+     "semantic": "quota",
+     "x0": 579,
+     "x1": 594
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1286,
+     "x1": 1302
+    }
+   ]
+  },
+  "raw": {
+   "code": "913322",
+   "rowId": "anchor-913322",
+   "y0": 982,
+   "y1": 1017,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "913322",
+     "kind": "numeric",
+     "tokenOrders": [
+      960
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913322",
+      "stream:code",
+      "tokens:960"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913322",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無固動控制工程學系記細有",
+     "kind": "text",
+     "tokenOrders": [
+      961,
+      962,
+      963,
+      964,
+      965,
+      966,
+      967,
+      968,
+      969,
+      970,
+      971
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913322",
+      "stream:name",
+      "tokens:961,962,963,964,965,966,967,968,969,970,971"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "2",
+     "kind": "numeric",
+     "tokenOrders": [
+      972
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913322",
+      "stream:quota",
+      "tokens:972"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913322",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913322",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913322",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "自",
+     "kind": "text",
+     "tokenOrders": [
+      988
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913322",
+      "stream:eq",
+      "tokens:988"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|上913322|無固動控制工程學系記細有2|一化机後第二二一|3國加數A自3"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "019332",
+  "departmentName": "|無自動控制工程學系之組",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|019332|application|NULL",
+  "quota": "8",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "二",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:二",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 1004,
+   "y1": 1039,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 30,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 449
+    },
+    {
+     "semantic": "quota",
+     "x0": 573,
+     "x1": 589
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 776,
+     "x1": 2007
+    }
+   ]
+  },
+  "raw": {
+   "code": "019332",
+   "rowId": "anchor-019332",
+   "y0": 1004,
+   "y1": 1039,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "019332",
+     "kind": "numeric",
+     "tokenOrders": [
+      991
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019332",
+      "stream:code",
+      "tokens:991"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019332",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無自動控制工程學系之組",
+     "kind": "text",
+     "tokenOrders": [
+      992,
+      993,
+      994,
+      995,
+      996,
+      997,
+      998,
+      999,
+      1000
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019332",
+      "stream:name",
+      "tokens:992,993,994,995,996,997,998,999,1000"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "8",
+     "kind": "numeric",
+     "tokenOrders": [
+      1001
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019332",
+      "stream:quota",
+      "tokens:1001"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019332",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019332",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019332",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "二",
+     "kind": "text",
+     "tokenOrders": [
+      1009
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019332",
+      "stream:eq",
+      "tokens:1009"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|019332|無自動控制工程學系之組8|一發賈一後楷二"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "913342",
+  "departmentName": "|無陸訊電機學院學二班曙繹|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|913342|application|NULL",
+  "quota": null,
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": "--",
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "二",
+  "needsReview": true,
+  "reviewReasons": [
+   "quota-missing",
+   "eq-unknown:二",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 1026,
+   "y1": 1061,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 28,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 616
+    },
+    {
+     "semantic": "quota",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "check",
+     "x0": 639,
+     "x1": 655
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 866,
+     "x1": 895
+    }
+   ]
+  },
+  "raw": {
+   "code": "913342",
+   "rowId": "anchor-913342",
+   "y0": 1026,
+   "y1": 1061,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "913342",
+     "kind": "numeric",
+     "tokenOrders": [
+      1011
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913342",
+      "stream:code",
+      "tokens:1011"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913342",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無陸訊電機學院學二班曙繹|",
+     "kind": "text",
+     "tokenOrders": [
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913342",
+      "stream:name",
+      "tokens:1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913342",
+      "stream:quota",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "quota-missing-or-non-numeric"
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "--",
+     "kind": "dash",
+     "tokenOrders": [
+      1025
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913342",
+      "stream:check",
+      "tokens:1025"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(1/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913342",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913342",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "二",
+     "kind": "text",
+     "tokenOrders": [
+      1037
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913342",
+      "stream:eq",
+      "tokens:1037"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上913342|無陸訊電機學院學二班曙繹|一|後賈殉楷|二二一[化尼二"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "913352",
+  "departmentName": "|無陸訊電機學院學十班寢組。|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|913352|application|NULL",
+  "quota": "1",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "和",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:和",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 1048,
+   "y1": 1083,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 26,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 552
+    },
+    {
+     "semantic": "quota",
+     "x0": 571,
+     "x1": 594
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 854,
+     "x1": 2007
+    }
+   ]
+  },
+  "raw": {
+   "code": "913352",
+   "rowId": "anchor-913352",
+   "y0": 1048,
+   "y1": 1083,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "913352",
+     "kind": "numeric",
+     "tokenOrders": [
+      1040
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913352",
+      "stream:code",
+      "tokens:1040"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913352",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無陸訊電機學院學十班寢組。|",
+     "kind": "text",
+     "tokenOrders": [
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050,
+      1051,
+      1052,
+      1053,
+      1054
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913352",
+      "stream:name",
+      "tokens:1041,1042,1043,1044,1045,1046,1047,1048,1049,1050,1051,1052,1053,1054"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "1",
+     "kind": "numeric",
+     "tokenOrders": [
+      1055
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913352",
+      "stream:quota",
+      "tokens:1055"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913352",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913352",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913352",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "和",
+     "kind": "text",
+     "tokenOrders": [
+      1067
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913352",
+      "stream:eq",
+      "tokens:1067"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|上913352|無陸訊電機學院學十班寢組。|1|一[化本一列楷|一條楷和"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "019382",
+  "departmentName": "|無。了疆木工程訂和",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|019382|application|NULL",
+  "quota": "0",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "自",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:自",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 1114,
+   "y1": 1149,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 30,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 419
+    },
+    {
+     "semantic": "quota",
+     "x0": 541,
+     "x1": 591
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1284,
+     "x1": 1302
+    }
+   ]
+  },
+  "raw": {
+   "code": "019382",
+   "rowId": "anchor-019382",
+   "y0": 1114,
+   "y1": 1149,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "019382",
+     "kind": "numeric",
+     "tokenOrders": [
+      1110
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019382",
+      "stream:code",
+      "tokens:1110"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019382",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無。了疆木工程訂和",
+     "kind": "text",
+     "tokenOrders": [
+      1111,
+      1112,
+      1113,
+      1114,
+      1115,
+      1116,
+      1117,
+      1118,
+      1119
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019382",
+      "stream:name",
+      "tokens:1111,1112,1113,1114,1115,1116,1117,1118,1119"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "0",
+     "kind": "numeric",
+     "tokenOrders": [
+      1120
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019382",
+      "stream:quota",
+      "tokens:1120"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019382",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019382",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019382",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "自",
+     "kind": "text",
+     "tokenOrders": [
+      1137
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019382",
+      "stream:eq",
+      "tokens:1137"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|019382|無。了疆木工程訂和0|一發崗後楷下二二一一|3國匡歡自30"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "913402",
+  "departmentName": "|無華市計盡興空間資訊學系|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|913402|application|NULL",
+  "quota": "9",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "和",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:和",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 1158,
+   "y1": 1193,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 28,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 550
+    },
+    {
+     "semantic": "quota",
+     "x0": 566,
+     "x1": 594
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 914,
+     "x1": 2007
+    }
+   ]
+  },
+  "raw": {
+   "code": "913402",
+   "rowId": "anchor-913402",
+   "y0": 1158,
+   "y1": 1193,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "913402",
+     "kind": "numeric",
+     "tokenOrders": [
+      1160
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913402",
+      "stream:code",
+      "tokens:1160"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913402",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無華市計盡興空間資訊學系|",
+     "kind": "text",
+     "tokenOrders": [
+      1161,
+      1162,
+      1163,
+      1164,
+      1165,
+      1166,
+      1167,
+      1168,
+      1169,
+      1170
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913402",
+      "stream:name",
+      "tokens:1161,1162,1163,1164,1165,1166,1167,1168,1169,1170"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "9",
+     "kind": "numeric",
+     "tokenOrders": [
+      1171
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913402",
+      "stream:quota",
+      "tokens:1171"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913402",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913402",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913402",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "和",
+     "kind": "text",
+     "tokenOrders": [
+      1183
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:913402",
+      "stream:eq",
+      "tokens:1183"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上913402|無華市計盡興空間資訊學系|9「敘机|後柚二一後楷二和"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "019432",
+  "departmentName": "|無際圣金融多和",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|019432|application|NULL",
+  "quota": "104",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "二",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:二",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 1316,
+   "y1": 1351,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 26,
+     "x1": 82
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 92,
+     "x1": 414
+    },
+    {
+     "semantic": "quota",
+     "x0": 413,
+     "x1": 596
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 777,
+     "x1": 2007
+    }
+   ]
+  },
+  "raw": {
+   "code": "019432",
+   "rowId": "anchor-019432",
+   "y0": 1316,
+   "y1": 1351,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "019432",
+     "kind": "numeric",
+     "tokenOrders": [
+      1251
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019432",
+      "stream:code",
+      "tokens:1251"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019432",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無際圣金融多和",
+     "kind": "text",
+     "tokenOrders": [
+      1252,
+      1253,
+      1254,
+      1255,
+      1256,
+      1257,
+      1258
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019432",
+      "stream:name",
+      "tokens:1252,1253,1254,1255,1256,1257,1258"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "104",
+     "kind": "numeric",
+     "tokenOrders": [
+      1259
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019432",
+      "stream:quota",
+      "tokens:1259"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019432",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019432",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019432",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "二",
+     "kind": "text",
+     "tokenOrders": [
+      1268
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:019432",
+      "stream:eq",
+      "tokens:1268"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|上019432|無際圣金融多和104|一做楷|一後楷二"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "015",
+  "departmentCode": "015482",
+  "departmentName": "|特了洲歡二本大學商學人學十學位學程|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "111|015|015482|application|NULL",
+  "quota": "8",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "二",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:二",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/015.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/015.htm",
+   "capturedAt": "2026-10-26T06:56:09.094Z",
+   "sha256": "71a362a84c558ee749ddc32798d6b5d5b6e4c4245378eaa2ce0510d1f1e29d69",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_015.png",
+   "y0": 1426,
+   "y1": 1462,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 24,
+     "x1": 81
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 92,
+     "x1": 556
+    },
+    {
+     "semantic": "quota",
+     "x0": 576,
+     "x1": 588
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 816,
+     "x1": 854
+    }
+   ]
+  },
+  "raw": {
+   "code": "015482",
+   "rowId": "anchor-015482",
+   "y0": 1426,
+   "y1": 1462,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "015482",
+     "kind": "numeric",
+     "tokenOrders": [
+      1382
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015482",
+      "stream:code",
+      "tokens:1382"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015482",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|特了洲歡二本大學商學人學十學位學程|",
+     "kind": "text",
+     "tokenOrders": [
+      1383,
+      1384,
+      1385,
+      1386,
+      1387,
+      1388,
+      1389,
+      1390,
+      1391,
+      1392,
+      1393,
+      1394,
+      1395,
+      1396,
+      1397,
+      1398,
+      1399,
+      1400,
+      1401
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015482",
+      "stream:name",
+      "tokens:1383,1384,1385,1386,1387,1388,1389,1390,1391,1392,1393,1394,1395,1396,1397,1398,1399,1400,1401"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "8",
+     "kind": "numeric",
+     "tokenOrders": [
+      1402
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015482",
+      "stream:quota",
+      "tokens:1402"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015482",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015482",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015482",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "二",
+     "kind": "text",
+     "tokenOrders": [
+      1411
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:015482",
+      "stream:eq",
+      "tokens:1411"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上015482|特了洲歡二本大學商學人學十學位學程|8|一前林|一殊楷二0"
+  }
+ }
+]

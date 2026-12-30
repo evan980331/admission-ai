@@ -1,0 +1,34 @@
+[
+  {
+    "reviewId": "p75:5a2229859160db19",
+    "action": "needs_evidence",
+    "reason": "115年無原始照片可供視覺核驗，僅從文字比對無法判斷是代碼重編還是系所更名，需更多證據",
+    "reviewer": "p78-reviewer",
+    "dispositionSuggestion": "待取得115年原始簡章後再行核驗",
+    "needsSecondReview": true
+  },
+  {
+    "reviewId": "p75:0d90cd8377bbd84e",
+    "action": "confirm_issue",
+    "reason": "國文倍率30超出合理區間[0,20]，規則內部矛盾可直接從規則資料重現",
+    "reviewer": "p78-reviewer",
+    "dispositionSuggestion": "建議修正倍率為合理數值，或標記為未公布",
+    "needsSecondReview": false
+  },
+  {
+    "reviewId": "p75:159821989aad187e",
+    "action": "confirm_valid",
+    "reason": "國=13 vs 國交13 僅為縮寫與全名差異，非OCR誤辨，資料本身合理",
+    "reviewer": "p78-reviewer",
+    "dispositionSuggestion": "無需修正，屬正規化差異",
+    "needsSecondReview": false
+  },
+  {
+    "reviewId": "p75:77c10033e5f1735d",
+    "action": "confirm_valid",
+    "reason": "數學B檢定要求由均標改為前標，屬合理年度規則變動，非資料錯誤",
+    "reviewer": "p78-reviewer",
+    "dispositionSuggestion": "無需修正，歷史值保留",
+    "needsSecondReview": false
+  }
+]

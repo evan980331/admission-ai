@@ -1,0 +1,113 @@
+{
+  "schema": "p0l-application-source-probe-evidence/v1",
+  "generated_at": "2026-10-18",
+  "mode": "research_only",
+  "topic": "歷屆個人申請(application pipeline)結果資料來源實測",
+  "access_method": "operator-visible browser, read-only page views only; NO file download; NO form submit; NO login; NO captcha solving; NO candidate rows copied",
+  "files_downloaded": 0,
+  "candidate_pii_copied": 0,
+  "db_writes": 0,
+  "migrations": 0,
+  "network_probes": [
+    {
+      "url": "https://www.cac.edu.tw/apply115/result.php",
+      "status": "200",
+      "verified": [
+        "第一階段篩選結果查詢(已停止查詢)",
+        "各校系招生名額及外加名額第一階段篩選通過名單(依學測應試號碼排序)(已停止查詢)",
+        "第一階段篩選複查結果查詢(已停止查詢)"
+      ],
+      "conclusion": "candidate-level stage-1 results exist only inside the candidate's own account during the cycle; blocked for retrospective use"
+    },
+    {
+      "url": "https://www.cac.edu.tw/apply115/list.php",
+      "status": "200",
+      "verified": ["各校榜單連結 page renders only 依學校排列/依榜示日期排列 toggles; zero school roster links surfaced"],
+      "conclusion": "blocked / dead source"
+    },
+    {
+      "url": "https://www.cac.edu.tw/cacportal/apply_his_report/{YY}/{YY}_member_statistics.php for YY=112,113,114",
+      "status": "200",
+      "verified": {
+        "112": { "dept_groups": 2229, "applicants": 76112, "sieve_passed_people": 62194, "sieve_passed_pairs": 184085, "primary_quota": 52922, "waitlist_quota": 51467, "admitted_dispatched": 37737, "gave_up": 2220 },
+        "113": { "dept_groups": 2208, "applicants": 78187, "sieve_passed_people": 63449, "sieve_passed_pairs": 179049, "primary_quota": 50489, "waitlist_quota": 54980, "admitted_dispatched": 39830, "gave_up": 2133 },
+        "114": { "dept_groups": 2168, "applicants": 79001, "sieve_passed_people": 65453, "sieve_passed_pairs": 184952, "primary_quota": 50339, "waitlist_quota": 65839, "admitted_dispatched": 42658, "gave_up": 2381 },
+        "115": { "dept_groups": 2206, "applicants": 78280, "sieve_passed_people": 65914, "sieve_passed_pairs": 190120, "primary_quota": 50140, "waitlist_quota": 69642, "admitted_dispatched": 42628, "gave_up": 2471, "note": "115 measured in P0-J" }
+      },
+      "conclusion": "official year-level aggregates only; no school-level or candidate-level breakdown"
+    },
+    {
+      "url": "http://www.oaa.nchu.edu.tw/zh-tw/recruit-download/download-list.107",
+      "status": "200",
+      "title": "資料下載 - 招生組 - 國立中興大學教務處",
+      "verified": [
+        "10 files: S4-B{106..115}學年度大學甄選入學資料統計, description 含繁星推薦、申請入學, format XLSX, sizes 40.8–51.9 KB",
+        "publish dates yearly in Aug–Sep (115=2026-09-07, 114=2025-09-08, 113=2024-08-19, 112=2023-08-09, 111=2022-09-26, 110=2021-08-04, 109=2020-08-24, 108=2019-08-12, 107=2018-09-04, 106=2017-07-26)",
+        "download endpoints visible: oaa.nchu.edu.tw/_run.php?work=down&file=<hash>&name=<name>.xlsx — no login or captcha observed",
+        "adjacent files S4-C{年度}大學分發入學考試資料統計 are the DISTRIBUTION pipeline, not this task"
+      ],
+      "unknown": ["sheet names and columns (file not downloaded)", "robots.txt of oaa.nchu.edu.tw not checked", "licensing terms for research/training/redistribution"],
+      "conclusion": "best candidate for multi-year SCHOOL-LEVEL application results; column verification is the decisive next step"
+    },
+    {
+      "url": "https://adms.site.nthu.edu.tw/p/406-1207-289519,r1289.php?Lang=zh-tw",
+      "status": "200",
+      "title": "114學年度大學申請入學錄取名單",
+      "verified": [
+        "attachment 國立清華大學114學年度大學申請入學錄取名單.pdf via /app/index.php?Action=downloadfile&file=… (no login observed)",
+        "roster ordering rule stated on page: 正取生依學測應試號碼排序、備取生依名次排序；部分備取生同分列為同一備取序",
+        "second-stage scores only via candidate login; page explicitly excludes 學測成績/術科成績/各項佔比/錄取結果 from that query",
+        "115 equivalent page also exists (…/308900,r1289.php)"
+      ],
+      "unknown": ["whether the PDF contains candidate names", "whether 111/112/113 rosters are still online", "reuse/licensing permission"],
+      "conclusion": "candidate-level labels obtainable but PII-high and unusable for probability modelling (no public per-candidate 學測 scores to join)"
+    },
+    {
+      "url": "https://exams.ccu.edu.tw/p/403-1032-2836.php",
+      "status": "200",
+      "title": "大學申請入學最新消息",
+      "verified": [
+        "menu once exposed 通過篩選人數一覽表 and 通過篩選考生名單 (i.e. stage-1 ACTUAL results, school-level counts + candidate list)",
+        "menu items 錄取名單 / 統一分發結果名單 / 通過資格審查暨參加第二階段甄試人數統計 / …考生名單 / 甄試報到地點一覽表 now all point to /var/file/32/1032/img/1165/system_closed.html",
+        "113/114/115 篩選標準 htm still online but marked 僅供參考；來源-甄選委員會 => rules, not results",
+        "歷年資料 pages are 第二階段審查資料準備指引 (rules)",
+        "footer has 隱私權聲明 and 考生個人資料蒐集、處理及利用告知事項"
+      ],
+      "conclusion": "historical stage-1 actual results were published by universities but are now CLOSED -> blocked for retrospective retrieval"
+    }
+  ],
+  "local_dataset_audit": {
+    "source": "data/research/p5r/acquired/*.json (already on disk, parsed locally)",
+    "source_origin": "https://gsat.fingertipsuniverse.com/data/*.tsv",
+    "tier": "third_party (manifest: never official; promotion forbidden)",
+    "fields": ["school_key", "school_name", "dep_key", "dep_name", "enrollment", "variant_index", "check_*", "rate_*", "filter_1..6", "ocr_*"],
+    "result_like_fields_found": [],
+    "per_year": {
+      "111": { "rows": 2356, "unique_depts": 2115, "enrollment": 0, "rates_any": 0, "filters_any": 1070 },
+      "112": { "rows": 2455, "unique_depts": 2203, "enrollment": 0, "rates_any": 0, "filters_any": 1156 },
+      "113": { "rows": 2428, "unique_depts": 2186, "enrollment": 0, "rates_any": 0, "filters_any": 1127 },
+      "114": { "rows": 2674, "unique_depts": 2673, "enrollment": 0, "rates_any": 1891, "filters_any": 1864 },
+      "115": { "rows": 2072, "unique_depts": 2072, "enrollment": 2072, "rates_any": 2072, "filters_any": 0 }
+    },
+    "conclusion": "existing '歷屆' datasets are screening RULES/RATIOS/THRESHOLDS, not outcomes; zero result columns in all five"
+  },
+  "headline": {
+    "years_with_any_real_application_result": [],
+    "dept_groups_with_real_results": 0,
+    "candidate_feature_result_pairs": 0,
+    "official_year_aggregates_available": ["112", "113", "114", "115"],
+    "official_year_aggregates_missing": ["111", "116"]
+  },
+  "blocked": [
+    "CAC stage-1 pass list and roster lookup: candidate login + cycle-only, already closed",
+    "CAC 各校榜單連結 page: no school links render",
+    "CCU stage-1/錄取/分發 lists: system_closed.html",
+    "COM.tw candidate lookup: captcha + terms unknown"
+  ],
+  "next_step_proposal": {
+    "step_1": "read oaa.nchu.edu.tw/robots.txt",
+    "step_2": "operator manually downloads ONE file (115) to data/raw/official/115/application-stats/",
+    "step_3": "read-only parse: sheet names, columns, decide whether school-level 報名/錄取 counts exist",
+    "step_4": "if yes -> download remaining 9 years and run full verifier; if no -> switch to formal letter requests to university admission offices"
+  }
+}

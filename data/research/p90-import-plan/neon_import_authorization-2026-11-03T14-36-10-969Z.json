@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-11-03T14:36:10.982Z",
+  "version": "p90-authorization-v1",
+  "database": {
+    "project": "blue-union-44034956",
+    "branch": "br-misty-tree-b4ymvfil",
+    "database": "neondb"
+  },
+  "authorizationRequired": [
+    {
+      "item": "Neon寫入權限",
+      "description": "需要DATABASE_URL寫入權限才能執行INSERT操作",
+      "currentStatus": "唯讀，無寫入權限",
+      "requiredFor": "所有分類A和B記錄的匯入"
+    },
+    {
+      "item": "分類B資料使用者授權",
+      "description": "2,386筆第三方資料需使用者確認可納入正式資料表",
+      "currentStatus": "待使用者授權",
+      "requiredFor": "分類B記錄匯入"
+    },
+    {
+      "item": "Migration執行授權",
+      "description": "若需新增欄位以支援來源追溯，需migration授權",
+      "currentStatus": "未執行任何migration",
+      "requiredFor": "schema變更（如需要）"
+    }
+  ],
+  "itemsNotRequiringAuthorization": [
+    "本機資料集建立（已完成）",
+    "SQL語句產生（已完成，僅供審查）",
+    "差異報告建立（已完成）"
+  ],
+  "nextSteps": [
+    "1. 使用者審查匯入候選資料",
+    "2. 授權Neon寫入權限",
+    "3. 使用者確認分類B資料可匯入",
+    "4. 執行INSERT SQL（由使用者執行）",
+    "5. 執行匯入後驗證"
+  ]
+}

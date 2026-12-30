@@ -85,4 +85,26 @@ describe("proposeRekeys", () => {
     expect(rs[0]!.proposal).toBeNull();
     expect(rs[0]!.reason).toMatch(/ambiguous/);
   });
+  it("P5.4: same name with different quotas maps per-quota, never by name alone", () => {
+    const rs = proposeRekeys(
+      [
+        { code: "002152", name: "教育學院學士班", quota: "8" },
+        { code: "002172", name: "國文學系", quota: "36" },
+      ],
+      [
+        { code: "002132", name: "教育學院學士班", quota: "8" },
+        { code: "002152", name: "國文學系", quota: "36" },
+        { code: "009999", name: "教育學院學士班", quota: "9" },
+      ],
+    );
+    expect(rs.map((r) => r.proposal)).toEqual(["002132", "002152"]);
+  });
+  it("P5.4: quota-only agreement without a name never proposes", () => {
+    const rs = proposeRekeys(
+      [{ code: "002152", name: null, quota: "8" }],
+      [{ code: "002132", name: "教育學院學士班", quota: "8" }],
+    );
+    expect(rs[0]!.proposal).toBeNull();
+    expect(rs[0]!.reason).toMatch(/insufficient/);
+  });
 });

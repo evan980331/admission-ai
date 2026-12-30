@@ -1,0 +1,82 @@
+-- DRAFT ONLY — DO NOT APPLY. Requires separate review + scheduled window.
+-- P0-F: formal table for operator-verified five-standard thresholds.
+--
+-- Design decision: NEW table, not ALTER score_statistics. Rationale: the
+-- legacy table holds 30 TEST rows with no provenance columns; mixing verified
+-- rows into it risks TEST promotion and confuses the fail-closed readers.
+-- score_statistics stays as-is (quarantined); the trusted path reads ONLY
+-- verified_score_standards (future code switch, not this draft).
+--
+-- Tables touched: ADD verified_score_standards. No existing table altered.
+-- Import: 90 cells (111/114/115 x 6 subjects) from
+--   src/domain/eligibility/verified-standards.ts (operator-checked values).
+-- Idempotency: INSERT ... ON CONFLICT DO NOTHING (never UPDATE: corrections
+--   arrive as audited supersede operations, out of scope here).
+-- Rollback: DROP TABLE verified_score_standards (no dependents by design).
+-- Verification: counts (90), per-cell equality vs code module, metadata
+--   presence (doc/url/sha-or-NULL/version/scale), legacy table untouched.
+--
+-- CREATE TABLE IF NOT EXISTS verified_score_standards (
+--   id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+--   year            INTEGER NOT NULL CHECK (year BETWEEN 100 AND 200),
+--   exam_type       TEXT NOT NULL CHECK (exam_type IN ('gsat')),
+--   subject         TEXT NOT NULL CHECK (subject IN ('chinese','english','math_a','math_b','social','science')),
+--   top_standard    INTEGER NOT NULL CHECK (top_standard BETWEEN 0 AND 15),
+--   high_standard   INTEGER NOT NULL CHECK (high_standard BETWEEN 0 AND 15),
+--   average_standard INTEGER NOT NULL CHECK (average_standard BETWEEN 0 AND 15),
+--   low_standard    INTEGER NOT NULL CHECK (low_standard BETWEEN 0 AND 15),
+--   bottom_standard INTEGER NOT NULL CHECK (bottom_standard BETWEEN 0 AND 15),
+--   scale           TEXT NOT NULL DEFAULT 'gsat-15' CHECK (scale = 'gsat-15'),
+--   source_document TEXT NOT NULL,
+--   source_url      TEXT NOT NULL,
+--   source_sha256   TEXT,
+--   retrieved_at    TIMESTAMPTZ,
+--   parser_version  TEXT NOT NULL,
+--   data_version    TEXT NOT NULL,
+--   verified_by     TEXT NOT NULL,
+--   verified_at     TIMESTAMPTZ NOT NULL,
+--   verification_method TEXT NOT NULL,
+--   evidence_level  TEXT NOT NULL CHECK (evidence_level IN ('values','file','imported')) DEFAULT 'values',
+--   created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+--   UNIQUE (year, exam_type, subject)
+-- );
+-- CREATE INDEX IF NOT EXISTS idx_verified_score_year ON verified_score_standards (year);
+--
+-- == P0-G REVIEW FINDINGS (2026-10-16, not applied) ==
+-- 1. UNIQUE(year, exam_type, subject): CORRECT grain (one row per year/exam/
+--    subject; matches score_statistics grain + code module keys).
+-- 2. CHECKs (0-15, gsat-only scale): REASONABLE. exam_type IN ('gsat') is
+--    intentionally narrow; other exams need a new migration, never silent widening.
+-- 3. 90-cell consistency: draft carries NO data (by design); import source of
+--    truth is allVerifiedCells() in verified-standards.ts (90 keys, tested).
+-- 4. ON CONFLICT DO NOTHING ALONE MASKS STALE DATA: amended procedure below
+--    requires a pre-import conflict dump + findCellConflicts() comparison;
+--    ANY same-key difference ABORTS the import (never skips silently).
+-- 5. Rollback: DROP TABLE without CASCADE fails if dependents ever appear,
+--    so it cannot误删 other data; only this table's rows disappear.
+-- 6. Provenance honesty: source_sha256/retrieved_at NULLABLE so pending file
+--    evidence is expressible; evidence_level defaults 'values' (never 'file'
+--    until freeze, never 'imported' until reader switch).
+--
+-- == AMENDED IMPORT PROCEDURE (replaces bare DO NOTHING) ==
+-- Step 0. Pre-import dump: SELECT year, subject, 5 values FROM
+--   verified_score_standards (empty on first run) into a CSV.
+-- Step 1. Conflict check: compare dump vs allVerifiedCells() with
+--   findCellConflicts() (unit-tested in tests/import-acceptance.test.ts).
+--   Non-empty result => ABORT, file a supersede review, do NOT import.
+-- Step 2. Insert new keys only: INSERT ... ON CONFLICT DO NOTHING
+--   (safe now: step 1 proved no same-key differences exist).
+-- Step 3. Post-import: COUNT(*)=90; full per-cell equality vs code module;
+--   metadata presence on all rows; evidence_level='values' everywhere;
+--   score_statistics still exactly 30 TEST rows.
+-- == PRE-IMPORT CHECKLIST (expected acceptance) ==
+-- [ ] Three CEEC PDFs frozen with SHA-256 (currently: 0/3, BLOCKED).
+-- [ ] Draft reviewed + scheduled window approved.
+-- [ ] Target Neon is the intended database (connection string confirmed).
+-- [ ] score_statistics row count still 30 TEST rows (no silent change).
+-- [ ] Post-import: SELECT COUNT(*) = 90; per-cell diff vs code module = 0;
+-- [ ]   every row has source_document/url/data_version/parser_version;
+-- [ ]   evidence_level = 'values' on all 90 rows (NOT 'file'/'imported'
+-- [ ]   until file freeze + reader switch land).
+-- [ ] Rollback rehearsed: DROP TABLE restores prior state (no dependents).
+SELECT 'draft-only, not applied' AS status;

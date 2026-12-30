@@ -1,0 +1,106 @@
+{
+  "research_only": true,
+  "generatedAt": "2026-10-26T07:00:00.000Z",
+  "source": "University TW (university-tw.ldkrsi.men) - 114年篩選標準",
+  "corrections": [
+    {
+      "year": 114,
+      "schoolCode": "008",
+      "departmentCode": "008012",
+      "departmentName": "應用數學系",
+      "field": "quota",
+      "ocrValue": null,
+      "verifiedValue": "68",
+      "sourceUrl": "https://university-tw.ldkrsi.men/caac/008/008012",
+      "sourceTitle": "115年中原大學應用數學系個人申請 - University TW",
+      "confidence": "high",
+      "reason": "OCR 名額未辨識（null），University TW 查證 114 年招生名額為 68 人（去年：68人），與凍結 GT 一致"
+    },
+    {
+      "year": 114,
+      "schoolCode": "008",
+      "departmentCode": "008012",
+      "departmentName": "應用數學系",
+      "field": "eq",
+      "ocrValue": null,
+      "verifiedValue": "*",
+      "sourceUrl": "https://university-tw.ldkrsi.men/caac/008/008012",
+      "sourceTitle": "115年中原大學應用數學系個人申請 - University TW",
+      "confidence": "high",
+      "reason": "OCR eq 未辨識（null），University TW 顯示「114年篩選結果：篩選一 超額篩選 數A=8」，確認 eq=*，與凍結 GT 一致"
+    },
+    {
+      "year": 114,
+      "schoolCode": "008",
+      "departmentCode": "008012",
+      "departmentName": "應用數學系",
+      "field": "checkStandards",
+      "ocrValue": null,
+      "verifiedValue": "{\"國文\":null,\"英文\":null,\"數學A\":\"底標\",\"數學B\":null,\"社會\":null,\"自然\":null,\"英聽\":null}",
+      "sourceUrl": "https://university-tw.ldkrsi.men/caac/008/008012",
+      "sourceTitle": "115年中原大學應用數學系個人申請 - University TW",
+      "confidence": "high",
+      "reason": "OCR 檢定標準未辨識，University TW 顯示 114 年：----底標--------（數A=底標）"
+    },
+    {
+      "year": 114,
+      "schoolCode": "008",
+      "departmentCode": "008012",
+      "departmentName": "應用數學系",
+      "field": "multipliers",
+      "ocrValue": null,
+      "verifiedValue": "{\"國文\":null,\"英文\":null,\"數學A\":\"3\",\"數學B\":null,\"社會\":null,\"自然\":null,\"英聽\":null}",
+      "sourceUrl": "https://university-tw.ldkrsi.men/caac/008/008012",
+      "sourceTitle": "115年中原大學應用數學系個人申請 - University TW",
+      "confidence": "high",
+      "reason": "OCR 篩選倍率未辨識，University TW 顯示 114 年：----3--------（數A=3）"
+    },
+    {
+      "year": 114,
+      "schoolCode": "001",
+      "departmentCode": "001012",
+      "departmentName": "中國文學系",
+      "field": "quota",
+      "ocrValue": null,
+      "verifiedValue": "23",
+      "sourceUrl": "https://university-tw.ldkrsi.men/caac/001/001012",
+      "sourceTitle": "115年國立臺灣大學中國文學系個人申請 - University TW",
+      "confidence": "high",
+      "reason": "OCR 名額未辨識（null），University TW 查證 114 年招生名額為 23 人（去年：23人），與 GT 一致"
+    },
+    {
+      "year": 114,
+      "schoolCode": "001",
+      "departmentCode": "001012",
+      "departmentName": "中國文學系",
+      "field": "eq",
+      "ocrValue": null,
+      "verifiedValue": "*",
+      "sourceUrl": "https://university-tw.ldkrsi.men/caac/001/001012",
+      "sourceTitle": "115年國立臺灣大學中國文學系個人申請 - University TW",
+      "confidence": "high",
+      "reason": "OCR eq 未辨識（null），University TW 顯示「114年篩選結果：篩選一、篩選二、篩選三（超額篩選）社=13, 英=12, 國=15」，確認 eq=*，與 GT 一致"
+    },
+    {
+      "year": 114,
+      "schoolCode": "001",
+      "departmentCode": "001012",
+      "departmentName": "中國文學系",
+      "field": "name",
+      "ocrValue": "益中文學系、",
+      "verifiedValue": "中國文學系",
+      "sourceUrl": "https://university-tw.ldkrsi.men/caac/001/001012",
+      "sourceTitle": "115年國立臺灣大學中國文學系個人申請 - University TW",
+      "confidence": "high",
+      "reason": "OCR 名稱為「益中文學系、」（OCR 錯誤：益→中，多餘「、」），University TW 確認正確名稱為「中國文學系」"
+    }
+  ],
+  "summary": {
+    "totalCorrections": 7,
+    "fieldsCorrected": ["quota", "eq", "checkStandards", "multipliers", "name"],
+    "schoolsCovered": ["001", "008"],
+    "highConfidence": 7,
+    "mediumConfidence": 0,
+    "lowConfidence": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-10-27T14:16:00.753Z",
+  "checks": [
+    {
+      "id": "connection",
+      "status": "PASS",
+      "detail": "Neon connection established"
+    },
+    {
+      "id": "migration-version",
+      "status": "PASS",
+      "detail": "applied 8/8"
+    },
+    {
+      "id": "count:schools",
+      "status": "PASS",
+      "detail": "67 rows"
+    },
+    {
+      "id": "count:departments",
+      "status": "PASS",
+      "detail": "2211 rows"
+    },
+    {
+      "id": "count:department_admissions",
+      "status": "PASS",
+      "detail": "2208 rows"
+    },
+    {
+      "id": "count:screening_subject_rules",
+      "status": "PASS",
+      "detail": "5965 rows"
+    },
+    {
+      "id": "count:second_stage_items",
+      "status": "PASS",
+      "detail": "4231 rows"
+    },
+    {
+      "id": "count:historical_results",
+      "status": "PASS",
+      "detail": "1 rows"
+    },
+    {
+      "id": "validation-error",
+      "status": "FAIL",
+      "detail": "error: column da.department_code does not exist"
+    }
+  ]
+}

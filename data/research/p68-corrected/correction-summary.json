@@ -1,0 +1,43 @@
+{
+  "research_only": true,
+  "generatedAt": "2026-10-26T07:10:49.364Z",
+  "totalCorrectionsApplied": 7,
+  "sourceEvidence": "D:\\落點\\data\\research\\p68-verify\\correction-evidence.json",
+  "runs": [
+    {
+      "runId": "69ac35584525",
+      "school": "008",
+      "total": 42,
+      "corrected": 4,
+      "fields": [
+        "quota",
+        "eq",
+        "checkStandards",
+        "multipliers"
+      ]
+    },
+    {
+      "runId": "c7947c2cc403",
+      "school": "001",
+      "total": 74,
+      "corrected": 3,
+      "fields": [
+        "quota",
+        "eq",
+        "name"
+      ]
+    },
+    {
+      "runId": "e08ff6c150e7",
+      "school": "002",
+      "total": 51,
+      "corrected": 0,
+      "fields": []
+    }
+  ],
+  "notes": [
+    "原始 OCR 值保留於 ocrOriginal 欄位",
+    "修正證據保留於 corrections 欄位",
+    "所有修正僅適用於 research 資料集，不寫入正式 DB"
+  ]
+}

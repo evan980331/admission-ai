@@ -1,0 +1,168 @@
+{
+ "generatedAt": "2026-10-18T05:13:59.792Z",
+ "mode": "read-only inventory audit (no writes)",
+ "historical_results_total": [
+  {
+   "c": 1
+  }
+ ],
+ "historical_results_by_year": [
+  {
+   "year": 114,
+   "c": 1
+  }
+ ],
+ "historical_results_by_source": [
+  {
+   "source_type": "research_only",
+   "source_name": "p1-test-seed",
+   "c": 1
+  }
+ ],
+ "historical_results_field_coverage": [
+  {
+   "rows": 1,
+   "quota_n": 1,
+   "applicants_n": 1,
+   "screened_n": 1,
+   "second_stage_n": 0,
+   "admitted_n": 1,
+   "waitlisted_n": 0,
+   "minimum_score_n": 0,
+   "average_score_n": 0,
+   "source_id_n": 1
+  }
+ ],
+ "admissions_by_year": [
+  {
+   "year": 114,
+   "c": 1,
+   "quota_n": 1,
+   "ratio1_n": 1,
+   "final_quota_n": 0
+  },
+  {
+   "year": 115,
+   "c": 2206,
+   "quota_n": 2206,
+   "ratio1_n": 0,
+   "final_quota_n": 0
+  }
+ ],
+ "subject_rules_by_year": [
+  {
+   "year": 115,
+   "c": 5965
+  }
+ ],
+ "second_stage_by_year": [
+  {
+   "year": 115,
+   "c": 4178
+  }
+ ],
+ "admissions_source_attribution": [
+  {
+   "year": 114,
+   "source_type": "research_only",
+   "c": 1
+  },
+  {
+   "year": 115,
+   "source_type": "official",
+   "c": 2206
+  }
+ ],
+ "score_statistics": [
+  {
+   "year": 111,
+   "exam_type": "gsat",
+   "c": 6
+  },
+  {
+   "year": 112,
+   "exam_type": "gsat",
+   "c": 6
+  },
+  {
+   "year": 113,
+   "exam_type": "gsat",
+   "c": 6
+  },
+  {
+   "year": 114,
+   "exam_type": "gsat",
+   "c": 6
+  },
+  {
+   "year": 115,
+   "exam_type": "gsat",
+   "c": 6
+  }
+ ],
+ "score_distributions_count": [
+  {
+   "c": 0
+  }
+ ],
+ "verified_score_standards_exists": [
+  {
+   "e": false
+  }
+ ],
+ "data_sources": [
+  {
+   "source_type": "official",
+   "c": 4
+  },
+  {
+   "source_type": "research_only",
+   "c": 1
+  }
+ ],
+ "data_import_runs": [
+  {
+   "academic_year": 115,
+   "status": "succeeded",
+   "records_processed": 182,
+   "error_count": 0,
+   "parser_version": "p4-normalize-v0.1.0",
+   "data_version": "p4-normalize-115"
+  },
+  {
+   "academic_year": 115,
+   "status": "succeeded",
+   "records_processed": 182,
+   "error_count": 0,
+   "parser_version": "p4-normalize-v0.1.0",
+   "data_version": "p4-normalize-115"
+  },
+  {
+   "academic_year": 114,
+   "status": "succeeded",
+   "records_processed": 20,
+   "error_count": 0,
+   "parser_version": "seed-v0.1.0",
+   "data_version": "test-0.1.0"
+  },
+  {
+   "academic_year": 114,
+   "status": "succeeded",
+   "records_processed": 20,
+   "error_count": 0,
+   "parser_version": "seed-v0.1.0",
+   "data_version": "test-0.1.0"
+  }
+ ],
+ "localArtifacts": {
+  "canonical114Historical": {
+   "path": "processed/historical/114/canonical-records.json",
+   "exists": false
+  },
+  "inventoryDoc": {
+   "path": "data/research/p5r/admission-results-inventory.md",
+   "exists": true
+  }
+ },
+ "writePathDeclared": true
+}

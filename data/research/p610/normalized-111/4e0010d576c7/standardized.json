@@ -1,0 +1,490 @@
+[
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "101",
+  "departmentCode": "101252",
+  "departmentName": "|無除融管理學銷(率景細)|",
+  "groupName": "率景細",
+  "programType": "application",
+  "identityKey": "111|101|101252|application|率景細",
+  "quota": "6",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "二",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:二",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/101.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/101.htm",
+   "capturedAt": "2026-10-26T06:57:10.563Z",
+   "sha256": "361f52b6a7b55162ceaaebefff086e1134486d9654bb4a41ae6ce403091b9446",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_101.png",
+   "y0": 933,
+   "y1": 969,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 28,
+     "x1": 82
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 91,
+     "x1": 556
+    },
+    {
+     "semantic": "quota",
+     "x0": 573,
+     "x1": 589
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 863,
+     "x1": 897
+    }
+   ]
+  },
+  "raw": {
+   "code": "101252",
+   "rowId": "anchor-101252",
+   "y0": 933,
+   "y1": 969,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "101252",
+     "kind": "numeric",
+     "tokenOrders": [
+      862
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101252",
+      "stream:code",
+      "tokens:862"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101252",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無除融管理學銷(率景細)|",
+     "kind": "composite",
+     "tokenOrders": [
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      869,
+      870,
+      871,
+      872,
+      873,
+      874,
+      875
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101252",
+      "stream:name",
+      "tokens:863,864,865,866,867,868,869,870,871,872,873,874,875"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "6",
+     "kind": "numeric",
+     "tokenOrders": [
+      876
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101252",
+      "stream:quota",
+      "tokens:876"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101252",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101252",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101252",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "二",
+     "kind": "text",
+     "tokenOrders": [
+      888
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101252",
+      "stream:eq",
+      "tokens:888"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|上101252|無除融管理學銷(率景細)|6|還到楷|一二還殉繼二二"
+  }
+ },
+ {
+  "research_only": true,
+  "academicYear": 111,
+  "schoolCode": "101",
+  "departmentCode": "101302",
+  "departmentName": "|無比木晤環境工程學銷(此景細)|",
+  "groupName": "此景細",
+  "programType": "application",
+  "identityKey": "111|101|101302|application|此景細",
+  "quota": "3",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "ll",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:ll",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/101.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/101.htm",
+   "capturedAt": "2026-10-26T06:57:10.563Z",
+   "sha256": "361f52b6a7b55162ceaaebefff086e1134486d9654bb4a41ae6ce403091b9446",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_101.png",
+   "y0": 1084,
+   "y1": 1121,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 26,
+     "x1": 79
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 89,
+     "x1": 556
+    },
+    {
+     "semantic": "quota",
+     "x0": 575,
+     "x1": 591
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1747,
+     "x1": 1928
+    }
+   ]
+  },
+  "raw": {
+   "code": "101302",
+   "rowId": "anchor-101302",
+   "y0": 1084,
+   "y1": 1121,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "101302",
+     "kind": "numeric",
+     "tokenOrders": [
+      1042
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101302",
+      "stream:code",
+      "tokens:1042"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101302",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無比木晤環境工程學銷(此景細)|",
+     "kind": "composite",
+     "tokenOrders": [
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050,
+      1051,
+      1052,
+      1053,
+      1054,
+      1055,
+      1056,
+      1057
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101302",
+      "stream:name",
+      "tokens:1043,1044,1045,1046,1047,1048,1049,1050,1051,1052,1053,1054,1055,1056,1057"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "3",
+     "kind": "numeric",
+     "tokenOrders": [
+      1058
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101302",
+      "stream:quota",
+      "tokens:1058"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101302",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101302",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101302",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "ll",
+     "kind": "text",
+     "tokenOrders": [
+      1078
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:101302",
+      "stream:eq",
+      "tokens:1078"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "|上101302|無比木晤環境工程學銷(此景細)|3|瑟柚一|去机二一還他3|加和2||llll"
+  }
+ }
+]

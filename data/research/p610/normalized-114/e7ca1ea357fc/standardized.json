@@ -1,0 +1,244 @@
+[
+ {
+  "research_only": true,
+  "academicYear": 114,
+  "schoolCode": "039",
+  "departmentCode": "032032",
+  "departmentName": "|無隱動保健學系(一般組)|",
+  "groupName": "一般組",
+  "programType": "application",
+  "identityKey": "114|039|032032|application|一般組",
+  "quota": "230",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "|",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:|",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/039.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/039.htm",
+   "capturedAt": "2026-10-26T07:02:27.687Z",
+   "sha256": "9daff40c547e86d300010294c9d5cdbaa3fe21d478797444dd0c8547ffa1218f",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_039.png",
+   "y0": 293,
+   "y1": 330,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 24,
+     "x1": 77
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 87,
+     "x1": 552
+    },
+    {
+     "semantic": "quota",
+     "x0": 569,
+     "x1": 593
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 1994,
+     "x1": 2008
+    }
+   ]
+  },
+  "raw": {
+   "code": "032032",
+   "rowId": "anchor-032032",
+   "y0": 293,
+   "y1": 330,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "032032",
+     "kind": "numeric",
+     "tokenOrders": [
+      121
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:032032",
+      "stream:code",
+      "tokens:121"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:032032",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無隱動保健學系(一般組)|",
+     "kind": "composite",
+     "tokenOrders": [
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:032032",
+      "stream:name",
+      "tokens:122,123,124,125,126,127,128,129,130,131,132,133"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "230",
+     "kind": "numeric",
+     "tokenOrders": [
+      134
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:032032",
+      "stream:quota",
+      "tokens:134"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:032032",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:032032",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:032032",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "|",
+     "kind": "text",
+     "tokenOrders": [
+      180
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:032032",
+      "stream:eq",
+      "tokens:180"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上032032|無隱動保健學系(一般組)|230|=|化機|應機|應機|二|二|二|二|二|二|二|二|3|國說30|二|=:|=:|=|=:|*|"
+  }
+ }
+]

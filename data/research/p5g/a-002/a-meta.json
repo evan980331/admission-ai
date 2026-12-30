@@ -1,0 +1,62 @@
+{
+ "research_only": true,
+ "pipeline": "A:img2table+PaddleOCR",
+ "image": "data/raw/official/114/apply-sieve/report/114_002.png",
+ "params": {
+  "lang": "ch",
+  "implicit_rows": false,
+  "implicit_columns": false,
+  "borderless_tables": false,
+  "min_confidence": 50,
+  "MKLDNN": "disabled-via-PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT=0"
+ },
+ "versions": {
+  "img2table": "?",
+  "paddleocr": "3.7.0",
+  "paddlepaddle": "3.3.1"
+ },
+ "ocr_init_s": 1.7,
+ "extract_s": 1032.4,
+ "num_tables": 2,
+ "tables": [
+  {
+   "index": 0,
+   "rows": 8,
+   "cols": 29,
+   "bbox": [
+    9,
+    3029,
+    2826,
+    3246
+   ],
+   "cells": 232,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "【美術校系】",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  },
+  {
+   "index": 1,
+   "rows": 9,
+   "cols": 29,
+   "bbox": [
+    9,
+    3419,
+    2826,
+    3642
+   ],
+   "cells": 261,
+   "spanned_cells": 0,
+   "empty_cells": 0,
+   "title": "【體育校系】",
+   "cell_attrs": [
+    "bbox",
+    "value"
+   ]
+  }
+ ],
+ "xlsx_s": 3.9
+}

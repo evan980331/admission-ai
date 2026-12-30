@@ -1,0 +1,1738 @@
+{
+ "cases": [
+  {
+   "id": "001032-pass",
+   "key": {
+    "year": 115,
+    "schoolCode": "001",
+    "departmentCode": "001032",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_001032.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_001032.htm",
+    "sha16": "45866d38b05bef57",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "001",
+    "departmentName": "歷史學系"
+   },
+   "rules": {
+    "subjects": [
+     {
+      "subject": "國文",
+      "requirement": "前標",
+      "multiplier": 6
+     },
+     {
+      "subject": "英文",
+      "requirement": "前標",
+      "multiplier": 4
+     },
+     {
+      "subject": "數學A",
+      "requirement": "均標",
+      "multiplier": null
+     },
+     {
+      "subject": "數學B",
+      "requirement": "均標",
+      "multiplier": null
+     },
+     {
+      "subject": "社會",
+      "requirement": "前標",
+      "multiplier": 3
+     }
+    ],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": "75分",
+      "weight": "40%"
+     },
+     {
+      "name": "筆試",
+      "requirement": null,
+      "weight": "20%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": false,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": 13,
+     "english": 12,
+     "mathA": 11,
+     "mathB": 10,
+     "social": 12,
+     "science": 11
+    },
+    "listening": "B"
+   },
+   "expected": {
+    "status": "meets-thresholds",
+    "computability": "computable",
+    "checks": {
+     "國文": "pass",
+     "英文": "pass",
+     "數學A": "pass",
+     "數學B": "pass",
+     "社會": "pass"
+    },
+    "risks": [
+     "倍率",
+     "二階"
+    ]
+   },
+   "rationale": "全部五科達標（數學B 10=均標10 取等通過）；倍率只作參考，二階只列資訊"
+  },
+  {
+   "id": "001032-borderline",
+   "key": {
+    "year": 115,
+    "schoolCode": "001",
+    "departmentCode": "001032",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_001032.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_001032.htm",
+    "sha16": "45866d38b05bef57",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "001",
+    "departmentName": "歷史學系"
+   },
+   "rules": {
+    "subjects": [
+     {
+      "subject": "國文",
+      "requirement": "前標",
+      "multiplier": 6
+     },
+     {
+      "subject": "英文",
+      "requirement": "前標",
+      "multiplier": 4
+     },
+     {
+      "subject": "數學A",
+      "requirement": "均標",
+      "multiplier": null
+     },
+     {
+      "subject": "數學B",
+      "requirement": "均標",
+      "multiplier": null
+     },
+     {
+      "subject": "社會",
+      "requirement": "前標",
+      "multiplier": 3
+     }
+    ],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": "75分",
+      "weight": "40%"
+     },
+     {
+      "name": "筆試",
+      "requirement": null,
+      "weight": "20%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": false,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": 12,
+     "english": 12,
+     "mathA": 11,
+     "mathB": 10,
+     "social": 12,
+     "science": 11
+    },
+    "listening": "B"
+   },
+   "expected": {
+    "status": "meets-thresholds",
+    "computability": "computable",
+    "checks": {
+     "國文": "pass"
+    },
+    "risks": []
+   },
+   "rationale": "國文恰等前標 12，以 >= 取等通過；驗證邊界語義"
+  },
+  {
+   "id": "001032-fail",
+   "key": {
+    "year": 115,
+    "schoolCode": "001",
+    "departmentCode": "001032",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_001032.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_001032.htm",
+    "sha16": "45866d38b05bef57",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "001",
+    "departmentName": "歷史學系"
+   },
+   "rules": {
+    "subjects": [
+     {
+      "subject": "國文",
+      "requirement": "前標",
+      "multiplier": 6
+     },
+     {
+      "subject": "英文",
+      "requirement": "前標",
+      "multiplier": 4
+     },
+     {
+      "subject": "數學A",
+      "requirement": "均標",
+      "multiplier": null
+     },
+     {
+      "subject": "數學B",
+      "requirement": "均標",
+      "multiplier": null
+     },
+     {
+      "subject": "社會",
+      "requirement": "前標",
+      "multiplier": 3
+     }
+    ],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": "75分",
+      "weight": "40%"
+     },
+     {
+      "name": "筆試",
+      "requirement": null,
+      "weight": "20%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": false,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": 11,
+     "english": 12,
+     "mathA": 11,
+     "mathB": 10,
+     "social": 12,
+     "science": 11
+    },
+    "listening": "B"
+   },
+   "expected": {
+    "status": "fails-thresholds",
+    "computability": "computable",
+    "checks": {
+     "國文": "fail"
+    },
+    "risks": []
+   },
+   "rationale": "國文 11 < 前標 12，硬失敗明示，非模糊分數"
+  },
+  {
+   "id": "001032-missing-mathB",
+   "key": {
+    "year": 115,
+    "schoolCode": "001",
+    "departmentCode": "001032",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_001032.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_001032.htm",
+    "sha16": "45866d38b05bef57",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "001",
+    "departmentName": "歷史學系"
+   },
+   "rules": {
+    "subjects": [
+     {
+      "subject": "國文",
+      "requirement": "前標",
+      "multiplier": 6
+     },
+     {
+      "subject": "英文",
+      "requirement": "前標",
+      "multiplier": 4
+     },
+     {
+      "subject": "數學A",
+      "requirement": "均標",
+      "multiplier": null
+     },
+     {
+      "subject": "數學B",
+      "requirement": "均標",
+      "multiplier": null
+     },
+     {
+      "subject": "社會",
+      "requirement": "前標",
+      "multiplier": 3
+     }
+    ],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": "75分",
+      "weight": "40%"
+     },
+     {
+      "name": "筆試",
+      "requirement": null,
+      "weight": "20%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": false,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": 13,
+     "english": 12,
+     "mathA": 11,
+     "mathB": null,
+     "social": 12,
+     "science": 11
+    },
+    "listening": "B"
+   },
+   "expected": {
+    "status": "insufficient-data",
+    "computability": "partial",
+    "checks": {
+     "數學B": "undecidable"
+    },
+    "missing": [
+     "math_b"
+    ]
+   },
+   "rationale": "數學B 缺考：該科不可判，整體降級但不斷言失敗"
+  },
+  {
+   "id": "003112-multiplier-null",
+   "key": {
+    "year": 115,
+    "schoolCode": "003",
+    "departmentCode": "003112",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_003112.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_003112.htm?v=1.0",
+    "sha16": "b904c11c885ecedb",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "003",
+    "departmentName": "應用經濟學系"
+   },
+   "rules": {
+    "subjects": [
+     {
+      "subject": "國文",
+      "requirement": "均標",
+      "multiplier": null
+     },
+     {
+      "subject": "英文",
+      "requirement": "均標",
+      "multiplier": 3
+     },
+     {
+      "subject": "數學A",
+      "requirement": "均標",
+      "multiplier": 7
+     }
+    ],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": null,
+      "weight": "50%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": false,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": 10,
+     "english": 10,
+     "mathA": 10,
+     "mathB": null,
+     "social": null,
+     "science": null
+    },
+    "listening": "B"
+   },
+   "expected": {
+    "status": "meets-thresholds",
+    "computability": "computable",
+    "checks": {
+     "國文": "pass",
+     "英文": "pass",
+     "數學A": "pass"
+    },
+    "weightedSkipped": [
+     "國文"
+    ],
+    "risks": [
+     "倍率"
+    ]
+   },
+   "rationale": "國文 multiplier 缺失：門檻可判，加權跳過並註記；英文 10x3＋數A 10x7 納入參考總分"
+  },
+  {
+   "id": "001592-apcs-unevaluated",
+   "key": {
+    "year": 115,
+    "schoolCode": "001",
+    "departmentCode": "001592",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_001592.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_001592.htm?v=1.0",
+    "sha16": "433b184bb221eaaf",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "001",
+    "departmentName": "資訊工程學系(APCS組)"
+   },
+   "rules": {
+    "subjects": [
+     {
+      "subject": "英文",
+      "requirement": "前標",
+      "multiplier": null
+     },
+     {
+      "subject": "數學A",
+      "requirement": "前標",
+      "multiplier": 10
+     },
+     {
+      "subject": "自然",
+      "requirement": "前標",
+      "multiplier": null
+     }
+    ],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": "70分",
+      "weight": "60%"
+     },
+     {
+      "name": "數學筆試",
+      "requirement": null,
+      "weight": "20%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": false,
+    "hasApcsRequirement": true
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": null,
+     "english": 12,
+     "mathA": 12,
+     "mathB": null,
+     "social": null,
+     "science": 12
+    },
+    "listening": "B"
+   },
+   "expected": {
+    "status": "insufficient-data",
+    "computability": "partial",
+    "checks": {},
+    "missing": [
+     "APCS"
+    ]
+   },
+   "rationale": "APCS 組雖 GSAT 可判，仍因 APCS 門檻未評估而整體不足；不解讀 apcs 巢狀內容"
+  },
+  {
+   "id": "008432-pure-tech",
+   "key": {
+    "year": 115,
+    "schoolCode": "008",
+    "departmentCode": "008432",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_008432.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_008432.htm?v=1.0",
+    "sha16": "36649c8f239c8aca",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "008",
+    "departmentName": "商業設計學系產品設計組甲類"
+   },
+   "rules": {
+    "subjects": [],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": null,
+      "weight": "40%"
+     },
+     {
+      "name": "面試",
+      "requirement": null,
+      "weight": "20%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": true,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": null,
+     "english": null,
+     "mathA": null,
+     "mathB": null,
+     "social": null,
+     "science": null
+    },
+    "listening": null
+   },
+   "expected": {
+    "status": "insufficient-data",
+    "computability": "insufficient",
+    "checks": {},
+    "missing": [
+     "pure-tech"
+    ]
+   },
+   "rationale": "raw 全 --、零 GSAT 規則：不可判，絕不因空集合而通過"
+  },
+  {
+   "id": "009432-pure-tech",
+   "key": {
+    "year": 115,
+    "schoolCode": "009",
+    "departmentCode": "009432",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_009432.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_009432.htm?v=1.0",
+    "sha16": "ebf5ac0fb3226f1d",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "009",
+    "departmentName": "音樂學系(演奏唱組)"
+   },
+   "rules": {
+    "subjects": [],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": null,
+      "weight": "10%"
+     },
+     {
+      "name": "主修",
+      "requirement": null,
+      "weight": "90%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": true,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": null,
+     "english": null,
+     "mathA": null,
+     "mathB": null,
+     "social": null,
+     "science": null
+    },
+    "listening": null
+   },
+   "expected": {
+    "status": "insufficient-data",
+    "computability": "insufficient",
+    "checks": {},
+    "missing": [
+     "pure-tech"
+    ]
+   },
+   "rationale": "同上（音樂主修 attributed 案）"
+  },
+  {
+   "id": "020672-pure-tech",
+   "key": {
+    "year": 115,
+    "schoolCode": "020",
+    "departmentCode": "020672",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_020672.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_020672.htm?v=1.0",
+    "sha16": "a80d9332dc10e976",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "020",
+    "departmentName": "音樂學系器樂組"
+   },
+   "rules": {
+    "subjects": [],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": null,
+      "weight": "10%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": true,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": 13,
+     "english": 12,
+     "mathA": 11,
+     "mathB": 10,
+     "social": 12,
+     "science": 11
+    },
+    "listening": "B"
+   },
+   "expected": {
+    "status": "insufficient-data",
+    "computability": "insufficient",
+    "checks": {},
+    "missing": [
+     "pure-tech"
+    ]
+   },
+   "rationale": "縱有學測成績，該系無 GSAT 規則可比：仍不足，不拿成績硬套"
+  },
+  {
+   "id": "023292-pure-tech",
+   "key": {
+    "year": 115,
+    "schoolCode": "023",
+    "departmentCode": "023292",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_023292.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_023292.htm?v=1.0",
+    "sha16": "3d7f4d09dd65f67d",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "023",
+    "departmentName": "美術學系"
+   },
+   "rules": {
+    "subjects": [],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": null,
+      "weight": "35%"
+     },
+     {
+      "name": "面試",
+      "requirement": null,
+      "weight": "40%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": true,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": 13,
+     "english": 12,
+     "mathA": 11,
+     "mathB": 10,
+     "social": 12,
+     "science": 11
+    },
+    "listening": "B"
+   },
+   "expected": {
+    "status": "insufficient-data",
+    "computability": "insufficient",
+    "checks": {},
+    "missing": [
+     "pure-tech"
+    ]
+   },
+   "rationale": "複合國英社＋shared tech：門檻層無從比對，維持不足（建模裁決另案）"
+  },
+  {
+   "id": "031222-pure-tech",
+   "key": {
+    "year": 115,
+    "schoolCode": "031",
+    "departmentCode": "031222",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_031222.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_031222.htm?v=1.0",
+    "sha16": "7af198581474799f",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "031",
+    "departmentName": "音樂學系（A組）"
+   },
+   "rules": {
+    "subjects": [],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": null,
+      "weight": "10%"
+     },
+     {
+      "name": "主修",
+      "requirement": null,
+      "weight": "90%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": true,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": null,
+     "english": null,
+     "mathA": null,
+     "mathB": null,
+     "social": null,
+     "science": null
+    },
+    "listening": null
+   },
+   "expected": {
+    "status": "insufficient-data",
+    "computability": "insufficient",
+    "checks": {},
+    "missing": [
+     "pure-tech"
+    ]
+   },
+   "rationale": "同上"
+  },
+  {
+   "id": "050752-pure-tech",
+   "key": {
+    "year": 115,
+    "schoolCode": "050",
+    "departmentCode": "050752",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_050752.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_050752.htm?v=1.0",
+    "sha16": "6de2dc0b03b384af",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "050",
+    "departmentName": "音樂學系(臺北校區)"
+   },
+   "rules": {
+    "subjects": [],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": null,
+      "weight": "60%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": true,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": null,
+     "english": null,
+     "mathA": null,
+     "mathB": null,
+     "social": null,
+     "science": null
+    },
+    "listening": null
+   },
+   "expected": {
+    "status": "insufficient-data",
+    "computability": "insufficient",
+    "checks": {},
+    "missing": [
+     "pure-tech"
+    ]
+   },
+   "rationale": "同上"
+  },
+  {
+   "id": "002582-mixed-tech",
+   "key": {
+    "year": 115,
+    "schoolCode": "002",
+    "departmentCode": "002582",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_002582.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_002582.htm?v=1.0",
+    "sha16": "9f34d8587457dd50",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "002",
+    "departmentName": "體育與運動科學系"
+   },
+   "rules": {
+    "subjects": [
+     {
+      "subject": "國文",
+      "requirement": "均標",
+      "multiplier": null
+     },
+     {
+      "subject": "英文",
+      "requirement": "後標",
+      "multiplier": null
+     },
+     {
+      "subject": "社會",
+      "requirement": "後標",
+      "multiplier": null
+     },
+     {
+      "subject": "自然",
+      "requirement": "後標",
+      "multiplier": null
+     }
+    ],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": null,
+      "weight": "20%"
+     },
+     {
+      "name": "口試",
+      "requirement": null,
+      "weight": "25%"
+     },
+     {
+      "name": "體育(百分等級)",
+      "requirement": "前標",
+      "weight": "25%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": true,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": 10,
+     "english": 8,
+     "mathA": null,
+     "mathB": null,
+     "social": 8,
+     "science": 8
+    },
+    "listening": "B"
+   },
+   "expected": {
+    "status": "meets-thresholds",
+    "computability": "computable",
+    "checks": {
+     "國文": "pass",
+     "英文": "pass",
+     "社會": "pass",
+     "自然": "pass"
+    },
+    "risks": [
+     "術科"
+    ]
+   },
+   "rationale": "GSAT 四科達標可判；術科並存僅風險提示，不改判定"
+  },
+  {
+   "id": "101022-source-exception",
+   "key": {
+    "year": 115,
+    "schoolCode": "101",
+    "departmentCode": "101022",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_101022.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_101022.htm?v=1.0",
+    "sha16": "4c9223fdebfe7780",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "101",
+    "departmentName": "運動健康與休閒學系"
+   },
+   "rules": {
+    "subjects": [
+     {
+      "subject": "國文",
+      "requirement": "後標",
+      "multiplier": 3
+     },
+     {
+      "subject": "英文",
+      "requirement": "後標",
+      "multiplier": 3
+     }
+    ],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": null,
+      "weight": "35%"
+     },
+     {
+      "name": "面試",
+      "requirement": null,
+      "weight": "35%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": false,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 9,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 115,
+   "student": {
+    "scores": {
+     "chinese": 7,
+     "english": 7,
+     "mathA": null,
+     "mathB": null,
+     "social": null,
+     "science": null
+    },
+    "listening": "B"
+   },
+   "expected": {
+    "status": "meets-thresholds",
+    "computability": "computable",
+    "checks": {
+     "國文": "pass",
+     "英文": "pass"
+    },
+    "risks": []
+   },
+   "rationale": "後標=7 取等通過；備註空缺屬正規化層議題，門檻引擎無 notices 概念（分離正確）"
+  },
+  {
+   "id": "001032-year114-stable",
+   "key": {
+    "year": 115,
+    "schoolCode": "001",
+    "departmentCode": "001032",
+    "program": "application"
+   },
+   "source": {
+    "file": "data/raw/official/115/application/departments/115_001032.htm",
+    "url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_001032.htm",
+    "sha16": "45866d38b05bef57",
+    "dataVersion": null
+   },
+   "names": {
+    "schoolCode": "001",
+    "departmentName": "歷史學系"
+   },
+   "rules": {
+    "subjects": [
+     {
+      "subject": "國文",
+      "requirement": "前標",
+      "multiplier": 6
+     },
+     {
+      "subject": "英文",
+      "requirement": "前標",
+      "multiplier": 4
+     },
+     {
+      "subject": "數學A",
+      "requirement": "均標",
+      "multiplier": null
+     },
+     {
+      "subject": "數學B",
+      "requirement": "均標",
+      "multiplier": null
+     },
+     {
+      "subject": "社會",
+      "requirement": "前標",
+      "multiplier": 3
+     }
+    ],
+    "secondStage": [
+     {
+      "name": "審查資料",
+      "requirement": "75分",
+      "weight": "40%"
+     },
+     {
+      "name": "筆試",
+      "requirement": null,
+      "weight": "20%"
+     }
+    ],
+    "genderRequirement": null,
+    "hasTechScreening": false,
+    "hasApcsRequirement": false
+   },
+   "standards": {
+    "chinese": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 8,
+     "bottom": 7
+    },
+    "english": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 8,
+     "bottom": 7
+    },
+    "math_a": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 8,
+     "bottom": 7
+    },
+    "math_b": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 8,
+     "bottom": 7
+    },
+    "social": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 8,
+     "bottom": 7
+    },
+    "science": {
+     "top": 13,
+     "high": 12,
+     "average": 10,
+     "low": 8,
+     "bottom": 7
+    }
+   },
+   "standardsYear": 114,
+   "student": {
+    "scores": {
+     "chinese": 13,
+     "english": 12,
+     "mathA": 11,
+     "mathB": 10,
+     "social": 12,
+     "science": 11
+    },
+    "listening": "B"
+   },
+   "expected": {
+    "status": "meets-thresholds",
+    "computability": "computable",
+    "checks": {},
+    "risks": []
+   },
+   "rationale": "同規則配 114 五標（僅低標 8≠9，無規則引用）：判定不變，證跨年標準可置換且本例穩定"
+  }
+ ]
+}

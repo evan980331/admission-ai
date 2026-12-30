@@ -1,0 +1,80 @@
+{
+  "schema": "p0k1-uac-114-acceptance-evidence/v1",
+  "generated_at": "2026-10-18",
+  "mode": "research_only",
+  "stage": "P0-K.1 read-only acceptance (post manual download)",
+  "outcome": "BLOCKED_NOT_EXECUTED",
+  "reason": "none of the five approved 114 files exist on disk; verification cannot run",
+  "auto_download_attempted": false,
+  "network_access_this_stage": false,
+  "db_connections": 0,
+  "sql_statements": 0,
+  "migrations": 0,
+  "files_created_by_this_stage": [
+    "data/research/p0k/uac-114-acceptance-report.md",
+    "data/research/p0k/uac-114-acceptance-evidence.json"
+  ],
+  "checks_performed": [
+    {
+      "id": "EX-1",
+      "name": "approved target directory existence",
+      "path": "data/raw/official/114/distribution/",
+      "result": "FAIL",
+      "detail": "directory does not exist"
+    },
+    {
+      "id": "EX-2",
+      "name": "workspace-wide filename search for the five approved files",
+      "patterns": ["114_04.pdf", "114_05.pdf", "114_12.pdf", "count.xlsx", "114_dept_upd.pdf"],
+      "scope": "repository root, recursive",
+      "result": "FAIL",
+      "matches": 0
+    },
+    {
+      "id": "EX-3",
+      "name": "operator default download folder listing (existence check only, nothing copied)",
+      "path": "%USERPROFILE%/Downloads",
+      "result": "FAIL",
+      "detail": "no 114 / uac / 分發 / 錄取 named file present; only unrelated student-admission zip archives from 2025"
+    },
+    {
+      "id": "EX-4",
+      "name": "inventory of existing data/raw tree",
+      "result": "INFO",
+      "detail": "data/raw/official/114 contains only apply-sieve report artefacts (PNGs, OCR json, groundtruth); data/raw/official/115/application contains official school PDFs; no distribution/ tree for any year"
+    }
+  ],
+  "expected_files": [
+    { "file": "114_04.pdf", "url": "https://www.uac.edu.tw/114data/114_04.pdf", "exists": false },
+    { "file": "114_05.pdf", "url": "https://www.uac.edu.tw/114data/114_05.pdf", "exists": false },
+    { "file": "114_12.pdf", "url": "https://www.uac.edu.tw/114data/114_12.pdf", "exists": false },
+    { "file": "count.xlsx", "url": "https://www2.uac.edu.tw/uac114_note/count.xlsx", "exists": false },
+    { "file": "114_dept_upd.pdf", "url": "https://www.uac.edu.tw/114data/114_dept_upd.pdf", "exists": false }
+  ],
+  "metadata_sidecars_expected": [
+    "data/raw/official/114/distribution/114_04.pdf.meta.json",
+    "data/raw/official/114/distribution/114_05.pdf.meta.json",
+    "data/raw/official/114/distribution/114_12.pdf.meta.json",
+    "data/research/p0k/count.xlsx.meta.json (or alongside file per runbook)"
+  ],
+  "acceptance_items_status": {
+    "V1_file_existence_and_size": "NOT_EXECUTED (no files)",
+    "V2_format_magic_bytes": "NOT_EXECUTED",
+    "V3_sha256_recompute": "NOT_EXECUTED",
+    "V4_source_metadata_completeness": "NOT_EXECUTED",
+    "V5_pdf_pages_xlsx_sheets": "NOT_EXECUTED",
+    "V6_field_spot_check_10_rows_per_file": "NOT_EXECUTED",
+    "V7_row_counts_and_missing": "NOT_EXECUTED",
+    "V8_dash_blank_unknown_zero_separation": "NOT_EXECUTED",
+    "V9_duplicates_and_crossyear_keys": "NOT_EXECUTED",
+    "V10_test_seed_isolation": "NOT_EXECUTED",
+    "V11_no_db_no_sql": "PASS (this stage contains no DB client, no SQL, no network call)"
+  },
+  "open_blockers": [
+    "operator manual download of the five approved files (per data/research/p0k/uac-114-download-and-verification-runbook.md)",
+    "sidecar metadata (.meta.json) with real retrieved_at and real SHA-256 per file",
+    "114_12.pdf grain verdict (dept-group level or not) -> decides whether a real denominator exists",
+    "identity of 114_04.pdf vs 114_result_school_data.pdf (only matters if their content differs in fields or values)"
+  ],
+  "integrity_statement": "no SHA-256, no byte size, no page count, no field value and no row count is reported for any file, because no file exists to measure; nothing was fabricated"
+}

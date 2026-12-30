@@ -1,0 +1,13 @@
+field,auto_confirmable,required_evidence,status_mapping,risk,notes
+code,no,"人工身分確認＋年度對齊",needs_review,"誤歸戶＝整列錯位","anchor token可預填；002482×2合法重複須allowlist永不合併"
+gender,conditional,"引擎指紋＋抽核：Paddle無正確率高、WinRT系統性無→益",cross_validated/machine_agreed,"空白與無混淆（008212需3x zoom才判讀）","008實測12/12；空白≠無≠--"
+name,conditional,"人工抽核（稀有字／雙學位長名）",cross_validated,"工→二、人→入同形錯",008實測12/12；長名換行保留\n
+quota,conditional,"獨立源交叉（分則HTML）或人工",cross_validated,"25/29、39/14類異值；看似合理≠正確",008實測12/12；高風險欄
+check_cell,conditional,"人工抽核",cross_validated,"後標/底標同形混淆",底標/後標需放大
+mult_cell,conditional,"人工抽核",cross_validated,"小數字漏檢（D二值化曾吞57）",數字欄精確率另計
+s1_composite,no,"人工（複合語義）",needs_review,"括號/＋/跨格；strip級可誤屬鄰列",008實測9/12＋3不確定；008422疑歸屬爭議
+eq_star,no,"人工或原生源（OCR星號≈零檢出）",needs_review,"星號三版型皆≈0；null≠--≠空白",008實測11/11＋1爭議（008422尾欄）
+dash_cell,no,"人工或原生源",needs_review,"--與空白、漏檢嚴格區分",008抽查全保留；二值化可生假'-'
+blank_cell,no,"人工（表格有線無字為準）",needs_review,"OCR空字串≠表格空白",img2table以null表示；Excel須留空
+apcs_row,no,"人工（無交叉源）",needs_review,"APCS組只有報表出現",002282在A預設未覆蓋
+uncovered_section,no,"人工（整段重做或換管線）",needs_review,"002主表體、001頂部A等於沒跑",覆蓋率＝錨定列/候選列

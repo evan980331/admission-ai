@@ -14,6 +14,7 @@ export type SourceTier =
   | "official"
   | "official_mirror"
   | "third_party"
+  | "university"
   | "unverified";
 
 export type SourceStatus =

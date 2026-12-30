@@ -1,0 +1,778 @@
+{
+ "research_only": true,
+ "runId": "1bff43509ccf",
+ "school": "023",
+ "count": 3,
+ "items": [
+  {
+   "research_only": true,
+   "academicYear": 111,
+   "schoolCode": "023",
+   "departmentCode": "023242",
+   "departmentName": "|短陽障招生B組(六)|",
+   "groupName": "六",
+   "programType": "application",
+   "identityKey": "111|023|023242|application|六",
+   "quota": "3",
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "二",
+   "needsReview": true,
+   "reviewReasons": [
+    "eq-unknown:二",
+    "no-subject-rules",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/023.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/023.htm",
+    "capturedAt": "2026-10-26T06:56:21.784Z",
+    "sha256": "54017d40eb9ac17be05b79dc9755349b4b6a78270f37f8a5cc0007e56ed237d7",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_023.png",
+    "y0": 847,
+    "y1": 884,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 31,
+      "x1": 79
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 90,
+      "x1": 558
+     },
+     {
+      "semantic": "quota",
+      "x0": 573,
+      "x1": 592
+     },
+     {
+      "semantic": "check",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "mult",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 832,
+      "x1": 855
+     }
+    ]
+   },
+   "raw": {
+    "code": "023242",
+    "rowId": "anchor-023242",
+    "y0": 847,
+    "y1": 884,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "023242",
+      "kind": "numeric",
+      "tokenOrders": [
+       1223
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:023242",
+       "stream:code",
+       "tokens:1223"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:023242",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|短陽障招生B組(六)|",
+      "kind": "composite",
+      "tokenOrders": [
+       1224,
+       1225,
+       1226,
+       1227,
+       1228,
+       1229,
+       1230,
+       1231,
+       1232,
+       1233
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:023242",
+       "stream:name",
+       "tokens:1224,1225,1226,1227,1228,1229,1230,1231,1232,1233"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "3",
+      "kind": "numeric",
+      "tokenOrders": [
+       1234
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:023242",
+       "stream:quota",
+       "tokens:1234"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:023242",
+       "stream:check",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(0/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:023242",
+       "stream:mult",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "mult-missing"
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:023242",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "二",
+      "kind": "text",
+      "tokenOrders": [
+       1243
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:023242",
+       "stream:eq",
+       "tokens:1243"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "|023242|短陽障招生B組(六)|3|旋柚殉楷|一列楷二"
+   },
+   "ruleOverall": "warning",
+   "ruleViolations": [
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "二",
+     "severity": "warning",
+     "message": "同級分標記非受控值：二"
+    }
+   ],
+   "needsHumanReview": false
+  },
+  {
+   "research_only": true,
+   "academicYear": 111,
+   "schoolCode": "023",
+   "departmentCode": "223262",
+   "departmentName": "|短旨際招生D組(理)|",
+   "groupName": "理",
+   "programType": "application",
+   "identityKey": "111|023|223262|application|理",
+   "quota": "6",
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "|",
+   "needsReview": true,
+   "reviewReasons": [
+    "eq-unknown:|",
+    "no-subject-rules",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/023.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/023.htm",
+    "capturedAt": "2026-10-26T06:56:21.784Z",
+    "sha256": "54017d40eb9ac17be05b79dc9755349b4b6a78270f37f8a5cc0007e56ed237d7",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_023.png",
+    "y0": 891,
+    "y1": 928,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 31,
+      "x1": 79
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 90,
+      "x1": 561
+     },
+     {
+      "semantic": "quota",
+      "x0": 578,
+      "x1": 590
+     },
+     {
+      "semantic": "check",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "mult",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 1995,
+      "x1": 2010
+     }
+    ]
+   },
+   "raw": {
+    "code": "223262",
+    "rowId": "anchor-223262",
+    "y0": 891,
+    "y1": 928,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "223262",
+      "kind": "numeric",
+      "tokenOrders": [
+       1267
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:223262",
+       "stream:code",
+       "tokens:1267"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:223262",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|短旨際招生D組(理)|",
+      "kind": "composite",
+      "tokenOrders": [
+       1268,
+       1269,
+       1270,
+       1271,
+       1272,
+       1273,
+       1274,
+       1275,
+       1276,
+       1277,
+       1278
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:223262",
+       "stream:name",
+       "tokens:1268,1269,1270,1271,1272,1273,1274,1275,1276,1277,1278"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "6",
+      "kind": "numeric",
+      "tokenOrders": [
+       1279
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:223262",
+       "stream:quota",
+       "tokens:1279"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:223262",
+       "stream:check",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(0/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:223262",
+       "stream:mult",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "mult-missing"
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:223262",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "|",
+      "kind": "text",
+      "tokenOrders": [
+       1322
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:223262",
+       "stream:eq",
+       "tokens:1322"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "|223262|短旨際招生D組(理)|6|一均椰|均禁|一|一|均禁|一|一|一|8|一|一|10|12|英歡A自2|自然0|加學7||"
+   },
+   "ruleOverall": "fail",
+   "ruleViolations": [
+    {
+     "rule": "department-code-school-match",
+     "field": "departmentCode",
+     "value": "223262",
+     "severity": "fail",
+     "message": "代碼前 3 碼 (223) 與學校代碼 (023) 不符"
+    },
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "|",
+     "severity": "warning",
+     "message": "同級分標記非受控值：|"
+    }
+   ],
+   "needsHumanReview": true
+  },
+  {
+   "research_only": true,
+   "academicYear": 111,
+   "schoolCode": "023",
+   "departmentCode": "923302",
+   "departmentName": "|雷回交學銷(信翰生)|",
+   "groupName": "信翰生",
+   "programType": "application",
+   "identityKey": "111|023|923302|application|信翰生",
+   "quota": "1",
+   "genderRequirement": null,
+   "checkStandards": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "multipliers": {
+    "國文": null,
+    "英文": null,
+    "數學A": null,
+    "數學B": null,
+    "社會": null,
+    "自然": null,
+    "英聽": null
+   },
+   "screeningOrder": null,
+   "eqFlag": "|",
+   "needsReview": true,
+   "reviewReasons": [
+    "eq-unknown:|",
+    "no-subject-rules",
+    "raw-field-needs-review:gender:gender-missing"
+   ],
+   "parserVersion": "photo-standardize-v0.1.0",
+   "provenance": {
+    "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/pict/023.png",
+    "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/111/111_sieve_standard/report/023.htm",
+    "capturedAt": "2026-10-26T06:56:21.784Z",
+    "sha256": "54017d40eb9ac17be05b79dc9755349b4b6a78270f37f8a5cc0007e56ed237d7",
+    "parserVersion": "photo-standardize-v0.1.0",
+    "originVerified": false
+   },
+   "rowLocation": {
+    "imagePath": "D:\\落點\\data\\raw\\official\\111\\apply-sieve\\report\\111_023.png",
+    "y0": 979,
+    "y1": 1016,
+    "columnZones": [
+     {
+      "semantic": "code",
+      "x0": 27,
+      "x1": 79
+     },
+     {
+      "semantic": "gender",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "name",
+      "x0": 90,
+      "x1": 556
+     },
+     {
+      "semantic": "quota",
+      "x0": 573,
+      "x1": 590
+     },
+     {
+      "semantic": "check",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "mult",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "s1",
+      "x0": 0,
+      "x1": 0
+     },
+     {
+      "semantic": "eq",
+      "x0": 1993,
+      "x1": 2010
+     }
+    ]
+   },
+   "raw": {
+    "code": "923302",
+    "rowId": "anchor-923302",
+    "y0": 979,
+    "y1": 1016,
+    "fields": [
+     {
+      "semantic": "code",
+      "columnId": null,
+      "text": "923302",
+      "kind": "numeric",
+      "tokenOrders": [
+       1516
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:923302",
+       "stream:code",
+       "tokens:1516"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "gender",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:923302",
+       "stream:gender",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "gender-missing"
+     },
+     {
+      "semantic": "name",
+      "columnId": null,
+      "text": "|雷回交學銷(信翰生)|",
+      "kind": "composite",
+      "tokenOrders": [
+       1517,
+       1518,
+       1519,
+       1520,
+       1521,
+       1522,
+       1523,
+       1524,
+       1525,
+       1526,
+       1527,
+       1528
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:923302",
+       "stream:name",
+       "tokens:1517,1518,1519,1520,1521,1522,1523,1524,1525,1526,1527,1528"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "quota",
+      "columnId": null,
+      "text": "1",
+      "kind": "numeric",
+      "tokenOrders": [
+       1529
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:923302",
+       "stream:quota",
+       "tokens:1529"
+      ],
+      "needsReview": false,
+      "reviewNote": ""
+     },
+     {
+      "semantic": "check",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:923302",
+       "stream:check",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "check-incomplete(0/7)"
+     },
+     {
+      "semantic": "mult",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:923302",
+       "stream:mult",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "mult-missing"
+     },
+     {
+      "semantic": "s1",
+      "columnId": null,
+      "text": "",
+      "kind": "empty-absent",
+      "tokenOrders": [],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:923302",
+       "stream:s1",
+       "tokens:"
+      ],
+      "needsReview": true,
+      "reviewNote": "s1-missing"
+     },
+     {
+      "semantic": "eq",
+      "columnId": null,
+      "text": "|",
+      "kind": "text",
+      "tokenOrders": [
+       1573
+      ],
+      "confidence": 0.6,
+      "evidence": [
+       "anchor:923302",
+       "stream:eq",
+       "tokens:1573"
+      ],
+      "needsReview": true,
+      "reviewNote": "eq-unknown"
+     }
+    ],
+    "rawRowText": "[上923302|雷回交學銷(信翰生)|1|訪柚前棍|一|殉楷|均楷|二|B|6|12|二|二|二|二|二|英x2|國xi|二|=|=|二|*|"
+   },
+   "ruleOverall": "fail",
+   "ruleViolations": [
+    {
+     "rule": "department-code-school-match",
+     "field": "departmentCode",
+     "value": "923302",
+     "severity": "fail",
+     "message": "代碼前 3 碼 (923) 與學校代碼 (023) 不符"
+    },
+    {
+     "rule": "eq-valid",
+     "field": "eqFlag",
+     "value": "|",
+     "severity": "warning",
+     "message": "同級分標記非受控值：|"
+    }
+   ],
+   "needsHumanReview": true
+  }
+ ]
+}

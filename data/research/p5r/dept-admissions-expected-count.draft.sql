@@ -1,0 +1,29 @@
+-- DRAFT ONLY — DO NOT APPLY. Requires separate review + scheduled window.
+-- P0-C/A: persist 預計甄試人數 (planned stage-2 headcount, unit: persons).
+--
+-- Flow today: HTML 預計甄試人數格 -> parser DetailRecord.expectedInterviewCount
+-- (toInt, e.g. 001012 -> 69) -> normalizer toP2Row.expected_screening_count
+-- -> DROPPED (no DB column anywhere in 001_initial_schema.sql / 003_*).
+-- Semantics: planned screening headcount for that year/dept/program (115
+-- application observed; e.g. 001082 -> 51). NOT actual applicants, NOT pass
+-- count, NOT quota. Missing in source stays NULL, never 0.
+--
+-- Intended change (Postgres, additive only):
+--   ALTER TABLE department_admissions
+--     ADD COLUMN expected_screening_count INTEGER
+--       CHECK (expected_screening_count IS NULL OR expected_screening_count >= 0);
+--
+-- Loader change (with the migration, not here): carry
+-- P2DetailRow.expected_screening_count into the header upsert
+-- (src/data/loaders/official/admission.ts buildHeaderUpsert), same
+-- ON CONFLICT update pattern as quota.
+--
+-- Impact if ever authorized:
+--   1. Zero existing rows change meaning (all NULL = unknown, not zero).
+--   2. Backfill: re-run detail import for 115 (2206 files local, parser
+--      deterministic); no refetch needed.
+--   3. Readers: none yet; fit-check may surface it as reference info only
+--      (never as a probability input).
+-- Verification before any execution: parser test locks 69 for 001012 fixture
+-- (tests/official-detail.test.ts P0-C/A) + NULL-handling test for missing cell.
+SELECT 'draft-only, not applied' AS status;

@@ -1,0 +1,27 @@
+-- DRAFT ONLY — DO NOT APPLY. Requires separate authorization + scheduled window.
+-- P1 conditional schema change: allow same (year, department, program) to hold
+-- distinct group rows (e.g. gender-split rows) IF a verified source ever yields
+-- two rows per code. Today no source does (001082 = one row + gender attribute),
+-- so this draft must NOT be executed and must NOT enter db/migrations/.
+--
+-- Intended change (Postgres):
+--   ALTER TABLE historical_results
+--     ADD COLUMN group_key TEXT NOT NULL DEFAULT '∅';
+--   ALTER TABLE historical_results
+--     DROP CONSTRAINT historical_results_year_department_id_program_id_key;
+--   ALTER TABLE historical_results
+--     ADD CONSTRAINT historical_results_year_dept_program_group_key
+--     UNIQUE (year, department_id, program_id, group_key);
+--
+-- Impact if ever authorized:
+--   1. Backfill: existing rows keep group_key='∅' (single-row semantics unchanged).
+--   2. Writers: normalize-historical / scopedApply / importers must populate
+--      group_key from the sieve identity 5th segment; '∅' must never merge with
+--      a named group; missing source gender must stay '∅', never inferred.
+--   3. Readers: fit-check queries, backtest harness, history pipeline grouping
+--      and P50 task keys need a group dimension or explicit per-group handling.
+--   4. Locking: UNIQUE rebuild takes ACCESS EXCLUSIVE; needs maintenance window.
+--   5. Rollback: drop column restores prior constraint (data loss of group split).
+-- Verification before any execution: two-row source evidence frozen + regression
+-- tests proving no merge/overwrite across groups.
+SELECT 'draft-only, not applied' AS status;

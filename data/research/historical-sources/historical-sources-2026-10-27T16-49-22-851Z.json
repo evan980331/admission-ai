@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-10-27T16:49:22.851Z",
+  "historicalResultsCount": 1,
+  "historicalResultsSample": [
+    {
+      "source": "p5r inventory",
+      "note": "# 招生結果資料盤點（research_only，2026-10-17 建立；2026-10-18 以唯讀稽核覆核；未寫 DB）\n\n> 目的：辨明「第一階段篩選結果／第二階段結果／最終錄取結果」三類是否有\n> 可回測標籤。結論先行：**三類皆無真實標籤**，不可回測，不可宣稱準確率。\n>\n> 證據：`scripts/p0i-results-inventory.ts`（SELECT only＋ROL"
+    }
+  ],
+  "sources": [
+    {
+      "name": "大學招生委員會聯合會 (CAC) 歷史?�表",
+      "url": "https://www.cac.edu.tw/cacportal/apply_his_report/",
+      "publisher": "大學招生委員會聯合會",
+      "academicYear": null,
+      "admissionChannel": "大學入學共同考試",
+      "fields": [
+        "校系代碼",
+        "校系名稱",
+        "名額",
+        "篩選科目",
+        "倍率",
+        "檢定"
+      ],
+      "hasActualResults": false,
+      "legallyAcquirable": true,
+      "sha256": null,
+      "acquiredAt": "2026-10-27T16:49:22.849Z",
+      "parseStatus": "not_attempted",
+      "notes": "CAC 歷史?�表提供招生規則與名額，不提供個別學生錄取結果。不能作為機率模型訓練標籤。",
+      "verificationStatus": "none"
+    },
+    {
+      "name": "各大學正式公布的歷年錄取結果",
+      "url": null,
+      "publisher": "各大學招生組",
+      "academicYear": null,
+      "admissionChannel": "各招生管道",
+      "fields": [
+        "年度",
+        "校系",
+        "錄取標籤",
+        "分數"
+      ],
+      "hasActualResults": null,
+      "legallyAcquirable": null,
+      "sha256": null,
+      "acquiredAt": null,
+      "parseStatus": "not_attempted",
+      "notes": "需個別大學網站搜尋，是否公開且可合法使用尚未確認。",
+      "verificationStatus": "none"
+    },
+    {
+      "name": "University TW (外部參考)",
+      "url": null,
+      "publisher": "University TW",
+      "academicYear": null,
+      "admissionChannel": null,
+      "fields": [
+        "校系名稱",
+        "資料格式"
+      ],
+      "hasActualResults": false,
+      "legallyAcquirable": true,
+      "sha256": null,
+      "acquiredAt": null,
+      "parseStatus": "not_attempted",
+      "notes": "University TW 資料不能作為歷史標準答案：115 年資料不能單獨證明 114 年歷史欄位。跨年度校系代碼、名額、制度可能不同。",
+      "verificationStatus": "none"
+    }
+  ],
+  "feasibility": {
+    "totalVerifiableResults": 1,
+    "yearsCovered": [],
+    "channelsCovered": [
+      "大學入學共同考試",
+      "各招生管道"
+    ],
+    "canTimeSplit": false,
+    "sufficientForModel": false,
+    "blockingReasons": [],
+    "unblockConditions": []
+  }
+}

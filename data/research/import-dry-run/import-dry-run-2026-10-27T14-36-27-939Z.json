@@ -1,0 +1,171 @@
+{
+  "runId": "dryrun-2026-10-27T14-36-22-211Z",
+  "generatedAt": "2026-10-27T14:36:27.938Z",
+  "sourceFile": "D:\\落點\\data\\research\\import-dry-run\\sample-candidates.jsonl",
+  "sourceSha256": "82957a5a1885b6f32424c5472b9e4f21b6af5e92c3a7017f300b23afc0b43040",
+  "dbAvailable": true,
+  "totals": {
+    "lines": 9,
+    "parsed": 9,
+    "new": 0,
+    "update": 5,
+    "skip": 0,
+    "reject": 4
+  },
+  "decisions": [
+    {
+      "lineNo": 1,
+      "action": "update",
+      "reason": "existing admission would be updated (idempotent dry-run)",
+      "schoolCode": "001",
+      "departmentCode": "001032",
+      "academicYear": 115,
+      "fieldTransforms": {
+        "quota": {
+          "before": "23",
+          "after": "23"
+        }
+      }
+    },
+    {
+      "lineNo": 2,
+      "action": "update",
+      "reason": "existing admission would be updated (idempotent dry-run)",
+      "schoolCode": "001",
+      "departmentCode": "001032",
+      "academicYear": 115,
+      "fieldTransforms": {
+        "quota": {
+          "before": 23,
+          "after": 23
+        }
+      }
+    },
+    {
+      "lineNo": 3,
+      "action": "reject",
+      "reason": "school not found: 999",
+      "schoolCode": "999",
+      "departmentCode": "001032",
+      "academicYear": 115,
+      "fieldTransforms": {
+        "quota": {
+          "before": "5",
+          "after": "5"
+        }
+      }
+    },
+    {
+      "lineNo": 4,
+      "action": "reject",
+      "reason": "invalid academicYear: 999",
+      "schoolCode": "001",
+      "departmentCode": "001032",
+      "academicYear": null,
+      "fieldTransforms": {}
+    },
+    {
+      "lineNo": 5,
+      "action": "update",
+      "reason": "existing admission would be updated (idempotent dry-run)",
+      "schoolCode": "001",
+      "departmentCode": "001032",
+      "academicYear": 115,
+      "fieldTransforms": {
+        "quota": {
+          "before": "--",
+          "after": "--"
+        }
+      }
+    },
+    {
+      "lineNo": 6,
+      "action": "update",
+      "reason": "existing admission would be updated (idempotent dry-run)",
+      "schoolCode": "001",
+      "departmentCode": "001032",
+      "academicYear": 115,
+      "fieldTransforms": {
+        "quota": {
+          "before": "*",
+          "after": "*"
+        }
+      }
+    },
+    {
+      "lineNo": 7,
+      "action": "reject",
+      "reason": "SyntaxError: Unterminated string in JSON at position 17 (line 1 column 18)",
+      "schoolCode": null,
+      "departmentCode": null,
+      "academicYear": null,
+      "fieldTransforms": {}
+    },
+    {
+      "lineNo": 8,
+      "action": "reject",
+      "reason": "department not found: 001|001999",
+      "schoolCode": "001",
+      "departmentCode": "001999",
+      "academicYear": 115,
+      "fieldTransforms": {
+        "quota": {
+          "before": "0",
+          "after": "0"
+        }
+      }
+    },
+    {
+      "lineNo": 9,
+      "action": "update",
+      "reason": "existing admission would be updated (idempotent dry-run)",
+      "schoolCode": "001",
+      "departmentCode": "001032",
+      "academicYear": 115,
+      "fieldTransforms": {
+        "quota": {
+          "before": "0",
+          "after": "0"
+        }
+      }
+    }
+  ],
+  "rejectedReasons": {
+    "school not found: 999": 1,
+    "invalid academicYear: 999": 1,
+    "SyntaxError: Unterminated string in JSON at position 17 (line 1 column 18)": 1,
+    "department not found: 001|001999": 1
+  },
+  "duplicates": [
+    {
+      "lineNo": 1,
+      "year": 115,
+      "departmentCode": "001032",
+      "programType": "application"
+    },
+    {
+      "lineNo": 2,
+      "year": 115,
+      "departmentCode": "001032",
+      "programType": "application"
+    },
+    {
+      "lineNo": 5,
+      "year": 115,
+      "departmentCode": "001032",
+      "programType": "application"
+    },
+    {
+      "lineNo": 6,
+      "year": 115,
+      "departmentCode": "001032",
+      "programType": "application"
+    },
+    {
+      "lineNo": 9,
+      "year": 115,
+      "departmentCode": "001032",
+      "programType": "application"
+    }
+  ]
+}

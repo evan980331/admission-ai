@@ -1,0 +1,98 @@
+{
+ "research_only": true,
+ "ts": "2026-10-15T16:54:32.811Z",
+ "pipeline": "history-pipeline-v0.1.0",
+ "years": {
+  "111": {
+   "source": "cac-111-sieve-results",
+   "sourceSha256": "12cd985619ec1d6a2396928de3a4bbfba049ce22f7e1982030aa186cd3420127",
+   "sourceBytes": 215238,
+   "acquiredRows": 2356,
+   "parsedUniqueDeps": 2115,
+   "duplicateRows": 238,
+   "needsReview": 3,
+   "missingVs115denominator": "115 Neon departments (2206 + TEST excluded)",
+   "missingVs115": 259,
+   "extraVs115": 168,
+   "gapsUnverified": false,
+   "motherPopulation": "unknown (no verified collegeList); no completion rate"
+  },
+  "112": {
+   "source": "cac-112-sieve-results",
+   "sourceSha256": "c578f6df60885c9548178929a6aa6039f97d4bd808ee475a826dcdbf475f8060",
+   "sourceBytes": 223559,
+   "acquiredRows": 2455,
+   "parsedUniqueDeps": 2203,
+   "duplicateRows": 249,
+   "needsReview": 3,
+   "missingVs115denominator": "115 Neon departments (2206 + TEST excluded)",
+   "missingVs115": 156,
+   "extraVs115": 153,
+   "gapsUnverified": false,
+   "motherPopulation": "unknown (no verified collegeList); no completion rate"
+  },
+  "113": {
+   "source": "cac-113-sieve-results",
+   "sourceSha256": "216507314a67c378e1aa97bfd5c6fbc95ea245478541d7625c4d5740c0642fa1",
+   "sourceBytes": 220678,
+   "acquiredRows": 2428,
+   "parsedUniqueDeps": 2186,
+   "duplicateRows": 240,
+   "needsReview": 2,
+   "missingVs115denominator": "115 Neon departments (2206 + TEST excluded)",
+   "missingVs115": 134,
+   "extraVs115": 114,
+   "gapsUnverified": false,
+   "motherPopulation": "unknown (no verified collegeList); no completion rate"
+  },
+  "114": {
+   "source": "university-tw-114-results",
+   "sourceSha256": "cc54d3925b1f4f44e2cbd1d71120d9d20a49c5234c72e0480d4445111d904e0b",
+   "sourceBytes": 416361,
+   "acquiredRows": 2674,
+   "parsedUniqueDeps": 2674,
+   "duplicateRows": 0,
+   "needsReview": 0,
+   "missingVs115denominator": "115 Neon departments (2206 + TEST excluded)",
+   "missingVs115": 134,
+   "extraVs115": 601,
+   "gapsUnverified": false,
+   "motherPopulation": "unknown (no verified collegeList); no completion rate"
+  },
+  "115": {
+   "source": "university-tw-115-full",
+   "sourceSha256": "df8fb8c7c71a496faf893cdbbfb583a4bfa482949fccf525507735ea132d943b",
+   "sourceBytes": 227428,
+   "acquiredRows": 2072,
+   "parsedUniqueDeps": 2072,
+   "duplicateRows": 0,
+   "needsReview": 0,
+   "missingVs115denominator": "115 Neon departments (2206 + TEST excluded)",
+   "missingVs115": 134,
+   "extraVs115": 0,
+   "gapsUnverified": false,
+   "motherPopulation": "unknown (no verified collegeList); no completion rate"
+  }
+ },
+ "closures": {
+  "001": {
+   "total": 71,
+   "utw_only_unverified": 68,
+   "unmappable": 3
+  },
+  "002": {
+   "total": 51,
+   "utw_only_unverified": 36,
+   "insufficient_evidence": 9,
+   "unmappable": 6
+  },
+  "008": {
+   "total": 42,
+   "cac_verified": 14,
+   "utw_only_unverified": 27,
+   "unmappable": 1
+  }
+ },
+ "finalScores": "unconfirmed everywhere in scope (see utw-dictionary.md); count: unknown",
+ "importableNow": "zero rows (authorization pending; see import-authorization-plan.md)"
+}

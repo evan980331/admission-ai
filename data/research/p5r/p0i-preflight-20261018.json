@@ -1,0 +1,42 @@
+{
+ "generatedAt": "2026-10-18T05:13:59.832Z",
+ "mode": "read-only preflight (stage 1 of 2; no writes)",
+ "expectedInserts": 18,
+ "expectedCells": 90,
+ "existingKeys": 0,
+ "identicalExistingKeys": 0,
+ "conflicts": [],
+ "evidence": {
+  "111": {
+   "sha256": "784898a1b58c46042bf45ed899bf3e408d53e0028b648426def8f9386381dbf1",
+   "bytes": 16443385,
+   "fileEvidence": "frozen-not-cell-verified",
+   "valuesConfirmed": true,
+   "dbImported": false
+  },
+  "114": {
+   "sha256": "83d8453f4d143d746a2dc604973a29fa628ec0328b7d5abee413a94a9e8571bc",
+   "bytes": 184244,
+   "fileEvidence": "frozen",
+   "valuesConfirmed": true,
+   "dbImported": false
+  },
+  "115": {
+   "sha256": "cb2740cbd8d96d350dd628e43f24e3466e04221cda096e8c4528b33b5b05d886",
+   "bytes": 47581,
+   "fileEvidence": "frozen",
+   "valuesConfirmed": true,
+   "dbImported": false
+  }
+ },
+ "blockingConditions": [
+  "years 111 carry fileEvidence != \"frozen\" (111: frozen-not-cell-verified): if the formal table trust policy requires all 90 cells to be independently file-verified, formal write is BLOCKED",
+  "stage 2 (formal write) requires a separate authorized migration run; this script never writes",
+  "no same-key content differences"
+ ],
+ "rollbackImpact": "DROP TABLE verified_score_standards removes only the 90 new rows; no legacy data affected.",
+ "tableExists": false,
+ "extraExistingKeys": [],
+ "legacyTestRows": 30,
+ "legacyIsolation": "score_statistics still 30 TEST rows; new table never reads them."
+}

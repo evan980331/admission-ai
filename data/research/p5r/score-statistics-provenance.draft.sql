@@ -1,0 +1,38 @@
+-- DRAFT ONLY — DO NOT APPLY. Requires separate review + scheduled window.
+-- P0-A work 3: minimal provenance for score_statistics (five-standard thresholds).
+--
+-- Problem: score_statistics (year, exam_type, subject + 5 values) has NO source
+-- columns. Its 30 rows (111-115 x gsat x 6 subjects) match TEST seed values,
+-- so no reader can distinguish synthetic from official data in-DB. The P0-A
+-- code guard treats all current rows as unverified; this draft makes future
+-- verified rows expressible WITHOUT relabeling the 30 legacy rows.
+--
+-- Intended change (Postgres, additive only, no data rewrite):
+--   ALTER TABLE score_statistics
+--     ADD COLUMN source_id UUID REFERENCES data_sources (id) ON DELETE SET NULL,
+--     ADD COLUMN verified BOOLEAN NOT NULL DEFAULT FALSE;
+--   CREATE INDEX IF NOT EXISTS idx_score_stat_source ON score_statistics (source_id);
+--
+-- Intended semantics:
+--   1. Legacy 30 rows keep source_id NULL + verified FALSE = permanently
+--      untrusted (they match seed-v0.1.0 shapes; never backfill them as
+--      official, never UPDATE them to look verified).
+--   2. Real future rows carry source_id -> an official data_sources row AND
+--      verified TRUE only after human/source audit (retrieved_at, source_url
+--      required on the source row).
+--   3. Readers: trust = verified AND source_type IN ('official','university');
+--      anything else (including NULL) degrades to undecidable (P0-A engine).
+--   4. UNIQUE (year, exam_type, subject) stays: one row per cell. The upgrade
+--      path is a verified INSERT upserting the same key (new values + new
+--      source), never an in-place UPDATE relabeling a legacy row as verified.
+--
+-- Impact if ever authorized:
+--   1. Zero existing rows change meaning (NULL/ FALSE by default).
+--   2. fit-check route trust provider switches from structural-unverified to
+--      per-row verified check (one JOIN, no API shape change).
+--   3. Locking: ADD COLUMN with defaults rewrites the table in older PG;
+--      30 rows = trivial, but schedule anyway; fully rollback-safe
+--      (DROP COLUMN restores prior shape, data values untouched).
+-- Verification before any execution: real 五標 source evidence frozen +
+-- regression tests proving legacy rows still read as unverified.
+SELECT 'draft-only, not applied' AS status;

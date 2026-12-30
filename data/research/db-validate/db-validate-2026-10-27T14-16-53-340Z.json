@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-10-27T14:16:53.341Z",
+  "checks": [
+    {
+      "id": "connection",
+      "status": "PASS",
+      "detail": "Neon connection established"
+    },
+    {
+      "id": "migration-version",
+      "status": "PASS",
+      "detail": "applied 8/8"
+    },
+    {
+      "id": "count:schools",
+      "status": "PASS",
+      "detail": "67 rows"
+    },
+    {
+      "id": "count:departments",
+      "status": "PASS",
+      "detail": "2211 rows"
+    },
+    {
+      "id": "count:department_admissions",
+      "status": "PASS",
+      "detail": "2208 rows"
+    },
+    {
+      "id": "count:screening_subject_rules",
+      "status": "PASS",
+      "detail": "5965 rows"
+    },
+    {
+      "id": "count:second_stage_items",
+      "status": "PASS",
+      "detail": "4231 rows"
+    },
+    {
+      "id": "count:historical_results",
+      "status": "PASS",
+      "detail": "1 rows"
+    },
+    {
+      "id": "orphan:department_admissions",
+      "status": "PASS",
+      "detail": "0 orphans"
+    },
+    {
+      "id": "special-values:quota",
+      "status": "PASS",
+      "detail": "{\"n_null\":0,\"n_zero\":0}"
+    },
+    {
+      "id": "historical-results",
+      "status": "BLOCKED",
+      "detail": "1 rows; insufficient for probability model"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+[
+ {
+  "research_only": true,
+  "academicYear": 114,
+  "schoolCode": "056",
+  "departmentCode": "056022",
+  "departmentName": "|無廣播電視學系|",
+  "groupName": null,
+  "programType": "application",
+  "identityKey": "114|056|056022|application|NULL",
+  "quota": "4",
+  "genderRequirement": null,
+  "checkStandards": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "multipliers": {
+   "國文": null,
+   "英文": null,
+   "數學A": null,
+   "數學B": null,
+   "社會": null,
+   "自然": null,
+   "英聽": null
+  },
+  "screeningOrder": null,
+  "eqFlag": "|",
+  "needsReview": true,
+  "reviewReasons": [
+   "eq-unknown:|",
+   "no-subject-rules",
+   "raw-field-needs-review:gender:gender-missing"
+  ],
+  "parserVersion": "photo-standardize-v0.1.0",
+  "provenance": {
+   "sourceUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/pict/056.png",
+   "sourcePageUrl": "https://www.cac.edu.tw/cacportal/apply_his_report/114/114_sieve_standard/report/056.htm",
+   "capturedAt": "2026-10-26T07:02:43.614Z",
+   "sha256": "00e302fb4c0e95c01202ef8be139d803f60504ebb7ff0a285ef23519ce9b3b62",
+   "parserVersion": "photo-standardize-v0.1.0",
+   "originVerified": false
+  },
+  "rowLocation": {
+   "imagePath": "D:\\落點\\data\\raw\\official\\114\\apply-sieve\\report\\114_056.png",
+   "y0": 272,
+   "y1": 307,
+   "columnZones": [
+    {
+     "semantic": "code",
+     "x0": 24,
+     "x1": 77
+    },
+    {
+     "semantic": "gender",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "name",
+     "x0": 90,
+     "x1": 548
+    },
+    {
+     "semantic": "quota",
+     "x0": 564,
+     "x1": 587
+    },
+    {
+     "semantic": "check",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "mult",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "s1",
+     "x0": 0,
+     "x1": 0
+    },
+    {
+     "semantic": "eq",
+     "x0": 904,
+     "x1": 914
+    }
+   ]
+  },
+  "raw": {
+   "code": "056022",
+   "rowId": "anchor-056022",
+   "y0": 272,
+   "y1": 307,
+   "fields": [
+    {
+     "semantic": "code",
+     "columnId": null,
+     "text": "056022",
+     "kind": "numeric",
+     "tokenOrders": [
+      80
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:056022",
+      "stream:code",
+      "tokens:80"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "gender",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:056022",
+      "stream:gender",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "gender-missing"
+    },
+    {
+     "semantic": "name",
+     "columnId": null,
+     "text": "|無廣播電視學系|",
+     "kind": "text",
+     "tokenOrders": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:056022",
+      "stream:name",
+      "tokens:81,82,83,84,85,86,87"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "quota",
+     "columnId": null,
+     "text": "4",
+     "kind": "numeric",
+     "tokenOrders": [
+      88
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:056022",
+      "stream:quota",
+      "tokens:88"
+     ],
+     "needsReview": false,
+     "reviewNote": ""
+    },
+    {
+     "semantic": "check",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:056022",
+      "stream:check",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "check-incomplete(0/7)"
+    },
+    {
+     "semantic": "mult",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:056022",
+      "stream:mult",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "mult-missing"
+    },
+    {
+     "semantic": "s1",
+     "columnId": null,
+     "text": "",
+     "kind": "empty-absent",
+     "tokenOrders": [],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:056022",
+      "stream:s1",
+      "tokens:"
+     ],
+     "needsReview": true,
+     "reviewNote": "s1-missing"
+    },
+    {
+     "semantic": "eq",
+     "columnId": null,
+     "text": "|",
+     "kind": "text",
+     "tokenOrders": [
+      91
+     ],
+     "confidence": 0.6,
+     "evidence": [
+      "anchor:056022",
+      "stream:eq",
+      "tokens:91"
+     ],
+     "needsReview": true,
+     "reviewNote": "eq-unknown"
+    }
+   ],
+   "rawRowText": "[上056022|無廣播電視學系|4|l|「-|3"
+  }
+ }
+]

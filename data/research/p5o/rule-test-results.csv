@@ -1,0 +1,22 @@
+test,pass,detail
+R01+-008422,True,9 tail cells flagged
+R01+-008382,True,5 tail cells flagged
+R01+-001462,True,6 tail cells flagged
+R01+-002502,True,10 tail cells flagged
+R01+-002492,True,7 tail cells flagged
+R01--all-null,True,labeled-synthetic: no prior value
+R01--ends-valued,True,labeled-synthetic
+R02+-008392,True,"5 cells flagged, value kept '-–'"
+R02+-002492,True,"1 cells flagged, value kept '-–'"
+R02---dash-clean,True,labeled-synthetic
+R03-six-distinct,True,
+R04+-uncovered,True,n=68
+R04+-not-drop,True,
+R04--covered-clean,True,
+R05-37-drops,True,flagged=37
+R05-7-misreads,True,glyph=6 + 008362 traced via registry
+R06-no-fill,True,
+R06-no-status-field,True,
+R07-008362,True,
+R08-unknown-kept,True,"mid-row nulls unfilled, no invented region"
+R08-no-correctness-claim,True,001402 quota untouched by engine
