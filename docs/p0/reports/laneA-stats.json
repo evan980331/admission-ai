@@ -1,0 +1,374 @@
+{
+ "control": {
+  "template_chk_nondash_loo": {
+   "n": 600,
+   "loo_correct": 600,
+   "gated": {
+    "0.5": {
+     "cov": 600,
+     "correct": 600
+    },
+    "1.0": {
+     "cov": 600,
+     "correct": 600
+    },
+    "2.0": {
+     "cov": 600,
+     "correct": 600
+    }
+   }
+  },
+  "template_gender_loo": {
+   "n": 224,
+   "loo_correct": 223,
+   "gated": {
+    "0.5": {
+     "cov": 223,
+     "correct": 223
+    },
+    "1.0": {
+     "cov": 222,
+     "correct": 222
+    },
+    "2.0": {
+     "cov": 220,
+     "correct": 220
+    }
+   }
+  },
+  "template_quota_loo": {
+   "n": 242,
+   "loo_correct": 194,
+   "gated": {
+    "0.5": {
+     "cov": 218,
+     "correct": 188
+    },
+    "1.0": {
+     "cov": 195,
+     "correct": 182
+    },
+    "2.0": {
+     "cov": 173,
+     "correct": 168
+    }
+   }
+  },
+  "template_mul_loo": {
+   "n": 260,
+   "loo_correct": 224,
+   "gated": {
+    "0.5": {
+     "cov": 226,
+     "correct": 210
+    },
+    "1.0": {
+     "cov": 215,
+     "correct": 204
+    },
+    "2.0": {
+     "cov": 150,
+     "correct": 145
+    }
+   }
+  }
+ },
+ "pending_fields": 2593,
+ "decision": {
+  "candidate": 523,
+  "accept": 1924,
+  "pending": 146
+ },
+ "decision_by_rule": {
+  "R01_prefix_seq_fit": {
+   "candidate": 2,
+   "accept": 3
+  },
+  "R03_missing_seq_fill": {
+   "accept": 45,
+   "candidate": 2,
+   "pending": 1
+  },
+  "R04_duplicate_seq_misfit": {
+   "candidate": 2
+  },
+  "R10_sieve_combo_grammar": {
+   "accept": 82,
+   "candidate": 49
+  },
+  "R11_sieve_trunc_unique": {
+   "candidate": 6,
+   "accept": 11
+  },
+  "R12_sieve_trunc_ambiguous": {
+   "candidate": 133,
+   "accept": 53,
+   "pending": 25
+  },
+  "R13_sieve_leading_gridline": {
+   "candidate": 9,
+   "accept": 2,
+   "pending": 1
+  },
+  "R15_mul_dash_snap": {
+   "accept": 1,
+   "candidate": 1
+  },
+  "R16_mul_range_extend": {
+   "accept": 30,
+   "candidate": 6
+  },
+  "R18_quota_unread": {
+   "accept": 24,
+   "candidate": 5
+  },
+  "R18b_quota_implausible": {
+   "candidate": 5
+  },
+  "R19_gender_unread": {
+   "accept": 84,
+   "candidate": 1
+  },
+  "R20_chk_level_unread": {
+   "accept": 1387,
+   "candidate": 24
+  },
+  "R21_sieve_unread": {
+   "candidate": 278,
+   "accept": 191,
+   "pending": 25
+  },
+  "R22_sieve_gap": {
+   "pending": 94,
+   "accept": 11
+  }
+ },
+ "decision_by_field": {
+  "chk_chinese": {
+   "candidate": 18,
+   "accept": 605
+  },
+  "chk_english": {
+   "accept": 208,
+   "candidate": 4
+  },
+  "chk_math_a": {
+   "accept": 157,
+   "candidate": 1
+  },
+  "chk_math_b": {
+   "accept": 78
+  },
+  "chk_science": {
+   "accept": 83,
+   "candidate": 1
+  },
+  "chk_social": {
+   "accept": 256
+  },
+  "dept_code": {
+   "accept": 48,
+   "candidate": 6,
+   "pending": 1
+  },
+  "gender": {
+   "accept": 84,
+   "candidate": 1
+  },
+  "mul_chinese": {
+   "accept": 18,
+   "candidate": 2
+  },
+  "mul_combo": {
+   "accept": 4,
+   "candidate": 2
+  },
+  "mul_english": {
+   "accept": 2
+  },
+  "mul_math_a": {
+   "accept": 2,
+   "candidate": 1
+  },
+  "mul_science": {
+   "candidate": 1
+  },
+  "mul_social": {
+   "accept": 5,
+   "candidate": 1
+  },
+  "quota": {
+   "accept": 24,
+   "candidate": 10
+  },
+  "sieve_1": {
+   "candidate": 352,
+   "accept": 261,
+   "pending": 36
+  },
+  "sieve_2": {
+   "accept": 64,
+   "candidate": 89,
+   "pending": 15
+  },
+  "sieve_3": {
+   "accept": 13,
+   "candidate": 30
+  },
+  "sieve_4": {
+   "candidate": 4,
+   "accept": 1
+  },
+  "sieve_sequence": {
+   "pending": 94,
+   "accept": 11
+  }
+ },
+ "accepted_value_dist": {
+  "chk_chinese": {
+   "底標": 318,
+   "均標": 149,
+   "後標": 93,
+   "前標": 39,
+   "頂標": 6
+  },
+  "chk_english": {
+   "底標": 130,
+   "均標": 36,
+   "後標": 35,
+   "頂標": 6,
+   "前標": 1
+  },
+  "chk_math_a": {
+   "底標": 77,
+   "均標": 42,
+   "後標": 24,
+   "前標": 14
+  },
+  "chk_math_b": {
+   "底標": 73,
+   "均標": 3,
+   "後標": 2
+  },
+  "chk_science": {
+   "底標": 41,
+   "後標": 32,
+   "均標": 6,
+   "頂標": 3,
+   "前標": 1
+  },
+  "chk_social": {
+   "底標": 237,
+   "均標": 18,
+   "後標": 1
+  },
+  "dept_code": {
+   "018252": 2,
+   "018282": 2,
+   "058092": 2,
+   "058282": 2,
+   "018272": 2,
+   "018302": 2,
+   "040122": 1,
+   "023202": 1,
+   "032202": 1,
+   "099372": 1,
+   "150152": 1,
+   "018242": 1
+  },
+  "gender": {
+   "無": 76,
+   "女": 6,
+   "男": 2
+  },
+  "mul_chinese": {
+   "16.0": 6,
+   "20.0": 4,
+   "30.0": 3,
+   "16.5": 2,
+   "--": 1,
+   "19.0": 1,
+   "4.5": 1
+  },
+  "mul_combo": {
+   "30.0": 2,
+   "24.0": 1,
+   "4.5": 1
+  },
+  "mul_english": {
+   "20.0": 1,
+   "30.0": 1
+  },
+  "mul_math_a": {
+   "20.0": 2
+  },
+  "mul_science": {},
+  "mul_social": {
+   "5.5": 2,
+   "16.0": 1,
+   "16.5": 1,
+   "--": 1
+  },
+  "quota": {
+   "9": 18,
+   "6": 4,
+   "28": 1,
+   "1": 1
+  },
+  "sieve_1": {
+   "(國文+英文+社會)34": 6,
+   "(國文+數學A)17": 5,
+   "(國文+數學A+自然)33": 5,
+   "國文9": 5,
+   "(英文+數學A+自然)39": 4,
+   "(國文+英文+數學A)37": 4,
+   "(國文+英文+數學A)30": 4,
+   "(國文+數學A+自然)32": 4,
+   "(國文+數學A+自然)27": 4,
+   "(國文+數學A+自然)29": 4,
+   "(國文+英文+數學A)32": 3,
+   "(國文+英文+數學A)36": 3
+  },
+  "sieve_2": {
+   "英文5": 3,
+   "(國文+數學B)22": 2,
+   "(英文+數學A+自然)38": 2,
+   "(國文+英文)18": 2,
+   "國文8": 2,
+   "(英文+自然)27": 2,
+   "(英文+數學A)21": 2,
+   "(國文+數學A+自然)24": 2,
+   "數學A8": 2,
+   "數學B8": 2,
+   "(國文+英文+社會)37": 1,
+   "(國文+英文+數學A)33": 1
+  },
+  "sieve_3": {
+   "國文12": 5,
+   "(英文+數學A+自然)40": 1,
+   "(英文+自然)22": 1,
+   "數學A9": 1,
+   "(英文+數學A+自然)43": 1,
+   "數學A8": 1,
+   "(英文+數學A)24": 1,
+   "(數學A+自然)20": 1,
+   "(英文+數學A+社會+自然)54": 1
+  },
+  "sieve_4": {
+   "(英文+數學A)24": 1
+  },
+  "sieve_sequence": {
+   "['英文8', '自然1', '(國文+英文+數學A+自然)44', '數學A11', '--', '--']": 1,
+   "['國文9', '(英文+自然)23', '(國文+英文+數學A+自然)48', '數學A12', '--', '--']": 1,
+   "['國文14', '(英文+社會)28', '(國文+英文+數學B+社會)57', '--', '--', '--']": 1,
+   "['(國文+英文+數學A+自然)50', '數學A12', '--', '--', '--', '--']": 1,
+   "['(國文+英文+數學A+自然)35', '自然11', '數學A7', '--', '--', '--']": 1,
+   "['英文9', '國文11', '數學B11', '--', '--', '--']": 1,
+   "['國文9', '(文+自然)18', '(國文+英文+數學A+自然)46', '數學A13', '--', '--']": 1,
+   "['國文', '(文+自然)18', '(國文+英文+數學A+自然)46', '數學A13', '--', '--']": 1,
+   "['數學B7', '英文6', '--', '--', '--', '--']": 1,
+   "['國文11', '社會11', '--', '--', '--', '--']": 1,
+   "['(國文+自然)17', '自然', '--', '--', '--', '--']": 1
+  }
+ }
+}

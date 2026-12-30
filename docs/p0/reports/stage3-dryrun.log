@@ -1,0 +1,35 @@
+== /tmp/stage3-dryrun.sql: 12 statements (single transaction)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/admission-ai-p0-work/scripts/neon_exec.py", line 41, in run_batch
+    with urllib.request.urlopen(req, timeout=300) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/admission-ai-p0-work/scripts/neon_exec.py", line 77, in <module>
+    main()
+  File "/home/hatch/workspace/admission-ai-p0-work/scripts/neon_exec.py", line 56, in main
+    res = run_batch(stmts)
+          ^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/admission-ai-p0-work/scripts/neon_exec.py", line 44, in run_batch
+    raise RuntimeError(f"HTTP {e.code}: {e.read().decode()[:800]}")
+RuntimeError: HTTP 400: {"message":"relation \"joined\" does not exist","code":"42P01","detail":null,"hint":null,"position":"146","internalPosition":null,"internalQuery":null,"severity":"ERROR","where":null,"table":null,"column":null,"schema":null,"dataType":null,"constraint":null,"file":"parse_relation.c","line":"1498","routine":"parserOpenTable","neon:retryable":false}

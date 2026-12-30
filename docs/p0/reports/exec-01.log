@@ -1,0 +1,32 @@
+== sql/exec/01-indexes.sql: 16 statements (single transaction)
+-- [1/16] CREATE rows=0 rowCount=None
+-- [2/16] CREATE rows=0 rowCount=None
+-- [3/16] CREATE rows=0 rowCount=None
+-- [4/16] CREATE rows=0 rowCount=None
+-- [5/16] CREATE rows=0 rowCount=None
+-- [6/16] CREATE rows=0 rowCount=None
+-- [7/16] CREATE rows=0 rowCount=None
+-- [8/16] CREATE rows=0 rowCount=None
+-- [9/16] CREATE rows=0 rowCount=None
+-- [10/16] CREATE rows=0 rowCount=None
+-- [11/16] CREATE rows=0 rowCount=None
+-- [12/16] CREATE rows=0 rowCount=None
+-- [13/16] CREATE rows=0 rowCount=None
+-- [14/16] CREATE rows=0 rowCount=None
+-- [15/16] SELECT rows=14 rowCount=14
+    {"indexname": "idx_adm_pref_dept_year", "indexdef": "CREATE INDEX idx_adm_pref_dept_year ON public.admission_preferences USING btree (department_id, year)"}
+    {"indexname": "idx_adm_pref_program", "indexdef": "CREATE INDEX idx_adm_pref_program ON public.admission_preferences USING btree (program_id)"}
+    {"indexname": "idx_adm_pref_source", "indexdef": "CREATE INDEX idx_adm_pref_source ON public.admission_preferences USING btree (source_id)"}
+    {"indexname": "idx_da_source", "indexdef": "CREATE INDEX idx_da_source ON public.department_admissions USING btree (source_id)"}
+    {"indexname": "idx_da_year_quality", "indexdef": "CREATE INDEX idx_da_year_quality ON public.department_admissions USING btree (year, quality_status)"}
+    {"indexname": "idx_departments_code", "indexdef": "CREATE INDEX idx_departments_code ON public.departments USING btree (department_code)"}
+    {"indexname": "idx_departments_school_year", "indexdef": "CREATE INDEX idx_departments_school_year ON public.departments USING btree (school_id, academic_year)"}
+    {"indexname": "idx_har_school_dept_year", "indexdef": "CREATE INDEX idx_har_school_dept_year ON public.historical_admission_results USING btree (school_code, department_code, admission_year)"}
+    {"indexname": "idx_har_source", "indexdef": "CREATE INDEX idx_har_source ON public.historical_admission_results USING btree (source_id)"}
+    {"indexname": "idx_hist_dept_year", "indexdef": "CREATE INDEX idx_hist_dept_year ON public.historical_results USING btree (department_id, year)"}
+    {"indexname": "idx_hist_source", "indexdef": "CREATE INDEX idx_hist_source ON public.historical_results USING btree (source_id)"}
+    {"indexname": "idx_import_runs_source", "indexdef": "CREATE INDEX idx_import_runs_source ON public.data_import_runs USING btree (source_id)"}
+    {"indexname": "idx_ocr_year_snap", "indexdef": "CREATE INDEX idx_ocr_year_snap ON public.ocr_cell_results USING btree (academic_year, snap_status)"}
+    {"indexname": "idx_screen_subj_adm_pos", "indexdef": "CREATE INDEX idx_screen_subj_adm_pos ON public.screening_subject_rules USING btree (admission_id, \"position\")"}
+-- [16/16] SELECT rows=1 rowCount=1
+    {"indexes_present_of_14": "14"}

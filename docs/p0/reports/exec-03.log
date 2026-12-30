@@ -1,0 +1,15 @@
+== sql/exec/03-derived-step1.sql: 6 statements (single transaction)
+-- [1/6] INSERT rows=0 rowCount=4368
+-- [2/6] SELECT rows=2 rowCount=2
+    {"tbl": "department_year_identity", "year": 115, "rows": "2206"}
+    {"tbl": "department_year_identity", "year": 116, "rows": "2162"}
+-- [3/6] SELECT rows=2 rowCount=2
+    {"academic_year": 115, "source_name": "CAC 115 Detail Page", "tier": "official", "status": "rows_mapped", "verification_level": "structural", "research_only": false, "import_approved": true, "created_at": "2026-11-29 05:27:42.713283+00"}
+    {"academic_year": 116, "source_name": "CAC 116 Detail Page", "tier": "official", "status": "rows_mapped", "verification_level": "structural", "research_only": false, "import_approved": true, "created_at": "2026-11-13 14:07:56.379615+00"}
+-- [4/6] DO rows=0 rowCount=None
+-- [5/6] INSERT rows=0 rowCount=0
+-- [6/6] SELECT rows=4 rowCount=4
+    {"tbl": "department_year_identity", "year": 115, "rows": "2206"}
+    {"tbl": "department_year_identity", "year": 116, "rows": "2162"}
+    {"tbl": "row_source_links", "year": 115, "rows": "2206"}
+    {"tbl": "row_source_links", "year": 116, "rows": "2162"}

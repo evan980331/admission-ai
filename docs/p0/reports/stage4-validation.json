@@ -1,0 +1,84 @@
+{
+ "ground_truth": {
+  "adjudicated_fields_checked": 1,
+  "errors": 0,
+  "detail": [],
+  "note": "GT rows are mostly clean; small n"
+ },
+ "cross_year_chk_adjacent": {
+  "n": 34443,
+  "accuracy": 0.8592,
+  "error_rate": 0.1408
+ },
+ "cross_year_chk_both_neighbours_agree": {
+  "n": 17317,
+  "accuracy": 0.9469,
+  "error_rate": 0.0531
+ },
+ "cross_year_mul_adjacent": {
+  "n": 36022,
+  "accuracy": 0.7945,
+  "error_rate": 0.2055
+ },
+ "cross_year_mul_both_neighbours_agree": {
+  "n": 16777,
+  "accuracy": 0.9287,
+  "error_rate": 0.0713
+ },
+ "cross_year_sieve_adjacent": {
+  "n": 30876,
+  "accuracy": 0.7323,
+  "error_rate": 0.2677
+ },
+ "cross_year_sieve_both_neighbours_agree": {
+  "n": 13501,
+  "accuracy": 0.963,
+  "error_rate": 0.037
+ },
+ "wen_truncation_cross_field": {
+  "n_clean_combos": 898,
+  "decided": 228,
+  "error_rate": 0.1009
+ },
+ "combo_truncation_score": {
+  "n_clean_國英數A自": 360,
+  "share_score_le_45": 0.5083,
+  "note": "truncated combos usually pass score<=15n; R10 residual risk"
+ },
+ "sieve_ink": {
+  "dash_p50": 10,
+  "dash_p90": 29,
+  "dash_p99": 50,
+  "valid_single_p01": 160,
+  "valid_single_p10": 181,
+  "threshold_used": 60
+ },
+ "gender_ink": {
+  "無": {
+   "n": 7809,
+   "ink_median": 87
+  },
+  "男": {
+   "n": 13,
+   "ink_median": 92
+  },
+  "女": {
+   "n": 11,
+   "ink_median": 60
+  },
+  "None": {
+   "n": 87,
+   "ink_median": 100
+  }
+ },
+ "dept_suffix_steps": {
+  "10": 7125,
+  "20": 239,
+  "30": 25,
+  "0": 14,
+  "50": 10,
+  "70": 9,
+  "-590": 9,
+  "40": 8
+ }
+}

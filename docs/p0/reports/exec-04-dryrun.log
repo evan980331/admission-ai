@@ -1,0 +1,19 @@
+== sql/exec/04-quality-dryrun.sql: 4 statements
+-- [1/4] SELECT rows=5 rowCount=5
+    {"year": 115, "current_status": "PARTIAL", "new_status": "READY", "rows": "73"}
+    {"year": 115, "current_status": "READY", "new_status": "READY", "rows": "2133"}
+    {"year": 116, "current_status": "PARTIAL", "new_status": "PARTIAL", "rows": "1"}
+    {"year": 116, "current_status": "PARTIAL", "new_status": "READY", "rows": "7"}
+    {"year": 116, "current_status": "READY", "new_status": "READY", "rows": "2154"}
+-- [2/4] SELECT rows=1 rowCount=1
+    {"year": 116, "new_status": "PARTIAL", "new_reason": "secondStageItems", "rows": "1"}
+-- [3/4] SELECT rows=2 rowCount=2
+    {"year": 115, "admissions": "4230", "with_stage2": "2206", "with_review": "2206", "with_evidence_link": "2206"}
+    {"year": 116, "admissions": "4090", "with_stage2": "2161", "with_review": "2162", "with_evidence_link": "2162"}
+-- [4/4] SELECT rows=6 rowCount=6
+    {"gate_check": "da_115_116_total", "actual": "4368", "requirement": "= 4368", "pass": true}
+    {"gate_check": "stage2_coverage", "actual": "100.0%", "requirement": ">= 80% (子表已重建)", "pass": true}
+    {"gate_check": "review_coverage", "actual": "100.0%", "requirement": ">= 80% (子表已重建)", "pass": true}
+    {"gate_check": "classification_evidence_rows", "actual": "0", "requirement": "> 0 (衍生表二已執行)", "pass": false}
+    {"gate_check": "evidence_links_both_years_or_none", "actual": "115=2206 116=2162", "requirement": "全 0，或兩年覆蓋各 >=95% (防 F2 單年全 PARTIAL)", "pass": true}
+    {"gate_check": "quarantine_new_rows", "actual": "0", "requirement": "<= 10 (預期約 1 TEST)", "pass": true}

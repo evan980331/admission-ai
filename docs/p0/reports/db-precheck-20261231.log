@@ -1,0 +1,379 @@
+== sql/exec/00-precheck-q1q8.sql: 44 statements
+-- [1/44] SELECT rows=1 rowCount=1
+    {"schools": "64", "departments": "2206", "programs": "6", "da": "4566", "ocr": "57475"}
+-- [2/44] SELECT rows=41 rowCount=41
+    {"table_name": "admission_notices", "approx_rows": "8824"}
+    {"table_name": "admission_preferences", "approx_rows": "0"}
+    {"table_name": "admission_programs", "approx_rows": "6"}
+    {"table_name": "admission_schedule", "approx_rows": "4368"}
+    {"table_name": "apcs_requirements", "approx_rows": "387"}
+    {"table_name": "backfill_audit", "approx_rows": "0"}
+    {"table_name": "classification_evidence", "approx_rows": "0"}
+    {"table_name": "data_import_runs", "approx_rows": "6"}
+    {"table_name": "data_sources", "approx_rows": "13"}
+    {"table_name": "department_admissions", "approx_rows": "4566"}
+    {"table_name": "department_year_identity", "approx_rows": "198"}
+    {"table_name": "departments", "approx_rows": "2206"}
+    {"table_name": "historical_admission_results", "approx_rows": "1406"}
+    {"table_name": "historical_field_completeness", "approx_rows": "21194"}
+    {"table_name": "historical_results", "approx_rows": "198"}
+    {"table_name": "historical_source_evidence", "approx_rows": "22686"}
+    {"table_name": "historical_source_evidence_link", "approx_rows": "4395"}
+    {"table_name": "model_versions", "approx_rows": "0"}
+    {"table_name": "ocr_cell_results", "approx_rows": "57475"}
+    {"table_name": "other_review_decisions", "approx_rows": "0"}
+    {"table_name": "review_requirements", "approx_rows": "4368"}
+    {"table_name": "row_source_links", "approx_rows": "4368"}
+    {"table_name": "schema_migrations", "approx_rows": "21"}
+    {"table_name": "schools", "approx_rows": "64"}
+    {"table_name": "score_distributions", "approx_rows": "0"}
+    {"table_name": "score_statistics", "approx_rows": "30"}
+    {"table_name": "screening_sequences", "approx_rows": "23063"}
+    {"table_name": "screening_subject_rules", "approx_rows": "11763"}
+    {"table_name": "second_stage_items", "approx_rows": "8319"}
+    {"table_name": "source_records", "approx_rows": "2"}
+    {"table_name": "special_requirements", "approx_rows": "13449"}
+    {"table_name": "student_aptitude_preferences", "approx_rows": "0"}
+    {"table_name": "student_career_preferences", "approx_rows": "0"}
+    {"table_name": "student_department_preferences", "approx_rows": "0"}
+    {"table_name": "student_exam_scores", "approx_rows": "0"}
+    {"table_name": "student_interest_preferences", "approx_rows": "0"}
+    {"table_name": "student_profiles", "approx_rows": "0"}
+    {"table_name": "student_region_preferences", "approx_rows": "0"}
+    {"table_name": "student_special_scores", "approx_rows": "0"}
+    {"table_name": "tech_screening_groups", "approx_rows": "125"}
+    {"table_name": "tech_screening_items", "approx_rows": "318"}
+-- [3/44] SELECT rows=480 rowCount=480
+    {"table_name": "schema_migrations", "conname": "schema_migrations_applied_at_not_null", "contype": "n", "definition": "NOT NULL applied_at"}
+    {"table_name": "schema_migrations", "conname": "schema_migrations_filename_not_null", "contype": "n", "definition": "NOT NULL filename"}
+    {"table_name": "schema_migrations", "conname": "schema_migrations_pkey", "contype": "p", "definition": "PRIMARY KEY (filename)"}
+    {"table_name": "data_sources", "conname": "data_sources_source_type_check", "contype": "c", "definition": "CHECK ((source_type = ANY (ARRAY['official'::text, 'university'::text, 'third_party'::text, 'user_report'::text, 'research_only'::text])))"}
+    {"table_name": "data_sources", "conname": "data_sources_created_at_not_null", "contype": "n", "definition": "NOT NULL created_at"}
+    {"table_name": "data_sources", "conname": "data_sources_id_not_null", "contype": "n", "definition": "NOT NULL id"}
+    {"table_name": "data_sources", "conname": "data_sources_source_name_not_null", "contype": "n", "definition": "NOT NULL source_name"}
+    {"table_name": "data_sources", "conname": "data_sources_source_type_not_null", "contype": "n", "definition": "NOT NULL source_type"}
+    {"table_name": "data_sources", "conname": "data_sources_pkey", "contype": "p", "definition": "PRIMARY KEY (id)"}
+    {"table_name": "data_sources", "conname": "data_sources_source_name_data_version_key", "contype": "u", "definition": "UNIQUE (source_name, data_version)"}
+    {"table_name": "schools", "conname": "schools_created_at_not_null", "contype": "n", "definition": "NOT NULL created_at"}
+    {"table_name": "schools", "conname": "schools_id_not_null", "contype": "n", "definition": "NOT NULL id"}
+    {"table_name": "schools", "conname": "schools_name_not_null", "contype": "n", "definition": "NOT NULL name"}
+    {"table_name": "schools", "conname": "schools_school_code_not_null", "contype": "n", "definition": "NOT NULL school_code"}
+    {"table_name": "schools", "conname": "schools_updated_at_not_null", "contype": "n", "definition": "NOT NULL updated_at"}
+    {"table_name": "schools", "conname": "schools_pkey", "contype": "p", "definition": "PRIMARY KEY (id)"}
+    {"table_name": "schools", "conname": "schools_school_code_key", "contype": "u", "definition": "UNIQUE (school_code)"}
+    {"table_name": "departments", "conname": "departments_academic_year_check", "contype": "c", "definition": "CHECK (((academic_year >= 100) AND (academic_year <= 200)))"}
+    {"table_name": "departments", "conname": "departments_school_id_fkey", "contype": "f", "definition": "FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE RESTRICT"}
+    {"table_name": "departments", "conname": "departments_created_at_not_null", "contype": "n", "definition": "NOT NULL created_at"}
+    {"table_name": "departments", "conname": "departments_department_code_not_null", "contype": "n", "definition": "NOT NULL department_code"}
+    {"table_name": "departments", "conname": "departments_id_not_null", "contype": "n", "definition": "NOT NULL id"}
+    {"table_name": "departments", "conname": "departments_is_active_not_null", "contype": "n", "definition": "NOT NULL is_active"}
+    {"table_name": "departments", "conname": "departments_name_not_null", "contype": "n", "definition": "NOT NULL name"}
+    {"table_name": "departments", "conname": "departments_school_id_not_null", "contype": "n", "definition": "NOT NULL school_id"}
+    {"table_name": "departments", "conname": "departments_updated_at_not_null", "contype": "n", "definition": "NOT NULL updated_at"}
+    {"table_name": "departments", "conname": "departments_pkey", "contype": "p", "definition": "PRIMARY KEY (id)"}
+    {"table_name": "departments", "conname": "departments_school_id_department_code_key", "contype": "u", "definition": "UNIQUE (school_id, department_code)"}
+    {"table_name": "admission_programs", "conname": "admission_programs_program_type_check", "contype": "c", "definition": "CHECK ((program_type = ANY (ARRAY['application'::text, 'stars'::text, 'distribution'::text, 'tech_application'::text])))"}
+    {"table_name": "admission_programs", "conname": "admission_programs_year_check", "contype": "c", "definition": "CHECK (((year >= 100) AND (year <= 200)))"}
+    {"table_name": "admission_programs", "conname": "admission_programs_created_at_not_null", "contype": "n", "definition": "NOT NULL created_at"}
+    {"table_name": "admission_programs", "conname": "admission_programs_id_not_null", "contype": "n", "definition": "NOT NULL id"}
+    {"table_name": "admission_programs", "conname": "admission_programs_name_not_null", "contype": "n", "definition": "NOT NULL name"}
+    {"table_name": "admission_programs", "conname": "admission_programs_program_type_not_null", "contype": "n", "definition": "NOT NULL program_type"}
+    {"table_name": "admission_programs", "conname": "admission_programs_year_not_null", "contype": "n", "definition": "NOT NULL year"}
+    {"table_name": "admission_programs", "conname": "admission_programs_pkey", "contype": "p", "definition": "PRIMARY KEY (id)"}
+    {"table_name": "admission_programs", "conname": "admission_programs_year_program_type_key", "contype": "u", "definition": "UNIQUE (year, program_type)"}
+    {"table_name": "department_admissions", "conname": "department_admissions_admission_result_type_check", "contype": "c", "definition": "CHECK ((admission_result_type = ANY (ARRAY['aggregate'::text, 'individual'::text])))"}
+    {"table_name": "department_admissions", "conname": "department_admissions_final_quota_check", "contype": "c", "definition": "CHECK (((final_quota IS NULL) OR (final_quota >= 0)))"}
+    {"table_name": "department_admissions", "conname": "department_admissions_quality_status_check", "contype": "c", "definition": "CHECK ((quality_status = ANY (ARRAY['READY'::text, 'PARTIAL'::text, 'QUARANTINE'::text])))"}
+    {"table_name": "department_admissions", "conname": "department_admissions_quota_check", "contype": "c", "definition": "CHECK ((quota >= 0))"}
+    {"table_name": "department_admissions", "conname": "department_admissions_superscreen_marker_check", "contype": "c", "definition": "CHECK ((superscreen_marker = ANY (ARRAY['*'::text, '--'::text])))"}
+    {"table_name": "department_admissions", "conname": "department_admissions_year_check", "contype": "c", "definition": "CHECK (((year >= 100) AND (year <= 200)))"}
+    {"table_name": "department_admissions", "conname": "department_admissions_department_id_fkey", "contype": "f", "definition": "FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE RESTRICT"}
+    {"table_name": "department_admissions", "conname": "department_admissions_program_id_fkey", "contype": "f", "definition": "FOREIGN KEY (program_id) REFERENCES admission_programs(id) ON DELETE RESTRICT"}
+    {"table_name": "department_admissions", "conname": "department_admissions_source_id_fkey", "contype": "f", "definition": "FOREIGN KEY (source_id) REFERENCES data_sources(id) ON DELETE SET NULL"}
+    {"table_name": "department_admissions", "conname": "department_admissions_created_at_not_null", "contype": "n", "definition": "NOT NULL created_at"}
+    {"table_name": "department_admissions", "conname": "department_admissions_department_id_not_null", "contype": "n", "definition": "NOT NULL department_id"}
+    {"table_name": "department_admissions", "conname": "department_admissions_id_not_null", "contype": "n", "definition": "NOT NULL id"}
+    {"table_name": "department_admissions", "conname": "department_admissions_program_id_not_null", "contype": "n", "definition": "NOT NULL program_id"}
+    {"table_name": "department_admissions", "conname": "department_admissions_updated_at_not_null", "contype": "n", "definition": "NOT NULL updated_at"}
+    {"table_name": "department_admissions", "conname": "department_admissions_year_not_null", "contype": "n", "definition": "NOT NULL year"}
+    {"table_name": "department_admissions", "conname": "department_admissions_pkey", "contype": "p", "definition": "PRIMARY KEY (id)"}
+    {"table_name": "department_admissions", "conname": "department_admissions_year_department_id_program_id_key", "contype": "u", "definition": "UNIQUE (year, department_id, program_id)"}
+    {"table_name": "historical_results", "conname": "historical_results_admission_result_type_check", "contype": "c", "definition": "CHECK ((admission_result_type = ANY (ARRAY['aggregate'::text, 'individual'::text])))"}
+    {"table_name": "historical_results", "conname": "historical_results_admitted_check", "contype": "c", "definition": "CHECK (((admitted IS NULL) OR (admitted >= 0)))"}
+    {"table_name": "historical_results", "conname": "historical_results_applicants_check", "contype": "c", "definition": "CHECK (((applicants IS NULL) OR (applicants >= 0)))"}
+    {"table_name": "historical_results", "conname": "historical_results_quota_check", "contype": "c", "definition": "CHECK (((quota IS NULL) OR (quota >= 0)))"}
+    {"table_name": "historical_results", "conname": "historical_results_result_year_check", "contype": "c", "definition": "CHECK (((result_year >= 100) AND (result_year <= 200)))"}
+    {"table_name": "historical_results", "conname": "historical_results_screened_check", "contype": "c", "definition": "CHECK (((screened IS NULL) OR (screened >= 0)))"}
+    ... (420 more rows)
+-- [4/44] SELECT rows=158 rowCount=158
+    {"tablename": "admission_notices", "indexname": "admission_notices_admission_id_position_key", "indexdef": "CREATE UNIQUE INDEX admission_notices_admission_id_position_key ON public.admission_notices USING btree (admission_id, \"position\")"}
+    {"tablename": "admission_notices", "indexname": "admission_notices_pkey", "indexdef": "CREATE UNIQUE INDEX admission_notices_pkey ON public.admission_notices USING btree (id)"}
+    {"tablename": "admission_notices", "indexname": "idx_notices_adm", "indexdef": "CREATE INDEX idx_notices_adm ON public.admission_notices USING btree (admission_id)"}
+    {"tablename": "admission_preferences", "indexname": "admission_preferences_pkey", "indexdef": "CREATE UNIQUE INDEX admission_preferences_pkey ON public.admission_preferences USING btree (id)"}
+    {"tablename": "admission_preferences", "indexname": "admission_preferences_year_department_id_program_id_key", "indexdef": "CREATE UNIQUE INDEX admission_preferences_year_department_id_program_id_key ON public.admission_preferences USING btree (year, department_id, program_id)"}
+    {"tablename": "admission_programs", "indexname": "admission_programs_pkey", "indexdef": "CREATE UNIQUE INDEX admission_programs_pkey ON public.admission_programs USING btree (id)"}
+    {"tablename": "admission_programs", "indexname": "admission_programs_year_program_type_key", "indexdef": "CREATE UNIQUE INDEX admission_programs_year_program_type_key ON public.admission_programs USING btree (year, program_type)"}
+    {"tablename": "admission_schedule", "indexname": "admission_schedule_admission_id_key", "indexdef": "CREATE UNIQUE INDEX admission_schedule_admission_id_key ON public.admission_schedule USING btree (admission_id)"}
+    {"tablename": "admission_schedule", "indexname": "admission_schedule_pkey", "indexdef": "CREATE UNIQUE INDEX admission_schedule_pkey ON public.admission_schedule USING btree (id)"}
+    {"tablename": "admission_schedule", "indexname": "idx_schedule_adm", "indexdef": "CREATE INDEX idx_schedule_adm ON public.admission_schedule USING btree (admission_id)"}
+    {"tablename": "apcs_requirements", "indexname": "apcs_requirements_admission_id_position_key", "indexdef": "CREATE UNIQUE INDEX apcs_requirements_admission_id_position_key ON public.apcs_requirements USING btree (admission_id, \"position\")"}
+    {"tablename": "apcs_requirements", "indexname": "apcs_requirements_pkey", "indexdef": "CREATE UNIQUE INDEX apcs_requirements_pkey ON public.apcs_requirements USING btree (id)"}
+    {"tablename": "apcs_requirements", "indexname": "idx_apcs_adm", "indexdef": "CREATE INDEX idx_apcs_adm ON public.apcs_requirements USING btree (admission_id)"}
+    {"tablename": "backfill_audit", "indexname": "backfill_audit_pkey", "indexdef": "CREATE UNIQUE INDEX backfill_audit_pkey ON public.backfill_audit USING btree (id)"}
+    {"tablename": "backfill_audit", "indexname": "idx_backfill_audit_exec", "indexdef": "CREATE INDEX idx_backfill_audit_exec ON public.backfill_audit USING btree (execution_id)"}
+    {"tablename": "backfill_audit", "indexname": "idx_backfill_audit_item", "indexdef": "CREATE INDEX idx_backfill_audit_item ON public.backfill_audit USING btree (admission_item_id)"}
+    {"tablename": "backfill_audit", "indexname": "idx_backfill_audit_year", "indexdef": "CREATE INDEX idx_backfill_audit_year ON public.backfill_audit USING btree (year)"}
+    {"tablename": "classification_evidence", "indexname": "classification_evidence_item_id_rule_version_key", "indexdef": "CREATE UNIQUE INDEX classification_evidence_item_id_rule_version_key ON public.classification_evidence USING btree (item_id, rule_version)"}
+    {"tablename": "classification_evidence", "indexname": "classification_evidence_pkey", "indexdef": "CREATE UNIQUE INDEX classification_evidence_pkey ON public.classification_evidence USING btree (id)"}
+    {"tablename": "classification_evidence", "indexname": "idx_class_evidence_item", "indexdef": "CREATE INDEX idx_class_evidence_item ON public.classification_evidence USING btree (item_id)"}
+    {"tablename": "classification_evidence", "indexname": "idx_class_evidence_rule_version", "indexdef": "CREATE INDEX idx_class_evidence_rule_version ON public.classification_evidence USING btree (rule_version)"}
+    {"tablename": "classification_evidence", "indexname": "idx_class_evidence_status", "indexdef": "CREATE INDEX idx_class_evidence_status ON public.classification_evidence USING btree (status)"}
+    {"tablename": "data_import_runs", "indexname": "data_import_runs_pkey", "indexdef": "CREATE UNIQUE INDEX data_import_runs_pkey ON public.data_import_runs USING btree (id)"}
+    {"tablename": "data_sources", "indexname": "data_sources_pkey", "indexdef": "CREATE UNIQUE INDEX data_sources_pkey ON public.data_sources USING btree (id)"}
+    {"tablename": "data_sources", "indexname": "data_sources_source_name_data_version_key", "indexdef": "CREATE UNIQUE INDEX data_sources_source_name_data_version_key ON public.data_sources USING btree (source_name, data_version)"}
+    {"tablename": "data_sources", "indexname": "idx_data_sources_type", "indexdef": "CREATE INDEX idx_data_sources_type ON public.data_sources USING btree (source_type)"}
+    {"tablename": "department_admissions", "indexname": "department_admissions_pkey", "indexdef": "CREATE UNIQUE INDEX department_admissions_pkey ON public.department_admissions USING btree (id)"}
+    {"tablename": "department_admissions", "indexname": "department_admissions_year_department_id_program_id_key", "indexdef": "CREATE UNIQUE INDEX department_admissions_year_department_id_program_id_key ON public.department_admissions USING btree (year, department_id, program_id)"}
+    {"tablename": "department_admissions", "indexname": "idx_dept_adm_dept", "indexdef": "CREATE INDEX idx_dept_adm_dept ON public.department_admissions USING btree (department_id)"}
+    {"tablename": "department_admissions", "indexname": "idx_dept_adm_program", "indexdef": "CREATE INDEX idx_dept_adm_program ON public.department_admissions USING btree (program_id)"}
+    {"tablename": "department_admissions", "indexname": "idx_dept_adm_quality_status", "indexdef": "CREATE INDEX idx_dept_adm_quality_status ON public.department_admissions USING btree (quality_status)"}
+    {"tablename": "department_admissions", "indexname": "idx_dept_adm_result_type", "indexdef": "CREATE INDEX idx_dept_adm_result_type ON public.department_admissions USING btree (admission_result_type)"}
+    {"tablename": "department_admissions", "indexname": "idx_dept_adm_source_captured_at", "indexdef": "CREATE INDEX idx_dept_adm_source_captured_at ON public.department_admissions USING btree (source_captured_at)"}
+    {"tablename": "department_admissions", "indexname": "idx_dept_adm_source_html_sha256", "indexdef": "CREATE INDEX idx_dept_adm_source_html_sha256 ON public.department_admissions USING btree (source_html_sha256)"}
+    {"tablename": "department_admissions", "indexname": "idx_dept_adm_year", "indexdef": "CREATE INDEX idx_dept_adm_year ON public.department_admissions USING btree (year)"}
+    {"tablename": "department_year_identity", "indexname": "department_year_identity_department_id_academic_year_depart_key", "indexdef": "CREATE UNIQUE INDEX department_year_identity_department_id_academic_year_depart_key ON public.department_year_identity USING btree (department_id, academic_year, department_code_year)"}
+    {"tablename": "department_year_identity", "indexname": "department_year_identity_pkey", "indexdef": "CREATE UNIQUE INDEX department_year_identity_pkey ON public.department_year_identity USING btree (id)"}
+    {"tablename": "department_year_identity", "indexname": "idx_dyi_department", "indexdef": "CREATE INDEX idx_dyi_department ON public.department_year_identity USING btree (department_id)"}
+    {"tablename": "department_year_identity", "indexname": "idx_dyi_school_year_code", "indexdef": "CREATE INDEX idx_dyi_school_year_code ON public.department_year_identity USING btree (school_code, academic_year, department_code_year)"}
+    {"tablename": "department_year_identity", "indexname": "idx_dyi_year", "indexdef": "CREATE INDEX idx_dyi_year ON public.department_year_identity USING btree (academic_year)"}
+    {"tablename": "departments", "indexname": "departments_pkey", "indexdef": "CREATE UNIQUE INDEX departments_pkey ON public.departments USING btree (id)"}
+    {"tablename": "departments", "indexname": "departments_school_id_department_code_key", "indexdef": "CREATE UNIQUE INDEX departments_school_id_department_code_key ON public.departments USING btree (school_id, department_code)"}
+    {"tablename": "departments", "indexname": "idx_departments_academic_year", "indexdef": "CREATE INDEX idx_departments_academic_year ON public.departments USING btree (academic_year)"}
+    {"tablename": "departments", "indexname": "idx_departments_school", "indexdef": "CREATE INDEX idx_departments_school ON public.departments USING btree (school_id)"}
+    {"tablename": "historical_admission_results", "indexname": "historical_admission_results_admission_year_school_code_dep_key", "indexdef": "CREATE UNIQUE INDEX historical_admission_results_admission_year_school_code_dep_key ON public.historical_admission_results USING btree (admission_year, school_code, department_code, program_type, result_type)"}
+    {"tablename": "historical_admission_results", "indexname": "historical_admission_results_pkey", "indexdef": "CREATE UNIQUE INDEX historical_admission_results_pkey ON public.historical_admission_results USING btree (id)"}
+    {"tablename": "historical_admission_results", "indexname": "idx_har_dept", "indexdef": "CREATE INDEX idx_har_dept ON public.historical_admission_results USING btree (department_code)"}
+    {"tablename": "historical_admission_results", "indexname": "idx_har_school", "indexdef": "CREATE INDEX idx_har_school ON public.historical_admission_results USING btree (school_code)"}
+    {"tablename": "historical_admission_results", "indexname": "idx_har_type", "indexdef": "CREATE INDEX idx_har_type ON public.historical_admission_results USING btree (result_type)"}
+    {"tablename": "historical_admission_results", "indexname": "idx_har_year", "indexdef": "CREATE INDEX idx_har_year ON public.historical_admission_results USING btree (admission_year)"}
+    {"tablename": "historical_field_completeness", "indexname": "historical_field_completeness_admission_year_school_code_de_key", "indexdef": "CREATE UNIQUE INDEX historical_field_completeness_admission_year_school_code_de_key ON public.historical_field_completeness USING btree (admission_year, school_code, department_code, program_type, field_name)"}
+    {"tablename": "historical_field_completeness", "indexname": "historical_field_completeness_pkey", "indexdef": "CREATE UNIQUE INDEX historical_field_completeness_pkey ON public.historical_field_completeness USING btree (id)"}
+    {"tablename": "historical_field_completeness", "indexname": "idx_hfc_confidence", "indexdef": "CREATE INDEX idx_hfc_confidence ON public.historical_field_completeness USING btree (confidence)"}
+    {"tablename": "historical_field_completeness", "indexname": "idx_hfc_dept", "indexdef": "CREATE INDEX idx_hfc_dept ON public.historical_field_completeness USING btree (department_code)"}
+    {"tablename": "historical_field_completeness", "indexname": "idx_hfc_field", "indexdef": "CREATE INDEX idx_hfc_field ON public.historical_field_completeness USING btree (field_name)"}
+    {"tablename": "historical_field_completeness", "indexname": "idx_hfc_program", "indexdef": "CREATE INDEX idx_hfc_program ON public.historical_field_completeness USING btree (program_type)"}
+    {"tablename": "historical_field_completeness", "indexname": "idx_hfc_school", "indexdef": "CREATE INDEX idx_hfc_school ON public.historical_field_completeness USING btree (school_code)"}
+    {"tablename": "historical_field_completeness", "indexname": "idx_hfc_status", "indexdef": "CREATE INDEX idx_hfc_status ON public.historical_field_completeness USING btree (field_status)"}
+    {"tablename": "historical_field_completeness", "indexname": "idx_hfc_year", "indexdef": "CREATE INDEX idx_hfc_year ON public.historical_field_completeness USING btree (admission_year)"}
+    {"tablename": "historical_results", "indexname": "historical_results_pkey", "indexdef": "CREATE UNIQUE INDEX historical_results_pkey ON public.historical_results USING btree (id)"}
+    ... (98 more rows)
+-- [5/44] SELECT rows=6 rowCount=6
+    {"year": 111, "program_type": "application", "n": "1"}
+    {"year": 112, "program_type": "application", "n": "1"}
+    {"year": 113, "program_type": "application", "n": "1"}
+    {"year": 114, "program_type": "application", "n": "1"}
+    {"year": 115, "program_type": "application", "n": "1"}
+    {"year": 116, "program_type": "application", "n": "1"}
+-- [6/44] SELECT rows=1 rowCount=1
+    {"programs_total": "6", "distinct_year_type": "6"}
+-- [7/44] SELECT rows=8 rowCount=8
+    {"year": 111, "quality_status": null, "n": "48"}
+    {"year": 112, "quality_status": null, "n": "49"}
+    {"year": 113, "quality_status": null, "n": "50"}
+    {"year": 114, "quality_status": null, "n": "51"}
+    {"year": 115, "quality_status": "PARTIAL", "n": "73"}
+    {"year": 115, "quality_status": "READY", "n": "2133"}
+    {"year": 116, "quality_status": "PARTIAL", "n": "8"}
+    {"year": 116, "quality_status": "READY", "n": "2154"}
+-- [8/44] SELECT rows=6 rowCount=6
+    {"conname": "department_admissions_year_check", "definition": "CHECK (((year >= 100) AND (year <= 200)))"}
+    {"conname": "department_admissions_quota_check", "definition": "CHECK ((quota >= 0))"}
+    {"conname": "department_admissions_final_quota_check", "definition": "CHECK (((final_quota IS NULL) OR (final_quota >= 0)))"}
+    {"conname": "department_admissions_admission_result_type_check", "definition": "CHECK ((admission_result_type = ANY (ARRAY['aggregate'::text, 'individual'::text])))"}
+    {"conname": "department_admissions_superscreen_marker_check", "definition": "CHECK ((superscreen_marker = ANY (ARRAY['*'::text, '--'::text])))"}
+    {"conname": "department_admissions_quality_status_check", "definition": "CHECK ((quality_status = ANY (ARRAY['READY'::text, 'PARTIAL'::text, 'QUARANTINE'::text])))"}
+-- [9/44] SELECT rows=24 rowCount=24
+    {"weight": "0%"}
+    {"weight": "10%"}
+    {"weight": "100%"}
+    {"weight": "15%"}
+    {"weight": "20%"}
+    {"weight": "25%"}
+    {"weight": "27%"}
+    {"weight": "30%"}
+    {"weight": "35%"}
+    {"weight": "36%"}
+    {"weight": "40%"}
+    {"weight": "45%"}
+    {"weight": "5%"}
+    {"weight": "50%"}
+    {"weight": "55%"}
+    {"weight": "60%"}
+    {"weight": "65%"}
+    {"weight": "70%"}
+    {"weight": "75%"}
+    {"weight": "80%"}
+    {"weight": "85%"}
+    {"weight": "90%"}
+    {"weight": "95%"}
+    {"weight": null}
+-- [10/44] SELECT rows=13 rowCount=13
+    {"first_stage_weight": null, "second_stage_weight": null}
+    {"first_stage_weight": "30%", "second_stage_weight": null}
+    {"first_stage_weight": "0%", "second_stage_weight": null}
+    {"first_stage_weight": "25%", "second_stage_weight": null}
+    {"first_stage_weight": "37%", "second_stage_weight": null}
+    {"first_stage_weight": "5%", "second_stage_weight": null}
+    {"first_stage_weight": "15%", "second_stage_weight": null}
+    {"first_stage_weight": "35%", "second_stage_weight": null}
+    {"first_stage_weight": "40%", "second_stage_weight": null}
+    {"first_stage_weight": "10%", "second_stage_weight": null}
+    {"first_stage_weight": "50%", "second_stage_weight": null}
+    {"first_stage_weight": "20%", "second_stage_weight": null}
+    {"first_stage_weight": "45%", "second_stage_weight": null}
+-- [11/44] SELECT rows=4 rowCount=4
+    {"school_code": "111", "academic_year": 111, "n": "15376"}
+    {"school_code": "112", "academic_year": 112, "n": "13911"}
+    {"school_code": "113", "academic_year": 113, "n": "13480"}
+    {"school_code": "114", "academic_year": 114, "n": "14708"}
+-- [12/44] SELECT rows=1 rowCount=1
+    {"dept_total": "2206", "non_6digit": "0", "prefix_mismatch_school": "0"}
+-- [13/44] SELECT rows=0 rowCount=0
+-- [14/44] SELECT rows=0 rowCount=0
+-- [15/44] SELECT rows=6 rowCount=6
+    {"year": 111, "admission_rows": "48", "distinct_departments": "48", "distinct_programs": "1"}
+    {"year": 112, "admission_rows": "49", "distinct_departments": "49", "distinct_programs": "1"}
+    {"year": 113, "admission_rows": "50", "distinct_departments": "50", "distinct_programs": "1"}
+    {"year": 114, "admission_rows": "51", "distinct_departments": "51", "distinct_programs": "1"}
+    {"year": 115, "admission_rows": "2206", "distinct_departments": "2206", "distinct_programs": "1"}
+    {"year": 116, "admission_rows": "2162", "distinct_departments": "2162", "distinct_programs": "1"}
+-- [16/44] SELECT rows=1 rowCount=1
+    {"departments_total": "2206", "year_null_master": "2206", "year_tagged": "0"}
+-- [17/44] SELECT rows=0 rowCount=0
+-- [18/44] SELECT rows=0 rowCount=0
+-- [19/44] SELECT rows=6 rowCount=6
+    {"year": 111, "admissions": "48", "with_screening_rules": "0", "with_stage2_items": "0", "with_sequences": "0", "with_apcs": "0", "with_schedule": "0", "with_review_req": "0", "with_special_req": "0", "with_notices": "0", "with_tech_group": "0"}
+    {"year": 112, "admissions": "49", "with_screening_rules": "0", "with_stage2_items": "0", "with_sequences": "0", "with_apcs": "0", "with_schedule": "0", "with_review_req": "0", "with_special_req": "0", "with_notices": "0", "with_tech_group": "0"}
+    {"year": 113, "admissions": "50", "with_screening_rules": "0", "with_stage2_items": "0", "with_sequences": "0", "with_apcs": "0", "with_schedule": "0", "with_review_req": "0", "with_special_req": "0", "with_notices": "0", "with_tech_group": "0"}
+    {"year": 114, "admissions": "51", "with_screening_rules": "0", "with_stage2_items": "0", "with_sequences": "0", "with_apcs": "0", "with_schedule": "0", "with_review_req": "0", "with_special_req": "0", "with_notices": "0", "with_tech_group": "0"}
+    {"year": 115, "admissions": "2206", "with_screening_rules": "2200", "with_stage2_items": "2206", "with_sequences": "2206", "with_apcs": "63", "with_schedule": "2206", "with_review_req": "2206", "with_special_req": "2206", "with_notices": "2205", "with_tech_group": "65"}
+    {"year": 116, "admissions": "2162", "with_screening_rules": "2154", "with_stage2_items": "2161", "with_sequences": "2162", "with_apcs": "0", "with_schedule": "2162", "with_review_req": "2162", "with_special_req": "212", "with_notices": "2162", "with_tech_group": "60"}
+-- [20/44] SELECT rows=1 rowCount=1
+    {"da_with_research_only_source": "0"}
+-- [21/44] SELECT rows=1 rowCount=1
+    {"hist_with_research_only_source": "0"}
+-- [22/44] SELECT rows=1 rowCount=1
+    {"tier": "official", "research_only": false, "import_approved": true, "n": "2"}
+-- [23/44] SELECT rows=9 rowCount=9
+    {"conname": "admission_programs_created_at_not_null", "contype": "n", "definition": "NOT NULL created_at"}
+    {"conname": "admission_programs_id_not_null", "contype": "n", "definition": "NOT NULL id"}
+    {"conname": "admission_programs_name_not_null", "contype": "n", "definition": "NOT NULL name"}
+    {"conname": "admission_programs_pkey", "contype": "p", "definition": "PRIMARY KEY (id)"}
+    {"conname": "admission_programs_program_type_check", "contype": "c", "definition": "CHECK ((program_type = ANY (ARRAY['application'::text, 'stars'::text, 'distribution'::text, 'tech_application'::text])))"}
+    {"conname": "admission_programs_program_type_not_null", "contype": "n", "definition": "NOT NULL program_type"}
+    {"conname": "admission_programs_year_check", "contype": "c", "definition": "CHECK (((year >= 100) AND (year <= 200)))"}
+    {"conname": "admission_programs_year_not_null", "contype": "n", "definition": "NOT NULL year"}
+    {"conname": "admission_programs_year_program_type_key", "contype": "u", "definition": "UNIQUE (year, program_type)"}
+-- [24/44] SELECT rows=6 rowCount=6
+    {"year": 111, "program_type": "application", "n": "1", "distinct_names": "1"}
+    {"year": 112, "program_type": "application", "n": "1", "distinct_names": "1"}
+    {"year": 113, "program_type": "application", "n": "1", "distinct_names": "1"}
+    {"year": 114, "program_type": "application", "n": "1", "distinct_names": "1"}
+    {"year": 115, "program_type": "application", "n": "1", "distinct_names": "1"}
+    {"year": 116, "program_type": "application", "n": "1", "distinct_names": "1"}
+-- [25/44] SELECT rows=1 rowCount=1
+    {"programs_total": "4566", "orphan_programs": "0", "referenced_by_da": "4566"}
+-- [26/44] SELECT rows=6 rowCount=6
+    {"n_da_per_program": "48", "programs": "1"}
+    {"n_da_per_program": "49", "programs": "1"}
+    {"n_da_per_program": "50", "programs": "1"}
+    {"n_da_per_program": "51", "programs": "1"}
+    {"n_da_per_program": "2162", "programs": "1"}
+    {"n_da_per_program": "2206", "programs": "1"}
+-- [27/44] SELECT rows=6 rowCount=6
+    {"year": 115, "program_type": "application", "name": "大學個人申請", "created_at": "2026-10-04 05:58:23.819902+00"}
+    {"year": 111, "program_type": "application", "name": "大學個人申請", "created_at": "2026-10-04 05:58:23.819902+00"}
+    {"year": 112, "program_type": "application", "name": "大學個人申請", "created_at": "2026-10-04 05:58:23.819902+00"}
+    {"year": 113, "program_type": "application", "name": "大學個人申請", "created_at": "2026-10-04 05:58:23.819902+00"}
+    {"year": 114, "program_type": "application", "name": "大學個人申請", "created_at": "2026-10-04 05:58:23.819902+00"}
+    {"year": 116, "program_type": "application", "name": "個人申請", "created_at": "2026-11-13 13:50:44.106+00"}
+-- [28/44] SELECT rows=1 rowCount=1
+    {"department_code": "004332", "name": "醫學系", "school_code": "004"}
+-- [29/44] SELECT rows=2 rowCount=2
+    {"year": 115, "quota": 39, "quality_status": "READY", "program_type": "application", "source_url": "https://www.cac.edu.tw/apply115/system/ColQry_115xappLyfOrStu_Azd5gP29/html/115_004332.htm?v=1.0", "source_html_sha256": "b97f90f023ac2647190051d5478cea1d453fe43676db993a301c67e6e277bf18", "parser_version": "official-detail-parser-v0.1.0"}
+    {"year": 116, "quota": 15, "quality_status": "READY", "program_type": "application", "source_url": "manual-local:116_004332.htm", "source_html_sha256": "ac69de5232e28b7666d9a2f600241c603e20206f4b4851fd2b0d2cd1dae4d21e", "parser_version": "official-detail-parser-v0.2.0"}
+-- [30/44] SELECT rows=1 rowCount=1
+    {"rules_116": "3", "stage2_116": "2"}
+-- [31/44] SELECT rows=1 rowCount=1
+    {"schools_total": "64", "non_3digit": "0", "test_rows": "0", "test_names": "0"}
+-- [32/44] SELECT rows=0 rowCount=0
+-- [33/44] SELECT rows=6 rowCount=6
+    {"year": 111, "program_type": "application", "da_rows": "48", "distinct_departments": "48", "distinct_programs": "1"}
+    {"year": 112, "program_type": "application", "da_rows": "49", "distinct_departments": "49", "distinct_programs": "1"}
+    {"year": 113, "program_type": "application", "da_rows": "50", "distinct_departments": "50", "distinct_programs": "1"}
+    {"year": 114, "program_type": "application", "da_rows": "51", "distinct_departments": "51", "distinct_programs": "1"}
+    {"year": 115, "program_type": "application", "da_rows": "2206", "distinct_departments": "2206", "distinct_programs": "1"}
+    {"year": 116, "program_type": "application", "da_rows": "2162", "distinct_departments": "2162", "distinct_programs": "1"}
+-- [34/44] SELECT rows=0 rowCount=0
+-- [35/44] SELECT rows=1 rowCount=1
+    {"departments_total": "2206", "year_null": "2206", "year_tagged": "0"}
+-- [36/44] SELECT rows=2 rowCount=2
+    {"academic_year": 115, "source_name": "CAC 115 Detail Page", "tier": "official", "status": "rows_mapped", "verification_level": "structural", "research_only": false, "import_approved": true, "created_at": "2026-11-29 05:27:42.713283+00"}
+    {"academic_year": 116, "source_name": "CAC 116 Detail Page", "tier": "official", "status": "rows_mapped", "verification_level": "structural", "research_only": false, "import_approved": true, "created_at": "2026-11-13 14:07:56.379615+00"}
+-- [37/44] SELECT rows=2 rowCount=2
+    {"academic_year": 115, "guard_candidates": "1"}
+    {"academic_year": 116, "guard_candidates": "1"}
+-- [38/44] SELECT rows=1 rowCount=1
+    {"table_name": "department_admissions", "links": "4368", "sources": "2"}
+-- [39/44] SELECT rows=13 rowCount=13
+    {"tbl": "admission_notices", "n": "8824"}
+    {"tbl": "admission_schedule", "n": "4368"}
+    {"tbl": "apcs_requirements", "n": "387"}
+    {"tbl": "classification_evidence", "n": "0"}
+    {"tbl": "department_year_identity", "n": "198"}
+    {"tbl": "review_requirements", "n": "4368"}
+    {"tbl": "row_source_links", "n": "4368"}
+    {"tbl": "screening_sequences", "n": "23063"}
+    {"tbl": "screening_subject_rules", "n": "11763"}
+    {"tbl": "second_stage_items", "n": "8319"}
+    {"tbl": "special_requirements", "n": "13449"}
+    {"tbl": "tech_screening_groups", "n": "125"}
+    {"tbl": "tech_screening_items", "n": "318"}
+-- [40/44] SELECT rows=2 rowCount=2
+    {"year": 115, "stage2_rows": "55"}
+    {"year": 116, "stage2_rows": "3"}
+-- [41/44] SELECT rows=6 rowCount=6
+    {"year": 111, "da_rows": "48", "source_null": "0"}
+    {"year": 112, "da_rows": "49", "source_null": "0"}
+    {"year": 113, "da_rows": "50", "source_null": "0"}
+    {"year": 114, "da_rows": "51", "source_null": "0"}
+    {"year": 115, "da_rows": "2206", "source_null": "0"}
+    {"year": 116, "da_rows": "2162", "source_null": "0"}
+-- [42/44] SELECT rows=1 rowCount=1
+    {"individual_rows": "0"}
+-- [43/44] SELECT rows=4 rowCount=4
+    {"year": 111, "quality_null_rows": "48"}
+    {"year": 112, "quality_null_rows": "49"}
+    {"year": 113, "quality_null_rows": "50"}
+    {"year": 114, "quality_null_rows": "51"}
+-- [44/44] SELECT rows=20 rowCount=20
+    {"metric": "schools", "actual": "64", "expected_baseline": "129"}
+    {"metric": "departments", "actual": "2206", "expected_baseline": "2172"}
+    {"metric": "admission_programs", "actual": "6", "expected_baseline": "2172 (異常，見 Q1)"}
+    {"metric": "department_admissions", "actual": "4566", "expected_baseline": "4566"}
+    {"metric": "da_115", "actual": "2206", "expected_baseline": "2206"}
+    {"metric": "da_116", "actual": "2162", "expected_baseline": "2162"}
+    {"metric": "ocr_cell_results", "actual": "57475", "expected_baseline": "57475"}
+    {"metric": "public_base_tables", "actual": "41", "expected_baseline": "41 (02 後 43)"}
+    {"metric": "quality_READY", "actual": "4287", "expected_baseline": "4287"}
+    {"metric": "quality_PARTIAL", "actual": "81", "expected_baseline": "81"}
+    {"metric": "quality_NULL", "actual": "198", "expected_baseline": "198"}
+    {"metric": "distinct_departments_115", "actual": "2206", "expected_baseline": "<=2172 (Q4)"}
+    {"metric": "duplicate_da_groups_115_116", "actual": "0", "expected_baseline": "量測值 (Q4/F1)"}
+    {"metric": "guard_candidates_115", "actual": "1", "expected_baseline": "恰 1 才跑 03 Part B"}
+    {"metric": "guard_candidates_116", "actual": "1", "expected_baseline": "恰 1 才跑 03 Part B"}
+    {"metric": "da_source_null_total", "actual": "0", "expected_baseline": "量測值 (Q7/F4)"}
+    {"metric": "historical_individual_rows", "actual": "0", "expected_baseline": "0"}
+    {"metric": "schools_non_3digit", "actual": "0", "expected_baseline": "量測值 (Q3; >0 則 07 該項不 VALIDATE)"}
+    {"metric": "second_stage_items_total", "actual": "8319", "expected_baseline": "量測值 (Q6)"}
+    {"metric": "review_requirements_total", "actual": "4368", "expected_baseline": "量測值 (Q6)"}

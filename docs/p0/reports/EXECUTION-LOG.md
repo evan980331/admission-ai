@@ -1,0 +1,14 @@
+# P0 執行紀錄（2026-12-30 22:04 起，用量起點 37%，85% 收尾、90% 前停）
+- 工作目錄 ~/workspace/admission-ai-p0-work/（png/sql/reports/scripts）
+- PNG 抓取背景進行（273 張 preprocessed）
+- 子代理 A: 115/116 對帳+子表重建 SQL；B: OCR 方法驗證；C: DB 整理 SQL/views
+- DB 寫入：coordinator 無 live browser，SQL 檔產出後由 parent 經 Neon Console 執行並驗證
+- A完成: 116對帳122=78未採集+44個404; 子表真實VALUES不在git(桌面), 交付產生器+templates+derived/quality SQL+API修正
+- B完成: OCR新方法97.7%(650格真值), 全量256張背景重跑中(pid43348, 預估73-89分)
+- C完成: db-organize/algorithm-views/ocr-v2 SQL; 發現 admission_programs=2172 與 UNIQUE 矛盾
+- D: block偵測+後處理; E: SQL驗證+執行包
+- 用量 39% (22:29)
+- 22:49 第二任 coordinator 接手計劃v2三線平行；用量41%
+- 線1: OCR續跑217張(已完成39/256)，A/B兩程序背景執行，輸出ocr-out/full
+- 線2: 子代理產sql/exec分段執行檔+Q1-Q8判讀（DB實際執行由parent browser）
+- 線3: 子代理115/116驗收報告+OCR抽樣複驗程式+文件草案+交付清單

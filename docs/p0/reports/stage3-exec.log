@@ -1,0 +1,120 @@
+== sql/stage3-116-rebuild.sql: 11 statements (single transaction)
+-- [1/11] CREATE rows=0 rowCount=None
+-- [2/11] INSERT rows=0 rowCount=78
+-- [3/11] SELECT rows=1 rowCount=1
+    {"src_rows": "78", "src_codes": "78", "schools_present": "24", "program_rows": "1"}
+-- [4/11] SELECT rows=78 rowCount=78
+    {"school_code": "003", "department_code": "003522", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "003", "department_code": "003532", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "004", "department_code": "004662", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "004", "department_code": "004672", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "004", "department_code": "004682", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "004", "department_code": "004692", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "005", "department_code": "005262", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "006", "department_code": "006482", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "007", "department_code": "007332", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "008", "department_code": "008442", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "011", "department_code": "011582", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "011", "department_code": "011592", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "012", "department_code": "012182", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "015", "department_code": "015542", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017552", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017562", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017572", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017582", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017592", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017602", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017612", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017622", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017632", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017642", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017652", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017662", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017672", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017682", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017692", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017702", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017712", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017722", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "017", "department_code": "017732", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "018", "department_code": "018382", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "018", "department_code": "018392", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "018", "department_code": "018402", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "018", "department_code": "018412", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "018", "department_code": "018422", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "018", "department_code": "018432", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "018", "department_code": "018442", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "021", "department_code": "021312", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "021", "department_code": "021322", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "022", "department_code": "022252", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "026", "department_code": "026272", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "026", "department_code": "026282", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "026", "department_code": "026292", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "026", "department_code": "026302", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "026", "department_code": "026312", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "026", "department_code": "026322", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "030", "department_code": "030312", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "031", "department_code": "031262", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "031", "department_code": "031272", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "038", "department_code": "038242", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "045", "department_code": "045362", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "045", "department_code": "045372", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "045", "department_code": "045382", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "050", "department_code": "050892", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "058", "department_code": "058312", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "058", "department_code": "058322", "department_exists": false, "admission_116_exists": false}
+    {"school_code": "058", "department_code": "058332", "department_exists": false, "admission_116_exists": false}
+    ... (18 more rows)
+-- [5/11] SELECT rows=44 rowCount=44
+    {"department_code": "014532", "school_code": "014", "has_115": true, "has_116": false}
+    {"department_code": "014542", "school_code": "014", "has_115": true, "has_116": false}
+    {"department_code": "014552", "school_code": "014", "has_115": true, "has_116": false}
+    {"department_code": "014562", "school_code": "014", "has_115": true, "has_116": false}
+    {"department_code": "019112", "school_code": "019", "has_115": true, "has_116": false}
+    {"department_code": "032352", "school_code": "032", "has_115": true, "has_116": false}
+    {"department_code": "032362", "school_code": "032", "has_115": true, "has_116": false}
+    {"department_code": "035302", "school_code": "035", "has_115": true, "has_116": false}
+    {"department_code": "036392", "school_code": "036", "has_115": true, "has_116": false}
+    {"department_code": "036402", "school_code": "036", "has_115": true, "has_116": false}
+    {"department_code": "042472", "school_code": "042", "has_115": true, "has_116": false}
+    {"department_code": "042482", "school_code": "042", "has_115": true, "has_116": false}
+    {"department_code": "042492", "school_code": "042", "has_115": true, "has_116": false}
+    {"department_code": "044112", "school_code": "044", "has_115": true, "has_116": false}
+    {"department_code": "046552", "school_code": "046", "has_115": true, "has_116": false}
+    {"department_code": "046562", "school_code": "046", "has_115": true, "has_116": false}
+    {"department_code": "046572", "school_code": "046", "has_115": true, "has_116": false}
+    {"department_code": "046582", "school_code": "046", "has_115": true, "has_116": false}
+    {"department_code": "047262", "school_code": "047", "has_115": true, "has_116": false}
+    {"department_code": "047272", "school_code": "047", "has_115": true, "has_116": false}
+    {"department_code": "047282", "school_code": "047", "has_115": true, "has_116": false}
+    {"department_code": "051592", "school_code": "051", "has_115": true, "has_116": false}
+    {"department_code": "051602", "school_code": "051", "has_115": true, "has_116": false}
+    {"department_code": "056182", "school_code": "056", "has_115": true, "has_116": false}
+    {"department_code": "056192", "school_code": "056", "has_115": true, "has_116": false}
+    {"department_code": "056202", "school_code": "056", "has_115": true, "has_116": false}
+    {"department_code": "056212", "school_code": "056", "has_115": true, "has_116": false}
+    {"department_code": "059512", "school_code": "059", "has_115": true, "has_116": false}
+    {"department_code": "059522", "school_code": "059", "has_115": true, "has_116": false}
+    {"department_code": "059532", "school_code": "059", "has_115": true, "has_116": false}
+    {"department_code": "059542", "school_code": "059", "has_115": true, "has_116": false}
+    {"department_code": "079182", "school_code": "079", "has_115": true, "has_116": false}
+    {"department_code": "079192", "school_code": "079", "has_115": true, "has_116": false}
+    {"department_code": "079202", "school_code": "079", "has_115": true, "has_116": false}
+    {"department_code": "079212", "school_code": "079", "has_115": true, "has_116": false}
+    {"department_code": "079222", "school_code": "079", "has_115": true, "has_116": false}
+    {"department_code": "079232", "school_code": "079", "has_115": true, "has_116": false}
+    {"department_code": "079242", "school_code": "079", "has_115": true, "has_116": false}
+    {"department_code": "079252", "school_code": "079", "has_115": true, "has_116": false}
+    {"department_code": "110182", "school_code": "110", "has_115": true, "has_116": false}
+    {"department_code": "110192", "school_code": "110", "has_115": true, "has_116": false}
+    {"department_code": "130222", "school_code": "130", "has_115": true, "has_116": false}
+    {"department_code": "153242", "school_code": "153", "has_115": true, "has_116": false}
+    {"department_code": "153252", "school_code": "153", "has_115": true, "has_116": false}
+-- [6/11] INSERT rows=0 rowCount=78
+-- [7/11] INSERT rows=0 rowCount=78
+-- [8/11] INSERT rows=0 rowCount=48
+-- [9/11] INSERT rows=0 rowCount=78
+-- [10/11] INSERT rows=0 rowCount=78
+-- [11/11] SELECT rows=2 rowCount=2
+    {"year": 116, "quality_status": "PARTIAL", "rows": "86"}
+    {"year": 116, "quality_status": "READY", "rows": "2154"}

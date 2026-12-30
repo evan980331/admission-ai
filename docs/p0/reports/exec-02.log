@@ -1,0 +1,24 @@
+== sql/exec/02-ocr-v2-schema.sql: 19 statements (single transaction)
+-- [1/19] CREATE rows=0 rowCount=None
+-- [2/19] CREATE rows=0 rowCount=None
+-- [3/19] CREATE rows=0 rowCount=None
+-- [4/19] CREATE rows=0 rowCount=None
+-- [5/19] COMMENT rows=0 rowCount=None
+-- [6/19] COMMENT rows=0 rowCount=None
+-- [7/19] COMMENT rows=0 rowCount=None
+-- [8/19] CREATE rows=0 rowCount=None
+-- [9/19] CREATE rows=0 rowCount=None
+-- [10/19] CREATE rows=0 rowCount=None
+-- [11/19] CREATE rows=0 rowCount=None
+-- [12/19] CREATE rows=0 rowCount=None
+-- [13/19] CREATE rows=0 rowCount=None
+-- [14/19] COMMENT rows=0 rowCount=None
+-- [15/19] COMMENT rows=0 rowCount=None
+-- [16/19] COMMENT rows=0 rowCount=None
+-- [17/19] COMMENT rows=0 rowCount=None
+-- [18/19] SELECT rows=3 rowCount=3
+    {"tbl": "ocr_runs", "rows": "0"}
+    {"tbl": "ocr_cells_v2", "rows": "0"}
+    {"tbl": "ocr_cell_results_legacy", "rows": "57475"}
+-- [19/19] SELECT rows=1 rowCount=1
+    {"tables_present_of_2": "2", "public_base_tables": "43"}

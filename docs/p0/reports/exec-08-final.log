@@ -1,0 +1,150 @@
+== sql/exec/08-verify.sql: 12 statements
+-- [1/12] SELECT rows=1 rowCount=1
+    {"schools_expected_129": "64", "departments_expected_2172": "2284", "programs_expected_2172": "6", "da_expected_4566": "4644", "ocr_legacy_expected_57475": "57475", "public_base_tables_expected_43": "44"}
+-- [2/12] SELECT rows=4 rowCount=4
+    {"tbl": "department_year_identity", "year": 115, "rows": "2206"}
+    {"tbl": "department_year_identity", "year": 116, "rows": "2162"}
+    {"tbl": "row_source_links", "year": 115, "rows": "2206"}
+    {"tbl": "row_source_links", "year": 116, "rows": "2162"}
+-- [3/12] SELECT rows=8 rowCount=8
+    {"year": 111, "quality_status": null, "rows": "48"}
+    {"year": 112, "quality_status": null, "rows": "49"}
+    {"year": 113, "quality_status": null, "rows": "50"}
+    {"year": 114, "quality_status": null, "rows": "51"}
+    {"year": 115, "quality_status": "PARTIAL", "rows": "73"}
+    {"year": 115, "quality_status": "READY", "rows": "2133"}
+    {"year": 116, "quality_status": "PARTIAL", "rows": "86"}
+    {"year": 116, "quality_status": "READY", "rows": "2154"}
+-- [4/12] SELECT rows=19 rowCount=19
+    {"tbl": "admission_notices", "year": 115, "n": "6662"}
+    {"tbl": "admission_notices", "year": 116, "n": "2240"}
+    {"tbl": "admission_schedule", "year": 115, "n": "2206"}
+    {"tbl": "admission_schedule", "year": 116, "n": "2240"}
+    {"tbl": "apcs_requirements", "year": 115, "n": "387"}
+    {"tbl": "review_requirements", "year": 115, "n": "2206"}
+    {"tbl": "review_requirements", "year": 116, "n": "2162"}
+    {"tbl": "screening_sequences", "year": 115, "n": "11796"}
+    {"tbl": "screening_sequences", "year": 116, "n": "11267"}
+    {"tbl": "screening_subject_rules", "year": 115, "n": "5965"}
+    {"tbl": "screening_subject_rules", "year": 116, "n": "5798"}
+    {"tbl": "second_stage_items", "year": 115, "n": "4230"}
+    {"tbl": "second_stage_items", "year": 116, "n": "4089"}
+    {"tbl": "special_requirements", "year": 115, "n": "13236"}
+    {"tbl": "special_requirements", "year": 116, "n": "261"}
+    {"tbl": "tech_screening_groups", "year": 115, "n": "65"}
+    {"tbl": "tech_screening_groups", "year": 116, "n": "60"}
+    {"tbl": "tech_screening_items", "year": 115, "n": "170"}
+    {"tbl": "tech_screening_items", "year": 116, "n": "148"}
+-- [5/12] SELECT rows=22 rowCount=22
+    {"indexname": "idx_adm_pref_dept_year", "expected_table": "admission_preferences", "expected_columns": "department_id, year", "actual_indexdef": "CREATE INDEX idx_adm_pref_dept_year ON public.admission_preferences USING btree (department_id, year)", "matches_expected": true}
+    {"indexname": "idx_adm_pref_program", "expected_table": "admission_preferences", "expected_columns": "program_id", "actual_indexdef": "CREATE INDEX idx_adm_pref_program ON public.admission_preferences USING btree (program_id)", "matches_expected": true}
+    {"indexname": "idx_adm_pref_source", "expected_table": "admission_preferences", "expected_columns": "source_id", "actual_indexdef": "CREATE INDEX idx_adm_pref_source ON public.admission_preferences USING btree (source_id)", "matches_expected": true}
+    {"indexname": "idx_da_source", "expected_table": "department_admissions", "expected_columns": "source_id", "actual_indexdef": "CREATE INDEX idx_da_source ON public.department_admissions USING btree (source_id)", "matches_expected": true}
+    {"indexname": "idx_da_year_quality", "expected_table": "department_admissions", "expected_columns": "year, quality_status", "actual_indexdef": "CREATE INDEX idx_da_year_quality ON public.department_admissions USING btree (year, quality_status)", "matches_expected": true}
+    {"indexname": "idx_departments_code", "expected_table": "departments", "expected_columns": "department_code", "actual_indexdef": "CREATE INDEX idx_departments_code ON public.departments USING btree (department_code)", "matches_expected": true}
+    {"indexname": "idx_departments_school_year", "expected_table": "departments", "expected_columns": "school_id, academic_year", "actual_indexdef": "CREATE INDEX idx_departments_school_year ON public.departments USING btree (school_id, academic_year)", "matches_expected": true}
+    {"indexname": "idx_har_school_dept_year", "expected_table": "historical_admission_results", "expected_columns": "school_code, department_code, admission_year", "actual_indexdef": "CREATE INDEX idx_har_school_dept_year ON public.historical_admission_results USING btree (school_code, department_code, admission_year)", "matches_expected": true}
+    {"indexname": "idx_har_source", "expected_table": "historical_admission_results", "expected_columns": "source_id", "actual_indexdef": "CREATE INDEX idx_har_source ON public.historical_admission_results USING btree (source_id)", "matches_expected": true}
+    {"indexname": "idx_hist_dept_year", "expected_table": "historical_results", "expected_columns": "department_id, year", "actual_indexdef": "CREATE INDEX idx_hist_dept_year ON public.historical_results USING btree (department_id, year)", "matches_expected": true}
+    {"indexname": "idx_hist_source", "expected_table": "historical_results", "expected_columns": "source_id", "actual_indexdef": "CREATE INDEX idx_hist_source ON public.historical_results USING btree (source_id)", "matches_expected": true}
+    {"indexname": "idx_import_runs_source", "expected_table": "data_import_runs", "expected_columns": "source_id", "actual_indexdef": "CREATE INDEX idx_import_runs_source ON public.data_import_runs USING btree (source_id)", "matches_expected": true}
+    {"indexname": "idx_ocr_runs_image", "expected_table": "ocr_runs", "expected_columns": "image_sha256", "actual_indexdef": "CREATE INDEX idx_ocr_runs_image ON public.ocr_runs USING btree (image_sha256)", "matches_expected": true}
+    {"indexname": "idx_ocr_runs_status", "expected_table": "ocr_runs", "expected_columns": "status", "actual_indexdef": "CREATE INDEX idx_ocr_runs_status ON public.ocr_runs USING btree (status) WHERE (status = ANY (ARRAY['running'::text, 'partial'::text, 'failed'::text]))", "matches_expected": true}
+    {"indexname": "idx_ocr_runs_year_school", "expected_table": "ocr_runs", "expected_columns": "academic_year, school_code", "actual_indexdef": "CREATE INDEX idx_ocr_runs_year_school ON public.ocr_runs USING btree (academic_year, school_code)", "matches_expected": true}
+    {"indexname": "idx_ocr_v2_confidence", "expected_table": "ocr_cells_v2", "expected_columns": "confidence", "actual_indexdef": "CREATE INDEX idx_ocr_v2_confidence ON public.ocr_cells_v2 USING btree (confidence) WHERE (confidence IS NOT NULL)", "matches_expected": true}
+    {"indexname": "idx_ocr_v2_image", "expected_table": "ocr_cells_v2", "expected_columns": "image_sha256, page_num", "actual_indexdef": "CREATE INDEX idx_ocr_v2_image ON public.ocr_cells_v2 USING btree (image_sha256, page_num)", "matches_expected": true}
+    {"indexname": "idx_ocr_v2_review_queue", "expected_table": "ocr_cells_v2", "expected_columns": "academic_year, school_code, review_status", "actual_indexdef": "CREATE INDEX idx_ocr_v2_review_queue ON public.ocr_cells_v2 USING btree (academic_year, school_code, review_status) WHERE (review_status = ANY (ARRAY['pending_review'::text, 'review'::text]))", "matches_expected": true}
+    {"indexname": "idx_ocr_v2_year_school", "expected_table": "ocr_cells_v2", "expected_columns": "academic_year, school_code", "actual_indexdef": "CREATE INDEX idx_ocr_v2_year_school ON public.ocr_cells_v2 USING btree (academic_year, school_code)", "matches_expected": true}
+    {"indexname": "idx_ocr_v2_year_school_dept", "expected_table": "ocr_cells_v2", "expected_columns": "academic_year, school_code, department_code", "actual_indexdef": "CREATE INDEX idx_ocr_v2_year_school_dept ON public.ocr_cells_v2 USING btree (academic_year, school_code, department_code) WHERE (department_code IS NOT NULL)", "matches_expected": true}
+    {"indexname": "idx_ocr_year_snap", "expected_table": "ocr_cell_results", "expected_columns": "academic_year, snap_status", "actual_indexdef": "CREATE INDEX idx_ocr_year_snap ON public.ocr_cell_results USING btree (academic_year, snap_status)", "matches_expected": true}
+    {"indexname": "idx_screen_subj_adm_pos", "expected_table": "screening_subject_rules", "expected_columns": "admission_id, position", "actual_indexdef": "CREATE INDEX idx_screen_subj_adm_pos ON public.screening_subject_rules USING btree (admission_id, \"position\")", "matches_expected": false}
+-- [6/12] SELECT rows=12 rowCount=12
+    {"expected_table": "apcs_requirements", "conname": "apcs_multiplier_nonneg", "convalidated": true, "actual_definition": "CHECK (((multiplier IS NULL) OR (multiplier >= (0)::numeric)))", "present": true}
+    {"expected_table": "department_year_identity", "conname": "dyi_code_format", "convalidated": true, "actual_definition": "CHECK (((school_code ~ '^[0-9]{3}$'::text) AND (department_code_year ~ '^[0-9]{6}$'::text)))", "present": true}
+    {"expected_table": "departments", "conname": "departments_department_code_format", "convalidated": true, "actual_definition": "CHECK ((department_code ~ '^[0-9]{6}$'::text))", "present": true}
+    {"expected_table": "historical_admission_results", "conname": "har_code_format", "convalidated": true, "actual_definition": "CHECK (((school_code ~ '^[0-9]{3}$'::text) AND (department_code ~ '^[0-9]{6}$'::text)))", "present": true}
+    {"expected_table": "historical_admission_results", "conname": "har_program_type_check", "convalidated": true, "actual_definition": "CHECK ((program_type = ANY (ARRAY['application'::text, 'stars'::text, 'distribution'::text, 'tech_application'::text])))", "present": true}
+    {"expected_table": "historical_field_completeness", "conname": "hfc_code_format", "convalidated": true, "actual_definition": "CHECK (((school_code ~ '^[0-9]{3}$'::text) AND (department_code ~ '^[0-9]{6}$'::text)))", "present": true}
+    {"expected_table": "historical_field_completeness", "conname": "hfc_program_type_check", "convalidated": true, "actual_definition": "CHECK ((program_type = ANY (ARRAY['application'::text, 'stars'::text, 'distribution'::text, 'tech_application'::text])))", "present": true}
+    {"expected_table": "historical_source_evidence", "conname": "hse_code_format", "convalidated": true, "actual_definition": "CHECK (((school_code ~ '^[0-9]{3}$'::text) AND (department_code ~ '^[0-9]{6}$'::text)))", "present": true}
+    {"expected_table": "other_review_decisions", "conname": "other_review_year_range", "convalidated": true, "actual_definition": "CHECK (((academic_year IS NULL) OR ((academic_year >= 100) AND (academic_year <= 200))))", "present": true}
+    {"expected_table": "schools", "conname": "schools_school_code_format", "convalidated": true, "actual_definition": "CHECK ((school_code ~ '^[0-9]{3}$'::text))", "present": true}
+    {"expected_table": "screening_subject_rules", "conname": "screen_subj_multiplier_nonneg", "convalidated": true, "actual_definition": "CHECK (((multiplier IS NULL) OR (multiplier >= (0)::numeric)))", "present": true}
+    {"expected_table": "tech_screening_items", "conname": "tech_item_multiplier_nonneg", "convalidated": true, "actual_definition": "CHECK (((multiplier IS NULL) OR (multiplier >= (0)::numeric)))", "present": true}
+-- [7/12] SELECT rows=2 rowCount=2
+    {"table_name": "ocr_cells_v2", "column_count": "31"}
+    {"table_name": "ocr_runs", "column_count": "22"}
+-- [8/12] SELECT rows=64 rowCount=64
+    {"table_name": "ocr_runs", "conname": "ocr_runs_academic_year_check", "contype": "c", "definition": "CHECK (((academic_year >= 100) AND (academic_year <= 200)))"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_cell_count_check", "contype": "c", "definition": "CHECK (((cell_count IS NULL) OR (cell_count >= 0)))"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_image_sha256_check", "contype": "c", "definition": "CHECK ((image_sha256 ~ '^[0-9a-f]{64}$'::text))"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_page_num_check", "contype": "c", "definition": "CHECK ((page_num >= 1))"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_school_code_check", "contype": "c", "definition": "CHECK ((school_code ~ '^[0-9]{3}$'::text))"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_source_type_check", "contype": "c", "definition": "CHECK ((source_type = ANY (ARRAY['official'::text, 'official_mirror'::text, 'third_party'::text, 'research_only'::text])))"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_status_check", "contype": "c", "definition": "CHECK ((status = ANY (ARRAY['running'::text, 'succeeded'::text, 'failed'::text, 'partial'::text, 'superseded'::text])))"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_school_code_fkey", "contype": "f", "definition": "FOREIGN KEY (school_code) REFERENCES schools(school_code) ON DELETE RESTRICT"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_supersedes_run_id_fkey", "contype": "f", "definition": "FOREIGN KEY (supersedes_run_id) REFERENCES ocr_runs(run_id) ON DELETE RESTRICT"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_academic_year_not_null", "contype": "n", "definition": "NOT NULL academic_year"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_created_at_not_null", "contype": "n", "definition": "NOT NULL created_at"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_image_sha256_not_null", "contype": "n", "definition": "NOT NULL image_sha256"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_layout_version_not_null", "contype": "n", "definition": "NOT NULL layout_version"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_page_num_not_null", "contype": "n", "definition": "NOT NULL page_num"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_parser_name_not_null", "contype": "n", "definition": "NOT NULL parser_name"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_parser_version_not_null", "contype": "n", "definition": "NOT NULL parser_version"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_research_only_not_null", "contype": "n", "definition": "NOT NULL research_only"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_run_id_not_null", "contype": "n", "definition": "NOT NULL run_id"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_school_code_not_null", "contype": "n", "definition": "NOT NULL school_code"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_source_type_not_null", "contype": "n", "definition": "NOT NULL source_type"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_started_at_not_null", "contype": "n", "definition": "NOT NULL started_at"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_status_not_null", "contype": "n", "definition": "NOT NULL status"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_updated_at_not_null", "contype": "n", "definition": "NOT NULL updated_at"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_pkey", "contype": "p", "definition": "PRIMARY KEY (run_id)"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_image_sha256_page_num_parser_name_parser_version_l_key", "contype": "u", "definition": "UNIQUE (image_sha256, page_num, parser_name, parser_version, layout_version)"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_run_id_academic_year_school_code_key", "contype": "u", "definition": "UNIQUE (run_id, academic_year, school_code)"}
+    {"table_name": "ocr_runs", "conname": "ocr_runs_run_id_image_sha256_page_num_key", "contype": "u", "definition": "UNIQUE (run_id, image_sha256, page_num)"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_academic_year_check", "contype": "c", "definition": "CHECK (((academic_year >= 100) AND (academic_year <= 200)))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_bbox_height_check", "contype": "c", "definition": "CHECK (((bbox_height IS NULL) OR (bbox_height > 0)))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_bbox_width_check", "contype": "c", "definition": "CHECK (((bbox_width IS NULL) OR (bbox_width > 0)))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_bbox_x_check", "contype": "c", "definition": "CHECK (((bbox_x IS NULL) OR (bbox_x >= 0)))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_bbox_y_check", "contype": "c", "definition": "CHECK (((bbox_y IS NULL) OR (bbox_y >= 0)))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_cell_type_check", "contype": "c", "definition": "CHECK ((cell_type = ANY (ARRAY['digits'::text, 'decimal'::text, 'level'::text, 'flag'::text, 'name'::text, 'rule'::text, 'gender'::text])))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_col_idx_check", "contype": "c", "definition": "CHECK ((col_idx >= 1))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_confidence_check", "contype": "c", "definition": "CHECK (((confidence IS NULL) OR ((confidence >= (0)::numeric) AND (confidence <= (100)::numeric))))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_confidence_source_check", "contype": "c", "definition": "CHECK (((confidence_source IS NULL) OR (confidence_source = ANY (ARRAY['parser'::text, 'model'::text, 'rule'::text, 'manual'::text]))))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_department_code_check", "contype": "c", "definition": "CHECK (((department_code IS NULL) OR (department_code ~ '^[0-9]{6}$'::text)))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_image_sha256_check", "contype": "c", "definition": "CHECK ((image_sha256 ~ '^[0-9a-f]{64}$'::text))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_page_height_check", "contype": "c", "definition": "CHECK (((page_height IS NULL) OR (page_height > 0)))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_page_num_check", "contype": "c", "definition": "CHECK ((page_num >= 1))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_page_width_check", "contype": "c", "definition": "CHECK (((page_width IS NULL) OR (page_width > 0)))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_review_status_check", "contype": "c", "definition": "CHECK ((review_status = ANY (ARRAY['pending_review'::text, 'review'::text, 'verified'::text, 'rejected'::text, 'superseded'::text])))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_row_idx_check", "contype": "c", "definition": "CHECK ((row_idx >= 1))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_school_code_check", "contype": "c", "definition": "CHECK ((school_code ~ '^[0-9]{3}$'::text))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_snap_status_check", "contype": "c", "definition": "CHECK ((snap_status = ANY (ARRAY['exact'::text, 'near'::text, 'mismatch'::text, 'not_checked'::text, 'not_applicable'::text])))"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_run_id_academic_year_school_code_fkey", "contype": "f", "definition": "FOREIGN KEY (run_id, academic_year, school_code) REFERENCES ocr_runs(run_id, academic_year, school_code) ON DELETE CASCADE"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_run_id_image_sha256_page_num_fkey", "contype": "f", "definition": "FOREIGN KEY (run_id, image_sha256, page_num) REFERENCES ocr_runs(run_id, image_sha256, page_num) ON DELETE CASCADE"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_supersedes_cell_id_fkey", "contype": "f", "definition": "FOREIGN KEY (supersedes_cell_id) REFERENCES ocr_cells_v2(cell_id) ON DELETE RESTRICT"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_academic_year_not_null", "contype": "n", "definition": "NOT NULL academic_year"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_cell_id_not_null", "contype": "n", "definition": "NOT NULL cell_id"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_cell_type_not_null", "contype": "n", "definition": "NOT NULL cell_type"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_col_idx_not_null", "contype": "n", "definition": "NOT NULL col_idx"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_created_at_not_null", "contype": "n", "definition": "NOT NULL created_at"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_image_sha256_not_null", "contype": "n", "definition": "NOT NULL image_sha256"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_page_num_not_null", "contype": "n", "definition": "NOT NULL page_num"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_research_only_not_null", "contype": "n", "definition": "NOT NULL research_only"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_review_status_not_null", "contype": "n", "definition": "NOT NULL review_status"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_row_idx_not_null", "contype": "n", "definition": "NOT NULL row_idx"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_run_id_not_null", "contype": "n", "definition": "NOT NULL run_id"}
+    {"table_name": "ocr_cells_v2", "conname": "ocr_cells_v2_school_code_not_null", "contype": "n", "definition": "NOT NULL school_code"}
+    ... (4 more rows)
+-- [9/12] SELECT rows=5 rowCount=5
+    {"viewname": "v_admission_wide"}
+    {"viewname": "v_department_trend"}
+    {"viewname": "v_department_trend_pivot"}
+    {"viewname": "v_historical_results_unified"}
+    {"viewname": "v_quality_summary"}
+-- [10/12] SELECT rows=1 rowCount=1
+    {"proname": "admission_parse_weight", "definition": "CREATE OR REPLACE FUNCTION public.admission_parse_weight(raw text)\n RETURNS numeric\n LANGUAGE sql\n IMMUTABLE\nAS $function$\n  SELECT CASE\n    WHEN raw IS NULL THEN NULL\n    WHEN btrim(replace(raw, '%', '')) ~ '^[0-9]+(\\.[0-9]+)?$'\n      THEN btrim(replace(raw, '%', ''))::numeric\n    ELSE NULL\n  END\n$function$\n"}
+-- [11/12] SELECT rows=1 rowCount=1
+    {"wide_null_must_be_0": "0", "hist_null_must_be_0": "0", "wide_true_expected_0": "0"}
+-- [12/12] SELECT rows=1 rowCount=1
+    {"idx_prefixed_indexes": "102", "constraints_of_12": "12", "views_of_5": "5", "da_expected_4566": "4644", "ocr_legacy_expected_57475": "57475"}
