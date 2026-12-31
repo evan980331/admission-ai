@@ -96,3 +96,9 @@
 - 線A 測試/build：被系統 execution-risk check 阻擋未執行（143 test files+整合11=154 預期；需使用者明確同意在 overlay 執行 test/build 與修 scripts 型別）。
 - 線B Neon 唯讀實測：placement/suitability/evidence/essay 路徑全可執行；修 parseSieveStep 括號組合（原大面積 unknown）、測試 22/22；發現 schools.location 64/64 null、review category/description 4368/4368 null。未寫 DB。reports/longterm2-laneB-neon-readtest.md。
 - 線C D1 已執行：116 READY 2093→2100/PARTIAL 147→140（7列豁免+009432維持PARTIAL），quality v3 dry-run 冪等；D2-D6 證據包待裁決。部署硬化：rate-limit/audit-log/session v2 實作，13 files/93 tests PASS；仍不得公開部署。reports/longterm2-laneC-*.md。
+
+## AI 稽核（2026-12-31）
+- 唯讀稽核，未改 DB。彙總 reports/ai-audit-20261231.md；四線 reports/ai-audit-lane1-115116.md、ai-audit-lane2-ocr.md、ai-audit-lane3-historical-child.md、ai-audit-lane4-docs-app.md。
+- 結論：結構層乾淨（孤兒/重複 0、文件數字全符），語意層有多項系統性問題，先前「完成」口徑過寬。
+- 最嚴重三項：(1) 116 READY 系統性對齊錯位（critical），跨年名額比 ≥3 倍 392/2,162 對（18.1%），需官方 116 索引確認代碼對照、重建 identity、116 READY 重新判定；(2) OCR pending/accepted 大量誤收，目視 pending 列級錯誤 39.2%、accepted general 56.7%，flagged=0 ≠ 正確，general 約 7,856 列需整列重驗 chk/mul/tiebreak；(3) APCS 資料兩年皆假，apcs_requirements 387 列內容為表頭欄位，116 有 27 APCS 系名誤標 READY，需標記禁用並降級誤標列。
+- 其他：111–114 的 198 列僅單校 003 中興（覆蓋約 2.2%）；review_requirements 結構欄 4,368 全 null；116 一階權重全 null 卻標 READY；schools location/type 64/64 null。建議優先序與待裁決項見彙總，未執行。
