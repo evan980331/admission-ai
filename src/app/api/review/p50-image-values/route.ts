@@ -1,7 +1,10 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import { previewImageValues } from "../../../../server/review/p50";
 
 /** Read-only preview of a report-code image row (for mapping-amend summaries). */
 export async function GET(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/review/p50-image-values", "GET");
+  if (denied) return denied;
   try {
     const q = new URL(req.url).searchParams;
     const school = q.get("school") ?? "";

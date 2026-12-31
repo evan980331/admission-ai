@@ -85,3 +85,33 @@
 - 最終：115 READY 2,206/PARTIAL 0；116 READY 2,093/PARTIAL 147（detail78+APCS61+subject8；與 laneC 預測 2,100/140 差異=subjectRequirements 7 列不洗白）；111-114 NULL 198 未動；da 4,644、wide 4,644、sieve 9,622 未動。冪等複驗 changed=0。
 - 待裁決觀察：115 READY 6 列無 screening_subject_rules 且無標記（008432/009432/020672/023292/031222/050752），前 4 碼 116 為 subject PARTIAL，跨年口徑不一致，未動。
 - 詳見 reports/longterm-laneA-decisions.md；SQL sql/longterm-laneA-*.sql。
+
+## 長程續跑三線（2026-12-31，整合 commit 同步）
+
+- **線A app 整合 + auth**（`reports/longterm-laneA-app-integration.md`）：
+  模組層（階段 4–10）接回 repo，58 檔（新增 36＋修改 22）：domain 模組
+  （演算法契約／落點非機率／適合／證據／文章）、compute API
+  （placement／suitability／evidence／essay-check，純計算不落盤、
+  資料不足回 null+reason）與 `/analysis` 最小頁；admin token auth
+  過渡方案已實作並接上全部 16 個 review／OCR-review 端點
+  （route-guard 分類、fail-closed、401/403、簽章 cookie、CSRF header、
+  登入節流）。整合測試 12 files／87 tests 全過；整合檔 typecheck
+  0 錯誤。未驗證：DB 查詢未對 Neon 實測、完整 suite 未全跑；
+  IdP／MFA／owner 隔離／寫入稽核未實作，部署清單全過前不得公開部署。
+- **線B 6 列口徑 + 回測需求**（`reports/longterm-laneB-6rows-backtest.md`，
+  唯讀、0 DB 修改）：115 READY 6 列無 screening_subject_rules 為純術科
+  篩選來源真相，非缺口、不補標 PARTIAL；口徑不一致在 116 側
+  （subjectRequirements 8 列全為純術科形狀，7 列疑誤標、1 列另有真缺口，
+  是否移除標記屬 quality 政策裁決，僅 dry-run 未產 UPDATE）。
+  回測：現有標籤僅中興 111–114 彙總 198 列、個人層級 0；先做校系層級
+  門檻／通過率回測，個人機率待自願回報或授權資料，維持 null。
+- **線C 全庫對帳 + 文件同步**（`reports/longterm-laneC-reconcile-docs.md`，
+  唯讀）：44 表 + 6 views 全數可查，115/116 與官方索引一致、子表孤兒
+  列 0；文件數字修正（admission_schedule 4,446、views 共 6、
+  identity 缺 78 detail 列實測、APCS 缺失合計 63）已同步至
+  README／AGENTS／PROJECT_STATUS／docs/DEPLOY-CHECKLIST，
+  並依線A 較新事實修正 auth／整合狀態敘述。部署結論維持不得公開部署
+  （憑證輪替未確認、部署環境 token 未實測等阻擋項未過）。
+- 本段與上述三份報告隨長程整合 commit 入庫（基線 main `9610cfa`）；
+  DB 本次未修改。桌面 BLOCKED 項目（116 detail 78、APCS 63、子表
+  VALUES、原始照片）不變。

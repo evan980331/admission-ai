@@ -1,3 +1,4 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import { NextResponse } from "next/server";
 import {
   loadCandidates,
@@ -18,6 +19,8 @@ import {
  * Research_only. Never writes to formal admission tables.
  */
 export async function GET(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/ocr-review/queue", "GET");
+  if (denied) return denied;
   const { searchParams } = new URL(req.url);
   const summary = searchParams.get("summary") === "1";
 

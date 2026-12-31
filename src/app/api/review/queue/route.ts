@@ -1,6 +1,9 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import { buildQueue } from "../../../../server/review/store";
 
 export async function GET(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/review/queue", "GET");
+  if (denied) return denied;
   try {
     const report = new URL(req.url).searchParams.get("report") ?? undefined;
     const items = buildQueue(report);

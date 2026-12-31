@@ -1,3 +1,4 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import { NextResponse } from "next/server";
 import { saveDecision, type OcrReviewStatus, type OcrReviewDecision, RUN_ID } from "@/lib/ocr-review";
 
@@ -14,6 +15,8 @@ import { saveDecision, type OcrReviewStatus, type OcrReviewDecision, RUN_ID } fr
  * }
  */
 export async function POST(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/ocr-review/submit", "POST");
+  if (denied) return denied;
   let body: unknown;
   try {
     body = await req.json();

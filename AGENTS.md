@@ -13,15 +13,17 @@
 5. null = 缺漏，永不補 0、不以跨年值或索引摘要推測填充；選填資料缺漏記 warning，不當 error。
 6. 測試資料必須標 `research_only`，絕不假裝成官方資料。
 7. 驗證失敗即停：不繞過 validation、不手寫資料、不放寬規則求通過。
-8. 無 authentication 的寫入端點不得公開部署；app 僅限本機／受信任網路，
-   直到 auth 完成並驗證。
+8. 寫入端點必須有 authentication（admin token 守衛已實作、fail-closed；
+   新增端點須登記 route-guard 分類）；部署清單（含 token 設定實測、
+   憑證輪替）全過前不得公開部署，app 僅限本機／受信任網路。
 
 ## 現況與現階段任務（P0 checkpoint 後，2026-12-31）
 
 - P0（資料庫補完）已執行至 checkpoint：`department_admissions` 4,644 列
   （115 `READY`2,206/`PARTIAL`0；116 2,240 列 `READY`2,093/`PARTIAL`147；
   111–114 NULL 198）；`sieve_standard_ocr` 9,622 列 flagged 0；
-  git `main` = `4645c39`（`docs/p0/`），DB 備份 branch `p0-baseline-20261231`。
+  git 以 `main` = `9610cfa` 為基線隨長程整合 commit 同步（`docs/p0/` 已同步），
+  DB 備份 branch `p0-baseline-20261231`。
   細節見 README「目前實際進度」與 `docs/p0/`。
 - 舊 P4.1 階段限制（10 校 496 筆、gate FAIL 禁 import）**已由後續階段
   取代，不再適用**；但其精神保留：parser 修復須另開任務並附 regression
@@ -34,9 +36,13 @@
 - 桌面 BLOCKED（檔案僅在桌面 `D:\落點`）：116 detail 78 補採集、
   APCS 63 parser 修復與重解析、子表 VALUES 產生、111–114 原始照片。
   桌面一鍵包見 `docs/p0/desktop-pack/`。
-- 長程階段（依序）：文件真相同步 → 桌面一鍵包 → 演算法就緒層 →
-  落點模組（非機率）→ 適合程度 → 學習歷程證據 → 申請文章分析 →
-  機率回測前置 → App/API 完整性（auth、部署前檢查）。
+- 長程模組層（階段 4–10）**已整合進 repo**（`src/domain/`、
+  `src/server/analysis|auth|prediction`、compute API、`/analysis` 頁；
+  整合測試 12 files／87 tests 全過，見
+  `docs/p0/reports/longterm-laneA-app-integration.md`）；
+  落點／機率／適合／推薦維持分開、機率 gate 未過前維持 null。
+  桌面一鍵包已備；auth 為 admin token 過渡方案（已實作，IdP／MFA／
+  owner 隔離／寫入稽核未實作），公開部署仍須過部署清單。
 
 ## 資料庫準則
 - 年度資料永不覆寫；同校系不同年度 = 不同 record。

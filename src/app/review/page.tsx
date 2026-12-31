@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { adminFetch } from "@/lib/admin-fetch";
+import { AdminTokenBar } from "@/components/AdminTokenBar";
 
 interface QueueItem {
   key: string;
@@ -101,16 +103,16 @@ export default function ReviewPage() {
   const [pendingScroll, setPendingScroll] = useState(false);
 
   const loadAll = useCallback(async (rep: string) => {
-    const rr = await fetch("/api/review/reports");
+    const rr = await adminFetch("/api/review/reports");
     setReports(((await rr.json()).reports ?? []) as ReportInfo[]);
-    const q = await fetch(`/api/review/queue?report=${encodeURIComponent(rep)}`);
+    const q = await adminFetch(`/api/review/queue?report=${encodeURIComponent(rep)}`);
     setItems((((await q.json()).items ?? []) as QueueItem[]));
     try {
-      const qq = await fetch(`/api/review/quality?report=${encodeURIComponent(rep)}`);
+      const qq = await adminFetch(`/api/review/quality?report=${encodeURIComponent(rep)}`);
       setQuality(await qq.json());
     } catch { setQuality(null); }
     try {
-      const bb = await fetch("/api/review/blocks");
+      const bb = await adminFetch("/api/review/blocks");
       setBlocks(((await bb.json()).body ?? "") as string);
     } catch { setBlocks(""); }
   }, []);
@@ -134,7 +136,7 @@ export default function ReviewPage() {
     setOcc(o);
     setEditIdx(null);
     setMsg("");
-    const r = await fetch(`/api/review/task?report=${encodeURIComponent(rep)}&code=${encodeURIComponent(c)}&occ=${o}`);
+    const r = await adminFetch(`/api/review/task?report=${encodeURIComponent(rep)}&code=${encodeURIComponent(c)}&occ=${o}`);
     setTask(await r.json());
   }, []);
 
@@ -154,7 +156,7 @@ export default function ReviewPage() {
         body.value = editVal;
         if (editReason.trim()) body.reason = editReason;
       }
-      const r = await fetch("/api/review/submit", {
+      const r = await adminFetch("/api/review/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
@@ -177,12 +179,13 @@ export default function ReviewPage() {
 
   const showHist = useCallback(async (c: string, o: number) => {
     setHistCode(`${c}#${o}`);
-    const r = await fetch(`/api/review/history?report=${encodeURIComponent(report)}&code=${encodeURIComponent(c)}&occ=${o}`);
+    const r = await adminFetch(`/api/review/history?report=${encodeURIComponent(report)}&code=${encodeURIComponent(c)}&occ=${o}`);
     setHist(((await r.json()).records ?? []) as unknown[]);
   }, [report]);
 
   return (
     <main style={{ display: "flex", height: "100vh", fontFamily: "system-ui, sans-serif", fontSize: 14 }}>
+      <AdminTokenBar />
       {/* A. queue */}
       {!collapsed && (
         <aside style={{ width: 320, minWidth: 320, borderRight: "1px solid #ccc", overflowY: "auto", padding: 12 }}>

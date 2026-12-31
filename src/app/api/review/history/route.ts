@@ -1,6 +1,9 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import { loadRecords } from "../../../../server/review/store";
 
 export async function GET(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/review/history", "GET");
+  if (denied) return denied;
   try {
     const q = new URL(req.url).searchParams;
     const code = q.get("code") ?? "";

@@ -1,6 +1,9 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import { buildP50Queue } from "../../../../server/review/p50";
 
-export async function GET(): Promise<Response> {
+export async function GET(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/review/p50-queue", "GET");
+  if (denied) return denied;
   try {
     const q = buildP50Queue();
     return Response.json(q);

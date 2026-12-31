@@ -1,7 +1,10 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import { getTask } from "../../../../server/review/store";
 import { auditFor, deriveAxes } from "../../../../server/review/audit";
 
 export async function GET(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/review/task", "GET");
+  if (denied) return denied;
   try {
     const q = new URL(req.url).searchParams;
     const code = q.get("code") ?? "";

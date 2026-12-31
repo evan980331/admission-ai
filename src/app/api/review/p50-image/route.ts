@@ -1,3 +1,4 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -17,6 +18,8 @@ function resolveStrip(rel: string): string | null {
 }
 
 export async function GET(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/review/p50-image", "GET");
+  if (denied) return denied;
   try {
     const rel = new URL(req.url).searchParams.get("strip") ?? "";
     const abs = resolveStrip(rel);

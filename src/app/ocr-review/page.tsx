@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { adminFetch } from "@/lib/admin-fetch";
+import { AdminTokenBar } from "@/components/AdminTokenBar";
 
 type Status = "pending" | "verified" | "rejected" | "unreadable" | "unresolved";
 
@@ -119,7 +121,7 @@ export default function OcrReviewPage() {
       if (year) params.set("year", String(year));
       if (schoolCode) params.set("schoolCode", schoolCode);
       if (statusFilter) params.set("status", statusFilter);
-      const res = await fetch(`/api/ocr-review/queue?${params.toString()}`, {
+      const res = await adminFetch(`/api/ocr-review/queue?${params.toString()}`, {
         cache: "no-store",
       });
       const j = (await res.json()) as QueueResponse & { error?: string };
@@ -155,7 +157,7 @@ export default function OcrReviewPage() {
       if (st === "rejected") {
         notes = prompt("標記理由（來源本身缺漏／不適用）：") ?? null;
       }
-      const res = await fetch("/api/ocr-review/submit", {
+      const res = await adminFetch("/api/ocr-review/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -418,6 +420,7 @@ export default function OcrReviewPage() {
     return (
       <main style={{ padding: 24, maxWidth: 700, margin: "0 auto", fontFamily: "system-ui, sans-serif" }}>
         <h1>OCR 候選複核</h1>
+        <AdminTokenBar />
         {loading ? <div>載入中…</div> : error && <div style={{ color: "#b00" }}>{error}</div>}
       </main>
     );
@@ -432,6 +435,7 @@ export default function OcrReviewPage() {
         </span>
       </header>
 
+      <AdminTokenBar />
       <div style={{ flex: 1, overflow: "hidden", display: "flex" }}>
         {/* Left: directory */}
         <aside style={{ width: "30%", minWidth: 260, maxWidth: 420, background: "#fff", borderRight: "1px solid #e5e7eb", overflowY: "auto", display: "flex", flexDirection: "column" }}>

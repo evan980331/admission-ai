@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { adminFetch } from "@/lib/admin-fetch";
+import { AdminTokenBar } from "@/components/AdminTokenBar";
 
 interface P50Issue { kind: string; detail: string; source: string; }
 interface P50Item {
@@ -74,7 +76,7 @@ export default function P50Workbench() {
   const dragRef = useRef<{ x: number; y: number; tx: number; ty: number } | null>(null);
 
   const loadQueue = useCallback(async () => {
-    const r = await fetch("/api/review/p50-queue");
+    const r = await adminFetch("/api/review/p50-queue");
     const j = await r.json();
     setItems(j.items ?? []);
     setCounts(j.counts ?? {});
@@ -86,7 +88,7 @@ export default function P50Workbench() {
     setKey(k);
     setMsg("");
     setErr("");
-    const r = await fetch(`/api/review/p50-task?key=${encodeURIComponent(k)}`);
+    const r = await adminFetch(`/api/review/p50-task?key=${encodeURIComponent(k)}`);
     const j = (await r.json()) as P50Task;
     if (!r.ok) { setErr("讀取失敗"); setTask(null); return; }
     setTask(j);
@@ -111,7 +113,7 @@ export default function P50Workbench() {
     // 下一筆：同篩選條件下第一筆待審；跳過不留紀錄（保持待審）。
     // 注意：直接讀取最新佇列，避免在 setState updater 內做副作用。
     try {
-      const r = await fetch("/api/review/p50-queue");
+      const r = await adminFetch("/api/review/p50-queue");
       const j = await r.json();
       const list: P50Item[] = (j.items ?? []).filter((i: P50Item) =>
         filter === "all" || i.status === filter || i.issues.some((x) => x.kind === filter));
@@ -139,7 +141,7 @@ export default function P50Workbench() {
     }
     if (task?.image?.imageSha) body.imageSha = task.image.imageSha;
     if (task) body.evidence = task.item.issues.map((x) => `${x.kind}:${x.source}`);
-    const r = await fetch("/api/review/p50-submit", {
+    const r = await adminFetch("/api/review/p50-submit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -159,7 +161,7 @@ export default function P50Workbench() {
     const nc = mapCode.trim();
     if (!/^\d{6}$/.test(nc)) { setErr("報表代碼須為六位數字。"); return; }
     try {
-      const r = await fetch(`/api/review/p50-image-values?school=${encodeURIComponent(task.item.school)}&code=${encodeURIComponent(nc)}`);
+      const r = await adminFetch(`/api/review/p50-image-values?school=${encodeURIComponent(task.item.school)}&code=${encodeURIComponent(nc)}`);
       const j = await r.json();
       setMapSummary({ newCode: nc, target: j.found ? { name: j.name ?? null, quota: j.quota ?? null, eq: j.eq ?? null } : null });
     } catch (e) { setErr(String(e)); }
@@ -187,7 +189,7 @@ export default function P50Workbench() {
     }
     if (task.image?.imageSha) body.imageSha = task.image.imageSha;
     body.evidence = task.item.issues.map((x) => `${x.kind}:${x.source}`);
-    const r = await fetch("/api/review/p50-submit", {
+    const r = await adminFetch("/api/review/p50-submit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -300,6 +302,7 @@ export default function P50Workbench() {
 
   return (
     <main style={{ display: "flex", height: "100vh", fontFamily: "system-ui, sans-serif", fontSize: 14 }}>
+      <AdminTokenBar />
       {/* 左：佇列 */}
       <aside style={{ width: 300, minWidth: 300, overflowY: "auto", borderRight: "1px solid #ccc", padding: 12 }}>
         <strong>P5.0 審查佇列</strong>

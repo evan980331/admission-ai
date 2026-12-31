@@ -1,3 +1,4 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import { NextResponse } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
@@ -15,6 +16,8 @@ import path from "node:path";
  * Only files under the workspace data/raw tree are served.
  */
 export async function GET(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/ocr-review/image", "GET");
+  if (denied) return denied;
   const { searchParams } = new URL(req.url);
   const rawPath = searchParams.get("path") || "";
   if (!rawPath) {

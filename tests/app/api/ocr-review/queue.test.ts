@@ -1,4 +1,6 @@
-import { describe, expect, it, vi, beforeEach } from "vitest";
+// Updated by longterm lane A: admin guard now protects this endpoint;
+// existing cases authenticate with ADMISSION_ADMIN_TOKEN, plus a 401 case.
+import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 
 const mockLoadCandidates = vi.fn();
 const mockCountByStatus = vi.fn();
@@ -34,9 +36,20 @@ function statusOf(i = 0): number | undefined {
   return mockStatus.mock.calls[i]?.[0];
 }
 
+const ADMIN = "test-admin-token-0123456789abcdef";
+
 beforeEach(() => {
   vi.resetAllMocks();
+  process.env.ADMISSION_ADMIN_TOKEN = ADMIN;
 });
+
+afterEach(() => {
+  delete process.env.ADMISSION_ADMIN_TOKEN;
+});
+
+function authed(url: string): Request {
+  return new Request(url, { headers: { Authorization: `Bearer ${ADMIN}` } });
+}
 
 describe("GET /api/ocr-review/queue", () => {
   it("returns paginated candidates with risk counts", async () => {
@@ -49,7 +62,7 @@ describe("GET /api/ocr-review/queue", () => {
     mockCountByStatus.mockReturnValue({ pending: 0, verified: 0, rejected: 0, unreadable: 0, unresolved: 0 });
     mockCountByRiskLevel.mockReturnValue({ high: 0, medium: 0, low: 0 });
 
-    const req = new Request("http://localhost/api/ocr-review/queue?year=114&riskLevel=high&page=1&limit=50");
+    const req = authed("http://localhost/api/ocr-review/queue?year=114&riskLevel=high&page=1&limit=50");
     await GET(req);
 
     expect(mockLoadCandidates).toHaveBeenCalledWith({
@@ -65,14 +78,14 @@ describe("GET /api/ocr-review/queue", () => {
   });
 
   it("rejects invalid year", async () => {
-    const req = new Request("http://localhost/api/ocr-review/queue?year=999");
+    const req = authed("http://localhost/api/ocr-review/queue?year=999");
     await GET(req);
     expect(statusOf(0)).toBe(400);
     expect(bodyOf(0)).toMatchObject({ ok: false, error: expect.stringContaining("year") });
   });
 
   it("rejects invalid riskLevel", async () => {
-    const req = new Request("http://localhost/api/ocr-review/queue?riskLevel=extreme");
+    const req = authed("http://localhost/api/ocr-review/queue?riskLevel=extreme");
     await GET(req);
     expect(statusOf(0)).toBe(400);
     expect(bodyOf(0)).toMatchObject({ ok: false, error: expect.stringContaining("riskLevel") });
@@ -89,7 +102,7 @@ describe("GET /api/ocr-review/queue", () => {
       byStatus: { pending: 1603, verified: 0, rejected: 0, unreadable: 0, unresolved: 0 },
     });
 
-    const req = new Request("http://localhost/api/ocr-review/queue?summary=1");
+    const req = authed("http://localhost/api/ocr-review/queue?summary=1");
     await GET(req);
 
     expect(mockGetReviewQueueSummary).toHaveBeenCalled();
@@ -98,5 +111,10 @@ describe("GET /api/ocr-review/queue", () => {
       researchOnly: true,
       summary: { total: 1603, high: 1601, medium: 2, low: 0 },
     });
+  });
+  it("rejects unauthenticated requests with 401 (admin guard)", async () => {
+    const res = await GET(new Request("http://localhost/api/ocr-review/queue?year=114"));
+    expect((res as unknown as Response).status).toBe(401);
+    expect(mockLoadCandidates).not.toHaveBeenCalled();
   });
 });

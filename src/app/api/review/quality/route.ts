@@ -1,3 +1,4 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import { reportQuality, deptQuality, fieldQuality } from "../../../../server/review/quality";
 
 /**
@@ -6,6 +7,8 @@ import { reportQuality, deptQuality, fieldQuality } from "../../../../server/rev
  * Universe total is always "unknown"; no overall coverage percent is reported.
  */
 export async function GET(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/review/quality", "GET");
+  if (denied) return denied;
   try {
     const q = new URL(req.url).searchParams;
     const report = q.get("report") ?? undefined;

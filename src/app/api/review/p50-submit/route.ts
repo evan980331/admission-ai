@@ -1,3 +1,4 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import { submitDecision, validateDecision, type P50Action, type P50MappingInput } from "../../../../server/review/p50";
 
 function asMapping(v: unknown): P50MappingInput | undefined {
@@ -13,6 +14,8 @@ function asMapping(v: unknown): P50MappingInput | undefined {
 }
 
 export async function POST(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/review/p50-submit", "POST");
+  if (denied) return denied;
   let body: unknown;
   try {
     body = await req.json();

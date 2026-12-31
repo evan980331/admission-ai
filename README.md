@@ -12,10 +12,10 @@
 | 功能 | 說明 | 狀態 |
 |---|---|---|
 | 客觀錄取機率 | 以歷史分數與招生名額為基礎的統計估計，須經回測驗證 | 規劃中（無標籤結果前不產機率數字） |
-| 適合程度 | 科系與考生興趣／能力的匹配參考，非機率 | 規劃中 |
-| 學習歷程證據 | 審查資料項目整理，協助考生盤點佐證材料，不評分 | 規劃中 |
-| 申請文章分析 | 備審文件結構檢查輔助，不代寫、不保證效果 | 規劃中 |
-| 落點分析 | 個人分數與歷史篩選標準的比對參考，非機率（平台模組之一） | 規劃中 |
+| 適合程度 | 科系與考生興趣／能力的匹配參考，非機率 | 最小實作（效度未驗證） |
+| 學習歷程證據 | 審查資料項目整理，協助考生盤點佐證材料，不評分 | 最小實作（不評分） |
+| 申請文章分析 | 備審文件結構檢查輔助，不代寫、不保證效果 | 最小實作（結構檢查，不評分） |
+| 落點分析 | 個人分數與歷史篩選標準的比對參考，非機率（平台模組之一） | 最小實作（逐年比對，機率維持 null） |
 
 **名詞紅線**：文件中「落點」「機率」「適合」「推薦」不可混用；
 任何未經回測的數字一律不得稱為準確率。
@@ -30,28 +30,29 @@
 | Acquisition（單分頁 CDP、PENDING／LOAD_REQUIRED） | `src/data/acquisition/`、`scripts/admission-acquire.ts` | 已實作 |
 | 學校／系組 inventory（64 校） | `src/data/discovery/official/application115/` | 已實作 |
 | Normalization（DB 來源、dry-run、reconcile） | `src/data/normalization/admission115.ts`、`scripts/normalize-admission-115.ts` | 已實作 |
-| App／API（31 routes，fit-check eligibility 已接線；錄取機率明示 unavailable） | `src/app/`、`src/server/` | 已實作，**無 authentication，僅限本機／受信任網路，不得公開部署** |
+| App／API（fit-check eligibility 已接線；錄取機率明示 unavailable；長程 compute 端點 placement／suitability／evidence／essay-check 已接線） | `src/app/`、`src/server/` | 已實作；**admin token auth 已實作**（review／OCR-review 守衛 fail-closed，未設定 `ADMISSION_ADMIN_TOKEN` 時管理端點全擋），**部署清單未全過前僅限本機／受信任網路，不得公開部署** |
 | Prediction 介面 | `src/server/prediction/`（僅 types，一律回 null + 警告） | 介面佔位，未實作模型 |
 | 學生／志願 domain types | `src/domain/student/` | types only |
-| 落點 UI、AI 聊天、embedding、機率模型 | — | 規劃中（不存在） |
+| AI 聊天、embedding、機率模型 | — | 規劃中（不存在）；`/analysis` 最小頁已實作 |
 
 ## 目前實際進度（P0 checkpoint，2026-12-31）
 
-- Git：`main` = `4645c39`（`docs/p0/` checkpoint 文件；app 程式碼基線 `2c8fce8`）。
+- Git：本文件以 `main` = `9610cfa` 為基線，隨長程整合 commit 同步
+  （app 整合基線 `2c8fce8`，`docs/p0/` 已同步）。
   DB 備份 branch：`p0-baseline-20261231`。
 - `department_admissions` 共 **4,644** 列：
   - 115：2,206 列（`READY` 2,206／`PARTIAL` 0；`001012` 測試 52 列已刪，
     001 校 73 列轉 READY）；
   - 116：2,240 列（官方索引母體全數入庫；`READY` 2,093／`PARTIAL` 147
-    = 未採集 detail 78 + APCS 條件缺失 61 + subjectRequirements 未解析 8）；
+    = 未採集 detail 78（含 2 列同時缺 APCS）+ APCS 條件缺失 61 + subjectRequirements 未解析 8；APCS 缺失合計 63 列）；
   - 111–114：198 列，`quality_status` 為 NULL（歷史年度無完整官方系碼清單，
     不得用 115 名稱回填冒充歷史系名）。
 - 44 個 116 索引外 404 系碼已確認為 115 後消失之系碼，不建 116 列。
-- 子表：`departments` 2,284、`department_year_identity` 4,566、
-  `review_requirements`／`admission_schedule` 各 4,368、
+- 子表：`departments` 2,284、`department_year_identity` 4,566（115:2,206／116:2,162；78 detail 列尚無 identity，2026-12-31 全庫對帳實測）、
+  `review_requirements` 4,368、`admission_schedule` 4,446（116 全 2,240 列含索引重建列；review_requirements 116 僅 2,162，78 detail 列缺）、
   `second_stage_items` 8,267（`001012` 52 列測試垃圾列已刪除，剩官方 3 列）、
   `apcs_requirements` 387（全為 115，116 = 0，見缺口）。
-- DB 整理：14 indexes、5 views、12 validated constraints 已套用。
+- DB 整理：14 indexes、5 views（全庫 views 共 6，含既有 `v_admission_115_116`）、12 validated constraints 已套用；全庫約束 573 項 unvalidated = 0。
 - 111–114 篩選標準 OCR：新管線（二值化→格線模板→去格線→分欄→逐欄 OCR→
   code 錨定）驗證正確率 97.7%（26 列人工真值 650 格）；全量 256/256 張完成，
   `sieve_standard_ocr` 9,622 列（111:2,420／112:2,438／113:2,419／114:2,345），
@@ -77,8 +78,10 @@
 - `008432`、`009432`（術科系，`table.tech` 版面）二階權重完整性待與來源逐格核對。
 - 111–114 無完整同年度官方系碼／系名 inventory；p80 對映系名為 115 回填，
   不得作正式歷史系名。
-- App／API 無 authentication，review／OCR-review 寫入端點可被任何能連到
-  的人寫入——**僅限本機／受信任網路，禁止公開部署**。
+- App／API admin auth 已實作（過渡方案：env 共享 token + 簽章 cookie，
+  見 `docs/longterm/auth-and-deploy.md`）；IdP／MFA／owner 隔離／寫入稽核
+  未實作，且憑證輪替未確認——**部署清單全過前僅限本機／受信任網路，
+  禁止公開部署**。
 
 ## 技術架構
 
@@ -122,3 +125,17 @@ npm run dev
 
 錄取機率計算與宣稱、模型準確率宣稱、AI chatbot、OpenAI API、embedding、
 爬 com.tw、大量爬蟲、無 auth 下公開部署、以及為通過驗證而放寬規則或手寫資料。
+
+## 長程模組層進度（階段 4–10，已整合進 repo）
+
+模組邏輯已接回 repo（`src/domain/`、`src/server/`、compute API 與
+`/analysis` 最小頁）；模組層 44 tests 全綠，整合後 `tests/longterm/`
+等 12 files／87 tests 全過（2026-12-31 實跑，見
+`docs/p0/reports/longterm-laneA-app-integration.md`）：
+演算法就緒契約（階段4）、落點逐年比對非機率（5）、適合程度匹配（6，
+效度未驗證）、學習歷程證據盤點（7，不評分）、申請文章結構檢查（8，
+不代寫不評分）、機率回測框架與 readiness gate（9，對現有資料正確回
+not-ready，無標籤不產機率）、route-guard 分類+fail-closed 與 admin
+token auth（10，已實作過渡方案；IdP／MFA／稽核未實作，部署檢查清單
+見 `docs/DEPLOY-CHECKLIST.md` 與 `docs/longterm/auth-and-deploy.md`）。
+效度／回測未驗證前不宣稱為已驗證產品功能。

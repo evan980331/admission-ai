@@ -1,6 +1,9 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import { submit, validateSubmit, type Action } from "../../../../server/review/store";
 
 export async function POST(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/review/submit", "POST");
+  if (denied) return denied;
   let body: unknown;
   try {
     body = await req.json();

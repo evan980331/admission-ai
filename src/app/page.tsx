@@ -12,6 +12,10 @@ export default function Home() {
         <li>歷史年度資料不覆寫， schema 支援全台校系擴充</li>
         <li>客觀篩選條件、適合度與二階準備分開評估</li>
       </ul>
+      <ul>
+        <li><a href="/fit-check">規則型資格判定（fit-check）</a></li>
+        <li><a href="/analysis">落點（非機率）／適合程度／學習歷程證據／文章結構檢查</a></li>
+      </ul>
       <p>
         文件：
         <code>docs/research/P0-market.md</code>、

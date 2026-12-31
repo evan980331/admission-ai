@@ -1,8 +1,11 @@
+import { requireRouteAccess } from "@/server/auth/admin-auth";
 import fs from "node:fs";
 import path from "node:path";
 
 /** GET /api/review/blocks — serves the acquisition block list (read-only). */
-export async function GET(): Promise<Response> {
+export async function GET(req: Request): Promise<Response> {
+  const denied = requireRouteAccess(req, "/api/review/blocks", "GET");
+  if (denied) return denied;
   try {
     const md = fs.readFileSync(
       path.join(process.cwd(), "data", "research", "acquisition", "blocks.md"),

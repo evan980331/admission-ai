@@ -19,8 +19,10 @@
 - Next.js 14 + TypeScript + ESLint + Prettier
 - PostgreSQL on Neon（app 用 `@neondatabase/serverless`；migration／scripts 用 `pg`）
 - Raw SQL migrations（可重複部署，`schema_migrations` 追蹤；migrations 至 021）
-- App／API：31 routes，fit-check eligibility 已接線，錄取機率明示 unavailable；
-  **無 authentication，僅限本機／受信任網路，不得公開部署**
+- App／API：fit-check eligibility 已接線，錄取機率明示 unavailable；
+  長程 compute 端點（placement／suitability／evidence／essay-check）已接線；
+  **admin token auth 已實作（fail-closed），部署清單未全過前僅限
+  本機／受信任網路，不得公開部署**
 - 測試：vitest（143 test files／1,635 tests）
 - typecheck（`tsc --noEmit`）與 lint 全綠為合併前門檻
 - 秘密僅進 `.env.local` / Neon secrets，永不進 Git
@@ -48,15 +50,15 @@
 
 | 表／項目 | 數字 | 備註 |
 |---|---|---|
-| `department_admissions` | 4,644 | 115:2,206（READY 2,206/PARTIAL 0）；116:2,240（READY 2,093/PARTIAL 147 = detail 78+APCS 61+subject 8）；111–114:198（quality NULL） |
+| `department_admissions` | 4,644 | 115:2,206（READY 2,206/PARTIAL 0）；116:2,240（READY 2,093/PARTIAL 147 = detail 78（含 2 列同時缺 APCS）+APCS 61+subject 8；APCS 缺失合計 63）；111–114:198（quality NULL） |
 | `departments` | 2,284 | 含 116 索引重建 +78 |
-| `department_year_identity` | 4,566 | P0 階段1 新增 4,368（115:2,206／116:2,162）；78 列索引重建後是否補 identity 待驗證查詢確認 |
-| `review_requirements` / `admission_schedule` | 各 4,368 | 115+116（116 含索引摘要重建列） |
+| `department_year_identity` | 4,566 | 115:2,206／116:2,162／111–114:198；78 detail 列尚無 identity（全庫對帳實測，待 detail 補採集後補建） |
+| `review_requirements` / `admission_schedule` | 4,368 / 4,446 | review 116:2,162（78 detail 列缺）；schedule 116:2,240（含索引重建列） |
 | `second_stage_items` | 8,267 | `001012` 52 列測試垃圾列已刪除（2026-12-31），剩官方 3 列 |
 | `apcs_requirements` | 387 | 全為 115；116 = 0（63 列應有，parser 缺陷） |
 | `sieve_standard_ocr` | 9,622 | 111:2,420/112:2,438/113:2,419/114:2,345；accepted 4,404、pending(clean) 5,215、rejected 3、flagged 0 |
 | `ocr_cell_results`（舊） | 57,475 | superseded／不可用，保留追溯 |
-| 索引／views／constraints | 14 / 5 / 12 validated | P0 整理套用 |
+| 索引／views／constraints | P0 新增 14 / 5 / 12 validated | 全庫 views 6、全庫約束 573 項 unvalidated=0、索引 190 |
 | 備份 branch | `p0-baseline-20261231` | P0 寫入前基線 |
 
 - 116 母體：官方索引 2,240 全數入庫；78 列未採集 detail，以官方索引摘要
@@ -76,7 +78,7 @@
 - P0（2026-12-30～31）：115/116 對帳閉合；116 78 列索引摘要重建入庫；
   OCR 方法重做與全量 256/256、review flagged 4,407→0；
   DB 整理（索引/views/constraints）；checkpoint 入庫 `docs/p0/`
-  （git `main` = `4645c39`）。
+  （以 git `main` = `9610cfa` 為基線，隨長程整合 commit 同步）。
 
 ## 6. 待裁決／待做／規劃中
 
@@ -90,7 +92,8 @@
   111–114 原始參考照片 manifest。桌面一鍵包已備（步驟/腳本/驗證查詢）。
 - `008432`、`009432` 術科二階權重逐格核對。
 - 長程：演算法就緒層 → 落點（非機率）→ 適合程度 → 學習歷程證據 →
-  申請文章分析 → 機率回測前置（無標籤不產數字）→ auth 與部署前檢查。
+  申請文章分析 → 機率回測前置（無標籤不產數字）→ auth 與部署前檢查
+  （模組整合與 admin auth 已完成，見 §11；部署清單未全過）。
 
 ## 7. 目前問題 / 缺口 / 阻塞
 
@@ -104,7 +107,9 @@
 4. **品質規則三套實作不一致**（大小寫、逐列/逐校、null_reason 字典、
    歷史狀態詞彙）；quality v2 規則已套用（見
    `docs/p0/reports/longterm-laneA-decisions.md`），三套實作收斂待另案。
-5. **無 auth**：寫入端點可被任何能連到的人寫入，禁止公開部署。
+5. **auth 過渡方案**：admin token 守衛已實作（fail-closed，未設定
+   token 時管理端點全擋）；IdP／MFA／owner 隔離／寫入稽核未實作，
+   部署清單全過前禁止公開部署。
 6. **歷史資料來源授權**：CAC fail-closed；合法自動取得 = 0，
    僅人工開頁 + CDP readback。超篩總母體未知，不報完成率。
 7. **憑證暴露**：曾有 Neon 憑證出現在公開 repo 與對話中，須視為已暴露；
@@ -113,10 +118,12 @@
 
 ## 8. 驗證狀態
 
-- DB 對帳：115 2,206／116 2,240 與官方索引一致；wide view 4,644 列。
+- DB 對帳（2026-12-31 全庫唯讀對帳）：44 表 + 6 views 全數可查；115 2,206／116 2,240 與官方索引一致；wide view 4,644 列；子表孤兒列 0；與 checkpoint 差異僅文件數字修正（schedule 4,446、views 共 6、identity 缺 78 實測）。
 - OCR：方法驗證 97.7%；review flagged 0（accepted 4,404/pending 5,215/rejected 3）。
 - Constraints 12/12 VALIDATED；verify 查詢通過（見 `docs/p0/`）。
-- App 測試：143 files／1,635 tests（app 基線 `2c8fce8`）。
+- App 測試：143 files／1,635 tests（app 基線 `2c8fce8`）；長程整合
+  `tests/longterm/` 等 12 files／87 tests 全過（2026-12-31 實跑，
+  完整 suite 未全跑；DB 查詢未對 Neon 實測，見 laneA 報告）。
 
 ## 9. 相關文件索引
 
@@ -133,3 +140,14 @@
 - 禁止無 auth 公開部署；禁止爬 com.tw
 - 測試資料必須標 `research_only`
 - 不得 reset / revert / commit / push（除非使用者明確指示）
+
+## 11. 長程模組層（階段 4–10，已整合進 repo）
+
+04 演算法契約、05 落點（非機率）、06 適合程度（效度未驗證）、
+07 證據、08 文章、09 機率回測 gate（not-ready）、10 route-guard +
+admin token auth 已整合進 repo（`src/domain/`、`src/server/`、
+compute API、`/analysis` 頁）；整合測試 12 files／87 tests 全過。
+IdP／MFA／owner 隔離／寫入稽核未實作；部署前檢查見
+`docs/DEPLOY-CHECKLIST.md` 與 `docs/longterm/auth-and-deploy.md`，
+清單全過前不得公開部署。詳見
+`docs/p0/reports/longterm-laneA-app-integration.md`。
