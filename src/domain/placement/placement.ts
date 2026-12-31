@@ -27,6 +27,8 @@ export interface StepComparison {
 
 export interface YearComparison {
   academicYear: number;
+  /** >1 = same-year instrument subgroups; excluded from median (repairA). */
+  subgroupCountSameYear: number;
   steps: StepComparison[];
   /** Minimum margin across comparable steps (the binding step); null if none comparable. */
   bindingMargin: number | null;
@@ -113,17 +115,46 @@ export function analysePlacement(
       steps.some((s) => s.verdict === "below") ? "below-some-step"
       : steps.every((s) => s.verdict === "above" || s.verdict === "at") ? "above-all-steps"
       : "unknown";
-    years.push({ academicYear: row.academicYear, steps, bindingMargin, verdict });
+    years.push({
+      academicYear: row.academicYear,
+      subgroupCountSameYear: row.subgroupCountSameYear ?? 1,
+      steps, bindingMargin, verdict,
+    });
   }
 
   const comparable = years.filter((y) => y.bindingMargin !== null && y.verdict !== "unknown");
-  if (comparable.length === 0) {
+  // repairA subgroup fix: same-year multi-rows are instrument subgroups
+  // sharing one dept_code (67 groups/1,016 rows in DB), not separate years.
+  // A year with >1 comparable subgroup row (or subgroupCountSameYear > 1)
+  // is ambiguous — which subgroup applies is unknown — so it is excluded
+  // from the median and yearsCompared counts distinct years only. Rows are
+  // never deleted and still appear in `years` for audit.
+  const comparableByYear = new Map<number, YearComparison[]>();
+  for (const y of comparable) {
+    const arr = comparableByYear.get(y.academicYear) ?? [];
+    arr.push(y);
+    comparableByYear.set(y.academicYear, arr);
+  }
+  const medianYears: YearComparison[] = [];
+  for (const [year, rows] of [...comparableByYear.entries()].sort((a, b) => a[0] - b[0])) {
+    if (rows.length > 1 || rows[0].subgroupCountSameYear > 1) {
+      excludedYears.push({
+        academicYear: year,
+        reason: `同年多子組（${Math.max(rows.length, rows[0].subgroupCountSameYear)} 組共用校系代碼，術科樂器子組），無法判定適用子組，不納入 median/yearsCompared`,
+      });
+    } else {
+      medianYears.push(rows[0]);
+    }
+  }
+  if (medianYears.length === 0) {
     const why = history.length === 0
       ? "無歷史篩選標準資料"
-      : "所有年度皆無法比對（資料不可用、標準無法解析或學生級分缺漏）";
+      : comparable.length > 0
+        ? "可比對年度皆為同年多子組，無法判定適用子組"
+        : "所有年度皆無法比對（資料不可用、標準無法解析或學生級分缺漏）";
     return { placement: null, reason: `資料不足：${why}；不產出落點結論` };
   }
-  const medianBindingMargin = median(comparable.map((y) => y.bindingMargin as number));
+  const medianBindingMargin = median(medianYears.map((y) => y.bindingMargin as number));
   const band: PlacementBand =
     medianBindingMargin >= 1 ? "歷年標準之上" : medianBindingMargin <= -1 ? "歷年標準之下" : "歷年標準附近";
 
@@ -135,10 +166,10 @@ export function analysePlacement(
       disclaimer: DISCLAIMER,
       band,
       years,
-      yearsCompared: comparable.length,
-      yearsAbove: years.filter((y) => y.verdict === "above-all-steps").length,
-      yearsBelow: years.filter((y) => y.verdict === "below-some-step").length,
-      yearsUnknown: years.filter((y) => y.verdict === "unknown").length,
+      yearsCompared: medianYears.length,
+      yearsAbove: medianYears.filter((y) => y.verdict === "above-all-steps").length,
+      yearsBelow: medianYears.filter((y) => y.verdict === "below-some-step").length,
+      yearsUnknown: new Set(years.map((y) => y.academicYear)).size - medianYears.length,
       medianBindingMargin,
       excludedYears,
     },

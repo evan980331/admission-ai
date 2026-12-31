@@ -50,6 +50,26 @@ describe("analysePlacement", () => {
     const r = analysePlacement(scores, [row(113, ["國英數A38"])]);
     assert.equal(r.placement, null);
   });
+  it("repairA: same-year multi-subgroup rows excluded from median/yearsCompared", () => {
+    const sub = (year: number, steps: string[], n: number): HistoricalSieveStandard =>
+      ({ ...row(year, steps), subgroupCountSameYear: n, subgroupKey: `001012|${year}|other|無|1` });
+    // 113 has 3 comparable subgroups (would triple-weight), 112 single.
+    const r = analysePlacement(scores, [
+      row(112, ["社會12", "國文13"]),
+      sub(113, ["國文10"], 3), sub(113, ["國文10"], 3), sub(113, ["國文10"], 3),
+    ]);
+    assert.ok(r.placement);
+    assert.equal(r.placement.yearsCompared, 1);
+    assert.equal(r.placement.medianBindingMargin, 1);
+    assert.ok(r.placement.excludedYears.some((e) => e.academicYear === 113));
+  });
+  it("repairA: all comparable years multi-subgroup -> null, no invented band", () => {
+    const sub = (year: number, steps: string[]): HistoricalSieveStandard =>
+      ({ ...row(year, steps), subgroupCountSameYear: 2 });
+    const r = analysePlacement(scores, [sub(113, ["國文10"]), sub(113, ["國文11"])]);
+    assert.equal(r.placement, null);
+    assert.match(r.reason ?? "", /多子組/);
+  });
   it("invalid score -> null + reason", () => {
     const r = analysePlacement({ ...scores, chinese: 99 }, [row(113, ["國文10"])]);
     assert.equal(r.placement, null);

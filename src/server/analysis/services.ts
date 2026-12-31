@@ -48,6 +48,8 @@ export interface PlacementBody {
   };
 }
 
+const OCR_BAN_WARNING =
+  "OCR 使用禁令（repairA）：歷年篩選標準 general 列未通過內容級重驗，chk/mul/tiebreak 不得解讀為無要求或超額篩選依據；本結果僅為 sieve 步驟描述性比對，非機率。";
 const IDENTITY_WARNING =
   "系碼跨年可能更名/重用（department_year_identity 對映未完整前），歷年比對以系碼為鍵，斷鏈年度可能比對到不同系所，請人工確認。";
 
@@ -77,7 +79,7 @@ export async function placementService(
     departmentCode: code,
     selection: { blockCategory, gender },
     availableSelections,
-    warnings: [IDENTITY_WARNING],
+    warnings: [IDENTITY_WARNING, OCR_BAN_WARNING],
   };
   const wrap = (data: PlacementResult): ServiceResult<PlacementBody> => ({
     status: 200,

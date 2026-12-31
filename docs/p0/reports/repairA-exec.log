@@ -1,0 +1,53 @@
+== sql/repairA.sql: 34 statements (single transaction)
+-- [1/34] SELECT rows=1 rowCount=1
+    {"q": "Q1_counts", "total116": "2240", "ready_before": "2100", "partial_before": "140", "name_mismatch": "1112", "quota_mismatch": "3", "identity_union": "1113", "identity_ready": "1081", "identity_partial": "32", "dbname_apcs_ready27": "27", "apcs27_x_identity": "27", "apcs27_idx_apcs": "0", "dbname_nonapcs_partial24": "24", "partial24_x_identity": "24", "partial24_idx_apcs_zian": "24", "apcs_tok
+-- [2/34] SELECT rows=3 rowCount=3
+    {"q": "Q2_transition", "before_status": "PARTIAL", "new_status": "PARTIAL", "n": "140", "reason_changed": "32"}
+    {"q": "Q2_transition", "before_status": "READY", "new_status": "PARTIAL", "n": "1081", "reason_changed": "1081"}
+    {"q": "Q2_transition", "before_status": "READY", "new_status": "READY", "n": "1019", "reason_changed": "0"}
+-- [3/34] SELECT rows=7 rowCount=7
+    {"q": "Q3_final_distribution", "new_status": "PARTIAL", "new_reason": "identity_mismatch", "n": "1081"}
+    {"q": "Q3_final_distribution", "new_status": "READY", "new_reason": "<NULL>", "n": "1019"}
+    {"q": "Q3_final_distribution", "new_status": "PARTIAL", "new_reason": "detail_not_captured,sourceHtmlSha256,parserVersion,screeningSubjectRules,secondStageItems,reviewRequirements,screeningSequences,techScreening,admissionScheduleDates,evidenceChain,quotaIndexSummaryUnverified", "n": "76"}
+    {"q": "Q3_final_distribution", "new_status": "PARTIAL", "new_reason": "apcsRequirementsMissing,identity_mismatch", "n": "32"}
+    {"q": "Q3_final_distribution", "new_status": "PARTIAL", "new_reason": "apcsRequirementsMissing", "n": "29"}
+    {"q": "Q3_final_distribution", "new_status": "PARTIAL", "new_reason": "detail_not_captured,sourceHtmlSha256,parserVersion,screeningSubjectRules,secondStageItems,reviewRequirements,screeningSequences,techScreening,admissionScheduleDates,evidenceChain,quotaIndexSummaryUnverified,apcsRequirements", "n": "2"}
+    {"q": "Q3_final_distribution", "new_status": "PARTIAL", "new_reason": "secondStageItems", "n": "1"}
+-- [4/34] SELECT rows=1 rowCount=1
+    {"q": "Q4_apcs_fake_table", "apcs_rows": "387", "apcs_admissions": "63", "apcs_keyword_hits": "0"}
+-- [5/34] SELECT rows=1 rowCount=1
+    {"q": "Q5_bridge_coverage", "har_total": "1405", "bridge_matched": "198", "bridge_unmatched_must_stay_unmatched": "1207"}
+-- [6/34] SELECT rows=1 rowCount=1
+    {"q": "Q6_placement_subgroups", "dup_groups": "67", "rows_in_dup_groups": "1016"}
+-- [7/34] DO rows=0 rowCount=None
+-- [8/34] CREATE rows=0 rowCount=None
+-- [9/34] COMMENT rows=0 rowCount=None
+-- [10/34] INSERT rows=0 rowCount=1113
+-- [11/34] UPDATE rows=0 rowCount=1113
+-- [12/34] COMMENT rows=0 rowCount=None
+-- [13/34] COMMENT rows=0 rowCount=None
+-- [14/34] COMMENT rows=0 rowCount=None
+-- [15/34] COMMENT rows=0 rowCount=None
+-- [16/34] COMMENT rows=0 rowCount=None
+-- [17/34] COMMENT rows=0 rowCount=None
+-- [18/34] COMMENT rows=0 rowCount=None
+-- [19/34] COMMENT rows=0 rowCount=None
+-- [20/34] COMMENT rows=0 rowCount=None
+-- [21/34] CREATE rows=0 rowCount=None
+-- [22/34] COMMENT rows=0 rowCount=None
+-- [23/34] CREATE rows=0 rowCount=None
+-- [24/34] COMMENT rows=0 rowCount=None
+-- [25/34] CREATE rows=0 rowCount=None
+-- [26/34] COMMENT rows=0 rowCount=None
+-- [27/34] CREATE rows=0 rowCount=None
+-- [28/34] COMMENT rows=0 rowCount=None
+-- [29/34] CREATE rows=0 rowCount=None
+-- [30/34] COMMENT rows=0 rowCount=None
+-- [31/34] SELECT rows=1 rowCount=1
+    {"q": "post_116", "ready116": "1019", "partial116": "1221", "identity_token": "1113", "apcs_token": "63"}
+-- [32/34] SELECT rows=1 rowCount=1
+    {"q": "post_audit", "audit_rows": "1113"}
+-- [33/34] SELECT rows=1 rowCount=1
+    {"q": "post_comments_views", "comments_present_of_3": 3, "views_present_of_5": "5"}
+-- [34/34] SELECT rows=1 rowCount=1
+    {"q": "post_bridge", "matched": "198", "unmatched": "1207"}

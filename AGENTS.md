@@ -19,11 +19,17 @@
 
 ## 現況與現階段任務（P0 checkpoint 後，2026-12-31）
 
-- P0（資料庫補完）已執行至 checkpoint：`department_admissions` 4,644 列
-  （115 `READY`2,206/`PARTIAL`0；116 2,240 列 `READY`2,093/`PARTIAL`147；
-  111–114 NULL 198）；`sieve_standard_ocr` 9,622 列 flagged 0；
-  git 以 `main` = `9610cfa` 為基線隨長程整合 commit 同步（`docs/p0/` 已同步），
-  DB 備份 branch `p0-baseline-20261231`。
+- P0（資料庫補完）+ 修復 A→C 已執行至 checkpoint：
+  `department_admissions` 4,644 列（115 `READY`2,206/`PARTIAL`0；
+  116 2,240 列 `READY`2,097/`PARTIAL`143 = detail78+APCS61+
+  secondStage1+quota不符3 扣除重疊，READY 口徑未含全 null 的一階權重；
+  111–114 NULL 198）；`department_year_identity` 4,644
+  （116 系名已依官方索引修正 1,112 列）；`sieve_standard_ocr` 9,622 列
+  flagged 0，修復 C 修正 5,198 格／3,839 列、驗收 0/138；
+  `apcs_requirements` 387 列為假資料已禁用（不刪列，app 查旗標 view）。
+  git 以 `main` = `b9350bf` 為基線隨修復 checkpoint commit 同步
+  （`docs/p0/` 已同步），DB 備份 branch `p0-baseline-20261231`、
+  `p0-pre-repair-20261231`（`br-noisy-base-b4yapcry`）。
   細節見 README「目前實際進度」與 `docs/p0/`。
 - 舊 P4.1 階段限制（10 校 496 筆、gate FAIL 禁 import）**已由後續階段
   取代，不再適用**；但其精神保留：parser 修復須另開任務並附 regression
@@ -32,6 +38,7 @@
   （second_stage_items 8,319→8,267）；`null_reason` 補標（detail 78、
   APCS 61 降 PARTIAL）；quality v2 規則（缺口可量測才保留 PARTIAL）
   套用。115 READY 2,206、116 READY 2,093／PARTIAL 147，冪等 changed=0。
+  （其後 D1 → 2,100／140，修復 A→B → 現況 2,097／143，見上。）
   待裁決觀察：115 READY 6 列無 screening_subject_rules 且無標記。
 - 桌面 BLOCKED（檔案僅在桌面 `D:\落點`）：116 detail 78 補採集、
   APCS 63 parser 修復與重解析、子表 VALUES 產生、111–114 原始照片。
@@ -49,6 +56,11 @@
 - school / department / program 分離；年度、exam_type 不寫死在程式邏輯；
   校碼以官方 inventory 明確列舉，禁止連號生成（010 不存在）。
 - 111–114 系名不得用 115 回填值冒充；無同年度 inventory 前標未知。
+  `sieve_standard_ocr.dept_name_ref`（回填 9,194 列）同理只是 115 對照。
+- `departments.name` 是 115 主檔名，不得當 116 系名顯示；逐年系名用
+  `department_year_identity`／`v_department_name_by_year`。跨年同系配對
+  只准 `department_identity_bridge_115_116` 的 exact_unique（1,957）；
+  base_only 124／none 159 未裁決前禁用，禁止裸 dept_code 跨年 join。
 - `sieve_standard_ocr` 為篩選標準表，非錄取結果；舊 `ocr_cell_results`
   已 superseded，不得作正式資料來源。
 - DB 寫入一律先 dry-run、備份 branch 確認後才 apply；刪除類操作須裁決。

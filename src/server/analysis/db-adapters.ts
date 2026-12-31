@@ -22,6 +22,8 @@ export interface SieveRow {
   block_category: string | null;
   quota: number | string | null;
   review_status: string;
+  subgroup_key?: string | null;
+  subgroup_count_same_year?: number | string | null;
   source_file: string | null;
   parser_version: string | null;
   [column: string]: unknown;
@@ -71,6 +73,8 @@ export function sieveRowToStandard(row: SieveRow): HistoricalSieveStandard {
     reviewStatus: REVIEW_STATUSES.includes(row.review_status as ReviewStatus)
       ? (row.review_status as ReviewStatus)
       : "flagged",
+    subgroupKey: typeof row.subgroup_key === "string" ? row.subgroup_key : undefined,
+    subgroupCountSameYear: asIntOrNull(row.subgroup_count_same_year) ?? undefined,
     provenance: {
       sourceFile: row.source_file ?? "",
       parserVersion: row.parser_version ?? "",
@@ -83,14 +87,25 @@ export async function loadPlacementHistory(departmentCode: string): Promise<Hist
   // excluded years; flagged/rejected rows never enter the comparison
   // (isUsableStandard). Draft query Q1 in trend-queries.sql.
   const { rows } = await runQuery<SieveRow>(
+    // repairA: subgroup_key/count expose same-year instrument subgroups
+    // (67 groups/1,016 rows) so placement never counts one year many times.
+    // chk/mul columns are carried for contract shape only under the OCR ban
+    // (contracts.ts OCR_USE_BAN_20261231); placement consumes sieve steps.
     `SELECT academic_year, school_code, dept_code, gender, block_category, quota,
             chk_chinese, chk_english, chk_math_a, chk_math_b, chk_social, chk_science,
             mul_chinese, mul_english, mul_math_a, mul_math_b, mul_social, mul_science,
             sieve_1, sieve_2, sieve_3, sieve_4, sieve_5, sieve_6,
-            review_status, source_file, parser_version
+            review_status, source_file, parser_version,
+            dept_code || '|' || academic_year || '|' || block_category || '|'
+              || coalesce(gender,'') || '|'
+              || row_number() OVER (PARTITION BY dept_code, academic_year,
+                                      block_category, gender ORDER BY id)
+              AS subgroup_key,
+            count(*) OVER (PARTITION BY dept_code, academic_year,
+                             block_category, gender) AS subgroup_count_same_year
        FROM sieve_standard_ocr
       WHERE dept_code = $1
-      ORDER BY academic_year, block_category, gender`,
+      ORDER BY academic_year, block_category, gender, id`,
     [departmentCode],
   );
   return rows.map(sieveRowToStandard);

@@ -5,7 +5,10 @@ import { runQuery } from "@/lib/db";
  * GET /api/admissions/[id]
  * Read-only full admission detail for one admission record.
  * Includes screening subjects, second-stage items, tech screening, special
- * requirements, APCS requirements, review requirements, schedule, notices.
+ * requirements, review requirements, schedule, notices.
+ * APCS detail DISABLED 2026-12-31 (repairA): apcs_requirements is a fake
+ * header table; only the presence flag (v_apcs_requirement_flag) is exposed,
+ * thresholds are unavailable (null), never fabricated.
  */
 export async function GET(
   req: Request,
@@ -89,17 +92,14 @@ export async function GET(
        WHERE admission_id = $1`,
       [id],
     );
-    const apcs = await runQuery<{
-      position: number;
-      subject: string;
-      requirement: string;
-      multiplier: number | null;
-      note: string | null;
-      source_text: string;
+    // repairA: do NOT read apcs_requirements (disabled fake table).
+    const apcsFlag = await runQuery<{
+      has_apcs_requirement: boolean;
+      flag_basis: string;
+      apcs_detail_status: string;
     }>(
-      `SELECT position, subject, requirement, multiplier, note, source_text
-       FROM apcs_requirements
-       WHERE admission_id = $1 ORDER BY position`,
+      `SELECT has_apcs_requirement, flag_basis, apcs_detail_status
+       FROM v_apcs_requirement_flag WHERE admission_id = $1`,
       [id],
     );
     const special = await runQuery<{
@@ -170,7 +170,12 @@ export async function GET(
         screeningSubjects: subjects.rows,
         secondStageItems: secondStage.rows,
         techScreening: tech.rows,
-        apcsRequirements: apcs.rows,
+        apcsRequirementStatus: {
+          hasApcsRequirement: apcsFlag.rows[0]?.has_apcs_requirement ?? false,
+          flagBasis: apcsFlag.rows[0]?.flag_basis ?? "none",
+          detailStatus: apcsFlag.rows[0]?.apcs_detail_status ?? "unavailable_disabled_fake_table",
+          requirements: null, // 級分門檻未取得；null = 缺漏，永不補假值
+        },
         specialRequirements: special.rows,
         reviewRequirements: review.rows,
         schedule: schedule.rows[0] ?? null,

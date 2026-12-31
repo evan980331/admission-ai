@@ -72,10 +72,15 @@ export async function POST(req: Request): Promise<Response> {
              WHERE a.year = $1 AND d.department_code = $2`,
             [academicYear, r["department_code"]],
           );
+          // repairA 2026-12-31: apcs_requirements is a disabled fake table
+          // (387 header rows, 0 APCS content); presence must come from
+          // v_apcs_requirement_flag (116: null_reason token verified against
+          // official index names, 63 rows; 115: host presence, 63 depts;
+          // department-name APCS as safe-direction fallback). Requires
+          // sql/repairA.sql applied before deploying this route.
           const apcs = await client.query(
-            `SELECT COUNT(*)::int AS c FROM apcs_requirements x
-             JOIN department_admissions a ON a.id = x.admission_id JOIN departments d ON d.id = a.department_id
-             WHERE a.year = $1 AND d.department_code = $2`,
+            `SELECT has_apcs_requirement AS flag FROM v_apcs_requirement_flag
+             WHERE academic_year = $1 AND department_code = $2`,
             [academicYear, r["department_code"]],
           );
           out.push({
@@ -99,7 +104,7 @@ export async function POST(req: Request): Promise<Response> {
             })),
             genderRequirement: (r["gender_requirement"] as string) ?? null,
             hasTechScreening: Number(tech.rows[0]?.["c"] ?? 0) > 0,
-            hasApcsRequirement: Number(apcs.rows[0]?.["c"] ?? 0) > 0,
+            hasApcsRequirement: apcs.rows[0]?.["flag"] === true,
           });
         }
         return out;

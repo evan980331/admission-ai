@@ -1,6 +1,6 @@
 # Admission AI — 專案現況總覽
 
-> 最後整理日期：2026-12-31（P0 checkpoint 後）。現階段定位：
+> 最後整理日期：2026-12-31（P0 checkpoint + 修復 A→C 執行後）。現階段定位：
 > **資料基礎建設階段**，非產品上線階段。本檔數字以 DB 實測與
 > `docs/p0/` checkpoint 為準；與舊文件衝突時以本檔為準。
 
@@ -50,16 +50,17 @@
 
 | 表／項目 | 數字 | 備註 |
 |---|---|---|
-| `department_admissions` | 4,644 | 115:2,206（READY 2,206/PARTIAL 0）；116:2,240（READY 2,093/PARTIAL 147 = detail 78（含 2 列同時缺 APCS）+APCS 61+subject 8；APCS 缺失合計 63）；111–114:198（quality NULL） |
-| `departments` | 2,284 | 含 116 索引重建 +78 |
-| `department_year_identity` | 4,566 | 115:2,206／116:2,162／111–114:198；78 detail 列尚無 identity（全庫對帳實測，待 detail 補採集後補建） |
+| `department_admissions` | 4,644 | 115:2,206（READY 2,206/PARTIAL 0）；116:2,240（修復 A→C 後 READY 2,097/PARTIAL 143 = detail 78+APCS 61+secondStage 1+quota 索引不符 3 扣除重疊；APCS 缺失合計 63；READY 口徑未含全 null 一階權重）；111–114:198（quality NULL） |
+| `departments` | 2,284 | 含 116 索引重建 +78；`name` 為 115 主檔名，修復 B 未覆寫（逐年名見 identity／`v_department_name_by_year`） |
+| `department_year_identity` | 4,644 | 115:2,206／116:2,240／111–114:198；修復 B 修正 116 系名 1,112、補 provenance 1,050、INSERT detail78 identity，116 系名與官方索引 2,240/2,240 相符（官方即時抽樣未做，confidence 85） |
+| `department_identity_bridge_115_116` | 2,240 | exact_unique 1,957／base_only 124／none 159；後兩者跨年配對未定、禁用 |
 | `review_requirements` / `admission_schedule` | 4,368 / 4,446 | review 116:2,162（78 detail 列缺）；schedule 116:2,240（含索引重建列） |
 | `second_stage_items` | 8,267 | `001012` 52 列測試垃圾列已刪除（2026-12-31），剩官方 3 列 |
-| `apcs_requirements` | 387 | 全為 115；116 = 0（63 列應有，parser 缺陷） |
-| `sieve_standard_ocr` | 9,622 | 111:2,420/112:2,438/113:2,419/114:2,345；accepted 4,404、pending(clean) 5,215、rejected 3、flagged 0 |
+| `apcs_requirements` | 387 | 全為 115、116 = 0；內容為表頭假資料，修復 A 已 COMMENT 禁用不刪列，app 改查 `v_apcs_requirement_flag`、`/api/apcs-requirements` 回 410 |
+| `sieve_standard_ocr` | 9,622 | 111:2,420/112:2,438/113:2,419/114:2,345；accepted 4,404、pending(clean) 5,215、rejected 3、flagged 0；修復 C 修正 5,198 格／3,839 列、`dept_name_ref` 回填 9,194（115 對照非歷史名）、quota=0 清零、驗收 0/138，sieve 未驗證 11,170 格殘餘 |
 | `ocr_cell_results`（舊） | 57,475 | superseded／不可用，保留追溯 |
-| 索引／views／constraints | P0 新增 14 / 5 / 12 validated | 全庫 views 6、全庫約束 573 項 unvalidated=0、索引 190 |
-| 備份 branch | `p0-baseline-20261231` | P0 寫入前基線 |
+| 索引／views／constraints | P0 新增 14 / 5 / 12 validated | 全庫 views 12（既有 1 + P0 5 + 修復 A 5 + 修復 B 1）、全庫約束 573 項 unvalidated=0、索引 190 |
+| 備份 branch | `p0-baseline-20261231`、`p0-pre-repair-20261231`（`br-noisy-base-b4yapcry`） | P0 寫入前基線／修復 A→C 前 |
 
 - 116 母體：官方索引 2,240 全數入庫；78 列未採集 detail，以官方索引摘要
   重建為 PARTIAL（明細全缺）；44 個 404 系碼確認為 115 後消失，不建列。
@@ -77,15 +78,26 @@
   special 213）；115 gate 63/64 PASS。
 - P0（2026-12-30～31）：115/116 對帳閉合；116 78 列索引摘要重建入庫；
   OCR 方法重做與全量 256/256、review flagged 4,407→0；
-  DB 整理（索引/views/constraints）；checkpoint 入庫 `docs/p0/`
-  （以 git `main` = `9610cfa` 為基線，隨長程整合 commit 同步）。
+  DB 整理（索引/views/constraints）；checkpoint 入庫 `docs/p0/`。
+- 修復 A→C（2026-12-31，AI 稽核複驗後執行，備份
+  `p0-pre-repair-20261231`）：A 止血（116 identity_mismatch 1,113 列
+  audit、READY 2,100→1,019／PARTIAL 140→1,221、5 views、APCS 假表禁用
+  + app overlay）；B identity 重建（系名修正 1,112、provenance 1,050、
+  INSERT 78、bridge exact 1,957/base 124/none 159、quality 回升
+  READY 2,097／PARTIAL 143、`departments.name` 未覆寫、
+  `v_department_name_by_year`）；C OCR 重驗（修正 5,198 格／3,839 列、
+  `dept_name_ref` 回填 9,194、quota=0 清零、驗收 0/138）。
+  報告 `docs/p0/reports/repair{A,B,C}.md` + exec logs，SQL
+  `docs/p0/sql/repair{A,B,C}.sql`。以 git `main` = `b9350bf` 為基線
+  隨修復 checkpoint commit 同步。
 
 ## 6. 待裁決／待做／規劃中
 
 - **三項裁決已執行（2026-12-31）**：刪 `001012` 52 列測試列；
   `null_reason` 補標；quality v2 規則套用。結果：115 READY 2,206；
   116 READY 2,093／PARTIAL 147，狀態與明細缺口一致、無洗白，
-  冪等複驗 changed=0。待裁決觀察：115 READY 6 列無
+  冪等複驗 changed=0（其後 D1 → 2,100／140，修復 A→B → 2,097／143）。
+  待裁決觀察：115 READY 6 列無
   screening_subject_rules 且無標記（跨年口徑不一致）。
 - **桌面 BLOCKED**：116 detail 78 補採集；APCS 63（parser 科目 guard 修復
   + 重解析桌面 HTML 61 列 + 補採 2 列）；子表真實 VALUES 產生；
@@ -97,13 +109,17 @@
 
 ## 7. 目前問題 / 缺口 / 阻塞
 
-1. **APCS parser 缺陷**：116 layout 下 APCS 表選擇無科目 guard，誤抓甄試
-   時程表；candidate apcs 被正確拒絕，`apcs_requirements` 116 = 0。
-   修法與 regression 草案已備，缺桌面 116 HTML 樣本定案 layout。
+1. **APCS 資料缺失**：parser 無科目 guard 誤抓時程表，
+   `apcs_requirements` 387 列為表頭假資料已禁用（修復 A），116 = 0、
+   63 列應有條件仍缺；修法與 regression 草案已備，缺桌面 116 HTML
+   樣本定案 layout 後重解析，門檻值不得以旗標冒充。
 2. **116 detail 78 列**：僅索引摘要層級，檢定/倍率/二階/審查/超篩/tech
    明細全缺；repo 內無未用來源可重建（已盤點，結論 0）。
 3. **111–114 系名**：無完整同年度官方 inventory；p80 系名為 115 回填，
-   系統性誤植，禁用為正式歷史系名。
+   系統性誤植，禁用為正式歷史系名；`dept_name_ref`（修復 C 回填
+   9,194）同為 115 對照。116 系名已依官方索引重建，但官方即時抽樣
+   未做（證據 = 人工採集檔 + 名額 99.9% 交叉，confidence 85）；
+   bridge base_only／none 283 列跨年配對待人工裁決。
 4. **品質規則三套實作不一致**（大小寫、逐列/逐校、null_reason 字典、
    歷史狀態詞彙）；quality v2 規則已套用（見
    `docs/p0/reports/longterm-laneA-decisions.md`），三套實作收斂待另案。
@@ -118,8 +134,9 @@
 
 ## 8. 驗證狀態
 
-- DB 對帳（2026-12-31 全庫唯讀對帳）：44 表 + 6 views 全數可查；115 2,206／116 2,240 與官方索引一致；wide view 4,644 列；子表孤兒列 0；與 checkpoint 差異僅文件數字修正（schedule 4,446、views 共 6、identity 缺 78 實測）。
-- OCR：方法驗證 97.7%；review flagged 0（accepted 4,404/pending 5,215/rejected 3）。
+- DB 對帳（2026-12-31 全庫唯讀對帳）：44 表 + 6 views 全數可查；115 2,206／116 2,240 與官方索引一致；wide view 4,644 列；子表孤兒列 0（修復前基線；修復後 views 共 12、identity 4,644）。
+- 修復執行驗證：A post-verify READY 1,019／PARTIAL 1,221、audit 1,113、views 5/5；B post identity116 2,240 系名全符、quality 2,097／143、bridge 1,957/124/159、quota 不符仍 3；C 逐格修正 5,198、目視驗收 0/138（未目視 54 列不宣稱已驗）。見 repair exec logs。
+- OCR：方法驗證 97.7%；review flagged 0（accepted 4,404/pending 5,215/rejected 3）；內容級重驗見修復 C。
 - Constraints 12/12 VALIDATED；verify 查詢通過（見 `docs/p0/`）。
 - App 測試：143 files／1,635 tests（app 基線 `2c8fce8`）；長程整合
   `tests/longterm/` 等 12 files／87 tests 全過（2026-12-31 實跑，

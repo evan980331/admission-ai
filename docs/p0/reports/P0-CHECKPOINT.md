@@ -110,3 +110,40 @@
 - (3) APCS三項全確認：387列表頭假資料、116 APCS READY27誤標、PARTIAL61中24非APCS。
 - 中度：裸join陷阱確認（程式無實際使用）、116一階權重全null、placement子組雙計範圍修正（8組/131列）。
 - 修復計劃四階段（止血標記→identity重建待官方確認→OCR重驗→權重子表），待裁決未執行。
+
+## 修復 A→C 執行（2026-12-31）
+- 備份 branch `p0-pre-repair-20261231`（`br-noisy-base-b4yapcry`）先建，
+  A→B→C 依序執行完畢。報告 `reports/repairA.md`、`repairB.md`、
+  `repairC.md` 與 `repair{A,B,C}-exec.log`；SQL `sql/repair{A,B,C}.sql`，
+  產生器 `scripts/gen-repair{A,B,C}-sql.py` 等。
+- **A 止血**：116 identity_mismatch 1,113 列（READY 降級 1,081、PARTIAL
+  補標 32），中間狀態 READY 1,019／PARTIAL 1,221，audit
+  `repair_audit_20261231` 1,113 列；新增 5 views（APCS 旗標、OCR guarded、
+  placement 子組、identity bridge、historical bridged）；
+  `apcs_requirements` 387 列假資料 COMMENT 禁用、不刪列，app overlay
+  下架假表、`/api/apcs-requirements` 回 410、fit-check／詳情改查旗標。
+  OCR 禁令三層（COMMENT／guarded view／契約）+ placement 同年多子組
+  （67 組／1,016 列）排除 median、yearsCompared 計 distinct 年度。
+- **B identity 重建**：identity116 系名修正 1,112、已相符補 provenance
+  1,050、INSERT detail78 identity（116 identity 2,162→2,240，系名與
+  官方索引 2,240/2,240 相符；官方即時抽樣未做、confidence 85）；
+  bridge `department_identity_bridge_115_116` exact_unique 1,957／
+  base_only 124／none 159；quality 重判 READY 2,097／PARTIAL 143
+  （detail78+APCS61+secondStage1+quota3 扣除重疊；quota 不符 3 列
+  降 PARTIAL、值未動）；`departments.name` 未覆寫（115 主檔名），
+  新增 `v_department_name_by_year` 供逐年顯示。
+- **C OCR 重驗**：sieve_standard_ocr 修正 5,198 格／3,839 列
+  （chk 漏標回收 1,170、mul 漏值回收 1,899、tiebreak 假陽性移除
+  1,051），`dept_name_ref` 以 115 官方名回填 9,194 列（428 NULL，
+  非歷史正式系名），`quota=0` 12 列清零，分層目視驗收殘餘錯誤
+  0/138；audit 表 `sieve_standard_ocr_repairc_audit` 保存 before/after。
+- **App 組裝**：repairA overlay 4 檔 + app-integration 修改 5 檔
+  （contracts OCR 禁令／子組鍵、placement 子組排除、db-adapters 子組鍵、
+  services 禁令 warning、placement 測試 +2）隨本 checkpoint snapshot
+  入庫，未在本機 git commit。
+- **殘留**：detail78／APCS63 明細仍 BLOCKED 桌面；116 一階權重全 null
+  未含在 READY 口徑（階段 D）；bridge base/none 283 列待人工配對；
+  sieve 未驗證 11,170 格、instrument 空值 78 格；OCR guarded view／
+  禁令解除與 review_status 是否標 accepted 待裁決；quality v4 須保留
+  identity/apcs token 防洗白；app 116 列表改 join 逐年系名待做
+  （`departments.name` 仍為 115 名）。

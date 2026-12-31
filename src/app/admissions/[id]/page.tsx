@@ -38,14 +38,13 @@ interface AdmissionDetail {
     source_text: string;
   }>;
   techScreening: Array<{ weight: string | null; weight_status: string; source_text: string }>;
-  apcsRequirements: Array<{
-    position: number;
-    subject: string;
-    requirement: string;
-    multiplier: number | null;
-    note: string | null;
-    source_text: string;
-  }>;
+  // repairA 2026-12-31: APCS 明細假表已下架；僅旗標 + unavailable 狀態。
+  apcsRequirementStatus: {
+    hasApcsRequirement: boolean;
+    flagBasis: string;
+    detailStatus: string;
+    requirements: null;
+  };
   specialRequirements: Array<{ kind: string; value: string | null; source_text: string | null }>;
   reviewRequirements: Array<{
     position: number;
@@ -121,7 +120,7 @@ export default async function AdmissionDetailPage({
     screeningSubjects,
     secondStageItems,
     techScreening,
-    apcsRequirements,
+    apcsRequirementStatus,
     specialRequirements,
     reviewRequirements,
     schedule,
@@ -243,29 +242,13 @@ export default async function AdmissionDetailPage({
         </section>
       )}
 
-      {apcsRequirements.length > 0 && (
+      {apcsRequirementStatus?.hasApcsRequirement && (
         <section style={{ marginTop: 16, border: "1px solid #ddd", padding: 12, borderRadius: 6 }}>
           <h2 style={{ marginTop: 0, fontSize: 15 }}>APCS 篩選要求</h2>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-            <thead>
-              <tr style={{ textAlign: "left", color: "#555", borderBottom: "2px solid #ccc" }}>
-                <th style={{ padding: "6px 4px" }}>位置</th>
-                <th style={{ padding: "6px 4px" }}>科目</th>
-                <th style={{ padding: "6px 4px" }}>要求</th>
-                <th style={{ padding: "6px 4px" }}>倍率</th>
-              </tr>
-            </thead>
-            <tbody>
-              {apcsRequirements.map((s) => (
-                <tr key={s.position} style={{ borderBottom: "1px solid #eee" }}>
-                  <td style={{ padding: "5px 4px" }}>{s.position}</td>
-                  <td style={{ padding: "5px 4px" }}>{s.subject}</td>
-                  <td style={{ padding: "5px 4px" }}>{s.requirement}</td>
-                  <td style={{ padding: "5px 4px" }}>{show(String(s.multiplier ?? null))}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <p style={{ fontSize: 13, color: "#666", margin: 0 }}>
+            本校系含 APCS 篩選規則，但級分門檻明細資料尚未取得（原資料已確認為誤灌內容並下架），
+            不以未驗證資料呈現。請以當年度官方簡章為準。
+          </p>
         </section>
       )}
 

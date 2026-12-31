@@ -16,6 +16,20 @@
  * - review_status flagged/rejected OCR rows are not usable evidence.
  * - dept_name_ocr is cross-check only; formal names come from same-year
  *   official inventory (115 backfill into historical years is known-wrong).
+ *
+ * OCR USE BAN 2026-12-31 (repairA, stage A stopgap): general sieve OCR rows
+ * failed content-level re-verification (row error ~45-49% pending,
+ * ~44-56% accepted-general; chk/mul missing-value dominant, tiebreak_star
+ * false-positive ~15.6%/row). Until stage C re-verification:
+ *   - multipliers null must NOT be read as "no multiplier";
+ *   - checks "--"/null must NOT be read as "no check requirement";
+ *   - tiebreak_star must NOT be used for 超額篩選 (not carried in this
+ *     contract at all — keep it that way);
+ *   - dept_name_ocr / instrument text must NOT be used as formal names;
+ *   - reviewStatus accepted/pending does NOT mean verified-correct.
+ * DB enforcement: v_sieve_ocr_guarded masks general chk/mul/tiebreak usable
+ * columns to NULL. Placement may still compare sieve steps descriptively,
+ * with the ban warning surfaced (services.ts), never as probability.
  */
 import {
   SUBJECT_KEYS, SUBJECT_LABEL_TO_KEY, validateCodes,
@@ -25,6 +39,13 @@ import {
 export type { GsatScores, SubjectKey, ValidationIssue };
 
 export const FIVE_STANDARDS = ["頂標", "前標", "均標", "底標", "後標"] as const;
+
+/** repairA OCR ban marker; consumers must surface it, not silently proceed. */
+export const OCR_USE_BAN_20261231 = {
+  status: "quarantined_pending_reverify",
+  scope: "sieve_standard_ocr general chk/mul/tiebreak_star/dept_name_ocr",
+  rule: "mul null / chk -- / tiebreak_star 不得解讀為無要求或超額篩選依據；重驗（階段 C）前僅供稽核與描述性比對並須揭露。",
+} as const;
 export type FiveStandard = (typeof FIVE_STANDARDS)[number];
 
 /** One screening_subject_rules row, normalised. requirement null = missing. */
@@ -105,6 +126,10 @@ export interface HistoricalSieveStandard {
   multipliers: Partial<Record<SubjectKey, number | null>>;
   sieveSteps: SieveStep[]; // position order, "none" steps removed by caller or kept
   reviewStatus: ReviewStatus;
+  /** repairA subgroup key: same dept/year/block/gender multi-rows are
+   *  instrument subgroups sharing one code, not duplicate years. */
+  subgroupKey?: string;
+  subgroupCountSameYear?: number;
   provenance: { sourceFile: string; parserVersion: string };
 }
 
