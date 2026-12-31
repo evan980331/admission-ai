@@ -58,7 +58,7 @@ describe("requirementRowsToRequirements", () => {
       [{ category_name: "課程學習成果", description: null, source_text: "原文" }],
       [{ name: "面試", requirement: "口試", weight: "40%" }],
     );
-    expect(reqs[0]).toEqual({ name: "課程學習成果", requirementText: "原文", weightText: null });
+    expect(reqs[0]).toEqual({ name: "課程學習成果", requirementText: "原文", weightText: null, categoryCode: null, groupWeightText: null });
     expect(reqs[1].weightText).toBe("40%");
   });
 });

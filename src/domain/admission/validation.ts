@@ -111,8 +111,20 @@ export function auditCanonicalCompleteness(
     if (needle && !keptText.includes(needle.slice(0, 20))) error("review", "review text lost");
   }
   if (reviewText.trim() === "" && canonical.reviewRequirements.length !== 0) error("review", "review rows fabricated from nothing");
-  if (canonical.reviewRequirements.some((r) => r.categoryCode !== null)) {
-    warn("review", "structured review codes present — parser cannot produce these; verify source");
+  // Structured A-T codes are the expected shape since the 2026-12-31
+  // backfill + fromDetail expansion; flag only anomalies: code outside
+  // A-T, coded row without name, or duplicate code within one admission.
+  const reviewCodes = canonical.reviewRequirements
+    .map((r) => r.categoryCode)
+    .filter((c): c is string => c !== null);
+  if (reviewCodes.some((c) => !/^[A-T]$/.test(c))) {
+    error("review", "categoryCode outside A-T");
+  }
+  if (new Set(reviewCodes).size !== reviewCodes.length) {
+    error("review", "duplicate categoryCode within one admission");
+  }
+  if (canonical.reviewRequirements.some((r) => r.categoryCode !== null && !r.categoryName)) {
+    warn("review", "coded review row missing categoryName");
   }
   // Interview notes live in rawFields.interview; canonical has no interview
   // slot by design (二階筆試/口試說明 belong to second-stage preparation,

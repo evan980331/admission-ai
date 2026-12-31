@@ -15,6 +15,14 @@ export interface ReviewRequirement {
   name: string;
   requirementText: string | null;
   weightText: string | null; // e.g. "40%"; TEXT in DB, parse failure -> null
+  /** A-T code when from coded review_requirements; absent/null otherwise. */
+  categoryCode?: string | null;
+  /**
+   * Weight of the whole 審查資料 set (second_stage_items「審查資料」佔比),
+   * carried once per coded item for display only. It is NOT a per-item
+   * weight: weightText stays null and coverage never sums it per item.
+   */
+  groupWeightText?: string | null;
 }
 
 export interface Artifact {

@@ -1,4 +1,5 @@
 import type { DetailRecord } from "../../data/importers/official/application115/detail/types";
+import { parseReviewItems } from "./reviewItems";
 import type {
   AdmissionNotice,
   AdmissionProvenance,
@@ -122,22 +123,40 @@ export function fromDetailRecord(record: DetailRecord): { canonical: CanonicalAd
     : null;
 
   const reviewSource = [record.reviewItems ?? "", record.reviewNotes ? `\n說明：${record.reviewNotes}` : ""].join("").trim();
+  // 1 row / 審查項目 (A-T), same expansion as the 2026-12-31 DB backfill
+  // (44,228 coded + 73 uncoded). Full sourceText copied to every row for
+  // provenance; required/min/max/description/restriction stay null
+  // (not per-item derivable, deep-lane2 §4). No codes in text -> single
+  // uncoded blob row, category null, never guessed.
+  const parsedReview = reviewSource !== "" ? parseReviewItems(reviewSource) : [];
   const reviewRequirements =
-    reviewSource !== ""
-      ? [
-          {
-            position: 1,
-            categoryCode: null as string | null,
-            categoryName: null as string | null,
+    reviewSource === ""
+      ? []
+      : parsedReview.length > 0
+        ? parsedReview.map((item, i) => ({
+            position: i + 1,
+            categoryCode: item.categoryCode as string | null,
+            categoryName: item.categoryName as string | null,
             required: null as string | null,
             minimumCount: null as number | null,
             maximumCount: null as number | null,
             description: null as string | null,
             restriction: null as string | null,
             sourceText: reviewSource,
-          },
-        ]
-      : [];
+          }))
+        : [
+            {
+              position: 1,
+              categoryCode: null as string | null,
+              categoryName: null as string | null,
+              required: null as string | null,
+              minimumCount: null as number | null,
+              maximumCount: null as number | null,
+              description: null as string | null,
+              restriction: null as string | null,
+              sourceText: reviewSource,
+            },
+          ];
   if (reviewRequirements.length === 0) {
     issues.push({ level: "warning", check: "review", detail: "no review items/notes parsed; kept empty, not fabricated" });
   }

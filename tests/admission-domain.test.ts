@@ -81,12 +81,17 @@ describe("001012 canonical preservation", () => {
     expect(c.notices).toHaveLength(4);
   });
   it("review text preserved with J/K restrictions and O/P/Q limits", () => {
-    expect(c.reviewRequirements).toHaveLength(1);
+    // 1 row / A-T item since deep2 expansion (was single blob row).
+    const codes = c.reviewRequirements.map((r) => r.categoryCode);
+    expect(codes).toEqual(["A", "B", "C", "F", "J", "K", "N", "O", "P", "Q"]);
     const src = c.reviewRequirements[0]!.sourceText;
-    for (const code of ["A", "B", "C", "F", "J", "K", "N", "O", "P", "Q"]) expect(src).toContain(code);
     expect(src).toContain("得獎證明");
     expect(src).toContain("600字以內");
-    expect(c.reviewRequirements[0]!.categoryCode).toBeNull();
+    for (const r of c.reviewRequirements) {
+      expect(r.sourceText).toBe(src);
+      expect(r.categoryName).toBeTruthy();
+      expect(r.required).toBeNull();
+    }
   });
   it("provenance intact", () => {
     expect(c.provenance).toMatchObject({ source: "official", academicYear: 115, parserVersion: "official-detail-parser-v0.1.0" });
@@ -163,7 +168,7 @@ describe("toDbRecords", () => {
     expect(db.sequences).toHaveLength(6);
     expect(db.secondStage).toHaveLength(3);
     expect(db.apcs).toHaveLength(0);
-    expect(db.review).toHaveLength(1);
+    expect(db.review).toHaveLength(10);
     expect(db.special.find((s) => s.kind === "offshore_restriction")?.value).toBe("1名限連江縣");
     expect(db.schedule.resultDate).toBe("2026-06-01");
     expect(db.notices).toHaveLength(4);

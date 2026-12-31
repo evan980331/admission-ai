@@ -13,6 +13,7 @@ import { SUBJECT_KEYS, type SubjectKey } from "@/domain/shared/subjects";
 import type { DepartmentProfile } from "@/domain/suitability/assess";
 import { deptNameJoinForYearParam, deptNameSelect } from "@/lib/department-name";
 import type { ReviewRequirement } from "@/domain/portfolio-evidence/organise";
+import { isReviewDataSecondStageItem } from "@/domain/admission/reviewItems";
 
 // ---------------------------------------------------------------- placement
 export interface SieveRow {
@@ -189,6 +190,7 @@ export async function loadDepartmentProfiles(filter: {
 
 // ----------------------------------------------------------------- evidence
 export interface ReviewRequirementRow {
+  category_code?: string | null;
   category_name: string | null;
   description: string | null;
   source_text: string | null;
@@ -204,23 +206,34 @@ export function requirementRowsToRequirements(
   reviewRows: ReviewRequirementRow[],
   secondStageRows: SecondStageRow[],
 ): ReviewRequirement[] {
-  // Deep-integration 2026-12-31: review_requirements expanded to
-  // 1 row/item (44,301 rows; category_code/category_name populated by
-  // program_rule regex parse of source_text, NOT ai_visual per-row).
-  // Fallback name now applies only to the 73 uncoded blob rows.
-  // NOTE: fromReview rows may duplicate second_stage "審查資料" items;
-  // UI grouping/dedup and fromDetail parser sync are still pending.
+  // DB since 2026-12-31 backfill: 44,301 review rows = 44,228 coded
+  // (1 row / A-T item, category_name populated) + 73 uncoded blobs.
+  // Dedup: second_stage_items「審查資料」(4,371 rows, ~1/DA) is the same
+  // requirement set as the coded review rows and only carries the group
+  // weight. When coded rows exist, drop that second-stage entry (else
+  // evidence coverage double-counts one requirement set) and carry its
+  // weight as groupWeightText on each coded item (display only; per-item
+  // weightText stays null, never 0). Uncoded blob rows do NOT suppress
+  // it: their text is 面試評分 etc., not the review item list.
+  const reviewDataItem = secondStageRows.find((r) => isReviewDataSecondStageItem(r.name));
+  const hasCoded = reviewRows.some((r) => r.category_code != null);
   const fromReview: ReviewRequirement[] = reviewRows.map((r) => ({
-    name: r.category_name ?? "審查資料項目（名稱缺漏）",
-    requirementText: r.description ?? r.source_text,
-    // review_requirements has no weight column; null, never 0.
+    name: r.category_name ?? "審查資料項目（未編碼原文）",
+    // Coded rows: source_text is the full 分則原文 repeated per row;
+    // using it as per-item text would make every item match every
+    // keyword. Per-item text is the category name (+description if set).
+    requirementText: r.category_code != null ? r.description : (r.description ?? r.source_text),
     weightText: null,
+    categoryCode: r.category_code ?? null,
+    groupWeightText: hasCoded && r.category_code != null ? (reviewDataItem?.weight ?? null) : null,
   }));
-  const fromSecondStage: ReviewRequirement[] = secondStageRows.map((r) => ({
-    name: r.name,
-    requirementText: r.requirement,
-    weightText: r.weight,
-  }));
+  const fromSecondStage: ReviewRequirement[] = secondStageRows
+    .filter((r) => !(hasCoded && isReviewDataSecondStageItem(r.name)))
+    .map((r) => ({
+      name: r.name,
+      requirementText: r.requirement,
+      weightText: r.weight,
+    }));
   return [...fromReview, ...fromSecondStage];
 }
 
@@ -243,7 +256,7 @@ export async function loadEvidenceRequirements(q: {
   const admissionId = admission.rows[0]?.id;
   if (!admissionId) return [];
   const review = await runQuery<ReviewRequirementRow>(
-    `SELECT category_name, description, source_text
+    `SELECT category_code, category_name, description, source_text
        FROM review_requirements WHERE admission_id = $1 ORDER BY position`,
     [admissionId],
   );

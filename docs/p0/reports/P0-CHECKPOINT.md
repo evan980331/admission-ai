@@ -186,3 +186,11 @@
 - **lane2**：review 語意變更 1列/DA→1列/項目，before 快照 4,375（4,368+lane5 7），展開後 **44,301 列**（coded44,228+uncoded73、DA4,375；原範圍口徑 44,229 差額為 lane5 72 token）；required/min/max/description/restriction 維持 NULL。method=program_rule，文件/UI 註記同步（parser/UI 分組去重待做）。
 - **方法三級揭露（稽核結論，C 類不得稱 AI 確認）**：`ai_visual`=repairC hash 11,001 格、lane3 修正207格、deep-lane1 目視 **9,691 格**（修正241，原未驗證池8,965全覆蓋、程式層抽樣480推翻0）、056二十列、detail7列原文；各線目視未去重不宣稱 distinct 總數。`program_rule`=OCR程式定值231,376格（shape161,862+程式確認65,284+kNN4,230）、review44,228 token、identity複製1,112、bridge exact1,957、derived權重2,154、quality4,446規則、dept_name_ref9,201。`unverified`=detail71、insufficient9、quota3 detail、116一階官方值、115 APCS假表、review結構欄null等。`usable_reverified` 式表述應改三級揭露。
 - **殘留**：detail71桌面補採、quota3重採、MOE ODS定 bridge、一階權重回填+strict裁決、review parser/UI同步、OCR程式層逐hash目視、憑證輪替/部署禁令不變。
+
+## 深度盤查續跑 deep2（2026-12-31）
+- Git：deep-integration 45 檔 snapshot push 成功，main ff8e59f→2f7deab「Deep audit integration 2026-12-31」，sync record 已寫。
+- OCR hash-A：AI 逐 hash 目視 5,317 pool-hash／61,976 格（hash_majority 2,317/47,368、knn 259/9,847、canon 265/637、sieve_knn_agree 2,476/4,124），推翻 11 hash，修正 33 格已套用（audit sieve_standard_ocr_deep2_hashA_audit），判不了 0。口徑：kNN predictions 9,848 格與 lane3 sieve kNN-agree 4,230 格為兩母體，差 106 格未歸因仍 program_rule。
+- OCR hash-B：digit 5,969 hash／7,627 格目視推翻 2 hash（現值已正確免修）；shape dash 46 pool-hash／162,192 格字形全 --（4 格 056 例外已標）；歸屬候選 156 列逐列目視無新串列；保留 8 格「25 vs 2.5」與 2 列表頭 junk 待裁決。無 DB 寫入。
+- AI 目視覆蓋：程式層約 69,514 格目標中，A+B 目視涵蓋 61,976+7,627 格（hash 層傳播），shape 162,192 格字形目視；非候選 3,824 列歸屬僅程式掃描，非 AI 目視，不得宣稱。
+- review 去重：parser/UI overlay 完成（66 tests PASS），4,298 DA 重複計項已抑制；detail71 再搜補採 0、bridge9 MOE ODS 未定案、quota3 官方確認 0，均維持桌面/fail-closed，116 READY2,158/PARTIAL82 不變。
+- 殘留：detail71 桌面 CDP、bridge9 ODS、quota3 detail、8 格 25/2.5 與 2 列表頭 junk 裁決、106 格 kNN 差歸因、73 uncoded、憑證輪替/部署禁令。

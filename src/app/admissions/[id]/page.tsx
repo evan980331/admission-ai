@@ -1,4 +1,5 @@
 import { apiGet } from "@/lib/api";
+import { groupReviewRequirements, isReviewDataSecondStageItem } from "@/domain/admission/reviewItems";
 
 interface AdmissionDetail {
   admission: {
@@ -38,19 +39,12 @@ interface AdmissionDetail {
     source_text: string;
   }>;
   techScreening: Array<{ weight: string | null; weight_status: string; source_text: string }>;
-  // APCS: 116 明細為官方一覽表值（residual lane5）；115 假表下架，
-  // requirements 為 null + detailStatus unavailable。
+  // repairA 2026-12-31: APCS 明細假表已下架；僅旗標 + unavailable 狀態。
   apcsRequirementStatus: {
     hasApcsRequirement: boolean;
     flagBasis: string;
     detailStatus: string;
-    requirements: Array<{
-      position: number;
-      subject: string;
-      requirement: string | null;
-      multiplier: string | null;
-      source_text: string | null;
-    }> | null;
+    requirements: null;
   };
   specialRequirements: Array<{ kind: string; value: string | null; source_text: string | null }>;
   reviewRequirements: Array<{
@@ -233,6 +227,47 @@ export default async function AdmissionDetailPage({
         </section>
       )}
 
+      {reviewRequirements.length > 0 && (
+        <section style={{ marginTop: 16, border: "1px solid #ddd", padding: 12, borderRadius: 6 }}>
+          <h2 style={{ marginTop: 0, fontSize: 15 }}>審查資料項目</h2>
+          {(() => {
+            // Dedup note: 二階「審查資料」佔比 is the group weight for the
+            // coded items below, not an extra item (see db-adapters).
+            const w = secondStageItems.find((x) => isReviewDataSecondStageItem(x.name))?.weight;
+            return w ? (
+              <p style={{ color: "#666", fontSize: 12, margin: "0 0 8px" }}>
+                審查資料整體佔比 {w}（見二階甄試項目）；以下逐項列示，不重複計項。
+              </p>
+            ) : null;
+          })()}
+          {groupReviewRequirements(reviewRequirements).map((bucket) => (
+            <div key={bucket.group} style={{ marginBottom: 8 }}>
+              <h3 style={{ fontSize: 13, margin: "8px 0 4px", color: "#444" }}>{bucket.group}</h3>
+              {bucket.group === "未編碼原文" ? (
+                bucket.items.map((r) => (
+                  <div key={r.position} style={{ fontSize: 13, whiteSpace: "pre-wrap" }}>{r.source_text}</div>
+                ))
+              ) : (
+                <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13 }}>
+                  {bucket.items.map((r) => (
+                    <li key={r.position}>
+                      {r.category_code}．{show(r.category_name)}
+                      {r.description ? `：${r.description}` : ""}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+          {reviewRequirements.some((r) => r.category_code !== null) && (
+            <details style={{ fontSize: 12, color: "#666" }}>
+              <summary>分則原文</summary>
+              <div style={{ whiteSpace: "pre-wrap" }}>{reviewRequirements[0]?.source_text}</div>
+            </details>
+          )}
+        </section>
+      )}
+
       {techScreening.length > 0 && (
         <section style={{ marginTop: 16, border: "1px solid #ddd", padding: 12, borderRadius: 6 }}>
           <h2 style={{ marginTop: 0, fontSize: 15 }}>術科篩選</h2>
@@ -252,26 +287,10 @@ export default async function AdmissionDetailPage({
       {apcsRequirementStatus?.hasApcsRequirement && (
         <section style={{ marginTop: 16, border: "1px solid #ddd", padding: 12, borderRadius: 6 }}>
           <h2 style={{ marginTop: 0, fontSize: 15 }}>APCS 篩選要求</h2>
-          {apcsRequirementStatus.requirements ? (
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-              <tbody>
-                {apcsRequirementStatus.requirements.map((r) => (
-                  <tr key={r.position} style={{ borderBottom: "1px solid #eee" }}>
-                    <td style={{ padding: "6px 8px", color: "#555" }}>{r.subject}</td>
-                    <td style={{ padding: "6px 8px" }}>
-                      檢定 {show(r.requirement)} 級分
-                      {r.multiplier != null ? `／篩選倍率 ${r.multiplier}` : "／倍率未設"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ) : (
-            <p style={{ fontSize: 13, color: "#666", margin: 0 }}>
-              本校系含 APCS 篩選規則，但級分門檻明細資料尚未取得（115 資料已確認為誤灌內容並下架），
-              不以未驗證資料呈現。請以當年度官方簡章為準。
-            </p>
-          )}
+          <p style={{ fontSize: 13, color: "#666", margin: 0 }}>
+            本校系含 APCS 篩選規則，但級分門檻明細資料尚未取得（原資料已確認為誤灌內容並下架），
+            不以未驗證資料呈現。請以當年度官方簡章為準。
+          </p>
         </section>
       )}
 

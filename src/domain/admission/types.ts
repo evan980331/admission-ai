@@ -132,7 +132,7 @@ export interface SecondStage {
 
 export interface ReviewRequirement {
   position: number;
-  /** Structured codes (A-S) when a future parser splits them; null today. */
+  /** Structured code A-T, 1 row / 審查項目 (parseReviewItems); null only on uncoded blob rows. */
   categoryCode: string | null;
   categoryName: string | null;
   required: string | null;
