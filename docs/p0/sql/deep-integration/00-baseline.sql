@@ -1,0 +1,15 @@
+SELECT 'da_quality' k, year::text y, quality_status, count(*) n FROM department_admissions GROUP BY 1,2,3 ORDER BY 2,3;
+SELECT 'da_total' k, count(*) n, sum(quota) FILTER (WHERE year=116) quota116 FROM department_admissions;
+SELECT 'review' k, count(*) n, count(category_code) coded, count(DISTINCT admission_id) da FROM review_requirements;
+SELECT 'sieve' k, count(*) n, count(dept_name_ref) ref_nonnull FROM sieve_standard_ocr;
+SELECT column_name, data_type FROM information_schema.columns WHERE table_name='sieve_standard_ocr' AND (column_name LIKE 'dept_name%' OR column_name LIKE '%usable%') ORDER BY ordinal_position;
+SELECT table_name FROM information_schema.tables WHERE table_schema='public' AND (table_name LIKE '%deep_lane%' OR table_name LIKE '%bridge_multi%' OR table_name LIKE '%quality_v4%' OR table_name LIKE '%before_deep%') ORDER BY 1;
+SELECT 'bridge' k, match_type, count(*) n, count(matched_code_115) matched FROM department_identity_bridge_115_116 GROUP BY 1,2 ORDER BY 2;
+SELECT i.department_code_year code, da.quota, da.english_listening_requirement, da.quality_status, da.null_reason FROM department_admissions da JOIN department_year_identity i ON i.department_id=da.department_id AND i.academic_year=da.year WHERE da.year=116 AND i.department_code_year IN ('011352','013012','015012') ORDER BY 1;
+SELECT 'detail78' k, count(*) n FROM department_admissions WHERE year=116 AND null_reason LIKE '%detail_not_captured%';
+SELECT 'apcs' k, count(*) n FROM apcs_requirements;
+SELECT 'second_stage' k, count(*) n FROM second_stage_items;
+SELECT 'schedule' k, count(*) n FROM admission_schedule;
+SELECT 'notices' k, count(*) n FROM admission_notices;
+SELECT 'ssr' k, count(*) n FROM screening_subject_rules;
+SELECT 'seq' k, count(*) n FROM screening_sequences;

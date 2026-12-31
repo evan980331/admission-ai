@@ -1,0 +1,34 @@
+== sql/deep-lane4-quality-v4-dryrun.sql: 4 statements
+-- [1/4] SELECT rows=4 rowCount=4
+    {"year": 115, "current_status": "READY", "core_status": "READY", "strict_status": "PARTIAL", "rows": "69", "core_status_changed": "0", "strict_status_changed": "69"}
+    {"year": 115, "current_status": "READY", "core_status": "READY", "strict_status": "READY", "rows": "2137", "core_status_changed": "0", "strict_status_changed": "0"}
+    {"year": 116, "current_status": "PARTIAL", "core_status": "PARTIAL", "strict_status": "PARTIAL", "rows": "82", "core_status_changed": "0", "strict_status_changed": "0"}
+    {"year": 116, "current_status": "READY", "core_status": "READY", "strict_status": "PARTIAL", "rows": "2158", "core_status_changed": "0", "strict_status_changed": "2158"}
+-- [2/4] SELECT rows=16 rowCount=16
+    {"year": 115, "token": "apcsRequirementsMissing", "rows": "63"}
+    {"year": 115, "token": "firstStageWeightSourceBlankUnverified", "rows": "6"}
+    {"year": 116, "token": "firstStageWeightMissing", "rows": "2233"}
+    {"year": 116, "token": "screeningSubjectRules", "rows": "79"}
+    {"year": 116, "token": "secondStageItems", "rows": "79"}
+    {"year": 116, "token": "admissionScheduleDates", "rows": "78"}
+    {"year": 116, "token": "detail_not_captured", "rows": "78"}
+    {"year": 116, "token": "evidenceChain", "rows": "78"}
+    {"year": 116, "token": "parserVersion", "rows": "78"}
+    {"year": 116, "token": "quotaIndexSummaryUnverified", "rows": "78"}
+    {"year": 116, "token": "reviewRequirements", "rows": "78"}
+    {"year": 116, "token": "screeningSequences", "rows": "78"}
+    {"year": 116, "token": "sourceHtmlSha256", "rows": "78"}
+    {"year": 116, "token": "techScreening", "rows": "78"}
+    {"year": 116, "token": "firstStageWeightSourceBlankUnverified", "rows": "7"}
+    {"year": 116, "token": "detail_suspect_manual_local", "rows": "3"}
+-- [3/4] SELECT rows=7 rowCount=7
+    {"year": 115, "strict_status": "PARTIAL", "strict_reason": "apcsRequirementsMissing", "rows": "63"}
+    {"year": 115, "strict_status": "PARTIAL", "strict_reason": "firstStageWeightSourceBlankUnverified", "rows": "6"}
+    {"year": 116, "strict_status": "PARTIAL", "strict_reason": "firstStageWeightMissing", "rows": "2151"}
+    {"year": 116, "strict_status": "PARTIAL", "strict_reason": "sourceHtmlSha256,parserVersion,secondStageItems,reviewRequirements,screeningSequences,evidenceChain,screeningSubjectRules,firstStageWeightMissing,detail_not_captured,techScreening,admissionScheduleDates,quotaIndexSummaryUnverified", "rows": "78"}
+    {"year": 116, "strict_status": "PARTIAL", "strict_reason": "firstStageWeightSourceBlankUnverified", "rows": "7"}
+    {"year": 116, "strict_status": "PARTIAL", "strict_reason": "firstStageWeightMissing,detail_suspect_manual_local", "rows": "3"}
+    {"year": 116, "strict_status": "PARTIAL", "strict_reason": "secondStageItems,screeningSubjectRules,firstStageWeightMissing", "rows": "1"}
+-- [4/4] SELECT rows=2 rowCount=2
+    {"year": 115, "rows": "2206", "current_ready": "2206", "core_ready": "2206", "strict_ready": "2137", "identity_confidence_null_warning": "2206", "rows_with_preserved_token": "0"}
+    {"year": 116, "rows": "2240", "current_ready": "2158", "core_ready": "2158", "strict_ready": "0", "identity_confidence_null_warning": "0", "rows_with_preserved_token": "81"}

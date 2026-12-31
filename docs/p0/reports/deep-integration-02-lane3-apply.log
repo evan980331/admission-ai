@@ -1,0 +1,41 @@
+== sql/deep-integration/02-lane3-apply.sql: 15 statements (single transaction)
+-- [1/15] DO rows=0 rowCount=None
+-- [2/15] SELECT rows=0 rowCount=39
+-- [3/15] SELECT rows=0 rowCount=3
+-- [4/15] SELECT rows=0 rowCount=15
+-- [5/15] CREATE rows=0 rowCount=None
+-- [6/15] COMMENT rows=0 rowCount=None
+-- [7/15] INSERT rows=0 rowCount=63
+-- [8/15] DO rows=0 rowCount=None
+-- [9/15] CREATE rows=0 rowCount=None
+-- [10/15] COMMENT rows=0 rowCount=None
+-- [11/15] DO rows=0 rowCount=None
+-- [12/15] SELECT rows=1 rowCount=1
+    {"quota_total_116": "50606"}
+-- [13/15] SELECT rows=1 rowCount=1
+    {"english_listening_nonnull_116": "27"}
+-- [14/15] SELECT rows=1 rowCount=1
+    {"bridge_matched": "2117"}
+-- [15/15] SELECT rows=22 rowCount=22
+    {"group_key": "DYU-AI-DESIGN", "n_116": "2", "quota_116_total": "9", "n_115": "2", "quota_115_total": "22"}
+    {"group_key": "MERGE-027342", "n_116": "1", "quota_116_total": "17", "n_115": "2", "quota_115_total": "17"}
+    {"group_key": "MERGE-031112", "n_116": "1", "quota_116_total": "5", "n_115": "2", "quota_115_total": "4"}
+    {"group_key": "MERGE-034262", "n_116": "1", "quota_116_total": "8", "n_115": "2", "quota_115_total": "10"}
+    {"group_key": "MERGE-046312", "n_116": "1", "quota_116_total": "26", "n_115": "2", "quota_115_total": "26"}
+    {"group_key": "MERGE-046482", "n_116": "1", "quota_116_total": "34", "n_115": "2", "quota_115_total": "32"}
+    {"group_key": "MERGE-051562", "n_116": "1", "quota_116_total": "11", "n_115": "2", "quota_115_total": "12"}
+    {"group_key": "MERGE-051572", "n_116": "1", "quota_116_total": "5", "n_115": "2", "quota_115_total": "6"}
+    {"group_key": "MERGE-056062", "n_116": "1", "quota_116_total": "6", "n_115": "2", "quota_115_total": "6"}
+    {"group_key": "MERGE-056072", "n_116": "1", "quota_116_total": "6", "n_115": "2", "quota_115_total": "6"}
+    {"group_key": "MERGE-056082", "n_116": "1", "quota_116_total": "6", "n_115": "2", "quota_115_total": "7"}
+    {"group_key": "MERGE-056092", "n_116": "1", "quota_116_total": "10", "n_115": "2", "quota_115_total": "11"}
+    {"group_key": "MERGE-059042", "n_116": "1", "quota_116_total": "14", "n_115": "2", "quota_115_total": "19"}
+    {"group_key": "MERGE-059172", "n_116": "1", "quota_116_total": "22", "n_115": "2", "quota_115_total": "36"}
+    {"group_key": "MERGE-059322", "n_116": "1", "quota_116_total": "10", "n_115": "2", "quota_115_total": "16"}
+    {"group_key": "MERGE-079172", "n_116": "1", "quota_116_total": "6", "n_115": "2", "quota_115_total": "7"}
+    {"group_key": "MERGE-110092", "n_116": "1", "quota_116_total": "41", "n_115": "2", "quota_115_total": "42"}
+    {"group_key": "MERGE-130062", "n_116": "1", "quota_116_total": "17", "n_115": "2", "quota_115_total": "17"}
+    {"group_key": "MERGE-134322", "n_116": "1", "quota_116_total": "65", "n_115": "2", "quota_115_total": "56"}
+    {"group_key": "PCCU-ARCH-LAND", "n_116": "4", "quota_116_total": "40", "n_115": "2", "quota_115_total": "45"}
+    {"group_key": "TKU-EE", "n_116": "3", "quota_116_total": "116", "n_115": "3", "quota_115_total": "122"}
+    {"group_key": "USC-FASHION-KH", "n_116": "2", "quota_116_total": "24", "n_115": "2", "quota_115_total": "24"}

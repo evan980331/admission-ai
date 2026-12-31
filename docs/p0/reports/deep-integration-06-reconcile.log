@@ -1,0 +1,65 @@
+== sql/deep-integration/06-reconcile.sql: 19 statements
+-- [1/19] SELECT rows=7 rowCount=7
+    {"year": 111, "quality_status": null, "n": "48"}
+    {"year": 112, "quality_status": null, "n": "49"}
+    {"year": 113, "quality_status": null, "n": "50"}
+    {"year": 114, "quality_status": null, "n": "51"}
+    {"year": 115, "quality_status": "READY", "n": "2206"}
+    {"year": 116, "quality_status": "PARTIAL", "n": "82"}
+    {"year": 116, "quality_status": "READY", "n": "2158"}
+-- [2/19] SELECT rows=4 rowCount=4
+    {"year": 116, "null_reason": "sourceHtmlSha256,parserVersion,secondStageItems,reviewRequirements,screeningSequences,evidenceChain,screeningSubjectRules,detail_not_captured,techScreening,admissionScheduleDates,quotaIndexSummaryUnverified", "n": "71"}
+    {"year": 116, "null_reason": "sourceHtmlSha256,evidenceChain", "n": "7"}
+    {"year": 116, "null_reason": "detail_suspect_manual_local", "n": "3"}
+    {"year": 116, "null_reason": "secondStageItems,screeningSubjectRules", "n": "1"}
+-- [3/19] SELECT rows=1 rowCount=1
+    {"da": "4644", "quota116": "50606", "listening116": "27"}
+-- [4/19] SELECT rows=1 rowCount=1
+    {"schools": "64"}
+-- [5/19] SELECT rows=1 rowCount=1
+    {"departments": "2284"}
+-- [6/19] SELECT rows=6 rowCount=6
+    {"academic_year": 111, "n": "48"}
+    {"academic_year": 112, "n": "49"}
+    {"academic_year": 113, "n": "50"}
+    {"academic_year": 114, "n": "51"}
+    {"academic_year": 115, "n": "2206"}
+    {"academic_year": 116, "n": "2240"}
+-- [7/19] SELECT rows=7 rowCount=7
+    {"match_type": "adjudicated_pair", "n": "81", "matched": "81"}
+    {"match_type": "exact_unique", "n": "1957", "matched": "1957"}
+    {"match_type": "insufficient_evidence", "n": "9", "matched": "0"}
+    {"match_type": "merge_multi", "n": "18", "matched": "0"}
+    {"match_type": "new_no_predecessor", "n": "84", "matched": "0"}
+    {"match_type": "regroup_multi", "n": "12", "matched": "0"}
+    {"match_type": "split_child", "n": "79", "matched": "79"}
+-- [8/19] SELECT rows=1 rowCount=1
+    {"multi_edges": "63", "code116": "30", "groups": "23"}
+-- [9/19] SELECT rows=1 rowCount=1
+    {"group_total_rows": "22"}
+-- [10/19] SELECT rows=1 rowCount=1
+    {"review_total": "44301", "coded": "44228", "da": "4375", "uncoded": "73", "req": "0", "minc": "0", "maxc": "0", "descr": "0", "restr": "0"}
+-- [11/19] SELECT rows=1 rowCount=1
+    {"review_before": "4375"}
+-- [12/19] SELECT rows=1 rowCount=1
+    {"sieve_rows": "9622", "ref_nonnull": "9201", "usable_true": "2220", "usable_false": "6981"}
+-- [13/19] SELECT rows=3 rowCount=3
+    {"method": "ai_visual_original_crop", "n": "208"}
+    {"method": "ai_visual_row_crop", "n": "33"}
+    {"method": "program_rule_dept_name_map_115", "n": "7"}
+-- [14/19] SELECT rows=1 rowCount=1
+    {"quality_audit": "79", "status_changed": "0"}
+-- [15/19] SELECT rows=1 rowCount=1
+    {"lane3_before_bridge": "39", "lane3_before_da": "3", "lane3_before_ssr": "15", "lane5_before_da": "14", "lane5_before_sched": "14"}
+-- [16/19] SELECT rows=1 rowCount=1
+    {"ssi": "8281", "ssr": "11780", "seq": "23101", "notices": "8909", "schedule": "4446", "apcs": "513"}
+-- [17/19] SELECT rows=5 rowCount=5
+    {"code": "011352", "quota": 23, "english_listening_requirement": null, "quality_status": "PARTIAL", "null_reason": "detail_suspect_manual_local"}
+    {"code": "013012", "quota": 7, "english_listening_requirement": null, "quality_status": "PARTIAL", "null_reason": "detail_suspect_manual_local"}
+    {"code": "015012", "quota": 64, "english_listening_requirement": null, "quality_status": "PARTIAL", "null_reason": "detail_suspect_manual_local"}
+    {"code": "021322", "quota": 1, "english_listening_requirement": null, "quality_status": "PARTIAL", "null_reason": "sourceHtmlSha256,evidenceChain"}
+    {"code": "026272", "quota": 20, "english_listening_requirement": null, "quality_status": "PARTIAL", "null_reason": "sourceHtmlSha256,evidenceChain"}
+-- [18/19] SELECT rows=1 rowCount=1
+    {"detail_not_captured_116": "71"}
+-- [19/19] SELECT rows=1 rowCount=1
+    {"first_stage_weight_116_nonnull": "0"}

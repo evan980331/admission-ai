@@ -1,0 +1,41 @@
+== sql/deep-lane3-bridge-quota-dryrun.sql: 6 statements
+-- [1/6] SELECT rows=3 rowCount=3
+    {"match_type": "insufficient_evidence", "n": "9"}
+    {"match_type": "merge_multi", "n": "18"}
+    {"match_type": "regroup_multi", "n": "12"}
+-- [2/6] SELECT rows=1 rowCount=1
+    {"quota_total_116_pre": "50738", "quota_total_116_post_simulated": "50606"}
+-- [3/6] SELECT rows=4 rowCount=4
+    {"english_listening_requirement": "A級", "n": "11"}
+    {"english_listening_requirement": "B級", "n": "15"}
+    {"english_listening_requirement": "C級", "n": "1"}
+    {"english_listening_requirement": "頂標", "n": "3"}
+-- [4/6] SELECT rows=1 rowCount=1
+    {"edges": "63", "code116": "30", "merge_edges": "36", "regroup_edges": "27"}
+-- [5/6] SELECT rows=22 rowCount=22
+    {"group_key": "DYU-AI-DESIGN", "q115": "22", "q116": "9"}
+    {"group_key": "MERGE-027342", "q115": "17", "q116": "17"}
+    {"group_key": "MERGE-031112", "q115": "4", "q116": "5"}
+    {"group_key": "MERGE-034262", "q115": "10", "q116": "8"}
+    {"group_key": "MERGE-046312", "q115": "26", "q116": "26"}
+    {"group_key": "MERGE-046482", "q115": "32", "q116": "34"}
+    {"group_key": "MERGE-051562", "q115": "12", "q116": "11"}
+    {"group_key": "MERGE-051572", "q115": "6", "q116": "5"}
+    {"group_key": "MERGE-056062", "q115": "6", "q116": "6"}
+    {"group_key": "MERGE-056072", "q115": "6", "q116": "6"}
+    {"group_key": "MERGE-056082", "q115": "7", "q116": "6"}
+    {"group_key": "MERGE-056092", "q115": "11", "q116": "10"}
+    {"group_key": "MERGE-059042", "q115": "19", "q116": "14"}
+    {"group_key": "MERGE-059172", "q115": "36", "q116": "22"}
+    {"group_key": "MERGE-059322", "q115": "16", "q116": "10"}
+    {"group_key": "MERGE-079172", "q115": "7", "q116": "6"}
+    {"group_key": "MERGE-110092", "q115": "42", "q116": "41"}
+    {"group_key": "MERGE-130062", "q115": "17", "q116": "17"}
+    {"group_key": "MERGE-134322", "q115": "56", "q116": "65"}
+    {"group_key": "PCCU-ARCH-LAND", "q115": "45", "q116": "40"}
+    {"group_key": "TKU-EE", "q115": "122", "q116": "116"}
+    {"group_key": "USC-FASHION-KH", "q115": "24", "q116": "24"}
+-- [6/6] SELECT rows=3 rowCount=3
+    {"code": "011352", "quota": 86, "english_listening_requirement": "頂標", "quality_status": "PARTIAL", "null_reason": "quota_index_mismatch"}
+    {"code": "013012", "quota": 60, "english_listening_requirement": "頂標", "quality_status": "PARTIAL", "null_reason": "quota_index_mismatch"}
+    {"code": "015012", "quota": 80, "english_listening_requirement": "頂標", "quality_status": "PARTIAL", "null_reason": "quota_index_mismatch"}

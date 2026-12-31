@@ -1,6 +1,6 @@
 # Admission AI — 專案現況總覽
 
-> 最後整理日期：2026-12-31（P0 checkpoint + 修復 A→C 執行後）。現階段定位：
+> 最後整理日期：2026-12-31（P0 checkpoint + 修復 A→C + 深度盤查整合執行後）。現階段定位：
 > **資料基礎建設階段**，非產品上線階段。本檔數字以 DB 實測與
 > `docs/p0/` checkpoint 為準；與舊文件衝突時以本檔為準。
 
@@ -50,21 +50,22 @@
 
 | 表／項目 | 數字 | 備註 |
 |---|---|---|
-| `department_admissions` | 4,644 | 115:2,206（READY 2,206/PARTIAL 0）；116:2,240（殘留五線整合後 READY 2,158/PARTIAL 82 = detail 78+quota 索引不符 3+secondStage 1；APCS 61 已解除；READY 口徑未含全 null 一階權重官方值，derived view 另揭露）；111–114:198（quality NULL） |
+| `department_admissions` | 4,644 | 115:2,206（READY 2,206/PARTIAL 0）；116:2,240（深度盤查整合後 READY 2,158/PARTIAL 82 = detail_not_captured 71+sourceHtmlSha256/evidenceChain 7+detail_suspect_manual_local 3+secondStage 1；116 quota 總和 50,606；READY 口徑未含全 null 一階權重官方值，derived view 另揭露；quality v4 core 防洗白）；111–114:198（quality NULL） |
 | `departments` | 2,284 | 含 116 索引重建 +78；`name` 為 115 主檔名，修復 B 未覆寫（逐年名見 identity／`v_department_name_by_year`） |
 | `department_year_identity` | 4,644 | 115:2,206／116:2,240／111–114:198；修復 B 修正 116 系名 1,112、補 provenance 1,050、INSERT detail78 identity，116 系名與官方索引 2,240/2,240 相符（官方即時抽樣未做，confidence 85） |
-| `department_identity_bridge_115_116` | 2,240 | matched 2,117（exact_unique 1,957／adjudicated_pair 81／split_child 79）；merge/regroup 30 + insufficient 9 跨年比較禁用、new 84 無前身 |
+| `department_identity_bridge_115_116` | 2,240 | matched 2,117（exact_unique 1,957／adjudicated_pair 81／split_child 79）；merge/regroup 30 列逐列比較禁用、改用 `department_identity_bridge_multi_115_116` 63 邊 + `v_bridge_multi_group_totals` 22 群組總量；insufficient 9 待 MOE ODS、new 84 無前身 |
 | `schools` | 64 | location／school_type 64/64（教育部名錄本部縣市區）；short_name 0（無官方來源，維持 null） |
-| `review_requirements` / `admission_schedule` | 4,368 / 4,446 | review 116:2,162（78 detail 列缺）；schedule 116:2,240（含索引重建列） |
-| `second_stage_items` | 8,267 | `001012` 52 列測試垃圾列已刪除（2026-12-31），剩官方 3 列 |
+| `review_requirements` / `admission_schedule` | 44,301 / 4,446 | review 已展開 1 列/審查項目（coded 44,228 + 無代碼 blob 73、DA 4,375；115:22,199、116:22,102；category_code/name 已填、required/min/max/description/restriction 維持 null；method=program_rule regex 解析，非 AI 逐列確認）；schedule 116:2,240 |
+| `second_stage_items` | 8,281 | `001012` 52 列測試垃圾列已刪除（2026-12-31），剩官方 3 列 |
 | `apcs_requirements` | 513 | 116 官方一覽表 126（63 系，--→NULL）；115 表頭假資料 387 COMMENT 禁用不刪列；查詢分年，app 查 `v_apcs_requirement_flag`、`/api/apcs-requirements` 服務 116、非 116 回 410 |
-| `sieve_standard_ocr` | 9,622 | 111:2,420/112:2,438/113:2,419/114:2,345；accepted 4,404、pending(clean) 5,215、rejected 3、flagged 0；修復 C 修正 5,198 格 + lane3 207 格、`dept_name_ref` 回填 9,194（115 對照非歷史名）、quota=0 清零、驗收殘餘 <5%；OCR 分級解除（chk/mul/tiebreak 可用、sieve 5,612 格未驗證 usable-with-risk） |
+| `sieve_standard_ocr` | 9,622 | 111:2,420/112:2,438/113:2,419/114:2,345；accepted 4,404、pending(clean) 5,215、rejected 3、flagged 0；修復 C 修正 5,198 格 + lane3 207 格 + deep-lane1 AI 目視修正 241 格（目視 9,691 格、原未驗證池 8,965 全覆蓋）、`dept_name_ref` 9,201（115 對照非歷史名）；方法三級揭露 ai_visual/program_rule/unverified，程式定值 231,376 格不得稱 AI 確認（見 deep-integration §7） |
 | `ocr_cell_results`（舊） | 57,475 | superseded／不可用，保留追溯 |
 | 索引／views／constraints | P0 新增 14 / 5 / 12 validated | 全庫 views 13（既有 1 + P0 5 + 修復 A 5 + 修復 B 1 + derived 權重 1）、全庫約束 573 項 unvalidated=0、索引 190 |
 | 備份 branch | `p0-baseline-20261231`、`p0-pre-repair-20261231`（`br-noisy-base-b4yapcry`） | P0 寫入前基線／修復 A→C 前 |
 
-- 116 母體：官方索引 2,240 全數入庫；78 列未採集 detail，以官方索引摘要
-  重建為 PARTIAL（明細全缺）；44 個 404 系碼確認為 115 後消失，不建列。
+- 116 母體：官方索引 2,240 全數入庫；detail 71 列仍缺明細（64 全缺 +
+  靜宜 7 僅校級日期）、7 列官方補採維持 PARTIAL；44 個 404 系碼確認為
+  115 後消失，不建列。
 - OCR 新管線驗證正確率 97.7%（26 列人工真值 650 格）；舊資料不可用根源
   為切格幾何錯誤＋二值化缺失。篩選標準表非錄取結果表。
 
@@ -98,6 +99,14 @@
   app 逐年系名 join + APCS 116 服務。detail 021322 評估後不入庫
   （併桌面補採）。報告 `docs/p0/reports/residual-lane{1..5}-*.md`、
   `residual-integration.md`，SQL `docs/p0/sql/residual-*.sql`。
+- 深度盤查整合（2026-12-31）：lane1 AI 目視 9,691 格修正 241；
+  lane3 bridge multi 63 邊 + quota 3 列修正（總和 50,606、維持 PARTIAL）；
+  lane4 056 33 格（與 lane1 同集合）+ quality v4 core（狀態變化 0）；
+  lane5 detail 7 完整 + 靜宜 7 部分；lane2 review 展開 44,301 列
+  （program_rule）。方法三級揭露 ai_visual/program_rule/unverified
+  入 checkpoint，C 類不得稱 AI 確認。報告
+  `docs/p0/reports/deep-{lane1-sieve,lane2-review,lane3-bridge-quota,lane4-quality056,lane5-detail78,method-audit,integration}.md`，
+  SQL `docs/p0/sql/deep-integration/`。
 
 ## 6. 待裁決／待做／規劃中
 
@@ -107,7 +116,7 @@
   冪等複驗 changed=0（其後 D1 → 2,100／140，修復 A→B → 2,097／143）。
   待裁決觀察：115 READY 6 列無
   screening_subject_rules 且無標記（跨年口徑不一致）。
-- **桌面 BLOCKED**：116 detail 78 補採集（含 021322 原文重採）；
+- **桌面 BLOCKED**：116 detail 71 列補採集（64 全缺 + 靜宜 7 系所分則；7 完整列待 CAC 原頁 sha）；quota 3 列 detail 重採；
   一階權重官方值回填（candidate/import 遺漏修復 + 桌面 detail JSON）；
   子表真實 VALUES 產生；111–114 原始參考照片 manifest。
   桌面一鍵包已備（步驟/腳本/驗證查詢）。APCS 63 系明細已官方入庫。
@@ -122,14 +131,14 @@
    115 `apcs_requirements` 387 列仍為表頭假資料禁用，115 門檻值
    不得以旗標冒充；parser 科目 guard 修復與 regression 仍待桌面
    HTML 樣本定案（防再犯）。
-2. **116 detail 78 列**：僅索引摘要層級，檢定/倍率/二階/審查/超篩/tech
-   明細全缺；repo 內無未用來源可重建（已盤點，結論 0）。
+2. **116 detail 71 列**：64 列僅索引摘要層級明細全缺、靜宜 7 列僅校級日期；
+   中山醫 6 + 海大 021322 已官方補採維持 PARTIAL（缺 raw HTML sha）。
 3. **111–114 系名**：無完整同年度官方 inventory；p80 系名為 115 回填，
    系統性誤植，禁用為正式歷史系名；`dept_name_ref`（修復 C 回填
-   9,194）同為 115 對照。116 系名已依官方索引重建，但官方即時抽樣
+   9,201）同為 115 對照。116 系名已依官方索引重建，但官方即時抽樣
    未做（證據 = 人工採集檔 + 名額 99.9% 交叉，confidence 85）；
-   bridge 已裁決 283 列（matched 2,117）；merge/regroup 30 列多前身
-   與 insufficient 9 列（待教育部調整核定表）跨年比較仍禁用。
+   bridge 已裁決 283 列（matched 2,117）；merge/regroup 30 列僅群組總量
+   比較（multi 表 63 邊）、insufficient 9 列待教育部調整核定表 ODS。
 4. **品質規則三套實作不一致**（大小寫、逐列/逐校、null_reason 字典、
    歷史狀態詞彙）；quality v2 規則已套用（見
    `docs/p0/reports/longterm-laneA-decisions.md`），三套實作收斂待另案。

@@ -44,9 +44,9 @@
 - `department_admissions` 共 **4,644** 列：
   - 115：2,206 列（`READY` 2,206／`PARTIAL` 0；`001012` 測試 52 列已刪，
     001 校 73 列轉 READY）；
-  - 116：2,240 列（官方索引母體全數入庫；殘留五線整合後 `READY` 2,158／
-    `PARTIAL` 82 = 未採集 detail 78 + quota 索引不符 3 +
-    secondStageItems 1；APCS 63 系官方明細已入庫、61 列解除 PARTIAL。
+  - 116：2,240 列（官方索引母體全數入庫；深度盤查整合後 `READY` 2,158／
+    `PARTIAL` 82 = detail_not_captured 71 + sourceHtmlSha256/evidenceChain 7
+    + detail_suspect_manual_local 3 + secondStageItems 1；116 quota 總和 50,606。
     注意 READY 口徑未含一階權重：116 `first_stage_weight` 官方值仍全
     null，推導值見 `v_first_stage_weight_derived`，標 derived 非官方）；
   - 111–114：198 列，`quality_status` 為 NULL（歷史年度無完整官方系碼清單，
@@ -58,11 +58,10 @@
   修復 B 修正 116 系名 1,112、補 provenance 1,050、補 detail78 identity）、
   `department_identity_bridge_115_116` 2,240（matched 2,117 =
   exact_unique 1,957／adjudicated_pair 81／split_child 79；
-  merge_multi 18／regroup_multi 12／insufficient_evidence 9 跨年比較
-  禁用、new_no_predecessor 84 無前身）、`schools` 64（location／
+  merge_multi 18／regroup_multi 12 僅群組總量比較（multi 表 63 邊 + view 22 群組）、insufficient_evidence 9 待 MOE ODS、new_no_predecessor 84 無前身）、`schools` 64（location／
   school_type 64/64 教育部名錄、short_name null 無官方來源）、
-  `review_requirements` 4,368、`admission_schedule` 4,446（116 全 2,240 列含索引重建列；review_requirements 116 僅 2,162，78 detail 列缺）、
-  `second_stage_items` 8,267（`001012` 52 列測試垃圾列已刪除，剩官方 3 列）、
+  `review_requirements` 44,301（1 列/審查項目，coded 44,228 + 無代碼 73、DA 4,375；category 已填、required/min/max/description/restriction null；program_rule 解析非 AI 逐列確認）、`admission_schedule` 4,446、
+  `second_stage_items` 8,281（`001012` 52 列測試垃圾列已刪除，剩官方 3 列）、
   `apcs_requirements` 513（116 官方一覽表 126 列／63 系，官方「--」→
   NULL；115 表頭假資料 387 列 COMMENT 禁用、不刪列保留稽核；查詢必須
   分年，app 查 `v_apcs_requirement_flag`、`/api/apcs-requirements`
@@ -78,10 +77,12 @@
   review 全數裁決：accepted 4,404／pending（clean）5,215／rejected 3／**flagged 0**。
   修復 C（2026-12-31）全量逐格重驗：修正 **5,198 格／3,839 列**
   （chk 漏標、mul 漏值、tiebreak 假陽性為主），`quota=0` 12 列清零，
-  `dept_name_ref` 以 115 官方名對照回填 9,194 列（428 列 NULL；
+  `dept_name_ref` 以 115 官方名對照回填 9,201 列（421 列 NULL；
   **非 111–114 歷史正式系名**），分層目視驗收殘餘錯誤 **0/138**；
-  sieve 未驗證格原 11,170，殘留 lane3 再修正 207 格、已確認 5,558 格，
-  剩 5,612 格未驗證（推估 60–100 格爛讀）；OCR 禁令分級解除：
+  sieve 未驗證格原 11,170，殘留 lane3 再修正 207 格；deep-lane1
+  AI 目視 9,691 格再修正 241 格，原未驗證池 8,965 全覆蓋
+  （程式定值 231,376 格仍屬 program_rule，不得稱 AI 確認，
+  三級揭露見 `docs/p0/reports/deep-integration.md` §7）；OCR 禁令分級解除：
   chk/mul/tiebreak usable 解遮罩（驗收殘餘 <5%）、sieve
   usable-with-risk 揭露、dept_name_ocr 維持禁用，`review_status`
   不批量改。詳見 `docs/p0/reports/repairC.md`、
@@ -104,7 +105,7 @@
   待裁決觀察：115 READY 中 6 列無 screening_subject_rules 且無標記
   （008432、009432、020672、023292、031222、050752），跨年口徑不一致。
 - **桌面 BLOCKED**（原始檔案僅在桌面 `D:\落點`，不在 git）：
-  116 detail 78 列明細補採集（含 021322 原文重採；APCS 63 系明細已由
+  116 detail 71 列明細補採集（64 全缺 + 靜宜 7；7 完整列待 CAC 原頁 sha；APCS 63 系明細已由
   官方一覽表入庫，不再 BLOCKED，parser 科目 guard 修復仍待桌面
   regression）；一階權重官方值回填（修 candidate/import 欄位遺漏後由
   桌面 detail JSON 產出，嚴格 PARTIAL 標記待裁決）；子表真實 VALUES

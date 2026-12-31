@@ -1,0 +1,8 @@
+== sql/deep-integration/05-lane2-verify-before.sql: 3 statements
+-- [1/3] SELECT rows=1 rowCount=1
+    {"total": "4375", "coded": "0", "da": "4375", "minpos": 1, "maxpos": 1}
+-- [2/3] SELECT rows=1 rowCount=1
+    {"parsed_tokens": "44228", "parsed_da": "4302"}
+-- [3/3] SELECT rows=2 rowCount=2
+    {"year": 115, "rows": "2206"}
+    {"year": 116, "rows": "2169"}

@@ -1,0 +1,9 @@
+== sql/deep-integration/03-quality-v4-core-apply.sql: 5 statements (single transaction)
+-- [1/5] DO rows=0 rowCount=None
+-- [2/5] CREATE rows=0 rowCount=None
+-- [3/5] INSERT rows=0 rowCount=79
+-- [4/5] UPDATE rows=0 rowCount=79
+-- [5/5] SELECT rows=3 rowCount=3
+    {"year": 115, "quality_status": "READY", "rows": "2206"}
+    {"year": 116, "quality_status": "PARTIAL", "rows": "82"}
+    {"year": 116, "quality_status": "READY", "rows": "2158"}

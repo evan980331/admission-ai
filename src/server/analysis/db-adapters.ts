@@ -204,9 +204,12 @@ export function requirementRowsToRequirements(
   reviewRows: ReviewRequirementRow[],
   secondStageRows: SecondStageRow[],
 ): ReviewRequirement[] {
-  // Neon read-only check 2026-12-31: category_name/category_code/description
-  // are null on all 4,368 review_requirements rows; the item text lives in
-  // source_text only, so the fallback name below is currently always used.
+  // Deep-integration 2026-12-31: review_requirements expanded to
+  // 1 row/item (44,301 rows; category_code/category_name populated by
+  // program_rule regex parse of source_text, NOT ai_visual per-row).
+  // Fallback name now applies only to the 73 uncoded blob rows.
+  // NOTE: fromReview rows may duplicate second_stage "審查資料" items;
+  // UI grouping/dedup and fromDetail parser sync are still pending.
   const fromReview: ReviewRequirement[] = reviewRows.map((r) => ({
     name: r.category_name ?? "審查資料項目（名稱缺漏）",
     requirementText: r.description ?? r.source_text,

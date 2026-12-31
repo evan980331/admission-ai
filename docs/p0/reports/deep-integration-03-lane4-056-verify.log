@@ -1,0 +1,11 @@
+== sql/deep-integration/03-lane4-056-verify.sql: 2 statements
+-- [1/2] SELECT rows=7 rowCount=7
+    {"id": "4305", "academic_year": 112, "dept_code": "056012", "gender": "無", "chk_chinese": "均標", "chk_english": "均標", "chk_social": "均標", "mul_chinese": null, "mul_english": null, "mul_social": null, "mul_math_b": null}
+    {"id": "4307", "academic_year": 112, "dept_code": "056032", "gender": "無", "chk_chinese": "均標", "chk_english": "均標", "chk_social": "--", "mul_chinese": "3.0", "mul_english": "3.0", "mul_social": null, "mul_math_b": null}
+    {"id": "4308", "academic_year": 112, "dept_code": "056042", "gender": "男", "chk_chinese": "後標", "chk_english": "後標", "chk_social": "後標", "mul_chinese": "9.0", "mul_english": "9.0", "mul_social": "9.0", "mul_math_b": null}
+    {"id": "4309", "academic_year": 112, "dept_code": "056042", "gender": "女", "chk_chinese": "後標", "chk_english": "後標", "chk_social": "後標", "mul_chinese": "9.0", "mul_english": "9.0", "mul_social": "9.0", "mul_math_b": null}
+    {"id": "6743", "academic_year": 113, "dept_code": "056032", "gender": "無", "chk_chinese": "均標", "chk_english": "均標", "chk_social": "--", "mul_chinese": "3.0", "mul_english": "3.0", "mul_social": null, "mul_math_b": null}
+    {"id": "6744", "academic_year": 113, "dept_code": "056042", "gender": "男", "chk_chinese": "後標", "chk_english": "後標", "chk_social": "後標", "mul_chinese": "9.0", "mul_english": "9.0", "mul_social": "9.0", "mul_math_b": null}
+    {"id": "6745", "academic_year": 113, "dept_code": "056042", "gender": "女", "chk_chinese": "後標", "chk_english": "後標", "chk_social": "後標", "mul_chinese": "9.0", "mul_english": "9.0", "mul_social": "9.0", "mul_math_b": null}
+-- [2/2] SELECT rows=1 rowCount=1
+    {"audit_056_cells": "33"}

@@ -1,0 +1,47 @@
+== sql/deep-integration/00-baseline.sql: 15 statements
+-- [1/15] SELECT rows=7 rowCount=7
+    {"k": "da_quality", "y": "111", "quality_status": null, "n": "48"}
+    {"k": "da_quality", "y": "112", "quality_status": null, "n": "49"}
+    {"k": "da_quality", "y": "113", "quality_status": null, "n": "50"}
+    {"k": "da_quality", "y": "114", "quality_status": null, "n": "51"}
+    {"k": "da_quality", "y": "115", "quality_status": "READY", "n": "2206"}
+    {"k": "da_quality", "y": "116", "quality_status": "PARTIAL", "n": "82"}
+    {"k": "da_quality", "y": "116", "quality_status": "READY", "n": "2158"}
+-- [2/15] SELECT rows=1 rowCount=1
+    {"k": "da_total", "n": "4644", "quota116": "50738"}
+-- [3/15] SELECT rows=1 rowCount=1
+    {"k": "review", "n": "4368", "coded": "0", "da": "4368"}
+-- [4/15] SELECT rows=1 rowCount=1
+    {"k": "sieve", "n": "9622", "ref_nonnull": "9194"}
+-- [5/15] SELECT rows=4 rowCount=4
+    {"column_name": "dept_name_ocr", "data_type": "text"}
+    {"column_name": "dept_name_ref", "data_type": "text"}
+    {"column_name": "dept_name_ref_source", "data_type": "text"}
+    {"column_name": "dept_name_usable", "data_type": "boolean"}
+-- [6/15] SELECT rows=0 rowCount=0
+-- [7/15] SELECT rows=7 rowCount=7
+    {"k": "bridge", "match_type": "adjudicated_pair", "n": "81", "matched": "81"}
+    {"k": "bridge", "match_type": "exact_unique", "n": "1957", "matched": "1957"}
+    {"k": "bridge", "match_type": "insufficient_evidence", "n": "9", "matched": "0"}
+    {"k": "bridge", "match_type": "merge_multi", "n": "18", "matched": "0"}
+    {"k": "bridge", "match_type": "new_no_predecessor", "n": "84", "matched": "0"}
+    {"k": "bridge", "match_type": "regroup_multi", "n": "12", "matched": "0"}
+    {"k": "bridge", "match_type": "split_child", "n": "79", "matched": "79"}
+-- [8/15] SELECT rows=3 rowCount=3
+    {"code": "011352", "quota": 86, "english_listening_requirement": "頂標", "quality_status": "PARTIAL", "null_reason": "quota_index_mismatch"}
+    {"code": "013012", "quota": 60, "english_listening_requirement": "頂標", "quality_status": "PARTIAL", "null_reason": "quota_index_mismatch"}
+    {"code": "015012", "quota": 80, "english_listening_requirement": "頂標", "quality_status": "PARTIAL", "null_reason": "quota_index_mismatch"}
+-- [9/15] SELECT rows=1 rowCount=1
+    {"k": "detail78", "n": "78"}
+-- [10/15] SELECT rows=1 rowCount=1
+    {"k": "apcs", "n": "513"}
+-- [11/15] SELECT rows=1 rowCount=1
+    {"k": "second_stage", "n": "8267"}
+-- [12/15] SELECT rows=1 rowCount=1
+    {"k": "schedule", "n": "4446"}
+-- [13/15] SELECT rows=1 rowCount=1
+    {"k": "notices", "n": "8902"}
+-- [14/15] SELECT rows=1 rowCount=1
+    {"k": "ssr", "n": "11763"}
+-- [15/15] SELECT rows=1 rowCount=1
+    {"k": "seq", "n": "23063"}

@@ -1,0 +1,37 @@
+== sql/deep-integration/05-lane2-apply.sql: 13 statements (single transaction)
+-- [1/13] DO rows=0 rowCount=None
+-- [2/13] SELECT rows=0 rowCount=4375
+-- [3/13] INSERT rows=0 rowCount=44228
+-- [4/13] DELETE rows=0 rowCount=4302
+-- [5/13] UPDATE rows=0 rowCount=44228
+-- [6/13] COMMENT rows=0 rowCount=None
+-- [7/13] COMMENT rows=0 rowCount=None
+-- [8/13] COMMENT rows=0 rowCount=None
+-- [9/13] COMMENT rows=0 rowCount=None
+-- [10/13] COMMENT rows=0 rowCount=None
+-- [11/13] SELECT rows=1 rowCount=1
+    {"total_rows": "44301", "coded_rows": "44228", "da_covered": "4375"}
+-- [12/13] SELECT rows=2 rowCount=2
+    {"year": 115, "rows": "22199", "coded": "22161"}
+    {"year": 116, "rows": "22102", "coded": "22067"}
+-- [13/13] SELECT rows=20 rowCount=20
+    {"category_code": "A", "n": "4239"}
+    {"category_code": "B", "n": "3600"}
+    {"category_code": "C", "n": "2058"}
+    {"category_code": "D", "n": "1605"}
+    {"category_code": "E", "n": "1221"}
+    {"category_code": "F", "n": "3752"}
+    {"category_code": "G", "n": "2130"}
+    {"category_code": "H", "n": "838"}
+    {"category_code": "I", "n": "1163"}
+    {"category_code": "J", "n": "1660"}
+    {"category_code": "K", "n": "943"}
+    {"category_code": "L", "n": "1315"}
+    {"category_code": "M", "n": "2305"}
+    {"category_code": "N", "n": "4245"}
+    {"category_code": "O", "n": "3196"}
+    {"category_code": "P", "n": "3952"}
+    {"category_code": "Q", "n": "3517"}
+    {"category_code": "R", "n": "2026"}
+    {"category_code": "S", "n": "386"}
+    {"category_code": "T", "n": "77"}

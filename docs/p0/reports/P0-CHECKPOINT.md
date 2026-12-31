@@ -176,3 +176,13 @@
 - **殘留**：detail78 桌面補採、quota3 官方確認、一階官方值桌面回填+
   嚴格標記裁決、bridge merge/regroup30+insufficient9、sieve 5,612 續掃、
   review 結構欄回填、quality v4、憑證輪替/部署禁令不變。
+
+## 深度盤查整合執行（2026-12-31）
+- 五線 deep-lane1..5 + 方法稽核整合報告 `reports/deep-integration.md`；SQL `sql/deep-integration/`（COMMIT 版另存、原檔未覆寫），exec logs `reports/deep-integration-*.log`。每步先 SELECT/dry-run 驗證、--batch 單 transaction、before/audit 保留。
+- **lane1**：AI 目視修正 **241 格**（sieve201/code7/碎片33，guard 全命中）；dept_code 7 格連動 dept_name_ref 重算（program_rule，ref 9,194→**9,201**）；audit 248 列。
+- **lane3**：bridge multi 表 **63 邊/30 碼** + group-total view 22 群組（matched 維持 NULL、2,117 不變、insufficient9 不入表）；quota 3 列修正（23/7/64）、英聽頂標→NULL、ssr DELETE 3，116 quota 總和 **50,606**、英聽 27，三列維持 PARTIAL `detail_suspect_manual_local`。
+- **lane4**：056 33 格與 lane1 碎片同一集合、已套用不重複；quality v4 **core** 套用 audit/UPDATE **79**（reason 正規化+009432 補 token）、狀態變化 0、counts 不變（115 READY2,206；116 READY2,158/PARTIAL82），preserved fail-closed 封 v3 洗白；strict 僅揭露（116 READY0/115 READY2,137）未執行。
+- **lane5**：detail 7 完整（中山醫6+海大021322，維持 PARTIAL `sourceHtmlSha256,evidenceChain`）+靜宜7 校級日期；INSERT ssr20/seq38/ssi14/review7/notices7、schedule14、DA7。整合修正 guard 前綴（quality 正規化）與 review VALUES 少一 NULL（首跑整批回滾後修正）。PARTIAL82=detail71+sha/evidence7+suspect3+secondStage1；64 列仍桌面待辦。
+- **lane2**：review 語意變更 1列/DA→1列/項目，before 快照 4,375（4,368+lane5 7），展開後 **44,301 列**（coded44,228+uncoded73、DA4,375；原範圍口徑 44,229 差額為 lane5 72 token）；required/min/max/description/restriction 維持 NULL。method=program_rule，文件/UI 註記同步（parser/UI 分組去重待做）。
+- **方法三級揭露（稽核結論，C 類不得稱 AI 確認）**：`ai_visual`=repairC hash 11,001 格、lane3 修正207格、deep-lane1 目視 **9,691 格**（修正241，原未驗證池8,965全覆蓋、程式層抽樣480推翻0）、056二十列、detail7列原文；各線目視未去重不宣稱 distinct 總數。`program_rule`=OCR程式定值231,376格（shape161,862+程式確認65,284+kNN4,230）、review44,228 token、identity複製1,112、bridge exact1,957、derived權重2,154、quality4,446規則、dept_name_ref9,201。`unverified`=detail71、insufficient9、quota3 detail、116一階官方值、115 APCS假表、review結構欄null等。`usable_reverified` 式表述應改三級揭露。
+- **殘留**：detail71桌面補採、quota3重採、MOE ODS定 bridge、一階權重回填+strict裁決、review parser/UI同步、OCR程式層逐hash目視、憑證輪替/部署禁令不變。
