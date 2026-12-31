@@ -50,16 +50,17 @@
 
 | 表／項目 | 數字 | 備註 |
 |---|---|---|
-| `department_admissions` | 4,644 | 115:2,206（READY 2,206/PARTIAL 0）；116:2,240（修復 A→C 後 READY 2,097/PARTIAL 143 = detail 78+APCS 61+secondStage 1+quota 索引不符 3 扣除重疊；APCS 缺失合計 63；READY 口徑未含全 null 一階權重）；111–114:198（quality NULL） |
+| `department_admissions` | 4,644 | 115:2,206（READY 2,206/PARTIAL 0）；116:2,240（殘留五線整合後 READY 2,158/PARTIAL 82 = detail 78+quota 索引不符 3+secondStage 1；APCS 61 已解除；READY 口徑未含全 null 一階權重官方值，derived view 另揭露）；111–114:198（quality NULL） |
 | `departments` | 2,284 | 含 116 索引重建 +78；`name` 為 115 主檔名，修復 B 未覆寫（逐年名見 identity／`v_department_name_by_year`） |
 | `department_year_identity` | 4,644 | 115:2,206／116:2,240／111–114:198；修復 B 修正 116 系名 1,112、補 provenance 1,050、INSERT detail78 identity，116 系名與官方索引 2,240/2,240 相符（官方即時抽樣未做，confidence 85） |
-| `department_identity_bridge_115_116` | 2,240 | exact_unique 1,957／base_only 124／none 159；後兩者跨年配對未定、禁用 |
+| `department_identity_bridge_115_116` | 2,240 | matched 2,117（exact_unique 1,957／adjudicated_pair 81／split_child 79）；merge/regroup 30 + insufficient 9 跨年比較禁用、new 84 無前身 |
+| `schools` | 64 | location／school_type 64/64（教育部名錄本部縣市區）；short_name 0（無官方來源，維持 null） |
 | `review_requirements` / `admission_schedule` | 4,368 / 4,446 | review 116:2,162（78 detail 列缺）；schedule 116:2,240（含索引重建列） |
 | `second_stage_items` | 8,267 | `001012` 52 列測試垃圾列已刪除（2026-12-31），剩官方 3 列 |
-| `apcs_requirements` | 387 | 全為 115、116 = 0；內容為表頭假資料，修復 A 已 COMMENT 禁用不刪列，app 改查 `v_apcs_requirement_flag`、`/api/apcs-requirements` 回 410 |
-| `sieve_standard_ocr` | 9,622 | 111:2,420/112:2,438/113:2,419/114:2,345；accepted 4,404、pending(clean) 5,215、rejected 3、flagged 0；修復 C 修正 5,198 格／3,839 列、`dept_name_ref` 回填 9,194（115 對照非歷史名）、quota=0 清零、驗收 0/138，sieve 未驗證 11,170 格殘餘 |
+| `apcs_requirements` | 513 | 116 官方一覽表 126（63 系，--→NULL）；115 表頭假資料 387 COMMENT 禁用不刪列；查詢分年，app 查 `v_apcs_requirement_flag`、`/api/apcs-requirements` 服務 116、非 116 回 410 |
+| `sieve_standard_ocr` | 9,622 | 111:2,420/112:2,438/113:2,419/114:2,345；accepted 4,404、pending(clean) 5,215、rejected 3、flagged 0；修復 C 修正 5,198 格 + lane3 207 格、`dept_name_ref` 回填 9,194（115 對照非歷史名）、quota=0 清零、驗收殘餘 <5%；OCR 分級解除（chk/mul/tiebreak 可用、sieve 5,612 格未驗證 usable-with-risk） |
 | `ocr_cell_results`（舊） | 57,475 | superseded／不可用，保留追溯 |
-| 索引／views／constraints | P0 新增 14 / 5 / 12 validated | 全庫 views 12（既有 1 + P0 5 + 修復 A 5 + 修復 B 1）、全庫約束 573 項 unvalidated=0、索引 190 |
+| 索引／views／constraints | P0 新增 14 / 5 / 12 validated | 全庫 views 13（既有 1 + P0 5 + 修復 A 5 + 修復 B 1 + derived 權重 1）、全庫約束 573 項 unvalidated=0、索引 190 |
 | 備份 branch | `p0-baseline-20261231`、`p0-pre-repair-20261231`（`br-noisy-base-b4yapcry`） | P0 寫入前基線／修復 A→C 前 |
 
 - 116 母體：官方索引 2,240 全數入庫；78 列未採集 detail，以官方索引摘要
@@ -90,6 +91,13 @@
   報告 `docs/p0/reports/repair{A,B,C}.md` + exec logs，SQL
   `docs/p0/sql/repair{A,B,C}.sql`。以 git `main` = `b9350bf` 為基線
   隨修復 checkpoint commit 同步。
+- 殘留五線整合（2026-12-31）：bridge 裁決 283（matched 2,117）、
+  sieve 再修正 207 格、APCS 116 官方 126 列入庫 + 61 列解除 PARTIAL
+  （116 READY 2,158／PARTIAL 82）、schools location/type 64、
+  一階權重 derived view（嚴格標記不執行待裁決）、OCR 禁令分級解除、
+  app 逐年系名 join + APCS 116 服務。detail 021322 評估後不入庫
+  （併桌面補採）。報告 `docs/p0/reports/residual-lane{1..5}-*.md`、
+  `residual-integration.md`，SQL `docs/p0/sql/residual-*.sql`。
 
 ## 6. 待裁決／待做／規劃中
 
@@ -99,9 +107,10 @@
   冪等複驗 changed=0（其後 D1 → 2,100／140，修復 A→B → 2,097／143）。
   待裁決觀察：115 READY 6 列無
   screening_subject_rules 且無標記（跨年口徑不一致）。
-- **桌面 BLOCKED**：116 detail 78 補採集；APCS 63（parser 科目 guard 修復
-  + 重解析桌面 HTML 61 列 + 補採 2 列）；子表真實 VALUES 產生；
-  111–114 原始參考照片 manifest。桌面一鍵包已備（步驟/腳本/驗證查詢）。
+- **桌面 BLOCKED**：116 detail 78 補採集（含 021322 原文重採）；
+  一階權重官方值回填（candidate/import 遺漏修復 + 桌面 detail JSON）；
+  子表真實 VALUES 產生；111–114 原始參考照片 manifest。
+  桌面一鍵包已備（步驟/腳本/驗證查詢）。APCS 63 系明細已官方入庫。
 - `008432`、`009432` 術科二階權重逐格核對。
 - 長程：演算法就緒層 → 落點（非機率）→ 適合程度 → 學習歷程證據 →
   申請文章分析 → 機率回測前置（無標籤不產數字）→ auth 與部署前檢查
@@ -109,17 +118,18 @@
 
 ## 7. 目前問題 / 缺口 / 阻塞
 
-1. **APCS 資料缺失**：parser 無科目 guard 誤抓時程表，
-   `apcs_requirements` 387 列為表頭假資料已禁用（修復 A），116 = 0、
-   63 列應有條件仍缺；修法與 regression 草案已備，缺桌面 116 HTML
-   樣本定案 layout 後重解析，門檻值不得以旗標冒充。
+1. **APCS 115 明細缺失**：116 63 系官方明細已入庫（126 列）；
+   115 `apcs_requirements` 387 列仍為表頭假資料禁用，115 門檻值
+   不得以旗標冒充；parser 科目 guard 修復與 regression 仍待桌面
+   HTML 樣本定案（防再犯）。
 2. **116 detail 78 列**：僅索引摘要層級，檢定/倍率/二階/審查/超篩/tech
    明細全缺；repo 內無未用來源可重建（已盤點，結論 0）。
 3. **111–114 系名**：無完整同年度官方 inventory；p80 系名為 115 回填，
    系統性誤植，禁用為正式歷史系名；`dept_name_ref`（修復 C 回填
    9,194）同為 115 對照。116 系名已依官方索引重建，但官方即時抽樣
    未做（證據 = 人工採集檔 + 名額 99.9% 交叉，confidence 85）；
-   bridge base_only／none 283 列跨年配對待人工裁決。
+   bridge 已裁決 283 列（matched 2,117）；merge/regroup 30 列多前身
+   與 insufficient 9 列（待教育部調整核定表）跨年比較仍禁用。
 4. **品質規則三套實作不一致**（大小寫、逐列/逐校、null_reason 字典、
    歷史狀態詞彙）；quality v2 規則已套用（見
    `docs/p0/reports/longterm-laneA-decisions.md`），三套實作收斂待另案。
@@ -136,6 +146,10 @@
 
 - DB 對帳（2026-12-31 全庫唯讀對帳）：44 表 + 6 views 全數可查；115 2,206／116 2,240 與官方索引一致；wide view 4,644 列；子表孤兒列 0（修復前基線；修復後 views 共 12、identity 4,644）。
 - 修復執行驗證：A post-verify READY 1,019／PARTIAL 1,221、audit 1,113、views 5/5；B post identity116 2,240 系名全符、quality 2,097／143、bridge 1,957/124/159、quota 不符仍 3；C 逐格修正 5,198、目視驗收 0/138（未目視 54 列不宣稱已驗）。見 repair exec logs。
+- 殘留整合驗證：bridge matched 2,117、sieve audit 207 全 guard 命中、
+  APCS 116=126/63 系、location 64、116 quality 2,158／82、derived
+  116 2,154/7/79 + 115 回測 2,200/2,200、guarded usable 解遮罩；
+  app vitest 19 PASS。見 residual-integration exec/reconcile logs。
 - OCR：方法驗證 97.7%；review flagged 0（accepted 4,404/pending 5,215/rejected 3）；內容級重驗見修復 C。
 - Constraints 12/12 VALIDATED；verify 查詢通過（見 `docs/p0/`）。
 - App 測試：143 files／1,635 tests（app 基線 `2c8fce8`）；長程整合

@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import { handleFitCheck, type FitCheckData } from "../../../server/fitcheck/service";
 import type { LevelStandards, StandardsTrustInfo } from "../../../domain/eligibility/thresholds";
 import { verifiedStandards } from "../../../domain/eligibility/verified-standards";
+import { DEPT_NAME_JOIN_ADMISSION, deptNameSelect } from "@/lib/department-name";
 
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -36,7 +37,7 @@ export async function POST(req: Request): Promise<Response> {
           params.push(departmentCodes);
         }
         const h = await client.query(
-          `SELECT s.school_code, d.department_code, d.name AS dept_name, a.source_url,
+          `SELECT s.school_code, d.department_code, ${deptNameSelect("dept_name")}, a.source_url,
               ds.data_version, g.value AS gender_requirement
             FROM department_admissions a
             JOIN departments d ON d.id = a.department_id
@@ -48,6 +49,7 @@ export async function POST(req: Request): Promise<Response> {
             -- must never reach user-facing results. Verified 2026-10-16: this
             -- excludes exactly 1 row, 0 official rows affected.
             JOIN data_sources dsf ON dsf.id = a.source_id AND dsf.source_type IN ('official', 'university')
+            ${DEPT_NAME_JOIN_ADMISSION}
             WHERE a.year = $1 AND ap.program_type = $2 ${filter}
             ORDER BY s.school_code, d.department_code`,
           params,
@@ -88,6 +90,7 @@ export async function POST(req: Request): Promise<Response> {
             schoolCode: r["school_code"] as string,
             departmentCode: r["department_code"] as string,
             departmentName: (r["dept_name"] as string) ?? null,
+            departmentNameSource: (r["dept_name_source"] as string) ?? null,
             sourceUrl: (r["source_url"] as string) ?? null,
             dataVersion: (r["data_version"] as string) ?? null,
             subjects: subjects.rows.map((s) => ({

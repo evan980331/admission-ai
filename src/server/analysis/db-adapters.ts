@@ -11,6 +11,7 @@ import {
 } from "@/domain/algorithm-ready/contracts";
 import { SUBJECT_KEYS, type SubjectKey } from "@/domain/shared/subjects";
 import type { DepartmentProfile } from "@/domain/suitability/assess";
+import { deptNameJoinForYearParam, deptNameSelect } from "@/lib/department-name";
 import type { ReviewRequirement } from "@/domain/portfolio-evidence/organise";
 
 // ---------------------------------------------------------------- placement
@@ -117,6 +118,7 @@ export interface DepartmentRow {
   school_name: string | null;
   department_code: string;
   dept_name: string | null;
+  dept_name_source?: string | null;
   location: string | null;
 }
 
@@ -144,6 +146,8 @@ const DEPARTMENT_CAP = 5000;
 export async function loadDepartmentProfiles(filter: {
   departmentCodes: string[];
   schoolCode: string | null;
+  /** Academic year for per-year 系名; null = 115 master name (labelled). */
+  year?: number | null;
 }): Promise<{ profiles: DepartmentProfile[]; truncated: boolean }> {
   const params: unknown[] = [];
   const clauses: string[] = [];
@@ -156,12 +160,22 @@ export async function loadDepartmentProfiles(filter: {
     clauses.push(`s.school_code = $${params.length}`);
   }
   const where = clauses.length ? `WHERE ${clauses.join(" AND ")}` : "";
+  // Per-year name when a year is given; otherwise the 115 master name,
+  // labelled via dept_name_source so callers never present it as current.
+  let nameJoin = "";
+  let nameSelect = "d.name AS dept_name, 'departments_master_fallback' AS dept_name_source";
+  if (filter.year !== null && filter.year !== undefined) {
+    params.push(filter.year);
+    nameJoin = deptNameJoinForYearParam(`$${params.length}`);
+    nameSelect = deptNameSelect("dept_name");
+  }
   params.push(DEPARTMENT_CAP + 1);
   const { rows } = await runQuery<DepartmentRow>(
     `SELECT s.school_code, s.name AS school_name, s.location,
-            d.department_code, d.name AS dept_name
+            d.department_code, ${nameSelect}
        FROM departments d
        JOIN schools s ON s.id = d.school_id
+       ${nameJoin}
        ${where}
       ORDER BY s.school_code, d.department_code
       LIMIT $${params.length}`,

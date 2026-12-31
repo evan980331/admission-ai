@@ -44,10 +44,11 @@
 - `department_admissions` 共 **4,644** 列：
   - 115：2,206 列（`READY` 2,206／`PARTIAL` 0；`001012` 測試 52 列已刪，
     001 校 73 列轉 READY）；
-  - 116：2,240 列（官方索引母體全數入庫；修復 A→C 後 `READY` 2,097／
-    `PARTIAL` 143 = 未採集 detail 78 + APCS 條件缺失 61 +
-    secondStageItems 1 + quota 索引不符 3，扣除重疊；APCS 缺失合計 63 列。
-    注意 READY 口徑未含一階權重：116 `first_stage_weight` 仍全 null）；
+  - 116：2,240 列（官方索引母體全數入庫；殘留五線整合後 `READY` 2,158／
+    `PARTIAL` 82 = 未採集 detail 78 + quota 索引不符 3 +
+    secondStageItems 1；APCS 63 系官方明細已入庫、61 列解除 PARTIAL。
+    注意 READY 口徑未含一階權重：116 `first_stage_weight` 官方值仍全
+    null，推導值見 `v_first_stage_weight_derived`，標 derived 非官方）；
   - 111–114：198 列，`quality_status` 為 NULL（歷史年度無完整官方系碼清單，
     不得用 115 名稱回填冒充歷史系名）。
 - 44 個 116 索引外 404 系碼已確認為 115 後消失之系碼，不建 116 列。
@@ -55,17 +56,22 @@
   逐年系名用 `department_year_identity`／`v_department_name_by_year`）、
   `department_year_identity` 4,644（115:2,206／116:2,240／111–114:198；
   修復 B 修正 116 系名 1,112、補 provenance 1,050、補 detail78 identity）、
-  `department_identity_bridge_115_116` 2,240（exact_unique 1,957／
-  base_only 124／none 159，後兩者跨年配對未定、禁用自動配對）、
+  `department_identity_bridge_115_116` 2,240（matched 2,117 =
+  exact_unique 1,957／adjudicated_pair 81／split_child 79；
+  merge_multi 18／regroup_multi 12／insufficient_evidence 9 跨年比較
+  禁用、new_no_predecessor 84 無前身）、`schools` 64（location／
+  school_type 64/64 教育部名錄、short_name null 無官方來源）、
   `review_requirements` 4,368、`admission_schedule` 4,446（116 全 2,240 列含索引重建列；review_requirements 116 僅 2,162，78 detail 列缺）、
   `second_stage_items` 8,267（`001012` 52 列測試垃圾列已刪除，剩官方 3 列）、
-  `apcs_requirements` 387（全為 115，116 = 0；內容為表頭假資料，
-  修復 A 已 COMMENT 禁用、不刪列保留稽核，app 改查
-  `v_apcs_requirement_flag` 旗標、`/api/apcs-requirements` 回 410，見缺口）。
+  `apcs_requirements` 513（116 官方一覽表 126 列／63 系，官方「--」→
+  NULL；115 表頭假資料 387 列 COMMENT 禁用、不刪列保留稽核；查詢必須
+  分年，app 查 `v_apcs_requirement_flag`、`/api/apcs-requirements`
+  服務 116 列、非 116 回 410）。
 - DB 整理：14 indexes、12 validated constraints 已套用；全庫約束 573 項
   unvalidated = 0。Views：P0 新增 5 + 修復 A 新增 5（APCS 旗標、OCR guarded、
   placement 子組、identity bridge、historical bridged）+ 修復 B 新增
-  `v_department_name_by_year`，連既有 `v_admission_115_116` 全庫共 12。
+  `v_department_name_by_year` + 殘留整合新增
+  `v_first_stage_weight_derived`，連既有 `v_admission_115_116` 全庫共 13。
 - 111–114 篩選標準 OCR：新管線（二值化→格線模板→去格線→分欄→逐欄 OCR→
   code 錨定）驗證正確率 97.7%（26 列人工真值 650 格）；全量 256/256 張完成，
   `sieve_standard_ocr` 9,622 列（111:2,420／112:2,438／113:2,419／114:2,345），
@@ -74,8 +80,12 @@
   （chk 漏標、mul 漏值、tiebreak 假陽性為主），`quota=0` 12 列清零，
   `dept_name_ref` 以 115 官方名對照回填 9,194 列（428 列 NULL；
   **非 111–114 歷史正式系名**），分層目視驗收殘餘錯誤 **0/138**；
-  sieve 未驗證格 11,170 保留 DB 值為殘餘風險，`review_status` 未改，
-  OCR guarded view／禁令解除待裁決。詳見 `docs/p0/reports/repairC.md`。
+  sieve 未驗證格原 11,170，殘留 lane3 再修正 207 格、已確認 5,558 格，
+  剩 5,612 格未驗證（推估 60–100 格爛讀）；OCR 禁令分級解除：
+  chk/mul/tiebreak usable 解遮罩（驗收殘餘 <5%）、sieve
+  usable-with-risk 揭露、dept_name_ocr 維持禁用，`review_status`
+  不批量改。詳見 `docs/p0/reports/repairC.md`、
+  `residual-lane3-sieve.md`、`residual-integration.md`。
   舊 `ocr_cell_results` 57,475 列保留但標 superseded／不可用。
   注意：此表為**篩選標準表，非錄取結果表**，不含歷史報名人數／錄取人數。
 
@@ -88,15 +98,18 @@
   套用，115 READY 2,206、116 READY 2,093／PARTIAL 147、無洗白，
   冪等複驗 changed=0。詳見 `docs/p0/reports/longterm-laneA-decisions.md`。
   （其後 D1 豁免 7 列 → 2,100／140；AI 稽核複驗後修復 A 止血降級
-  → 1,019／1,221、修復 B identity 重建 → 現況 2,097／143，
+  → 1,019／1,221、修復 B identity 重建 → 2,097／143、殘留整合
+  APCS 解除 → 現況 2,158／82，
   見 `docs/p0/reports/repairA.md`、`repairB.md` 與 P0-CHECKPOINT。）
   待裁決觀察：115 READY 中 6 列無 screening_subject_rules 且無標記
   （008432、009432、020672、023292、031222、050752），跨年口徑不一致。
 - **桌面 BLOCKED**（原始檔案僅在桌面 `D:\落點`，不在 git）：
-  116 detail 78 列明細補採集；APCS 63 列（61 列待以修復後 parser 重解析
-  桌面 HTML、2 列在 78 補採集內；parser 根因：APCS 表選擇無科目 guard，
-  誤抓甄試時程表）；子表真實 VALUES 產生（產生器已備）；111–114 原始
-  參考照片（git 內僅前處理 PNG 覆蓋 64 校×111–114）。
+  116 detail 78 列明細補採集（含 021322 原文重採；APCS 63 系明細已由
+  官方一覽表入庫，不再 BLOCKED，parser 科目 guard 修復仍待桌面
+  regression）；一階權重官方值回填（修 candidate/import 欄位遺漏後由
+  桌面 detail JSON 產出，嚴格 PARTIAL 標記待裁決）；子表真實 VALUES
+  產生（產生器已備）；111–114 原始參考照片（git 內僅前處理 PNG
+  覆蓋 64 校×111–114）。
 - `008432`、`009432`（術科系，`table.tech` 版面）二階權重完整性待與來源逐格核對。
 - 111–114 無完整同年度官方系碼／系名 inventory；p80 對映系名為 115 回填，
   不得作正式歷史系名。

@@ -1,0 +1,59 @@
+== /tmp/reconcile.sql: 14 statements
+-- [1/14] SELECT rows=7 rowCount=7
+    {"k": "da", "year": 111, "quality_status": null, "n": "48"}
+    {"k": "da", "year": 112, "quality_status": null, "n": "49"}
+    {"k": "da", "year": 113, "quality_status": null, "n": "50"}
+    {"k": "da", "year": 114, "quality_status": null, "n": "51"}
+    {"k": "da", "year": 115, "quality_status": "READY", "n": "2206"}
+    {"k": "da", "year": 116, "quality_status": "PARTIAL", "n": "82"}
+    {"k": "da", "year": 116, "quality_status": "READY", "n": "2158"}
+-- [2/14] SELECT rows=7 rowCount=7
+    {"k": "bridge", "match_type": "adjudicated_pair", "n": "81", "matched": "81"}
+    {"k": "bridge", "match_type": "exact_unique", "n": "1957", "matched": "1957"}
+    {"k": "bridge", "match_type": "insufficient_evidence", "n": "9", "matched": "0"}
+    {"k": "bridge", "match_type": "merge_multi", "n": "18", "matched": "0"}
+    {"k": "bridge", "match_type": "new_no_predecessor", "n": "84", "matched": "0"}
+    {"k": "bridge", "match_type": "regroup_multi", "n": "12", "matched": "0"}
+    {"k": "bridge", "match_type": "split_child", "n": "79", "matched": "79"}
+-- [3/14] SELECT rows=1 rowCount=1
+    {"k": "bridge_matched_total", "n": "2117", "total": "2240"}
+-- [4/14] SELECT rows=2 rowCount=2
+    {"k": "apcs", "year": 115, "n": "387", "das": "63", "req": "245", "mul": "0"}
+    {"k": "apcs", "year": 116, "n": "126", "das": "63", "req": "116", "mul": "98"}
+-- [5/14] SELECT rows=1 rowCount=1
+    {"k": "schools", "n": "64", "loc": "64", "typ": "64", "sn": "0"}
+-- [6/14] SELECT rows=3 rowCount=3
+    {"k": "derived116", "derived_status": "derived_only_official_missing", "n": "2154"}
+    {"k": "derived116", "derived_status": "source_blank_unverified_not_zero", "n": "7"}
+    {"k": "derived116", "derived_status": "unavailable_no_stage2", "n": "79"}
+-- [7/14] SELECT rows=2 rowCount=2
+    {"k": "derived115", "derived_status": "derived_equals_official", "n": "2200"}
+    {"k": "derived115", "derived_status": "source_blank_unverified_not_zero", "n": "6"}
+-- [8/14] SELECT rows=13 rowCount=13
+    {"k": "apcs_flag", "academic_year": 111, "flag_basis": "none", "apcs_detail_status": "not_applicable", "n": "47"}
+    {"k": "apcs_flag", "academic_year": 111, "flag_basis": "department_name", "apcs_detail_status": "unavailable_disabled_fake_table", "n": "1"}
+    {"k": "apcs_flag", "academic_year": 112, "flag_basis": "none", "apcs_detail_status": "not_applicable", "n": "48"}
+    {"k": "apcs_flag", "academic_year": 112, "flag_basis": "department_name", "apcs_detail_status": "unavailable_disabled_fake_table", "n": "1"}
+    {"k": "apcs_flag", "academic_year": 113, "flag_basis": "none", "apcs_detail_status": "not_applicable", "n": "49"}
+    {"k": "apcs_flag", "academic_year": 113, "flag_basis": "department_name", "apcs_detail_status": "unavailable_disabled_fake_table", "n": "1"}
+    {"k": "apcs_flag", "academic_year": 114, "flag_basis": "none", "apcs_detail_status": "not_applicable", "n": "49"}
+    {"k": "apcs_flag", "academic_year": 114, "flag_basis": "department_name", "apcs_detail_status": "unavailable_disabled_fake_table", "n": "2"}
+    {"k": "apcs_flag", "academic_year": 115, "flag_basis": "none", "apcs_detail_status": "not_applicable", "n": "2143"}
+    {"k": "apcs_flag", "academic_year": 115, "flag_basis": "115_host_presence_content_disabled", "apcs_detail_status": "unavailable_disabled_fake_table", "n": "63"}
+    {"k": "apcs_flag", "academic_year": 116, "flag_basis": "none", "apcs_detail_status": "not_applicable", "n": "2150"}
+    {"k": "apcs_flag", "academic_year": 116, "flag_basis": "official_116_apcs_table", "apcs_detail_status": "available_official_116_table", "n": "63"}
+    {"k": "apcs_flag", "academic_year": 116, "flag_basis": "department_name", "apcs_detail_status": "unavailable_disabled_fake_table", "n": "27"}
+-- [9/14] SELECT rows=1 rowCount=1
+    {"k": "sieve", "n": "9622", "acc": "4404", "pen": "5215", "rej": "3"}
+-- [10/14] SELECT rows=1 rowCount=1
+    {"k": "lane3_audit", "n": "207"}
+-- [11/14] SELECT rows=1 rowCount=1
+    {"k": "guarded", "ocr_use_status": "graded_lift_chk_mul_tiebreak_reverified_sieve_residual_risk", "n": "9622", "chk_u": "9622", "mul_u": "3886"}
+-- [12/14] SELECT rows=1 rowCount=1
+    {"k": "counts", "schools": "64", "depts": "2284", "da": "4644", "ident": "4644", "ssi": "8267", "ssr": "11763", "rev": "4368", "sch": "4446", "noti": "8902", "sieve": "9622"}
+-- [13/14] SELECT rows=3 rowCount=3
+    {"k": "partial116_reasons", "nr": "detail_not_captured,sourceHtmlSha256,parserVersion,screening", "n": "78"}
+    {"k": "partial116_reasons", "nr": "quota_index_mismatch", "n": "3"}
+    {"k": "partial116_reasons", "nr": "secondStageItems", "n": "1"}
+-- [14/14] SELECT rows=1 rowCount=1
+    {"k": "fsw116", "nonnull": "0", "n": "2240"}

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { runQuery } from "@/lib/db";
+import { DEPT_NAME_JOIN_ADMISSION, deptNameSelect } from "@/lib/department-name";
 
 /**
  * GET /api/schedule
@@ -16,11 +17,12 @@ export async function GET(req: Request): Promise<Response> {
            notification_source, material_deadline, material_deadline_source,
            second_stage_date, second_stage_date_source, result_date,
            result_date_source, recheck_deadline, recheck_deadline_source,
-           a.year, s.school_code, d.department_code, d.name AS department_name
+           a.year, s.school_code, d.department_code, ${deptNameSelect()}
     FROM admission_schedule sc
     JOIN department_admissions a ON a.id = sc.admission_id
     JOIN departments d ON d.id = a.department_id
     JOIN schools s ON s.id = d.school_id
+    ${DEPT_NAME_JOIN_ADMISSION}
     WHERE 1 = 1
   `;
   const params: unknown[] = [];

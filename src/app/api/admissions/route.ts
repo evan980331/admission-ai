@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { runQuery, safeLimit, safeOffset, safeOrder } from "@/lib/db";
+import { DEPT_NAME_JOIN_ADMISSION, DEPT_NAME_EXPR, deptNameSelect } from "@/lib/department-name";
 
 const KNOWN_PROGRAMS = ["application", "stars", "distribution", "tech_application"];
 
@@ -7,6 +8,8 @@ const KNOWN_PROGRAMS = ["application", "stars", "distribution", "tech_applicatio
  * GET /api/admissions
  * Read-only admission records for a specified year/program.
  * Query: ?year=115&programType=application&departmentCode=...&schoolCode=...&limit=...&offset=...
+ * Department name is per-year (v_department_name_by_year via
+ * @/lib/department-name); departments.name is the 115 master name only.
  */
 export async function GET(req: Request): Promise<Response> {
   const { searchParams } = new URL(req.url);
@@ -58,7 +61,7 @@ export async function GET(req: Request): Promise<Response> {
   if (search) {
     filterParams.push(search);
     where += ` AND (position(lower($${filterParams.length}) in lower(s.name)) > 0
-      OR position(lower($${filterParams.length}) in lower(d.name)) > 0
+      OR position(lower($${filterParams.length}) in lower(${DEPT_NAME_EXPR})) > 0
       OR position(lower($${filterParams.length}) in lower(d.department_code)) > 0)`;
   }
 
@@ -67,7 +70,7 @@ export async function GET(req: Request): Promise<Response> {
            a.first_stage_weight, a.second_stage_weight, a.source_url,
            a.quality_status, a.null_reason,
            s.school_code, s.name AS school_name,
-           d.department_code, d.name AS department_name, d.group_name,
+           d.department_code, ${deptNameSelect()}, d.group_name,
            ds.source_name, ds.source_type, ds.data_version,
            count(*) OVER()::int AS total_count
     FROM department_admissions a
@@ -75,6 +78,7 @@ export async function GET(req: Request): Promise<Response> {
     JOIN schools s ON s.id = d.school_id
     JOIN admission_programs ap ON ap.id = a.program_id
     LEFT JOIN data_sources ds ON ds.id = a.source_id
+    ${DEPT_NAME_JOIN_ADMISSION}
     ${where}
     ORDER BY ${orderBy}
     LIMIT $${filterParams.length + 1} OFFSET $${filterParams.length + 2}
@@ -97,6 +101,8 @@ export async function GET(req: Request): Promise<Response> {
       school_name: string;
       department_code: string;
       department_name: string;
+      department_name_source: string;
+      department_name_identity_confidence: number | null;
       group_name: string | null;
       source_name: string | null;
       source_type: string | null;

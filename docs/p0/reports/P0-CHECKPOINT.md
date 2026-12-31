@@ -147,3 +147,32 @@
   禁令解除與 review_status 是否標 accepted 待裁決；quality v4 須保留
   identity/apcs token 防洗白；app 116 列表改 join 逐年系名待做
   （`departments.name` 仍為 115 名）。
+
+## 殘留五線整合執行（2026-12-31）
+- 五線報告 residual-lane1..5 + 整合報告 `reports/residual-integration.md`；
+  SQL `sql/residual-lane2-bridge.sql`、`residual-lane3-sieve.sql`、
+  `residual-lane5-web-dryrun.sql`、`residual-integration.sql`（+apcs-flag-fix），
+  exec logs `reports/residual-integration-*.log`。備份
+  `p0-pre-repair-20261231` 沿用；before 表 bridge_before_residual_lane2 /
+  lane5_before_schools / lane5_before_da116 / lane3 audit 207。
+- **DB 修改**：bridge UPDATE 283（matched 1,957→**2,117**：pair81/split79/
+  merge18/regroup12/new84/insufficient9）；sieve 修正 **207 格**全 guard 命中；
+  APCS 116 INSERT **126**（63系官方一覽表，--→NULL）+ schools location/type
+  UPDATE **64**（short_name 維持 null）；quality APCS 解除 61→READY + detail
+  2 列 token 移除，116 **READY 2,158／PARTIAL 82**（detail78+quota3+
+  secondStage1）；APCS flag view 改真實列判定（116 官方63/115 禁用63，
+  逐年名 fallback 消 27 over-flag）；detail 021322 評估後**不入庫**
+  （無原文/倍率/provenance，併桌面補採）。
+- **一階權重**：嚴格 PARTIAL 標記不執行（READY 歸零待裁決）；建
+  `v_first_stage_weight_derived`（derived 非官方，116 非null 2,154/空白7
+  維持null/不可推導79；115 回測 2,200/2,200）。官方欄 116 仍全 null。
+- **OCR 分級解除**：chk/mul/tiebreak usable 解遮罩（驗收殘餘 <5%：
+  repairC 0/138、lane3 sieve 1.8%）；sieve 5,612 未驗證維持
+  usable-with-risk 揭露、dept_name_ocr 維持禁用；review_status 不批量改
+  （佇列語意不冒充逐格認證）。
+- **App**：lane1 逐年系名 overlay 13 檔組裝（repo-base 7 檔與 remote
+  db6ae0a blob 一致）；APCS route/詳情改服務 116 官方列（115 410）；
+  contracts/services OCR 分級語意；vitest 19 PASS、tsc 觸及檔 0 錯。
+- **殘留**：detail78 桌面補採、quota3 官方確認、一階官方值桌面回填+
+  嚴格標記裁決、bridge merge/regroup30+insufficient9、sieve 5,612 續掃、
+  review 結構欄回填、quality v4、憑證輪替/部署禁令不變。

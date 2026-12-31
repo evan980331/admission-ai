@@ -1,14 +1,16 @@
 import { NextResponse } from "next/server";
 import { runQuery } from "@/lib/db";
+import { DEPT_NAME_JOIN_ADMISSION, deptNameSelect } from "@/lib/department-name";
 
 /**
  * GET /api/admissions/[id]
  * Read-only full admission detail for one admission record.
  * Includes screening subjects, second-stage items, tech screening, special
  * requirements, review requirements, schedule, notices.
- * APCS detail DISABLED 2026-12-31 (repairA): apcs_requirements is a fake
- * header table; only the presence flag (v_apcs_requirement_flag) is exposed,
- * thresholds are unavailable (null), never fabricated.
+ * APCS detail: 116 rows are official 甄選會 APCS 校系一覽表 values
+ * (residual lane5, 2026-12-31) and are exposed; 115 rows remain disabled
+ * fake headers and are never served (requirements null + detailStatus
+ * unavailable). Presence/detail status via v_apcs_requirement_flag.
  */
 export async function GET(
   req: Request,
@@ -31,6 +33,8 @@ export async function GET(
       school_name: string;
       department_code: string;
       department_name: string;
+      department_name_source: string;
+      department_name_identity_confidence: number | null;
       group_name: string | null;
       source_name: string | null;
       source_type: string | null;
@@ -40,13 +44,14 @@ export async function GET(
               a.first_stage_weight, a.second_stage_weight, a.source_url,
               a.quality_status, a.null_reason,
               s.school_code, s.name AS school_name,
-              d.department_code, d.name AS department_name, d.group_name,
+              d.department_code, ${deptNameSelect()}, d.group_name,
               ds.source_name, ds.source_type, ds.data_version
        FROM department_admissions a
        JOIN departments d ON d.id = a.department_id
        JOIN schools s ON s.id = d.school_id
        JOIN admission_programs ap ON ap.id = a.program_id
        LEFT JOIN data_sources ds ON ds.id = a.source_id
+       ${DEPT_NAME_JOIN_ADMISSION}
        WHERE a.id = $1 AND (a.quality_status = 'READY' OR a.quality_status IS NULL)`,
       [id],
     );
@@ -92,7 +97,22 @@ export async function GET(
        WHERE admission_id = $1`,
       [id],
     );
-    // repairA: do NOT read apcs_requirements (disabled fake table).
+    // APCS: read requirements only for 116 (official table). 115 rows are
+    // disabled fake headers; the year filter is the guard, do not remove.
+    const apcsRequirements = await runQuery<{
+      position: number;
+      subject: string;
+      requirement: string | null;
+      multiplier: string | null;
+      source_text: string | null;
+    }>(
+      `SELECT x.position, x.subject, x.requirement, x.multiplier, x.source_text
+       FROM apcs_requirements x
+       JOIN department_admissions a ON a.id = x.admission_id
+       WHERE x.admission_id = $1 AND a.year = 116
+       ORDER BY x.position`,
+      [id],
+    );
     const apcsFlag = await runQuery<{
       has_apcs_requirement: boolean;
       flag_basis: string;
@@ -174,7 +194,14 @@ export async function GET(
           hasApcsRequirement: apcsFlag.rows[0]?.has_apcs_requirement ?? false,
           flagBasis: apcsFlag.rows[0]?.flag_basis ?? "none",
           detailStatus: apcsFlag.rows[0]?.apcs_detail_status ?? "unavailable_disabled_fake_table",
-          requirements: null, // 級分門檻未取得；null = 缺漏，永不補假值
+          // 116 official rows, or null when detail unavailable (115 fake
+          // table / not captured). null = 缺漏，永不補假值；requirement /
+          // multiplier 個別 null = 官方「--」未設，不補 0。
+          requirements:
+            apcsFlag.rows[0]?.apcs_detail_status ===
+            "available_official_116_table"
+              ? apcsRequirements.rows
+              : null,
         },
         specialRequirements: special.rows,
         reviewRequirements: review.rows,

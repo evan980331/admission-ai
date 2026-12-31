@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { runQuery } from "@/lib/db";
+import { DEPT_NAME_JOIN_ADMISSION, deptNameSelect } from "@/lib/department-name";
 
 /**
  * GET /api/screening-rules
@@ -23,7 +24,7 @@ export async function GET(req: Request): Promise<Response> {
   let sql = `
     SELECT a.year, ap.program_type,
            s.school_code, s.name AS school_name,
-           d.department_code, d.name AS department_name,
+           d.department_code, ${deptNameSelect()},
            x.position, x.subject, x.requirement, x.multiplier,
            x.score_method, x.status, x.source_text
     FROM screening_subject_rules x
@@ -31,6 +32,7 @@ export async function GET(req: Request): Promise<Response> {
     JOIN departments d ON d.id = a.department_id
     JOIN schools s ON s.id = d.school_id
     JOIN admission_programs ap ON ap.id = a.program_id
+    ${DEPT_NAME_JOIN_ADMISSION}
     WHERE a.year = $1 AND ap.program_type = $2
   `;
   const params: unknown[] = [year, programType];
@@ -48,6 +50,8 @@ export async function GET(req: Request): Promise<Response> {
       school_name: string;
       department_code: string;
       department_name: string;
+      department_name_source: string;
+      department_name_identity_confidence: number | null;
       position: number;
       subject: string;
       requirement: string | null;

@@ -40,6 +40,8 @@ export interface AdmissionRulesInput {
   schoolCode: string;
   departmentCode: string;
   departmentName: string | null;
+  /** department_year_identity | departments_master_fallback (see @/lib/department-name). */
+  departmentNameSource?: string | null;
   sourceUrl: string | null;
   dataVersion: string | null;
   subjects: SubjectRuleInput[];
@@ -65,6 +67,7 @@ export interface EligibilityVerdict {
   schoolCode: string;
   departmentCode: string;
   departmentName: string | null;
+  departmentNameSource: string | null;
   status: EligibilityStatus;
   computability: Computability;
   checks: SubjectCheck[];
@@ -196,7 +199,8 @@ export function evaluateEligibility(
 
   return {
     academicYear: rules.academicYear, schoolCode: rules.schoolCode, departmentCode: rules.departmentCode,
-    departmentName: rules.departmentName, status, computability, checks, weightedReference,
+    departmentName: rules.departmentName, departmentNameSource: rules.departmentNameSource ?? null,
+    status, computability, checks, weightedReference,
     secondStage: rules.secondStage, risks, missingData: [...new Set(missingData)],
     provenance: { sourceUrl: rules.sourceUrl, dataVersion: rules.dataVersion, standardsTrust: trust },
   };

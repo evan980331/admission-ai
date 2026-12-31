@@ -1,0 +1,18 @@
+== sql/residual-integration.sql: 15 statements (single transaction)
+-- [1/15] DO rows=0 rowCount=None
+-- [2/15] UPDATE rows=0 rowCount=61
+-- [3/15] UPDATE rows=0 rowCount=2
+-- [4/15] DO rows=0 rowCount=None
+-- [5/15] CREATE rows=0 rowCount=None
+-- [6/15] COMMENT rows=0 rowCount=None
+-- [7/15] COMMENT rows=0 rowCount=None
+-- [8/15] CREATE rows=0 rowCount=None
+-- [9/15] COMMENT rows=0 rowCount=None
+-- [10/15] DO rows=0 rowCount=None
+-- [11/15] CREATE rows=0 rowCount=None
+-- [12/15] COMMENT rows=0 rowCount=None
+-- [13/15] COMMENT rows=0 rowCount=None
+-- [14/15] COMMENT rows=0 rowCount=None
+-- [15/15] SELECT rows=2 rowCount=2
+    {"quality_status": "PARTIAL", "n": "82"}
+    {"quality_status": "READY", "n": "2158"}

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { runQuery } from "@/lib/db";
+import { DEPT_NAME_JOIN_ADMISSION, deptNameSelect } from "@/lib/department-name";
 
 /**
  * GET /api/second-stage-items
@@ -16,12 +17,13 @@ export async function GET(req: Request): Promise<Response> {
     SELECT ssi.id, ssi.position, ssi.name, ssi.requirement, ssi.weight,
            ssi.item_type, ssi.description, ssi.source_text,
            a.year, ap.program_type,
-           s.school_code, d.department_code, d.name AS department_name
+           s.school_code, d.department_code, ${deptNameSelect()}
     FROM second_stage_items ssi
     JOIN department_admissions a ON a.id = ssi.admission_id
     JOIN departments d ON d.id = a.department_id
     JOIN schools s ON s.id = d.school_id
     JOIN admission_programs ap ON ap.id = a.program_id
+    ${DEPT_NAME_JOIN_ADMISSION}
     WHERE 1 = 1
   `;
   const params: unknown[] = [];

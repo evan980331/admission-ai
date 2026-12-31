@@ -49,7 +49,7 @@ export interface PlacementBody {
 }
 
 const OCR_BAN_WARNING =
-  "OCR 使用禁令（repairA）：歷年篩選標準 general 列未通過內容級重驗，chk/mul/tiebreak 不得解讀為無要求或超額篩選依據；本結果僅為 sieve 步驟描述性比對，非機率。";
+  "OCR 分級解除（repairC+residual lane3，2026-12-31）：歷年篩選標準 chk/mul/tiebreak 已重驗可用（驗收殘餘 <5%）；sieve 格仍有 5,612 格未驗證（估計 60-100 格爛讀），本結果為 sieve 步驟描述性比對、非機率，不得作硬性篩選唯一依據。";
 const IDENTITY_WARNING =
   "系碼跨年可能更名/重用（department_year_identity 對映未完整前），歷年比對以系碼為鍵，斷鏈年度可能比對到不同系所，請人工確認。";
 
@@ -110,8 +110,9 @@ export async function placementService(
 
 // -------------------------------------------------------------- suitability
 export interface SuitabilityDeps {
-  loadDepartments: (filter: { departmentCodes: string[]; schoolCode: string | null }) =>
-    Promise<{ profiles: DepartmentProfile[]; truncated: boolean }>;
+  loadDepartments: (filter: {
+    departmentCodes: string[]; schoolCode: string | null; year?: number | null;
+  }) => Promise<{ profiles: DepartmentProfile[]; truncated: boolean }>;
 }
 
 export interface SuitabilityBody {
@@ -142,8 +143,11 @@ export async function suitabilityService(
     throw new ValidationError("schoolCode 須為 3 碼數字");
   }
   const limit = optInt(b.limit, "limit", 1, 200) ?? 50;
+  const year = optInt(b.year, "year", 100, 200);
 
-  const { profiles, truncated } = await deps.loadDepartments({ departmentCodes, schoolCode: schoolCodeRaw });
+  const { profiles, truncated } = await deps.loadDepartments({
+    departmentCodes, schoolCode: schoolCodeRaw, year,
+  });
   const assessed = profiles.map((p) =>
     assessSuitability({ keywords, excludeKeywords, excludedRegions }, p));
   const ordered = orderForDisplay(assessed);
@@ -151,6 +155,9 @@ export async function suitabilityService(
     "適合程度為關鍵字/興趣匹配的描述性參考，未經效度驗證；非錄取機率、非適配保證、非志願推薦。",
     "顯示順序僅依匹配關鍵字數與 coverage 排列，不構成推薦；被排除關鍵字/地區命中的校系保留並標旗，不靜默移除。",
   ];
+  if (year === null) {
+    warnings.push("未指定 year：系名為 115 主檔名（departments.name），116 系名可能不同（1,112/2,240 列）；指定 year 以逐年官方系名比對。");
+  }
   if (truncated) warnings.push("校系母體超過查詢上限，結果僅涵蓋部分校系（truncated=true）。");
   if (profiles.length === 0) warnings.push("查無符合條件的校系資料。");
   return {

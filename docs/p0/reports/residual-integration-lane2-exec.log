@@ -1,0 +1,17 @@
+== sql/residual-lane2-bridge.sql: 9 statements (single transaction)
+-- [1/9] DO rows=0 rowCount=None
+-- [2/9] SELECT rows=0 rowCount=2240
+-- [3/9] CREATE rows=0 rowCount=None
+-- [4/9] INSERT rows=0 rowCount=283
+-- [5/9] DO rows=0 rowCount=None
+-- [6/9] ALTER rows=0 rowCount=None
+-- [7/9] ALTER rows=0 rowCount=None
+-- [8/9] UPDATE rows=0 rowCount=283
+-- [9/9] SELECT rows=7 rowCount=7
+    {"match_type": "adjudicated_pair", "n": "81", "matched": "81"}
+    {"match_type": "exact_unique", "n": "1957", "matched": "1957"}
+    {"match_type": "insufficient_evidence", "n": "9", "matched": "0"}
+    {"match_type": "merge_multi", "n": "18", "matched": "0"}
+    {"match_type": "new_no_predecessor", "n": "84", "matched": "0"}
+    {"match_type": "regroup_multi", "n": "12", "matched": "0"}
+    {"match_type": "split_child", "n": "79", "matched": "79"}
