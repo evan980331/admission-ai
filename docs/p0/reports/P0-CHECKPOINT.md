@@ -102,3 +102,11 @@
 - 結論：結構層乾淨（孤兒/重複 0、文件數字全符），語意層有多項系統性問題，先前「完成」口徑過寬。
 - 最嚴重三項：(1) 116 READY 系統性對齊錯位（critical），跨年名額比 ≥3 倍 392/2,162 對（18.1%），需官方 116 索引確認代碼對照、重建 identity、116 READY 重新判定；(2) OCR pending/accepted 大量誤收，目視 pending 列級錯誤 39.2%、accepted general 56.7%，flagged=0 ≠ 正確，general 約 7,856 列需整列重驗 chk/mul/tiebreak；(3) APCS 資料兩年皆假，apcs_requirements 387 列內容為表頭欄位，116 有 27 APCS 系名誤標 READY，需標記禁用並降級誤標列。
 - 其他：111–114 的 198 列僅單校 003 中興（覆蓋約 2.2%）；review_requirements 結構欄 4,368 全 null；116 一階權重全 null 卻標 READY；schools location/type 64/64 null。建議優先序與待裁決項見彙總，未執行。
+
+## AI 稽核獨立複驗（2026-12-31）
+- 唯讀複驗，未改 DB。彙總+修復計劃 reports/ai-audit-verify-20261231.md；四線 lane1-116/lane2-ocr/lane2b-ocr/lane3-apcs，證據裁切 audit-verify-crops{,2}/。
+- (1) 116 identity 錯位確認且規模低估2.8倍：官方索引對帳系名不符1112/2240、READY1080/2100，名額99.9%相符推翻parser位移，錯在系名對照沿用115；應降級READY1081，identity重建可挽救2162列detail。
+- (2) OCR 內容級逐格324+列：pending/accepted general 同級約四至五成列帶錯，114年51.9%最爛；chk/mul漏值、tie假陽15.6%、系名亂碼46.2%；quota=0/APCS gender女/mul_combo=16 母體全查全錯。general7854列須重驗。
+- (3) APCS三項全確認：387列表頭假資料、116 APCS READY27誤標、PARTIAL61中24非APCS。
+- 中度：裸join陷阱確認（程式無實際使用）、116一階權重全null、placement子組雙計範圍修正（8組/131列）。
+- 修復計劃四階段（止血標記→identity重建待官方確認→OCR重驗→權重子表），待裁決未執行。
