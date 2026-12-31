@@ -4,36 +4,56 @@
 
 1. 本專案是「Admission AI 升學輔助平台」，落點分析只是其中一個模組；
    不要做成單純落點查詢網站，也不要把規劃中的功能寫成已完成。
-2. 「客觀錄取機率／適合程度／學習歷程證據／申請文章分析」是四個獨立功能，
-   各自需要獨立驗證；名詞不可混用，未經回測的數字不可稱為準確率。
-3. 官方資料優先；`com.tw` 僅競品／結構／交叉驗證，未授權不複製進商業 DB。
+2. 「客觀錄取機率／適合程度／學習歷程證據／申請文章分析／落點分析」是
+   五個獨立功能，各自需要獨立驗證；名詞不可混用，未經回測的數字不可
+   稱為準確率；無標籤結果前不產機率數字。
+3. 官方資料優先；`com.tw` 僅競品／結構／交叉驗證（research-only），
+   University TW 僅交叉驗證，未授權不複製進正式表。
 4. 所有重要資料保留 `source / source_url / academic_year / retrieved_at / parser_version / data_version`。
-5. null = 缺漏，永不補 0；選填資料缺漏記 warning，不當 error。
+5. null = 缺漏，永不補 0、不以跨年值或索引摘要推測填充；選填資料缺漏記 warning，不當 error。
 6. 測試資料必須標 `research_only`，絕不假裝成官方資料。
 7. 驗證失敗即停：不繞過 validation、不手寫資料、不放寬規則求通過。
+8. 無 authentication 的寫入端點不得公開部署；app 僅限本機／受信任網路，
+   直到 auth 完成並驗證。
 
-## 現階段任務（P4.1，2026-10 起）
+## 現況與現階段任務（P0 checkpoint 後，2026-12-31）
 
-- 範圍：115 學年度 10 校 496 筆 canonical 招生資料的 normalization dry-run。
-- 現況：P4.1 gate FAIL——`008432`、`009432`（術科 `table.tech` 版面）二階
-  未被 parser 提取（詳見 README「已知缺口」）。在 parser 支援前，
-  **禁止** `--import`、禁止改規則、禁止手寫資料。
-- 允許：唯讀稽核（`admission:queue`、`p4:normalize` 不加旗標）、加測試、
-  修 parser（需另開任務並附 regression test，不可順手改）。
-- 規劃中、現階段禁做：落點 UI、機率模型、AI 聊天、embedding、正式 import。
+- P0（資料庫補完）已執行至 checkpoint：`department_admissions` 4,644 列
+  （115 `READY`2,206/`PARTIAL`0；116 2,240 列 `READY`2,093/`PARTIAL`147；
+  111–114 NULL 198）；`sieve_standard_ocr` 9,622 列 flagged 0；
+  git `main` = `4645c39`（`docs/p0/`），DB 備份 branch `p0-baseline-20261231`。
+  細節見 README「目前實際進度」與 `docs/p0/`。
+- 舊 P4.1 階段限制（10 校 496 筆、gate FAIL 禁 import）**已由後續階段
+  取代，不再適用**；但其精神保留：parser 修復須另開任務並附 regression
+  test，不可順手改；正式 import 前須 dry-run 對帳。
+- 三項裁決已執行（2026-12-31）：刪 `001012` 52 列測試列
+  （second_stage_items 8,319→8,267）；`null_reason` 補標（detail 78、
+  APCS 61 降 PARTIAL）；quality v2 規則（缺口可量測才保留 PARTIAL）
+  套用。115 READY 2,206、116 READY 2,093／PARTIAL 147，冪等 changed=0。
+  待裁決觀察：115 READY 6 列無 screening_subject_rules 且無標記。
+- 桌面 BLOCKED（檔案僅在桌面 `D:\落點`）：116 detail 78 補採集、
+  APCS 63 parser 修復與重解析、子表 VALUES 產生、111–114 原始照片。
+  桌面一鍵包見 `docs/p0/desktop-pack/`。
+- 長程階段（依序）：文件真相同步 → 桌面一鍵包 → 演算法就緒層 →
+  落點模組（非機率）→ 適合程度 → 學習歷程證據 → 申請文章分析 →
+  機率回測前置 → App/API 完整性（auth、部署前檢查）。
 
 ## 資料庫準則
 - 年度資料永不覆寫；同校系不同年度 = 不同 record。
 - school / department / program 分離；年度、exam_type 不寫死在程式邏輯；
   校碼以官方 inventory 明確列舉，禁止連號生成（010 不存在）。
-- 最低錄取分數不是唯一歷史欄位；migration 必須可重複部署；
-  005 類 masters 只做冪等 DML，不改既有列。
+- 111–114 系名不得用 115 回填值冒充；無同年度 inventory 前標未知。
+- `sieve_standard_ocr` 為篩選標準表，非錄取結果；舊 `ocr_cell_results`
+  已 superseded，不得作正式資料來源。
+- DB 寫入一律先 dry-run、備份 branch 確認後才 apply；刪除類操作須裁決。
+- migration 必須可重複部署；005 類 masters 只做冪等 DML，不改既有列。
 
 ## 工程準則
-- Secrets 只進 `.env.local` / Neon secrets，永不進 Git。
+- Secrets 只進 `.env.local` / Neon secrets，永不進 Git；憑證曾暴露者
+  視為已暴露，輪替未確認前不做需要該憑證的正式寫入。
 - 先讀檔再改檔；小範圍 edit；改完跑 `typecheck + lint + test` 相關驗證。
 - 只改被指派範圍；不為了更新文件而動業務程式碼、schema 或他人未提交修改。
-- 不得 reset、revert、commit、push（除非使用者明確指示）。
+- 不得 reset、revert、commit、push（除非使用者明確指示；push 授權一次性）。
 - Commit 訊息：`feat: ...` / `fix: ...` 簡潔英文。
 
 ## 常用指令

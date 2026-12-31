@@ -1,0 +1,57 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { analysePlacement } from "../05-placement/placement.ts";
+import { parseSieveStep, type HistoricalSieveStandard } from "../04-algorithm-ready/contracts.ts";
+import { emptyScores, type GsatScores } from "../shared/subjects.ts";
+
+function row(year: number, steps: string[], status: HistoricalSieveStandard["reviewStatus"] = "accepted"): HistoricalSieveStandard {
+  return {
+    academicYear: year, schoolCode: "001", deptCode: "001012", gender: "無",
+    blockCategory: "general", quota: 20, checks: {}, multipliers: {},
+    sieveSteps: steps.map(parseSieveStep), reviewStatus: status,
+    provenance: { sourceFile: `${year}_001.png`, parserVersion: "v2" },
+  };
+}
+const scores: GsatScores = { ...emptyScores(), chinese: 14, english: 12, social: 13 };
+
+describe("analysePlacement", () => {
+  it("above historical standards: band + margins, probability structurally null", () => {
+    const r = analysePlacement(scores, [row(112, ["社會11", "英文9", "國文13"]), row(113, ["社會12", "國文13"])]);
+    assert.ok(r.placement);
+    assert.equal(r.placement.probability, null);
+    assert.equal(r.placement.kind, "placement-non-probability");
+    assert.equal(r.placement.yearsAbove, 2);
+    assert.equal(r.placement.medianBindingMargin, 1);
+    assert.equal(r.placement.band, "歷年標準之上");
+  });
+  it("below some step is reported per year", () => {
+    const r = analysePlacement(scores, [row(113, ["國文15"])]);
+    assert.ok(r.placement);
+    assert.equal(r.placement.yearsBelow, 1);
+    assert.equal(r.placement.band, "歷年標準之下");
+  });
+  it("no history -> null + reason, no invented band", () => {
+    const r = analysePlacement(scores, []);
+    assert.equal(r.placement, null);
+    assert.match(r.reason ?? "", /資料不足/);
+  });
+  it("flagged OCR years excluded with reason; all-flagged -> null", () => {
+    const r = analysePlacement(scores, [row(113, ["國文10"], "flagged")]);
+    assert.equal(r.placement, null);
+    assert.match(r.reason ?? "", /資料不足/);
+  });
+  it("missing student score -> unknown year, never treated as 0", () => {
+    const partial: GsatScores = { ...emptyScores(), chinese: 14 };
+    const r = analysePlacement(partial, [row(113, ["英文9", "國文13"])]);
+    assert.equal(r.placement, null); // only year unknown -> insufficient
+  });
+  it("unparsed sieve step -> unknown, not guessed", () => {
+    const r = analysePlacement(scores, [row(113, ["國英數A38"])]);
+    assert.equal(r.placement, null);
+  });
+  it("invalid score -> null + reason", () => {
+    const r = analysePlacement({ ...scores, chinese: 99 }, [row(113, ["國文10"])]);
+    assert.equal(r.placement, null);
+    assert.match(r.reason ?? "", /不合法/);
+  });
+});

@@ -77,3 +77,11 @@
 - **review flagged 3,937 → 0**；sieve_standard_ocr accepted 4,404/pending(clean) 5,215/rejected 3。
 - DB其他未動：da 4,644（115 READY2133/PARTIAL73、116 READY2154/PARTIAL86、111-114 NULL198）、departments 2,284、second_stage_items 8,319（含52測試列待裁決）、apcs_requirements 387（116=0）。
 - 待裁決：刪001012測試52列、null_reason補標SQL、修05後套用quality。BLOCKED桌面：116 detail 78、APCS 63、子表VALUES、原始照片。
+
+## 長程計劃線A 三項裁決（2026-12-31）
+- 刪 001012 測試 52 列（position 9001/9003-9053）：second_stage_items 8,319→8,267，001012 剩官方 3 列（25/20/15%）。
+- null_reason 補標：detail78 原因補齊（UPDATE 78）、APCS 61 READY→PARTIAL+apcsRequirementsMissing（UPDATE 61）。
+- quality v2 規則（缺口可量測才保留標記：detail78/APCS63/subjectRequirements8；drift 因測試列已刪而清除；守衛 4,368→4,446，classification_evidence 硬守衛移除、實測 0）套用 UPDATE 73。
+- 最終：115 READY 2,206/PARTIAL 0；116 READY 2,093/PARTIAL 147（detail78+APCS61+subject8；與 laneC 預測 2,100/140 差異=subjectRequirements 7 列不洗白）；111-114 NULL 198 未動；da 4,644、wide 4,644、sieve 9,622 未動。冪等複驗 changed=0。
+- 待裁決觀察：115 READY 6 列無 screening_subject_rules 且無標記（008432/009432/020672/023292/031222/050752），前 4 碼 116 為 subject PARTIAL，跨年口徑不一致，未動。
+- 詳見 reports/longterm-laneA-decisions.md；SQL sql/longterm-laneA-*.sql。
