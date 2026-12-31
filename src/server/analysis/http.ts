@@ -6,6 +6,7 @@
  * and not persisted).
  */
 import { requireRouteAccess } from "@/server/auth/admin-auth";
+import { checkComputeRateLimit, rateLimitedResponse } from "@/server/auth/rate-limit";
 import { ValidationError } from "./validation";
 import type { ServiceResult } from "./services";
 
@@ -18,6 +19,8 @@ export async function handleCompute<T>(
 ): Promise<Response> {
   const denied = requireRouteAccess(req, path, "POST");
   if (denied) return denied;
+  const rl = checkComputeRateLimit(req);
+  if (!rl.allowed) return rateLimitedResponse(rl);
   const declared = Number(req.headers.get("content-length") ?? 0);
   if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
     return Response.json(

@@ -47,9 +47,12 @@ const COMBO_SEP = /[+＋、]/;
 
 /**
  * Parse one sieve cell. Observed formats: "國文15", "數學A12", "--",
- * combos like "國文+英文28" / "國英數A" style is NOT assumed — a combo must
- * carry full subject labels joined by +/＋/、 and a trailing total, otherwise
- * it is returned unparsed for human review rather than interpreted.
+ * combos like "國文+英文28" and the parenthesised "(國文+英文)28" (the
+ * dominant combo shape in sieve_standard_ocr: 2,088 of 15,584 non-"--"
+ * cells, verified read-only against Neon 2026-12-31) / "國英數A" style is
+ * NOT assumed — a combo must carry full subject labels joined by +/＋/、
+ * and a trailing total, otherwise it is returned unparsed for human review
+ * rather than interpreted.
  */
 export function parseSieveStep(text: string | null): SieveStep {
   if (text === null) return { kind: "none" };
@@ -63,8 +66,10 @@ export function parseSieveStep(text: string | null): SieveStep {
       return { kind: "single", subject: single.key, minLevel: Number(rest), raw };
     }
   }
-  // Combo: labels joined by separators, trailing integer total.
-  const m = raw.match(/^(.+?)(\d{1,3})$/);
+  // Combo: labels joined by separators, trailing integer total; the label
+  // group may be wrapped in parentheses, "(國文+英文)28".
+  const m = raw.match(/^(?:\((.+?)\)|(.+?))(\d{1,3})$/);
+  if (m) m[1] = m[1] ?? m[2];
   if (m && COMBO_SEP.test(m[1])) {
     const parts = m[1].split(COMBO_SEP).map((p) => p.trim()).filter(Boolean);
     const subjects: SubjectKey[] = [];
@@ -73,7 +78,7 @@ export function parseSieveStep(text: string | null): SieveStep {
       if (!hit) return { kind: "unparsed", raw };
       subjects.push(hit[1]);
     }
-    if (subjects.length >= 2) return { kind: "combo", subjects, minTotal: Number(m[2]), raw };
+    if (subjects.length >= 2) return { kind: "combo", subjects, minTotal: Number(m[3]), raw };
   }
   return { kind: "unparsed", raw };
 }

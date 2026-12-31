@@ -24,6 +24,18 @@ submit 寫入端點）任何人可達即可讀寫。長程線 A 已接上守衛�
     環境變數/安全儲存，不進 git。
   - 登入失敗節流：同來源 10 分鐘內失敗 10 次回 429（記憶體實作，
     重啟即重置、不跨實例；正式部署仍需平台層 rate limit）。
+- 長程2線C 新增（2026-12-31）：
+  - Rate limit（`src/server/auth/rate-limit.ts`，記憶體固定窗、單實例）：
+    compute 端點預設 60/分、登入 30/分（env 可調），超限 429 + Retry-After。
+    `x-forwarded-for` 僅在 `ADMISSION_TRUST_PROXY=1`（可信 proxy 後）才採信，
+    否則共用 direct bucket，偽造 header 不能繞過節流。
+  - 稽核 log（`src/server/auth/audit-log.ts`）：auth.denied /
+    admin.write.allowed / auth.session.{success,failure,throttled} 結構化
+    JSON 行（stdout）；不記 token/cookie/body/原始 IP（actorHash）。
+    管理寫入稽核失敗 → 503 fail-closed。長期目標 append-only DB 表 +
+    before/after，待 IdP（現共享 token 無個人身分）。
+  - Session cookie v2（`v2.<iat>.<exp>.<sig>`）：驗 iat 不在未來、
+    exp-iat ≤ 8h、剩餘效期有界；舊 v1 cookie 拒絕（需重新登入）。
 
 ## 角色
 
@@ -37,9 +49,10 @@ submit 寫入端點）任何人可達即可讀寫。長程線 A 已接上守衛�
 
 1. 成熟身分方案（Auth.js / 託管 IdP），不自製密碼儲存；管理員 MFA。
 2. user 帳號 + 個人資料表（owner 隔離防 IDOR、刪除/匯出）。
-3. admin 寫入稽核（操作者/時間/before-after，append-only）。
-4. compute 與登入端點平台層 rate limit、請求大小上限（compute 路由
-   已有 256KB 上限）。
+3. admin 寫入稽核 DB 化（操作者/時間/before-after，append-only；
+   目前僅 stdout 結構化 log，見上）。
+4. compute 與登入端點平台層 rate limit（目前僅記憶體層）；請求大小
+   上限 compute 路由已有 256KB。
 
 個人資料最小化：級分、志願、學習歷程素材、文章屬敏感個人資料；
 compute 端點不落盤、不記錄請求 body。research_only 資料不經
@@ -68,10 +81,10 @@ official/university 來源，與 fit-check 一致）。
 
 ### 應完成項
 
-- [ ] 平台層 rate limit（compute、登入）與請求大小上限。
+- [ ] 平台層 rate limit（compute、登入；記憶體層已實作但不跨實例）與請求大小上限。
 - [ ] 錯誤回應不洩漏 stack/DB 細節；health 端點不回版本資訊。
 - [ ] 個人資料：owner 隔離測試（IDOR）、刪除與匯出路徑、隱私說明。
-- [ ] Admin 寫入稽核日誌（操作者/時間/before-after）可查。
+- [ ] Admin 寫入稽核日誌可查（stdout JSON 已實作；DB append-only + before/after 未實作）。
 - [ ] 測試全綠：repo vitest + `tests/longterm/`；typecheck 通過。
 - [ ] 監控與告警（5xx 率、DB 連線失敗）；回滾步驟文件化。
 - [ ] 依賴漏洞掃描；Next.js 與套件版本在支援期內。

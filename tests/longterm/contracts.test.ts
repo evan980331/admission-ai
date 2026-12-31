@@ -30,6 +30,12 @@ describe("parseSieveStep", () => {
     const combo = parseSieveStep("國文+英文28");
     assert.equal(combo.kind, "combo");
     if (combo.kind === "combo") assert.equal(combo.minTotal, 28);
+    // Parenthesised combo is the dominant shape in sieve_standard_ocr
+    // (Neon read-only check 2026-12-31: 2,088 cells); raw kept verbatim.
+    assert.deepEqual(parseSieveStep("(國文+英文)28"), {
+      kind: "combo", subjects: ["chinese", "english"], minTotal: 28, raw: "(國文+英文)28",
+    });
+    assert.equal(parseSieveStep("(國文+英)28").kind, "unparsed"); // abbreviated label still refused
     assert.equal(parseSieveStep("國英數A38").kind, "unparsed"); // never guessed
     assert.equal(parseSieveStep("???").kind, "unparsed");
   });

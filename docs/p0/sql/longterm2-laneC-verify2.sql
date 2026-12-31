@@ -1,0 +1,8 @@
+SELECT academic_year, count(*) n, count(identity_confidence) conf_nonnull FROM department_year_identity GROUP BY 1 ORDER BY 1;
+SELECT count(*) identity_total, count(identity_confidence) conf_nonnull FROM department_year_identity;
+SELECT a.year, count(*) da_no_identity FROM department_admissions a WHERE NOT EXISTS (SELECT 1 FROM department_year_identity i WHERE i.department_id=a.department_id AND i.academic_year=a.year) GROUP BY 1 ORDER BY 1;
+SELECT (SELECT count(*) FROM historical_results) hist_results, (SELECT count(*) FROM historical_admission_results) har, (SELECT count(*) FROM score_statistics) score_stats, (SELECT count(*) FROM score_distributions) score_dist, (SELECT count(*) FROM source_records) source_records, (SELECT count(*) FROM student_profiles) student_profiles, (SELECT count(*) FROM backfill_audit) backfill_audit;
+SELECT year, count(*) n FROM historical_results GROUP BY 1 ORDER BY 1;
+SELECT count(DISTINCT s.id) schools_hist FROM historical_results h JOIN departments d ON d.id=h.department_id JOIN schools s ON s.id=d.school_id;
+SELECT count(*) pure_tech_115_116 FROM department_admissions a WHERE a.year IN (115,116) AND NOT EXISTS(SELECT 1 FROM screening_subject_rules x WHERE x.admission_id=a.id) AND EXISTS(SELECT 1 FROM tech_screening_items x WHERE x.admission_id=a.id);
+SELECT a.year, count(*) n FROM department_admissions a WHERE NOT EXISTS(SELECT 1 FROM screening_subject_rules x WHERE x.admission_id=a.id) AND EXISTS(SELECT 1 FROM tech_screening_items x WHERE x.admission_id=a.id) AND EXISTS(SELECT 1 FROM second_stage_items x WHERE x.admission_id=a.id) GROUP BY 1 ORDER BY 1;

@@ -25,6 +25,8 @@
  */
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { guard, type Role } from "./route-guard";
+import { audit, auditBestEffort } from "./audit-log";
+import { clientKey } from "./rate-limit";
 
 export const ADMIN_COOKIE = "admission_admin";
 export const CSRF_HEADER = "x-admission-admin";
@@ -51,9 +53,10 @@ function constantTimeEqual(a: string, b: string): boolean {
   return timingSafeEqual(da, db);
 }
 
-function signSession(adminToken: string, exp: number): string {
-  return createHmac("sha256", adminToken).update(`admin-session:${exp}`).digest("hex");
+function signSession(adminToken: string, iat: number, exp: number): string {
+  return createHmac("sha256", adminToken).update(`admin-session:v2:${iat}:${exp}`).digest("hex");
 }
+const CLOCK_SKEW_SECONDS = 60;
 
 function cookieValue(req: Request, name: string): string | null {
   const header = req.headers.get("cookie");
@@ -68,11 +71,18 @@ function cookieValue(req: Request, name: string): string | null {
 function validSessionCookie(req: Request, adminToken: string, nowSeconds: number): boolean {
   const raw = cookieValue(req, ADMIN_COOKIE);
   if (!raw) return false;
-  const dot = raw.indexOf(".");
-  if (dot <= 0) return false;
-  const exp = Number(raw.slice(0, dot));
-  if (!Number.isInteger(exp) || exp <= nowSeconds) return false;
-  return constantTimeEqual(raw.slice(dot + 1), signSession(adminToken, exp));
+  // v2 format: v2.<iat>.<exp>.<sig>. Legacy v1 (<exp>.<sig>) is rejected:
+  // it carried no issued-at, so a forged far-future expiry could not be
+  // bounded. Re-login after upgrade (8h max disruption).
+  const parts = raw.split(".");
+  if (parts.length !== 4 || parts[0] !== "v2") return false;
+  const iat = Number(parts[1]); const exp = Number(parts[2]);
+  if (!Number.isInteger(iat) || !Number.isInteger(exp)) return false;
+  if (exp <= nowSeconds) return false;                       // expired
+  if (iat > nowSeconds + CLOCK_SKEW_SECONDS) return false;  // issued in future
+  if (exp - iat > SESSION_TTL_SECONDS) return false;        // over-long session
+  if (exp - nowSeconds > SESSION_TTL_SECONDS + CLOCK_SKEW_SECONDS) return false;
+  return constantTimeEqual(parts[3], signSession(adminToken, iat, exp));
 }
 
 export interface ResolvedAuth {
@@ -115,7 +125,11 @@ export function requireRouteAccess(
 ): Response | null {
   const auth = resolveAuth(req, env);
   const decision = guard(path, method, auth.role);
-  if (!decision.allow) return deny(decision.status, decision.reason);
+  const ck = clientKey(req, env as { ADMISSION_TRUST_PROXY?: string } | undefined);
+  if (!decision.allow) {
+    auditBestEffort("auth.denied", { path, method, role: auth.role, via: auth.via, status: decision.status, clientKey: ck });
+    return deny(decision.status, decision.reason);
+  }
   const m = method.toUpperCase();
   if (
     auth.via === "cookie" &&
@@ -123,7 +137,16 @@ export function requireRouteAccess(
     (decision.routeClass === "admin" || decision.routeClass === "auth-write") &&
     req.headers.get(CSRF_HEADER) !== "1"
   ) {
+    auditBestEffort("auth.denied", { path, method, role: auth.role, via: auth.via, status: 403, clientKey: ck });
     return deny(403, `cookie 認證的寫入請求須帶 ${CSRF_HEADER}: 1 header（CSRF 防護）`);
+  }
+  if (decision.routeClass === "admin" && m !== "GET" && m !== "HEAD") {
+    // Fail-closed audit: an admin write that cannot be recorded is denied.
+    try {
+      audit("admin.write.allowed", { path, method, role: auth.role, via: auth.via, clientKey: ck });
+    } catch {
+      return deny(503, "audit_unavailable：稽核記錄失敗，管理寫入維持 fail-closed");
+    }
   }
   return null;
 }
@@ -147,7 +170,7 @@ export function createAdminSession(
     return { ok: false, status: 401, error: "管理員 token 不正確" };
   }
   const exp = nowSeconds + SESSION_TTL_SECONDS;
-  const value = `${exp}.${signSession(adminToken, exp)}`;
+  const value = `v2.${nowSeconds}.${exp}.${signSession(adminToken, nowSeconds, exp)}`;
   const secure = e.NODE_ENV === "production" ? "; Secure" : "";
   return {
     ok: true,

@@ -113,6 +113,9 @@ export function departmentRowToProfile(row: DepartmentRow): DepartmentProfile {
     deptName: row.dept_name,
     // schools.location is free text (not normalised to 北部/中部/...);
     // kept verbatim, so region exclusion only matches exact values.
+    // Neon read-only check 2026-12-31: location is null for all 64 schools,
+    // so region is currently always null (evidenceGap when excludedRegions
+    // is given; regionExcluded never true) until locations are collected.
     region: row.location,
     // No tags/description columns exist yet: null = not collected,
     // surfaced as evidenceGaps, never treated as mismatch.
@@ -172,6 +175,9 @@ export function requirementRowsToRequirements(
   reviewRows: ReviewRequirementRow[],
   secondStageRows: SecondStageRow[],
 ): ReviewRequirement[] {
+  // Neon read-only check 2026-12-31: category_name/category_code/description
+  // are null on all 4,368 review_requirements rows; the item text lives in
+  // source_text only, so the fallback name below is currently always used.
   const fromReview: ReviewRequirement[] = reviewRows.map((r) => ({
     name: r.category_name ?? "審查資料項目（名稱缺漏）",
     requirementText: r.description ?? r.source_text,
