@@ -80,9 +80,15 @@
   `dept_name_ref` 以 115 官方名對照回填 9,201 列（421 列 NULL；
   **非 111–114 歷史正式系名**），分層目視驗收殘餘錯誤 **0/138**；
   sieve 未驗證格原 11,170，殘留 lane3 再修正 207 格；deep-lane1
-  AI 目視 9,691 格再修正 241 格，原未驗證池 8,965 全覆蓋
-  （程式定值 231,376 格仍屬 program_rule，不得稱 AI 確認，
-  三級揭露見 `docs/p0/reports/deep-integration.md` §7）；OCR 禁令分級解除：
+  AI 目視 9,691 格再修正 241 格，原未驗證池 8,965 全覆蓋；
+  deep2 逐 hash 目視（hash-A 61,976 格修正 33、hash-B digit 7,627 格
+  + shape dash 162,192 格字形）與 deep3（112/113 general 非候選
+  3,824 列／61,184 格歸屬目視、修正 sieve_1 6 格；kNN 106 格差
+  歸因未覆蓋 0）後，有標籤 254,152 格字形維度 ai_visual 254,142／
+  program_rule 0（歸因口徑）／unverified 語意 10 格（25/2.5 待裁決）；
+  欄位歸屬僅 112/113 general 63,680 格列裁切目視，其餘仍
+  program_rule，不得宣稱全表歸屬已驗（三級總表見
+  `docs/p0/reports/deep3-coverage.md`）；OCR 禁令分級解除：
   chk/mul/tiebreak usable 解遮罩（驗收殘餘 <5%）、sieve
   usable-with-risk 揭露、dept_name_ocr 維持禁用，`review_status`
   不批量改。詳見 `docs/p0/reports/repairC.md`、

@@ -21,14 +21,17 @@
 
 - P0（資料庫補完）+ 修復 A→C 已執行至 checkpoint：
   `department_admissions` 4,644 列（115 `READY`2,206/`PARTIAL`0；
-  116 2,240 列 `READY`2,158/`PARTIAL`82 = detail78+quota不符3+
-  secondStage1（殘留五線整合後，APCS 61 已解除；READY 口徑未含全 null
+  116 2,240 列 `READY`2,158/`PARTIAL`82 = detail_not_captured71+
+  sourceHtmlSha256/evidenceChain7+detail_suspect3+secondStage1（深度盤查整合後，APCS 61 已解除；READY 口徑未含全 null
   的一階權重官方值，derived 見 `v_first_stage_weight_derived`）；
   111–114 NULL 198）；`department_year_identity` 4,644
   （116 系名已依官方索引修正 1,112 列）；`sieve_standard_ocr` 9,622 列
   flagged 0，修復 C 修正 5,198 格／3,839 列、驗收 0/138，殘留 lane3
-  再修正 207 格，OCR 禁令分級解除（chk/mul/tiebreak 可用、sieve
-  5,612 格未驗證 usable-with-risk、dept_name_ocr 維持禁用）；
+  再修正 207 格，deep-lane1/deep2/deep3 目視後有標籤 254,152 格
+  字形 ai_visual 254,142／unverified 語意 10 格（25/2.5 待裁決），
+  歸屬僅 112/113 general 列裁切目視、其餘 program_rule 不得宣稱已驗
+  （見 `docs/p0/reports/deep3-coverage.md`）；OCR 禁令分級解除
+  （chk/mul/tiebreak 可用、sieve usable-with-risk、dept_name_ocr 維持禁用）；
   `apcs_requirements` 513 列 = 116 官方 126（63 系一覽表）+ 115 假資料
   387 已禁用（不刪列，查詢必須分年，app 查旗標 view）；
   bridge matched 2,117（exact 1,957+pair 81+split 79）；
@@ -63,7 +66,7 @@
 - school / department / program 分離；年度、exam_type 不寫死在程式邏輯；
   校碼以官方 inventory 明確列舉，禁止連號生成（010 不存在）。
 - 111–114 系名不得用 115 回填值冒充；無同年度 inventory 前標未知。
-  `sieve_standard_ocr.dept_name_ref`（回填 9,194 列）同理只是 115 對照。
+  `sieve_standard_ocr.dept_name_ref`（回填 9,201 列）同理只是 115 對照。
 - `departments.name` 是 115 主檔名，不得當 116 系名顯示；逐年系名用
   `department_year_identity`／`v_department_name_by_year`。跨年同系配對
   只准 `department_identity_bridge_115_116` matched 非空列（2,117：

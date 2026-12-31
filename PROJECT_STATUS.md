@@ -58,7 +58,7 @@
 | `review_requirements` / `admission_schedule` | 44,301 / 4,446 | review 已展開 1 列/審查項目（coded 44,228 + 無代碼 blob 73、DA 4,375；115:22,199、116:22,102；category_code/name 已填、required/min/max/description/restriction 維持 null；method=program_rule regex 解析，非 AI 逐列確認）；schedule 116:2,240 |
 | `second_stage_items` | 8,281 | `001012` 52 列測試垃圾列已刪除（2026-12-31），剩官方 3 列 |
 | `apcs_requirements` | 513 | 116 官方一覽表 126（63 系，--→NULL）；115 表頭假資料 387 COMMENT 禁用不刪列；查詢分年，app 查 `v_apcs_requirement_flag`、`/api/apcs-requirements` 服務 116、非 116 回 410 |
-| `sieve_standard_ocr` | 9,622 | 111:2,420/112:2,438/113:2,419/114:2,345；accepted 4,404、pending(clean) 5,215、rejected 3、flagged 0；修復 C 修正 5,198 格 + lane3 207 格 + deep-lane1 AI 目視修正 241 格（目視 9,691 格、原未驗證池 8,965 全覆蓋）、`dept_name_ref` 9,201（115 對照非歷史名）；方法三級揭露 ai_visual/program_rule/unverified，程式定值 231,376 格不得稱 AI 確認（見 deep-integration §7） |
+| `sieve_standard_ocr` | 9,622 | 111:2,420/112:2,438/113:2,419/114:2,345；accepted 4,404、pending(clean) 5,215、rejected 3、flagged 0；修復 C 修正 5,198 格 + lane3 207 格 + deep-lane1 AI 目視修正 241 格（目視 9,691 格、原未驗證池 8,965 全覆蓋）、`dept_name_ref` 9,201（115 對照非歷史名）；deep2 逐 hash 目視 + deep3 非候選歸屬目視（修正 6 格）後，有標籤 254,152 格字形 ai_visual 254,142／program_rule 0（歸因口徑）／unverified 語意 10 格（25/2.5）；歸屬僅 112/113 general 列裁切目視，其餘 program_rule（見 deep3-coverage.md） |
 | `ocr_cell_results`（舊） | 57,475 | superseded／不可用，保留追溯 |
 | 索引／views／constraints | P0 新增 14 / 5 / 12 validated | 全庫 views 13（既有 1 + P0 5 + 修復 A 5 + 修復 B 1 + derived 權重 1）、全庫約束 573 項 unvalidated=0、索引 190 |
 | 備份 branch | `p0-baseline-20261231`、`p0-pre-repair-20261231`（`br-noisy-base-b4yapcry`） | P0 寫入前基線／修復 A→C 前 |
@@ -107,6 +107,13 @@
   入 checkpoint，C 類不得稱 AI 確認。報告
   `docs/p0/reports/deep-{lane1-sieve,lane2-review,lane3-bridge-quota,lane4-quality056,lane5-detail78,method-audit,integration}.md`，
   SQL `docs/p0/sql/deep-integration/`。
+- 深度盤查續跑 deep2/deep3（2026-12-31）：deep2 hash-A 逐 hash 目視
+  61,976 格修正 33、hash-B digit 7,627 格 + shape dash 字形目視、
+  候選 156 列歸屬目視無新串列、review 去重 overlay；deep3 非候選
+  3,824 列／61,184 格歸屬目視修正 sieve_1 6 格（DB 唯一寫入+audit）、
+  kNN 106 格差歸因未覆蓋 0、uncoded 73 可編碼 0、detail71/bridge9/
+  quota3 官方再搜新增 0。覆蓋率總表 `docs/p0/reports/deep3-coverage.md`；
+  對帳 115 READY 2,206、116 READY 2,158/PARTIAL 82 不變。
 
 ## 6. 待裁決／待做／規劃中
 

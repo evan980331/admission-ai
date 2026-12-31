@@ -194,3 +194,13 @@
 - AI 目視覆蓋：程式層約 69,514 格目標中，A+B 目視涵蓋 61,976+7,627 格（hash 層傳播），shape 162,192 格字形目視；非候選 3,824 列歸屬僅程式掃描，非 AI 目視，不得宣稱。
 - review 去重：parser/UI overlay 完成（66 tests PASS），4,298 DA 重複計項已抑制；detail71 再搜補採 0、bridge9 MOE ODS 未定案、quota3 官方確認 0，均維持桌面/fail-closed，116 READY2,158/PARTIAL82 不變。
 - 殘留：detail71 桌面 CDP、bridge9 ODS、quota3 detail、8 格 25/2.5 與 2 列表頭 junk 裁決、106 格 kNN 差歸因、73 uncoded、憑證輪替/部署禁令。
+
+## 深度盤查續跑 deep3（2026-12-31）
+- Git：deep2 23 檔 snapshot push 成功，main 2f7deab→6b1c8e4（sync record 已寫）。
+- 非候選歸屬：112/113 general 非候選 3,824 列／61,184 格（16 格/列）AI 逐列目視全數完成，無串列/錯欄；發現 sieve_1 值錯誤 6 格已修正入庫（audit `sieve_standard_ocr_deep3_noncandidate_audit` 6 列，before guard+dry-run+單 transaction）；25/2.5 補出 2 格（id4004/6437），連 deep2 共 10 格待裁決；sieve_1 格式變體 136 格記錄未修。連同 deep2 候選 156 列，112/113 general 3,980 列歸屬（16 格口徑）全數 AI 目視；111/114 與其他類別、sieve_2-6 等歸屬未做，不得宣稱。報告 `reports/deep3-noncandidate.md`。
+- kNN/uncoded：106 格 kNN 差集合代數逐格歸因（11,170=1,314+5,732+4,124 互斥閉合，14+106=120），定義差、未覆蓋 0；73 uncoded AI 逐列判讀可編碼 0（面試文字冒充審查項目屬猜值，維持 uncoded，待桌面官方重採；9 列疑似文字錯位待核）；8 格 25/2.5 維持 2.5 待裁決（全集窄字形 17 格）；表頭 junk 2 列（4166/4919）已 rejected，建議維持過濾或裁決刪除。DB 寫入 0。報告 `reports/deep3-knn-uncoded.md`。
+- web blocked：detail71（23 校）/bridge9/quota3 官方替代來源再搜新增皆 0，維持 detail_not_captured 71、insufficient 9、quota3 PARTIAL `detail_suspect_manual_local`（23/7/64）；桌面 CDP/ODS 為唯一路徑。DB 寫入 0。報告 `reports/deep3-web-blocked.md`。
+- 覆蓋率總表 `reports/deep3-coverage.md`：sieve 總格 259,821（repairC 抽取，含無標籤 5,669），有標籤 254,152 格字形維度 ai_visual 254,142／program_rule 0（歸因口徑，各程式層逐 hash 目視）／unverified 語意 10 格（25/2.5）；歸屬維度僅 112/113 general 63,680 格列裁切目視，其餘 program_rule。各線目視重疊不宣稱 distinct 加總。其他表三級分類見該報告 §2。
+- 對帳唯讀 SELECT 全符：115 READY2,206、116 READY2,158/PARTIAL82、sieve 9,622、review 44,301（coded44,228/uncoded73）、bridge insufficient9、detail71、quota3 PARTIAL、deep3 audit6/after6。deep3 DB 修改僅 sieve 6 格+audit。
+- 文件同步：README/PROJECT_STATUS/AGENTS 舊數字（程式定值 231,376、sieve 5,612 未驗證、detail78 組成、dept_name_ref 9,194）已在 snapshot overlay 更新至 deep3 口徑，紅線保留。
+- 殘留：detail71 桌面 CDP、bridge9 ODS、quota3 detail、10 格 25/2.5 與 2 列表頭 junk 裁決、73 uncoded 官方重採、111/114 等歸屬目視、憑證輪替/部署禁令不變。

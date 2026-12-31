@@ -1,0 +1,42 @@
+== sql/deep3/deep3-coverage-reconcile.sql: 10 statements
+-- [1/10] SELECT rows=7 rowCount=7
+    {"year": 111, "quality_status": null, "n": "48"}
+    {"year": 112, "quality_status": null, "n": "49"}
+    {"year": 113, "quality_status": null, "n": "50"}
+    {"year": 114, "quality_status": null, "n": "51"}
+    {"year": 115, "quality_status": "READY", "n": "2206"}
+    {"year": 116, "quality_status": "PARTIAL", "n": "82"}
+    {"year": 116, "quality_status": "READY", "n": "2158"}
+-- [2/10] SELECT rows=1 rowCount=1
+    {"sieve_rows": "9622"}
+-- [3/10] SELECT rows=1 rowCount=1
+    {"review_total": "44301", "coded": "44228", "uncoded": "73"}
+-- [4/10] SELECT rows=7 rowCount=7
+    {"match_type": "adjudicated_pair", "n": "81"}
+    {"match_type": "exact_unique", "n": "1957"}
+    {"match_type": "insufficient_evidence", "n": "9"}
+    {"match_type": "merge_multi", "n": "18"}
+    {"match_type": "new_no_predecessor", "n": "84"}
+    {"match_type": "regroup_multi", "n": "12"}
+    {"match_type": "split_child", "n": "79"}
+-- [5/10] SELECT rows=1 rowCount=1
+    {"detail_not_captured_116": "71"}
+-- [6/10] SELECT rows=3 rowCount=3
+    {"code": "011352", "quota": 23, "quality_status": "PARTIAL", "null_reason": "detail_suspect_manual_local"}
+    {"code": "013012", "quota": 7, "quality_status": "PARTIAL", "null_reason": "detail_suspect_manual_local"}
+    {"code": "015012", "quota": 64, "quality_status": "PARTIAL", "null_reason": "detail_suspect_manual_local"}
+-- [7/10] SELECT rows=1 rowCount=1
+    {"deep3_audit_rows": "6"}
+-- [8/10] SELECT rows=6 rowCount=6
+    {"id": "4718", "field": "sieve_1", "before_value": "國社10", "after_value": "國社14"}
+    {"id": "4899", "field": "sieve_1", "before_value": "國英數A自49", "after_value": "國英數A自42"}
+    {"id": "5600", "field": "sieve_1", "before_value": "(數學A+自然)23", "after_value": "(數學A+自然)25"}
+    {"id": "6849", "field": "sieve_1", "before_value": "國文4", "after_value": "國英4"}
+    {"id": "7148", "field": "sieve_1", "before_value": "國社16", "after_value": "國社10"}
+    {"id": "7152", "field": "sieve_1", "before_value": "國社16", "after_value": "國社10"}
+-- [9/10] SELECT rows=1 rowCount=1
+    {"after_match": "6"}
+-- [10/10] SELECT rows=3 rowCount=3
+    {"review_status": "accepted", "n": "4404"}
+    {"review_status": "pending", "n": "5215"}
+    {"review_status": "rejected", "n": "3"}
